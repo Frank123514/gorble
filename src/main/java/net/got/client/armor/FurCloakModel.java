@@ -10,7 +10,8 @@ import net.minecraft.resources.Identifier;
 // NOT x-flipped. Shoulder pads: the two pad UV islands (44,16) and (64,32) are painted for the opposite arms
 // (the painted side face of each used to land on the inner side), so right_pad uses (44,16) and left_pad (64,32). Only the three custom cubes (back mantle + two shoulder pieces) are
 // exported; the head / body / arm / leg cubes in the .bbmodel are just the player reference.
-// Texture sheet is 128x128 (textures/entity/equipment/humanoid/fur_cloak.png).
+// Texture sheet is 128x128 and comes in two halves on the same UV layout: fur_cloak.png (cloth, dye-tinted) and
+// fur_cloak_fur.png (fur only, never tinted). CloakLayer draws both; no pixel is opaque in both.
 public class FurCloakModel {
 
 	/** Same 0.25 inflate as the .bbmodel. Smaller than every armor layer, so the fur mantle hangs behind them. */

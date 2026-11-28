@@ -21,7 +21,7 @@ import net.minecraft.world.item.ItemStack;
 /**
  * Draws whatever is worn in the extra cloak slot (cape, fur cloak). It is the outermost layer: it runs after
  * the gambeson, hauberk, brigandine and plate layers and hangs behind / over the shoulders of all of them.
- * Each kind of cloak has its own model + texture (greyscale, tinted by the item's dye). The worn stack reaches the layer through render-state data.
+ * Each kind of cloak has its own model + texture (greyscale, tinted by the item's dye; the fur cloak also has an untinted fur texture). The worn stack reaches the layer through render-state data.
  */
 public class CloakLayer<S extends HumanoidRenderState, M extends HumanoidModel<S>> extends RenderLayer<S, M> {
 
@@ -32,7 +32,8 @@ public class CloakLayer<S extends HumanoidRenderState, M extends HumanoidModel<S
     public static final ContextKey<CloakMotion> MOTION_KEY =
             new ContextKey<>(Identifier.fromNamespaceAndPath(GotMod.MODID, "cloak_motion"));
 
-    private record Entry(CloakBodyModel model, Identifier texture) {}
+    /** {@code furTexture} is optional: an untinted second texture on the same UV layout, drawn after the dyed one. */
+    private record Entry(CloakBodyModel model, Identifier texture, Identifier furTexture) {}
 
     private final Map<CloakItem.Kind, Entry> entries;
 
@@ -45,15 +46,16 @@ public class CloakLayer<S extends HumanoidRenderState, M extends HumanoidModel<S
     public static <S extends HumanoidRenderState, M extends HumanoidModel<S>> CloakLayer<S, M> create(
             RenderLayerParent<S, M> parent, Function<ModelLayerLocation, ModelPart> baker) {
         Map<CloakItem.Kind, Entry> map = new EnumMap<>(CloakItem.Kind.class);
-        map.put(CloakItem.Kind.CAPE, entry(baker, CapeModel.LAYER_LOCATION, "cape"));
-        map.put(CloakItem.Kind.FUR_CLOAK, entry(baker, FurCloakModel.LAYER_LOCATION, "fur_cloak"));
+        map.put(CloakItem.Kind.CAPE, entry(baker, CapeModel.LAYER_LOCATION, "cape", false));
+        map.put(CloakItem.Kind.FUR_CLOAK, entry(baker, FurCloakModel.LAYER_LOCATION, "fur_cloak", true));
         return new CloakLayer<>(parent, map);
     }
 
-    private static Entry entry(Function<ModelLayerLocation, ModelPart> baker, ModelLayerLocation layer, String name) {
+    private static Entry entry(Function<ModelLayerLocation, ModelPart> baker, ModelLayerLocation layer, String name, boolean hasFur) {
         // Torso + arms only: the cloaks have no leg geometry.
         return new Entry(new CloakBodyModel(baker.apply(layer)),
-                Identifier.fromNamespaceAndPath(GotMod.MODID, "textures/entity/equipment/humanoid/" + name + ".png"));
+                Identifier.fromNamespaceAndPath(GotMod.MODID, "textures/entity/equipment/humanoid/" + name + ".png"),
+                hasFur ? Identifier.fromNamespaceAndPath(GotMod.MODID, "textures/entity/equipment/humanoid/" + name + "_fur.png") : null);
     }
 
     @Override
@@ -71,5 +73,12 @@ public class CloakLayer<S extends HumanoidRenderState, M extends HumanoidModel<S
         // Args 7-10: tint, sprite (none: plain texture), entity OUTLINE colour (not a tint; 0 = none), crumbling overlay.
         collector.order(3).submitModel(entry.model(), state, poseStack, entry.model().renderType(entry.texture()),
                 light, OverlayTexture.NO_OVERLAY, tint, null, 0, null);
+
+        // Fur (hood / collar / shoulder fur): same model and UVs, second texture, NOT dye-tinted (white = no tint).
+        // The two textures never share an opaque pixel, so the passes don't overlap or z-fight.
+        if (entry.furTexture() != null) {
+            collector.order(3).submitModel(entry.model(), state, poseStack, entry.model().renderType(entry.furTexture()),
+                    light, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF, null, 0, null);
+        }
     }
 }
