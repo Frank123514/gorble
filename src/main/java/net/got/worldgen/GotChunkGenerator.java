@@ -341,7 +341,10 @@ public final class GotChunkGenerator extends ChunkGenerator {
     // Rigid, beard_box pieces get a hard flatten to their floor level directly under their footprint,
     // fading back out to natural terrain over a margin around the edges.
     private static final float STRUCTURE_ADAPT_MARGIN = 10f;
-    private static final float STRUCTURE_ADAPT_DIRT_HEIGHT = 1f;
+    // 0 = the ground is leveled to the piece's bottom layer (y0), so the foundation layer sits IN the
+    // ground, flush with the surface. (Was 1, which leveled the ground one block below y0 and left
+    // the foundation standing on top of a dug-out shelf.)
+    private static final float STRUCTURE_ADAPT_DIRT_HEIGHT = 0f;
 
     private static float computeBlendedSurfaceY(int wx, int wz, List<StructureStart> starts) {
         float naturalY = computeRawSurfaceY(wx, wz);
@@ -425,13 +428,17 @@ public final class GotChunkGenerator extends ChunkGenerator {
     public int getBaseHeight(int x, int z, Heightmap.@NotNull Types type,
                              @NotNull LevelHeightAccessor level,
                              @NotNull RandomState random) {
+        // Vanilla contract: getBaseHeight returns the FIRST FREE y (top solid block + 1), not the top
+        // solid block itself. Jigsaw placement (getFirstFreeHeight) relies on this to put rigid pieces'
+        // jigsaw-aligned layer on the ground surface. Returning the top solid y made every rigid
+        // building spawn one block too low.
         int surface = computeSurfaceY(x, z);
 
         if (type == Heightmap.Types.WORLD_SURFACE || type == Heightmap.Types.WORLD_SURFACE_WG) {
             int sea = getSeaLevel();
-            if (surface < sea) return sea;
+            if (surface < sea) return sea + 1;
         }
-        return surface;
+        return surface + 1;
     }
 
     @Override
