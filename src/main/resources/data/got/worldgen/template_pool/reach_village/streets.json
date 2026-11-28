@@ -2,9 +2,9 @@
   "fallback": "got:reach_village/terminators",
   "elements": [
     {
-      "weight": 1,
+      "weight": 3,
       "element": {
-        "location": "got:reach_village/streets/straight_01",
+        "location": "got:reach_village/streets/main_road_5",
         "processors": "minecraft:empty",
         "projection": "terrain_matching",
         "element_type": "minecraft:legacy_single_pool_element"
@@ -13,70 +13,7 @@
     {
       "weight": 1,
       "element": {
-        "location": "got:reach_village/streets/straight_02",
-        "processors": "minecraft:empty",
-        "projection": "terrain_matching",
-        "element_type": "minecraft:legacy_single_pool_element"
-      }
-    },
-    {
-      "weight": 1,
-      "element": {
-        "location": "got:reach_village/streets/straight_03",
-        "processors": "minecraft:empty",
-        "projection": "terrain_matching",
-        "element_type": "minecraft:legacy_single_pool_element"
-      }
-    },
-    {
-      "weight": 1,
-      "element": {
-        "location": "got:reach_village/streets/straight_04",
-        "processors": "minecraft:empty",
-        "projection": "terrain_matching",
-        "element_type": "minecraft:legacy_single_pool_element"
-      }
-    },
-    {
-      "weight": 1,
-      "element": {
-        "location": "got:reach_village/streets/straight_05",
-        "processors": "minecraft:empty",
-        "projection": "terrain_matching",
-        "element_type": "minecraft:legacy_single_pool_element"
-      }
-    },
-    {
-      "weight": 2,
-      "element": {
-        "location": "got:reach_village/streets/straight_06",
-        "processors": "minecraft:empty",
-        "projection": "terrain_matching",
-        "element_type": "minecraft:legacy_single_pool_element"
-      }
-    },
-    {
-      "weight": 2,
-      "element": {
-        "location": "got:reach_village/streets/street_1",
-        "processors": "minecraft:empty",
-        "projection": "terrain_matching",
-        "element_type": "minecraft:legacy_single_pool_element"
-      }
-    },
-    {
-      "weight": 2,
-      "element": {
-        "location": "got:reach_village/streets/street_2",
-        "processors": "minecraft:empty",
-        "projection": "terrain_matching",
-        "element_type": "minecraft:legacy_single_pool_element"
-      }
-    },
-    {
-      "weight": 2,
-      "element": {
-        "location": "got:reach_village/streets/street_3",
+        "location": "got:reach_village/streets/main_road_2",
         "processors": "minecraft:empty",
         "projection": "terrain_matching",
         "element_type": "minecraft:legacy_single_pool_element"
