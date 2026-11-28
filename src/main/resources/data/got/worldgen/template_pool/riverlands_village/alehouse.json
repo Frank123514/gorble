@@ -3,7 +3,7 @@
     {
       "element": {
         "element_type": "minecraft:legacy_single_pool_element",
-        "location": "got:riverlands_village/houses/riverlands_alehouse_1",
+        "location": "got:riverlands_village/houses/riverlands_tavern_1",
         "processors": "got:mossify_10_percent",
         "projection": "rigid"
       },
