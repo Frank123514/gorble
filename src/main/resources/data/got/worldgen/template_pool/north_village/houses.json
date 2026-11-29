@@ -71,13 +71,7 @@
         "projection": "terrain_matching"
       },
       "weight": 2
-    },
-    {
-      "element": {
-        "element_type": "minecraft:empty_pool_element"
-      },
-      "weight": 1
     }
   ],
-  "fallback": "got:north_village/terminators"
+  "fallback": "minecraft:empty"
 }
