@@ -3,7 +3,7 @@
     {
       "element": {
         "element_type": "minecraft:legacy_single_pool_element",
-        "location": "got:north_village/houses/north_blacksmith_house_1",
+        "location": "got:north_village/houses/north_smithy_1",
         "processors": "got:mossify_10_percent",
         "projection": "rigid"
       },

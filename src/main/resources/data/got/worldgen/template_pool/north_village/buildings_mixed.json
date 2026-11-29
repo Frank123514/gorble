@@ -63,6 +63,24 @@
     {
       "element": {
         "element_type": "minecraft:legacy_single_pool_element",
+        "location": "got:north_village/houses/north_garden_1",
+        "processors": "got:street_north",
+        "projection": "terrain_matching"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "got:north_village/houses/north_garden_2",
+        "processors": "got:street_north",
+        "projection": "terrain_matching"
+      },
+      "weight": 2
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
         "location": "got:north_village/houses/north_barn_1",
         "processors": "got:mossify_10_percent",
         "projection": "rigid"
@@ -81,7 +99,7 @@
     {
       "element": {
         "element_type": "minecraft:legacy_single_pool_element",
-        "location": "got:north_village/houses/north_blacksmith_house_1",
+        "location": "got:north_village/houses/north_smithy_1",
         "processors": "got:mossify_10_percent",
         "projection": "rigid"
       },
