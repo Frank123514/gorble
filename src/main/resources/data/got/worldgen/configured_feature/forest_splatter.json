@@ -1,0 +1,289 @@
+{
+  "type": "got:pattern_block_patch",
+  "config": {
+    "targets": [
+      {
+        "Name": "minecraft:grass_block",
+        "Properties": {
+          "snowy": "false"
+        }
+      }
+    ],
+    "surface_range": 4,
+    "blocks": [
+      {
+        "x": -1,
+        "z": -8,
+        "state": {
+          "Name": "minecraft:coarse_dirt"
+        }
+      },
+      {
+        "x": 0,
+        "z": -7,
+        "state": {
+          "Name": "minecraft:coarse_dirt"
+        }
+      },
+      {
+        "x": -1,
+        "z": -6,
+        "state": {
+          "Name": "minecraft:podzol"
+        }
+      },
+      {
+        "x": 0,
+        "z": -6,
+        "state": {
+          "Name": "minecraft:podzol"
+        }
+      },
+      {
+        "x": -4,
+        "z": -5,
+        "state": {
+          "Name": "minecraft:podzol"
+        }
+      },
+      {
+        "x": -3,
+        "z": -4,
+        "state": {
+          "Name": "minecraft:podzol"
+        }
+      },
+      {
+        "x": -1,
+        "z": -4,
+        "state": {
+          "Name": "minecraft:coarse_dirt"
+        }
+      },
+      {
+        "x": -4,
+        "z": -3,
+        "state": {
+          "Name": "minecraft:podzol"
+        }
+      },
+      {
+        "x": 1,
+        "z": -2,
+        "state": {
+          "Name": "minecraft:coarse_dirt"
+        }
+      },
+      {
+        "x": 1,
+        "z": -1,
+        "state": {
+          "Name": "minecraft:coarse_dirt"
+        }
+      },
+      {
+        "x": 2,
+        "z": -1,
+        "state": {
+          "Name": "minecraft:coarse_dirt"
+        }
+      },
+      {
+        "x": -6,
+        "z": 0,
+        "state": {
+          "Name": "minecraft:podzol"
+        }
+      },
+      {
+        "x": -3,
+        "z": 0,
+        "state": {
+          "Name": "minecraft:coarse_dirt"
+        }
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "state": {
+          "Name": "minecraft:coarse_dirt"
+        }
+      },
+      {
+        "x": 1,
+        "z": 0,
+        "state": {
+          "Name": "minecraft:podzol"
+        }
+      },
+      {
+        "x": -7,
+        "z": 1,
+        "state": {
+          "Name": "minecraft:coarse_dirt"
+        }
+      },
+      {
+        "x": -5,
+        "z": 1,
+        "state": {
+          "Name": "minecraft:podzol"
+        }
+      },
+      {
+        "x": -4,
+        "z": 1,
+        "state": {
+          "Name": "minecraft:coarse_dirt"
+        }
+      },
+      {
+        "x": -1,
+        "z": 1,
+        "state": {
+          "Name": "minecraft:podzol"
+        }
+      },
+      {
+        "x": 0,
+        "z": 1,
+        "state": {
+          "Name": "minecraft:podzol"
+        }
+      },
+      {
+        "x": -5,
+        "z": 2,
+        "state": {
+          "Name": "minecraft:podzol"
+        }
+      },
+      {
+        "x": 0,
+        "z": 2,
+        "state": {
+          "Name": "minecraft:coarse_dirt"
+        }
+      },
+      {
+        "x": 1,
+        "z": 2,
+        "state": {
+          "Name": "minecraft:coarse_dirt"
+        }
+      },
+      {
+        "x": 3,
+        "z": 2,
+        "state": {
+          "Name": "minecraft:coarse_dirt"
+        }
+      },
+      {
+        "x": 5,
+        "z": 2,
+        "state": {
+          "Name": "minecraft:podzol"
+        }
+      },
+      {
+        "x": -2,
+        "z": 3,
+        "state": {
+          "Name": "minecraft:coarse_dirt"
+        }
+      },
+      {
+        "x": 0,
+        "z": 3,
+        "state": {
+          "Name": "minecraft:podzol"
+        }
+      },
+      {
+        "x": 2,
+        "z": 3,
+        "state": {
+          "Name": "minecraft:coarse_dirt"
+        }
+      },
+      {
+        "x": 6,
+        "z": 3,
+        "state": {
+          "Name": "minecraft:podzol"
+        }
+      },
+      {
+        "x": -1,
+        "z": 4,
+        "state": {
+          "Name": "minecraft:coarse_dirt"
+        }
+      },
+      {
+        "x": -4,
+        "z": 5,
+        "state": {
+          "Name": "minecraft:coarse_dirt"
+        }
+      },
+      {
+        "x": 3,
+        "z": 5,
+        "state": {
+          "Name": "minecraft:podzol"
+        }
+      },
+      {
+        "x": -4,
+        "z": 6,
+        "state": {
+          "Name": "minecraft:coarse_dirt"
+        }
+      },
+      {
+        "x": -3,
+        "z": 6,
+        "state": {
+          "Name": "minecraft:coarse_dirt"
+        }
+      },
+      {
+        "x": 1,
+        "z": 6,
+        "state": {
+          "Name": "minecraft:podzol"
+        }
+      },
+      {
+        "x": 2,
+        "z": 6,
+        "state": {
+          "Name": "minecraft:podzol"
+        }
+      },
+      {
+        "x": -5,
+        "z": 7,
+        "state": {
+          "Name": "minecraft:coarse_dirt"
+        }
+      },
+      {
+        "x": -4,
+        "z": 7,
+        "state": {
+          "Name": "minecraft:podzol"
+        }
+      },
+      {
+        "x": -3,
+        "z": 8,
+        "state": {
+          "Name": "minecraft:podzol"
+        }
+      }
+    ]
+  }
+}

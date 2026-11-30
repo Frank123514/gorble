@@ -36,5 +36,14 @@
       "base_height": 85,
       "height_variation": 22
     }
+  ],
+
+  "got:riverlands": [
+    {
+      "subbiome": "got:subbiome/oak_forest",
+      "noise_scale": 400,
+      "threshold": 0.85,
+      "priority": 0
+    }
   ]
 }

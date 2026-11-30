@@ -1,0 +1,289 @@
+{
+  "type": "got:pattern_block_patch",
+  "config": {
+    "targets": [
+      {
+        "Name": "minecraft:grass_block",
+        "Properties": {
+          "snowy": "false"
+        }
+      }
+    ],
+    "surface_range": 4,
+    "blocks": [
+      {
+        "x": -1,
+        "z": -8,
+        "state": {
+          "Name": "minecraft:stone"
+        }
+      },
+      {
+        "x": 0,
+        "z": -7,
+        "state": {
+          "Name": "minecraft:stone"
+        }
+      },
+      {
+        "x": -1,
+        "z": -6,
+        "state": {
+          "Name": "minecraft:gravel"
+        }
+      },
+      {
+        "x": 0,
+        "z": -6,
+        "state": {
+          "Name": "minecraft:stone"
+        }
+      },
+      {
+        "x": -4,
+        "z": -5,
+        "state": {
+          "Name": "minecraft:gravel"
+        }
+      },
+      {
+        "x": -3,
+        "z": -4,
+        "state": {
+          "Name": "minecraft:gravel"
+        }
+      },
+      {
+        "x": -1,
+        "z": -4,
+        "state": {
+          "Name": "minecraft:stone"
+        }
+      },
+      {
+        "x": -4,
+        "z": -3,
+        "state": {
+          "Name": "minecraft:gravel"
+        }
+      },
+      {
+        "x": 1,
+        "z": -2,
+        "state": {
+          "Name": "minecraft:stone"
+        }
+      },
+      {
+        "x": 1,
+        "z": -1,
+        "state": {
+          "Name": "minecraft:stone"
+        }
+      },
+      {
+        "x": 2,
+        "z": -1,
+        "state": {
+          "Name": "minecraft:stone"
+        }
+      },
+      {
+        "x": -6,
+        "z": 0,
+        "state": {
+          "Name": "minecraft:packed_mud"
+        }
+      },
+      {
+        "x": -3,
+        "z": 0,
+        "state": {
+          "Name": "minecraft:stone"
+        }
+      },
+      {
+        "x": 0,
+        "z": 0,
+        "state": {
+          "Name": "minecraft:stone"
+        }
+      },
+      {
+        "x": 1,
+        "z": 0,
+        "state": {
+          "Name": "minecraft:gravel"
+        }
+      },
+      {
+        "x": -7,
+        "z": 1,
+        "state": {
+          "Name": "minecraft:stone"
+        }
+      },
+      {
+        "x": -5,
+        "z": 1,
+        "state": {
+          "Name": "minecraft:gravel"
+        }
+      },
+      {
+        "x": -4,
+        "z": 1,
+        "state": {
+          "Name": "minecraft:stone"
+        }
+      },
+      {
+        "x": -1,
+        "z": 1,
+        "state": {
+          "Name": "minecraft:gravel"
+        }
+      },
+      {
+        "x": 0,
+        "z": 1,
+        "state": {
+          "Name": "minecraft:gravel"
+        }
+      },
+      {
+        "x": -5,
+        "z": 2,
+        "state": {
+          "Name": "minecraft:gravel"
+        }
+      },
+      {
+        "x": 0,
+        "z": 2,
+        "state": {
+          "Name": "minecraft:stone"
+        }
+      },
+      {
+        "x": 1,
+        "z": 2,
+        "state": {
+          "Name": "minecraft:stone"
+        }
+      },
+      {
+        "x": 3,
+        "z": 2,
+        "state": {
+          "Name": "minecraft:stone"
+        }
+      },
+      {
+        "x": 5,
+        "z": 2,
+        "state": {
+          "Name": "minecraft:gravel"
+        }
+      },
+      {
+        "x": -2,
+        "z": 3,
+        "state": {
+          "Name": "minecraft:stone"
+        }
+      },
+      {
+        "x": 0,
+        "z": 3,
+        "state": {
+          "Name": "minecraft:gravel"
+        }
+      },
+      {
+        "x": 2,
+        "z": 3,
+        "state": {
+          "Name": "minecraft:stone"
+        }
+      },
+      {
+        "x": 6,
+        "z": 3,
+        "state": {
+          "Name": "minecraft:gravel"
+        }
+      },
+      {
+        "x": -1,
+        "z": 4,
+        "state": {
+          "Name": "minecraft:stone"
+        }
+      },
+      {
+        "x": -4,
+        "z": 5,
+        "state": {
+          "Name": "minecraft:stone"
+        }
+      },
+      {
+        "x": 3,
+        "z": 5,
+        "state": {
+          "Name": "minecraft:gravel"
+        }
+      },
+      {
+        "x": -4,
+        "z": 6,
+        "state": {
+          "Name": "minecraft:stone"
+        }
+      },
+      {
+        "x": -3,
+        "z": 6,
+        "state": {
+          "Name": "minecraft:stone"
+        }
+      },
+      {
+        "x": 1,
+        "z": 6,
+        "state": {
+          "Name": "minecraft:gravel"
+        }
+      },
+      {
+        "x": 2,
+        "z": 6,
+        "state": {
+          "Name": "minecraft:gravel"
+        }
+      },
+      {
+        "x": -5,
+        "z": 7,
+        "state": {
+          "Name": "minecraft:stone"
+        }
+      },
+      {
+        "x": -4,
+        "z": 7,
+        "state": {
+          "Name": "minecraft:gravel"
+        }
+      },
+      {
+        "x": -3,
+        "z": 8,
+        "state": {
+          "Name": "minecraft:gravel"
+        }
+      }
+    ]
+  }
+}

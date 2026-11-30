@@ -38,23 +38,9 @@
       "minecraft:glow_lichen",
       "got:patch_tall_grass",
       "got:patch_grass",
-      "got:ash_sparse",
-      "got:beech_sparse",
-      "got:fir_sparse",
-      "got:hawthorn_sparse",
-      "got:oak_sparse",
-      "got:blackberry_bush",
-      "got:boulder",
-      "got:grey_granite_boulder",
-      "got:limestone_boulder",
       "got:patch_leaves",
       "got:shrub",
-      "got:slate_boulder",
-      "got:wild_cabbage",
-      "got:wild_carrot",
-      "got:wild_cotton",
-      "got:wild_garlic",
-      "got:wild_onion"
+      "got:muddy_splatter"
     ],
     [
       "minecraft:freeze_top_layer"

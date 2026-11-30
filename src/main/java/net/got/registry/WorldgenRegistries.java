@@ -5,6 +5,7 @@ import net.got.GotMod;
 import net.got.worldgen.GotChunkGenerator;
 import net.got.worldgen.GotBiomeSource;
 import net.got.worldgen.biome.placers.NoisyBlockPatchFeature;
+import net.got.worldgen.biome.placers.PatternBlockPatchFeature;
 import net.got.worldgen.biome.placers.BoulderFeature;
 import net.got.worldgen.biome.placers.TripleReedsPatchFeature;
 import net.got.worldgen.biome.placers.NearFluidFilter;
@@ -36,6 +37,10 @@ public final class WorldgenRegistries {
     public static final net.neoforged.neoforge.registries.DeferredHolder<Feature<?>, NoisyBlockPatchFeature> NOISY_BLOCK_PATCH = FEATURES.register(
             "noisy_block_patch",
             () -> new NoisyBlockPatchFeature(NoisyBlockPatchFeature.CONFIG_CODEC));
+
+    public static final net.neoforged.neoforge.registries.DeferredHolder<Feature<?>, PatternBlockPatchFeature> PATTERN_BLOCK_PATCH = FEATURES.register(
+            "pattern_block_patch",
+            () -> new PatternBlockPatchFeature(PatternBlockPatchFeature.CONFIG_CODEC));
 
     public static final net.neoforged.neoforge.registries.DeferredHolder<Feature<?>, BoulderFeature> BOULDER = FEATURES.register(
             "boulder",

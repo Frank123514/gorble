@@ -1,9 +1,5 @@
 {
-  "carvers": [
-    "minecraft:cave",
-    "minecraft:cave_extra_underground",
-    "minecraft:canyon"
-  ],
+  "carvers": [],
   "downfall": 0.8,
   "effects": {
     "grass_color": 7979641,
@@ -53,14 +49,13 @@
       "got:lungwort",
       "got:patch_leaves",
       "got:pennyroyal",
-      "got:red_rose_bush",
       "got:thistle",
       "got:heather",
-      "got:thornbush",
+      "got:moonbloom",
+      "got:coldsnaps",
       "got:wheatgrass",
-      "got:winter_rose_bush",
-      "got:noisy_patch_coarse_dirt",
-      "got:noisy_patch_podzol"
+      "got:forest_splatter",
+      "got:fallen_spruce_tree"
     ],
     [
       "minecraft:freeze_top_layer"

@@ -1,5 +1,5 @@
 {
-  "feature": "minecraft:fallen_spruce_tree",
+  "feature": "got:fallen_spruce_tree",
   "placement": [
     {
       "type": "minecraft:block_predicate_filter",

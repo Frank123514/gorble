@@ -35,22 +35,16 @@
       "minecraft:glow_lichen",
       "got:patch_tall_grass",
       "got:patch_grass",
-      "got:ash_sparse",
-      "got:beech_sparse",
-      "got:fir_sparse",
-      "got:hawthorn_sparse",
-      "got:oak_sparse",
       "got:boulder",
       "got:forget_me_not",
       "got:grey_granite_boulder",
       "got:limestone_boulder",
       "got:liverwort",
       "got:lungwort",
-      "got:noisy_patch_gravel",
-      "got:noisy_patch_stone",
       "got:pennyroyal",
       "got:shrub",
-      "got:slate_boulder"
+      "got:slate_boulder",
+      "got:stony_splatter"
     ],
     [
       "minecraft:freeze_top_layer"

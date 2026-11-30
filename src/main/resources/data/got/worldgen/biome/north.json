@@ -27,7 +27,8 @@
       "got:ore_grey_granite_rock",
       "got:ore_limestone_rock",
       "got:ore_flint_rock",
-      "got:ore_slate_rock"
+      "got:ore_slate_rock",
+      "got:muddy_splatter"
     ],
     [],
     [],
@@ -53,22 +54,16 @@
       "got:slate_boulder",
       "got:thistle",
       "got:heather",
-      "got:thornbush",
+      "got:moonbloom",
+      "got:coldsnaps",
       "got:wheatgrass",
-      "got:wild_cabbage",
-      "got:wild_carrot",
-      "got:wild_cotton",
-      "got:wild_garlic",
-      "got:wild_onion",
-      "got:winter_rose_bush",
       "got:noisy_patch_coarse_dirt",
       "got:short_reeds_patch",
       "got:rushes_patch",
       "got:reeds_patch",
       "got:willow",
       "got:nettle",
-      "got:wild_mustard_plant",
-      "got:wild_cucumber"
+      "got:fallen_spruce_tree"
     ],
     [
       "minecraft:freeze_top_layer"
