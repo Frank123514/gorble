@@ -2,7 +2,7 @@
   "fallback": "got:north_village/terminators",
   "elements": [
     {
-      "weight": 3,
+      "weight": 4,
       "element": {
         "location": "got:north_village/streets/main_road_5",
         "processors": "minecraft:empty",

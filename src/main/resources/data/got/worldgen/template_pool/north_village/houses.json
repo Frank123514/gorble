@@ -61,7 +61,7 @@
         "processors": "got:street_north",
         "projection": "terrain_matching"
       },
-      "weight": 2
+      "weight": 1
     },
     {
       "element": {
@@ -70,7 +70,31 @@
         "processors": "got:street_north",
         "projection": "terrain_matching"
       },
-      "weight": 2
+      "weight": 1
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "got:north_village/houses/north_farmhouse_1",
+        "processors": "got:mossify_10_percent",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "got:north_village/houses/north_farmhouse_2",
+        "processors": "got:mossify_10_percent",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:empty_pool_element"
+      }
     }
   ],
   "fallback": "minecraft:empty"
