@@ -20,7 +20,7 @@ public class BroadleafFoliagePlacer extends FoliagePlacer {
 
     /**
      * Attachments from {@link BroadleafTrunkPlacer} carry PUFF_BASE + radius as their radius offset
-     * and ask for one airy leaf cluster of that radius (see {@link BroadleafTreeGenerator#puffLeaf}).
+     * and ask for one lumpy leaf cluster of that radius (see {@link BroadleafTreeGenerator#puffCells}).
      * Every other attachment gets the usual dense blob.
      */
     public static final int PUFF_BASE = 1000;
@@ -51,16 +51,9 @@ public class BroadleafFoliagePlacer extends FoliagePlacer {
 
         if (attachment.radiusOffset() >= PUFF_BASE) {
             int puffRadius = attachment.radiusOffset() - PUFF_BASE;
-            int vertical = BroadleafTreeGenerator.puffHeight(puffRadius);
             BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-            for (int dx = -puffRadius; dx <= puffRadius; dx++) {
-                for (int dz = -puffRadius; dz <= puffRadius; dz++) {
-                    for (int dy = -vertical; dy <= vertical; dy++) {
-                        if (BroadleafTreeGenerator.puffLeaf(random.nextDouble(), dx, dy, dz, puffRadius)) {
-                            tryPlaceLeaf(level, setter, random, config, pos.setWithOffset(attachment.pos(), dx, dy, dz));
-                        }
-                    }
-                }
+            for (int[] c : BroadleafTreeGenerator.puffCells(random::nextDouble, puffRadius)) {
+                tryPlaceLeaf(level, setter, random, config, pos.setWithOffset(attachment.pos(), c[0], c[1], c[2]));
             }
             return;
         }

@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.function.DoubleSupplier;
 
 /**
  * Shape of a broadleaf tree, in the spirit of vanilla's "fancy" (big oak) trees but with the details of
@@ -11,7 +12,7 @@ import java.util.Set;
  *
  * <ul>
  *   <li>a detailed base: plus-shaped root flare tapering into a thick trunk,</li>
- *   <li>a handful of straight diagonal branches running from the trunk to rounded leaf clusters;
+ *   <li>a handful of straight diagonal branches running from the trunk to lumpy, bottom-heavy leaf clusters;
  *       the inner part of each branch is solid wood, the outer part thin branch blocks, with a few
  *       thin twigs reaching into the leaves,</li>
  *   <li>a leaf cluster on top of the trunk, and dense rounded clusters at every branch end.</li>
@@ -53,6 +54,8 @@ final class BroadleafTreeGenerator {
     private final int totalHeight;
     private final int trunkHeight;
     private final int clusterRadius;
+    /** No branch tip or twig may end further than this (horizontally) from the trunk. */
+    private final double maxStray;
 
     private int kinkY = -1;
     private int kinkX;
@@ -60,9 +63,11 @@ final class BroadleafTreeGenerator {
 
     private BroadleafTreeGenerator(Rand rnd, int freeTreeHeight) {
         this.rnd = rnd;
-        this.totalHeight = freeTreeHeight + 3 + rnd.nextInt(2);
-        this.trunkHeight = Math.round(totalHeight * 0.55F);
-        this.clusterRadius = totalHeight >= 15 ? 3 : 2;
+        // squat trees: the crown starts lower and the whole tree tops out several blocks shorter
+        this.totalHeight = freeTreeHeight + 2 + rnd.nextInt(2);
+        this.trunkHeight = Math.round(totalHeight * 0.5F);
+        this.clusterRadius = totalHeight >= 14 ? 3 : 2;
+        this.maxStray = clusterRadius + 1.5;
     }
 
     static Result generate(Rand rnd, int freeTreeHeight) {
@@ -119,7 +124,7 @@ final class BroadleafTreeGenerator {
 
     private void buildBranches() {
         int count = 4 + rnd.nextInt(3);
-        double reach = Math.max(3.0, totalHeight * 0.21);
+        double reach = Math.max(2.5, totalHeight * 0.17);
         double yLow = totalHeight * 0.4;
         double yHigh = totalHeight * 0.78;
         double angle0 = rnd.nextDouble() * Math.PI * 2;
@@ -133,6 +138,7 @@ final class BroadleafTreeGenerator {
             double mid = (endY - yLow) / (yHigh - yLow);
             double dist = reach * (0.7 + 0.45 * Math.sin(Math.PI * Math.min(1.0, Math.max(0.0, mid))))
                     * (0.9 + rnd.nextDouble() * 0.2);
+            dist = Math.min(dist, maxStray - 0.9); // no long reaching branches
             int ex = (int) Math.round(Math.cos(angle) * dist);
             int ez = (int) Math.round(Math.sin(angle) * dist);
             int horizontal = Math.max(Math.abs(ex), Math.abs(ez));
@@ -143,6 +149,7 @@ final class BroadleafTreeGenerator {
             }
             // rise at most one block per block of horizontal run (45 degrees), never a vertical post
             double slope = 0.35 + rnd.nextDouble() * 0.25;
+            if (Math.hypot(ex, ez) > maxStray - 0.3) continue; // too far out: drop this branch
             int rise = Math.max(1, (int) Math.round(horizontal * slope * 1.6));
             int startY = Math.min(Math.max(3, endY - rise), trunkHeight - 1);
             endY = Math.min(endY, startY + horizontal);
@@ -198,12 +205,12 @@ final class BroadleafTreeGenerator {
                     stepZ = -stepZ;
                 }
             }
-            if (!twigFits(x + stepX, y, z + stepZ)) continue;
+            if (!twigFits(x + stepX, y, z + stepZ) || strays(sx, sz, x + stepX, z + stepZ)) continue;
             int length = 1 + rnd.nextInt(2);
             for (int q = 0; q < length; q++) {
+                if (q > 0 && (!twigFits(x + stepX, y, z + stepZ) || strays(sx, sz, x + stepX, z + stepZ))) break;
                 x += stepX;
                 z += stepZ;
-                if (q > 0 && !twigFits(x, y, z)) break;
                 thin(x, y, z);
                 y++;
                 thin(x, y, z);
@@ -213,6 +220,11 @@ final class BroadleafTreeGenerator {
         tip = newTip;
 
         out.puffs.add(new Puff(tip[0], tip[1] + 1, tip[2], clusterRadius));
+    }
+
+    /** True when (x, z) is further from the branch's start column than a branch may reach. */
+    private boolean strays(int sx, int sz, int x, int z) {
+        return Math.hypot(x - sx, z - sz) > maxStray;
     }
 
     /** A twig step at (x, y) is fine when it is empty and would not stack onto another thin block. */
@@ -287,20 +299,78 @@ final class BroadleafTreeGenerator {
     // leaves
 
     /**
-     * Whether the leaf at offset (dx, dy, dz) from a cluster centre exists, for a random roll in [0, 1).
-     * Rounded and solid in the core, with a ragged edge.
+     * Leaf offsets (relative to the cluster centre) for one cluster of the given radius.
+     *
+     * <p>The cluster is a union of overlapping lobes instead of one ellipsoid, so the outline is lumpy:
+     * a big core lobe sitting slightly low, a ring of 4-6 smaller lobes around it (biased downwards) and
+     * one or two small caps on top. Every lobe is a rounded ellipsoid a little deeper below its centre
+     * than above it, and the ring lobes sit lower than the core, so the mass is in the lower half and the
+     * underside is bumpy rather than flat. Cells near a lobe's surface are only filled some of the time
+     * (ragged edge), and a few leaves drip below the rim.
      */
-    static boolean puffLeaf(double roll, int dx, int dy, int dz, int radius) {
-        double rh = radius + 0.5;
-        double rv = radius * 0.75 + 0.5;
-        double d2 = (dx * dx + dz * dz) / (rh * rh) + (dy * dy) / (rv * rv);
-        if (d2 > 1.0) return false;
-        if (d2 < 0.55) return true;
-        return roll < 1.0 - (d2 - 0.55) / 0.45 * 0.7;
-    }
+    static List<int[]> puffCells(DoubleSupplier rnd, int radius) {
+        double r = radius + 0.9;
 
-    /** Vertical extent a cluster of this radius can reach (for iteration bounds). */
-    static int puffHeight(int radius) {
-        return (int) Math.ceil(radius * 0.75 + 0.5);
+        // lobe = {cx, cy, cz, lobeRadius}
+        List<double[]> lobes = new ArrayList<>();
+        lobes.add(new double[]{0, -0.08 * r, 0, r * 0.78});
+
+        int ring = 4 + (int) (rnd.getAsDouble() * (radius >= 3 ? 3 : 2)); // 4-5, or 4-6 for big clusters
+        double a0 = rnd.getAsDouble() * Math.PI * 2;
+        for (int i = 0; i < ring; i++) {
+            double a = a0 + i * (Math.PI * 2 / ring) + (rnd.getAsDouble() - 0.5) * 0.7;
+            double dist = r * (0.3 + 0.15 * rnd.getAsDouble());
+            double cy = r * (-0.32 + 0.4 * (rnd.getAsDouble() - 0.5));
+            double lr = r * (0.52 + 0.13 * rnd.getAsDouble());
+            lobes.add(new double[]{Math.cos(a) * dist, cy, Math.sin(a) * dist, lr});
+        }
+        int caps = 1 + (int) (rnd.getAsDouble() * 2);
+        for (int i = 0; i < caps; i++) {
+            double a = rnd.getAsDouble() * Math.PI * 2;
+            double dist = r * 0.25 * rnd.getAsDouble();
+            lobes.add(new double[]{Math.cos(a) * dist, r * 0.25, Math.sin(a) * dist, r * 0.6});
+        }
+
+        double rim = r * 1.1;          // outer edge of the crown, used for the drips
+        int h = (int) Math.ceil(rim) + 1;
+        int down = (int) Math.ceil(r * 1.5);
+        int up = (int) Math.ceil(r);
+
+        List<int[]> cells = new ArrayList<>();
+        // lowest leaf of every column, to hang a few drips from the rim
+        java.util.Map<Integer, int[]> lowest = new java.util.HashMap<>();
+
+        for (int dx = -h; dx <= h; dx++) {
+            for (int dz = -h; dz <= h; dz++) {
+                for (int dy = -down; dy <= up; dy++) {
+                    double y = dy;
+                    double d2 = Double.MAX_VALUE;
+                    for (double[] l : lobes) {
+                        double ex = dx - l[0];
+                        double ez = dz - l[2];
+                        double ey = y - l[1];
+                        double lv = ey > 0 ? l[3] * 0.92 : l[3] * 1.1; // flat topped, deep bottomed
+                        d2 = Math.min(d2, (ex * ex + ez * ez) / (l[3] * l[3]) + (ey * ey) / (lv * lv));
+                    }
+                    if (d2 > 1.0) continue;
+                    if (d2 >= 0.6 && rnd.getAsDouble() >= 1.0 - (d2 - 0.6) / 0.4 * 0.6) continue;
+                    cells.add(new int[]{dx, dy, dz});
+                    int[] low = lowest.get(dx * 64 + dz);
+                    if (low == null || dy < low[1]) lowest.put(dx * 64 + dz, new int[]{dx, dy, dz});
+                }
+            }
+        }
+
+        // ragged fringe: a few leaves hanging under the outer part of the crown
+        for (int[] low : lowest.values()) {
+            double hc = Math.sqrt(low[0] * low[0] + low[2] * low[2]) / rim;
+            if (hc < 0.45) continue;
+            double roll = rnd.getAsDouble();
+            if (roll < 0.2) {
+                cells.add(new int[]{low[0], low[1] - 1, low[2]});
+                if (roll < 0.05) cells.add(new int[]{low[0], low[1] - 2, low[2]});
+            }
+        }
+        return cells;
     }
 }
