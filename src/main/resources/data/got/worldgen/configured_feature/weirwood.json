@@ -43,6 +43,15 @@
         "state": {
           "Name": "got:weirwood_branch"
         }
+      },
+      "wood_provider": {
+        "type": "minecraft:simple_state_provider",
+        "state": {
+          "Name": "got:weirwood_wood",
+          "Properties": {
+            "axis": "y"
+          }
+        }
       }
     },
     "minimum_size": {

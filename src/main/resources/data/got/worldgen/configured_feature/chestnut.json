@@ -46,6 +46,15 @@
         "state": {
           "Name": "got:chestnut_branch"
         }
+      },
+      "wood_provider": {
+        "type": "minecraft:simple_state_provider",
+        "state": {
+          "Name": "got:chestnut_wood",
+          "Properties": {
+            "axis": "y"
+          }
+        }
       }
     },
     "minimum_size": {

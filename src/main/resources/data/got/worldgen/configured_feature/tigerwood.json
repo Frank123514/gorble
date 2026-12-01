@@ -48,6 +48,15 @@
         "state": {
           "Name": "got:tigerwood_branch"
         }
+      },
+      "wood_provider": {
+        "type": "minecraft:simple_state_provider",
+        "state": {
+          "Name": "got:tigerwood_wood",
+          "Properties": {
+            "axis": "y"
+          }
+        }
       }
     },
     "trunk_provider": {
