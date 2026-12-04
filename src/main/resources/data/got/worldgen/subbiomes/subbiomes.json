@@ -11,8 +11,8 @@
       "noise_scale": 230.0,
       "threshold": 1.0,
       "priority": 0,
-      "base_height": 85,
-      "height_variation": 22
+      "base_height": 80,
+      "height_variation": 20
     },
     {
       "subbiome": "got:creek",
