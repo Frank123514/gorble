@@ -4,15 +4,19 @@ import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 
 public class DirewolfRenderState extends LivingEntityRenderState {
 
-    public boolean isInWater;
+    /** Gait phase in radians, accumulated from distance travelled (so feet match the ground speed). */
+    public float gaitPhase;
 
-    public boolean isSprinting;
+    /** 0 = walk gait, 1 = gallop. Smoothed on the entity. */
+    public float runBlend;
 
-    public boolean isMoving;
+    /** 0..1 smoothed blends. */
+    public float sitAmount;
+    public float howlAmount;
 
-    public boolean isAttacking;
+    /** Ticks since the howl started (for the jaw / head wobble). */
+    public float howlTime;
 
-    public boolean isHowling;
-
-    public boolean isSitting;
+    /** 0..1 progress through the leap, or -1 when not attacking. */
+    public float attackProgress = -1.0F;
 }
