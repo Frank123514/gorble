@@ -1,0 +1,91 @@
+{
+  "textures": {
+    "bed": "got:block/straw_bed",
+    "spill": "got:block/straw_bed_spill_foot",
+    "particle": "got:block/straw_bed"
+  },
+  "elements": [
+    {
+      "from": [
+        -4,
+        0.01,
+        0
+      ],
+      "to": [
+        20,
+        0.01,
+        20
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#spill"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        6,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            10,
+            16,
+            16
+          ],
+          "texture": "#bed"
+        },
+        "south": {
+          "uv": [
+            0,
+            10,
+            16,
+            16
+          ],
+          "texture": "#bed"
+        },
+        "east": {
+          "uv": [
+            0,
+            10,
+            16,
+            16
+          ],
+          "texture": "#bed"
+        },
+        "west": {
+          "uv": [
+            0,
+            10,
+            16,
+            16
+          ],
+          "texture": "#bed"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#bed"
+        }
+      }
+    }
+  ]
+}

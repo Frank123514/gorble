@@ -552,6 +552,7 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.WEATHERED_THATCH_STAIRS.get());
                         safeAccept(output, ModBlocks.WEATHERED_THATCH_WALL.get());
                         safeAccept(output, ModBlocks.WEATHERED_THATCH_CARPET.get());
+                        safeAccept(output, ModBlocks.STRAW_BED.get());
 
                         safeAccept(output, ModBlocks.BAMBOO_ROOFING.get());
                         safeAccept(output, ModBlocks.BAMBOO_ROOFING_SLAB.get());

@@ -1070,6 +1070,7 @@ public class ModItems {
     public static final DeferredItem<Item> WEATHERED_THATCH_WALL    = block(ModBlocks.WEATHERED_THATCH_WALL);
     public static final DeferredItem<Item> THATCH_CARPET            = block(ModBlocks.THATCH_CARPET);
     public static final DeferredItem<Item> WEATHERED_THATCH_CARPET  = block(ModBlocks.WEATHERED_THATCH_CARPET);
+    public static final DeferredItem<Item> STRAW_BED = block(ModBlocks.STRAW_BED, new Item.Properties().stacksTo(1));
 
     public static final DeferredItem<Item> DRAGONGLASS_ORE    = block(ModBlocks.DRAGONGLASS_ORE);
     public static final DeferredItem<Item> OPAL_ORE           = block(ModBlocks.OPAL_ORE);

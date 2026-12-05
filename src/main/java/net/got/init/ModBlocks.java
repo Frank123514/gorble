@@ -2466,6 +2466,10 @@ public class ModBlocks {
             REGISTRY.registerBlock("weathered_thatch_carpet", p -> new ThatchCarpetBlock(p),
                     BlockBehaviour.Properties.ofFullCopy(Blocks.HAY_BLOCK).strength(0.1f, 0.1f));
 
+    public static final DeferredBlock<Block> STRAW_BED =
+            REGISTRY.registerBlock("straw_bed", p -> new StrawBedBlock(p),
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.HAY_BLOCK).strength(0.2f, 0.2f).noOcclusion());
+
     private static <B extends Block> DeferredBlock<B> woodBlock(String name, Function<BlockBehaviour.Properties, ? extends B> supplier) {
         return REGISTRY.registerBlock(name, supplier, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS));
     }

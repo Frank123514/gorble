@@ -159,6 +159,7 @@ public final class ClientSetup {
     public static void clientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
 
+            net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModBlocks.STRAW_BED.get(), ChunkSectionLayer.CUTOUT);
             net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModBlocks.GRASS_BLOCK_SLAB.get(),   ChunkSectionLayer.CUTOUT );
             net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModBlocks.GRASS_BLOCK_STAIRS.get(), ChunkSectionLayer.CUTOUT );
             net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModBlocks.DIRT_PATH_SLAB.get(),     ChunkSectionLayer.CUTOUT);
