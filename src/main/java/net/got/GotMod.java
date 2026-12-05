@@ -93,6 +93,7 @@ public final class GotMod {
                     ModBlocks.WEIRWOOD_HANGING_SIGN.get(), ModBlocks.WEIRWOOD_WALL_HANGING_SIGN.get(),
                     ModBlocks.ASPEN_HANGING_SIGN.get(), ModBlocks.ASPEN_WALL_HANGING_SIGN.get(),
                     ModBlocks.ALDER_HANGING_SIGN.get(), ModBlocks.ALDER_WALL_HANGING_SIGN.get(),
+                    ModBlocks.BLACK_OAK_HANGING_SIGN.get(), ModBlocks.BLACK_OAK_WALL_HANGING_SIGN.get(),
                     ModBlocks.PINE_HANGING_SIGN.get(), ModBlocks.PINE_WALL_HANGING_SIGN.get(),
                     ModBlocks.FIR_HANGING_SIGN.get(), ModBlocks.FIR_WALL_HANGING_SIGN.get(),
                     ModBlocks.SENTINAL_HANGING_SIGN.get(), ModBlocks.SENTINAL_WALL_HANGING_SIGN.get(),
@@ -233,6 +234,7 @@ public final class GotMod {
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(Identifier.fromNamespaceAndPath("got", "weirwood_sapling"), ModBlocks.POTTED_WEIRWOOD_SAPLING);
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(Identifier.fromNamespaceAndPath("got", "aspen_sapling"), ModBlocks.POTTED_ASPEN_SAPLING);
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(Identifier.fromNamespaceAndPath("got", "alder_sapling"), ModBlocks.POTTED_ALDER_SAPLING);
+            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(Identifier.fromNamespaceAndPath("got", "black_oak_sapling"), ModBlocks.POTTED_BLACK_OAK_SAPLING);
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(Identifier.fromNamespaceAndPath("got", "pine_sapling"), ModBlocks.POTTED_PINE_SAPLING);
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(Identifier.fromNamespaceAndPath("got", "fir_sapling"), ModBlocks.POTTED_FIR_SAPLING);
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(Identifier.fromNamespaceAndPath("got", "sentinal_sapling"), ModBlocks.POTTED_SENTINAL_SAPLING);

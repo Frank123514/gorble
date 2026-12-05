@@ -217,6 +217,7 @@ public final class ClientSetup {
             net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModBlocks.HEMLOCK_TRAPDOOR.get(), ChunkSectionLayer.CUTOUT);
 
             net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModBlocks.ALDER_DOOR.get(),              ChunkSectionLayer.CUTOUT);
+            net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModBlocks.BLACK_OAK_DOOR.get(),              ChunkSectionLayer.CUTOUT);
             net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModBlocks.PINE_DOOR.get(),               ChunkSectionLayer.CUTOUT);
             net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModBlocks.FIR_DOOR.get(),                ChunkSectionLayer.CUTOUT);
             net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModBlocks.SENTINAL_DOOR.get(),           ChunkSectionLayer.CUTOUT);
@@ -249,6 +250,7 @@ public final class ClientSetup {
             net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModBlocks.WEIRWOOD_TRAPDOOR.get(),           ChunkSectionLayer.CUTOUT);
             net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModBlocks.ASPEN_TRAPDOOR.get(),              ChunkSectionLayer.CUTOUT);
             net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModBlocks.ALDER_TRAPDOOR.get(),              ChunkSectionLayer.CUTOUT);
+            net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModBlocks.BLACK_OAK_TRAPDOOR.get(),              ChunkSectionLayer.CUTOUT);
             net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModBlocks.PINE_TRAPDOOR.get(),               ChunkSectionLayer.CUTOUT);
             net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModBlocks.FIR_TRAPDOOR.get(),                ChunkSectionLayer.CUTOUT);
             net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModBlocks.SENTINAL_TRAPDOOR.get(),           ChunkSectionLayer.CUTOUT);
@@ -384,6 +386,8 @@ public final class ClientSetup {
 
         event.registerEntityRenderer(boat(ModBoatEntities.ALDER_BOAT.get()),                 ctx -> new BoatRenderer(ctx, false, "alder"));
         event.registerEntityRenderer(boat(ModBoatEntities.ALDER_CHEST_BOAT.get()),           ctx -> new BoatRenderer(ctx, true,  "alder"));
+        event.registerEntityRenderer(boat(ModBoatEntities.BLACK_OAK_BOAT.get()),                 ctx -> new BoatRenderer(ctx, false, "black_oak"));
+        event.registerEntityRenderer(boat(ModBoatEntities.BLACK_OAK_CHEST_BOAT.get()),           ctx -> new BoatRenderer(ctx, true,  "black_oak"));
         event.registerEntityRenderer(boat(ModBoatEntities.PINE_BOAT.get()),                  ctx -> new BoatRenderer(ctx, false, "pine"));
         event.registerEntityRenderer(boat(ModBoatEntities.PINE_CHEST_BOAT.get()),            ctx -> new BoatRenderer(ctx, true,  "pine"));
         event.registerEntityRenderer(boat(ModBoatEntities.FIR_BOAT.get()),                   ctx -> new BoatRenderer(ctx, false, "fir"));
@@ -479,6 +483,7 @@ public final class ClientSetup {
         event.registerBlockEntityRenderer(ModBlockEntities.HEMLOCK_SIGN.get(), SignRenderer::new);
 
         event.registerBlockEntityRenderer(ModBlockEntities.ALDER_SIGN.get(),              SignRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.BLACK_OAK_SIGN.get(),              SignRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.PINE_SIGN.get(),               SignRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.FIR_SIGN.get(),                SignRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.SENTINAL_SIGN.get(),           SignRenderer::new);

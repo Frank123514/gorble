@@ -18,6 +18,7 @@ import java.util.List;
 public final class PlacedFeatures {
 
     public static final ResourceKey<PlacedFeature> ALDER              = key("alder");
+    public static final ResourceKey<PlacedFeature> BLACK_OAK              = key("black_oak");
 
     public static final ResourceKey<PlacedFeature> APPLE              = key("apple");
     public static final ResourceKey<PlacedFeature> APPLE_SPARSE       = key("apple_sparse");
@@ -164,6 +165,9 @@ public final class PlacedFeatures {
 
         register(ctx, ALDER, cf.getOrThrow(ConfiguredFeatures.ALDER),
                 treeMods(2, CountPlacement.of(net.minecraft.util.valueproviders.UniformInt.of(2, 3))));
+
+        register(ctx, BLACK_OAK, cf.getOrThrow(ConfiguredFeatures.BLACK_OAK),
+                treeMods(3, CountPlacement.of(1)));
 
         register(ctx, APPLE, cf.getOrThrow(ConfiguredFeatures.APPLE),
                 treeMods(2, CountPlacement.of(net.minecraft.util.valueproviders.UniformInt.of(1, 3))));

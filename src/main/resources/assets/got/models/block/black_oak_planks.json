@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "got:block/black_oak_planks",
+    "particle": "got:block/black_oak_planks"
+  },
+  "render_type": "solid"
+}

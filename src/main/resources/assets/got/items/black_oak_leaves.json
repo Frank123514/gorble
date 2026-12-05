@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "got:block/black_oak_leaves",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 3107356
+      }
+    ]
+  }
+}

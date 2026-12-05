@@ -39,6 +39,19 @@
       "lower_size": 0,
       "upper_size": 0
     },
-    "decorators": []
+    "decorators": [
+      {
+        "type": "got:shrub_branch_decorator",
+        "branch_provider": {
+          "type": "minecraft:simple_state_provider",
+          "state": {
+            "Name": "got:spruce_branch"
+          }
+        },
+        "min_branches": 2,
+        "max_branches": 4,
+        "max_length": 3
+      }
+    ]
   }
 }

@@ -54,6 +54,8 @@ public class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SignBlockEntity>>
             ALDER_SIGN = sign("alder", ModBlocks.ALDER_SIGN, ModBlocks.ALDER_WALL_SIGN);
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SignBlockEntity>>
+            BLACK_OAK_SIGN = sign("black_oak", ModBlocks.BLACK_OAK_SIGN, ModBlocks.BLACK_OAK_WALL_SIGN);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SignBlockEntity>>
             PINE_SIGN = sign("pine", ModBlocks.PINE_SIGN, ModBlocks.PINE_WALL_SIGN);
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SignBlockEntity>>
             FIR_SIGN = sign("fir", ModBlocks.FIR_SIGN, ModBlocks.FIR_WALL_SIGN);

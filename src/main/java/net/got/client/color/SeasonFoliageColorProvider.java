@@ -26,6 +26,7 @@ public final class SeasonFoliageColorProvider {
     public static final float SEASON_BLEND = 0.70f;
 
     private static final int[] ALDER        = { 0x6CB830, 0x358712, 0xC07014, 0x6A5E48 };
+    private static final int[] BLACK_OAK    = { 0x5E9E2C, 0x2F6A1C, 0x8C3A12, 0x5A4A3C };
     private static final int[] APPLE        = { 0x7AB828, 0x606E2A, 0xB06010, 0x706050 };
     private static final int[] ASH          = { 0x60A028, 0x315023, 0xA09010, 0x6A6050 };
     private static final int[] ASPEN        = { 0x94D931, 0x63BF3B, 0xD0BC10, 0x787060 };
@@ -105,6 +106,7 @@ public final class SeasonFoliageColorProvider {
         BlockColors bc = event.getBlockColors();
 
         event.register(treeColor(ALDER),        ModBlocks.ALDER_LEAVES.get());
+        event.register(treeColor(BLACK_OAK),        ModBlocks.BLACK_OAK_LEAVES.get());
         event.register(treeColor(APPLE),        ModBlocks.APPLE_LEAVES.get());
         event.register(treeColor(ASH),          ModBlocks.ASH_LEAVES.get());
         event.register(treeColor(ASPEN),        ModBlocks.ASPEN_LEAVES.get());

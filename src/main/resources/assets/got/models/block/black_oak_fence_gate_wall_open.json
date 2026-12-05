@@ -1,0 +1,8 @@
+{
+  "parent": "block/template_fence_gate_wall_open",
+  "textures": {
+    "particle": "got:block/black_oak_planks",
+    "texture": "got:block/black_oak_planks"
+  },
+  "render_type": "solid"
+}

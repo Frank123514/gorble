@@ -9,6 +9,7 @@ import net.got.worldgen.biome.placers.OrchardFoliagePlacer;
 import net.got.worldgen.biome.placers.PalmFoliagePlacer;
 import net.got.worldgen.biome.placers.PalmTrunkPlacer;
 import net.got.worldgen.biome.placers.PineTrunkPlacer;
+import net.got.worldgen.biome.placers.ShrubBranchDecorator;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
@@ -43,6 +44,7 @@ import java.util.OptionalInt;
 public final class ConfiguredFeatures {
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> ALDER            = key("alder");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BLACK_OAK            = key("black_oak");
     public static final ResourceKey<ConfiguredFeature<?, ?>> APPLE            = key("apple");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ASH              = key("ash");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ASPEN            = key("aspen");
@@ -171,6 +173,18 @@ public final class ConfiguredFeatures {
                 new BroadleafFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0), 6),
                 new TwoLayersFeatureSize(1, 0, 1))
                 .dirt(BlockStateProvider.simple(ModBlocks.ALDER_WOOD.get()))
+                .ignoreVines()
+                .build());
+
+        register(ctx, BLACK_OAK, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(ModBlocks.BLACK_OAK_LOG.get()),
+                new BroadleafTrunkPlacer(9, 2, 3,
+                        java.util.Optional.of(BlockStateProvider.simple(ModBlocks.BLACK_OAK_BRANCH.get())),
+                        java.util.Optional.of(BlockStateProvider.simple(ModBlocks.BLACK_OAK_WOOD.get()))),
+                BlockStateProvider.simple(ModBlocks.BLACK_OAK_LEAVES.get().defaultBlockState()
+                        .setValue(LeavesBlock.PERSISTENT, true)),
+                new BroadleafFoliagePlacer(ConstantInt.of(4), ConstantInt.of(0), 6),
+                new TwoLayersFeatureSize(1, 0, 2))
                 .ignoreVines()
                 .build());
 
@@ -487,6 +501,8 @@ public final class ConfiguredFeatures {
                 new BushFoliagePlacer(ConstantInt.of(2), ConstantInt.of(1), 2),
                 new TwoLayersFeatureSize(0, 0, 0))
                 .dirt(BlockStateProvider.simple(Blocks.OAK_WOOD))
+                .decorators(List.of(new ShrubBranchDecorator(
+                        BlockStateProvider.simple(ModBlocks.OAK_BRANCH.get()), 2, 4, 3)))
                 .build());
 
         register(ctx, WEIRWOOD, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(

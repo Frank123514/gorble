@@ -20,6 +20,7 @@ public final class TreeGrowers {
     }
 
     public static final TreeGrower ALDER    = simple("alder",    ConfiguredFeatures.ALDER);
+    public static final TreeGrower BLACK_OAK = simple("black_oak", ConfiguredFeatures.BLACK_OAK);
     public static final TreeGrower APPLE    = simple("apple",    ConfiguredFeatures.APPLE);
     public static final TreeGrower ASH      = simple("ash",      ConfiguredFeatures.ASH);
     public static final TreeGrower ASPEN    = simple("aspen",    ConfiguredFeatures.ASPEN);

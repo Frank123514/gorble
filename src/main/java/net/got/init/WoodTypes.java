@@ -11,6 +11,7 @@ public final class WoodTypes {
     public static final WoodType WEIRWOOD         = WoodType.register(new WoodType(GotMod.MODID + ":weirwood",          BlockSetType.OAK));
     public static final WoodType ASPEN            = WoodType.register(new WoodType(GotMod.MODID + ":aspen",             BlockSetType.OAK));
     public static final WoodType ALDER            = WoodType.register(new WoodType(GotMod.MODID + ":alder",             BlockSetType.OAK));
+    public static final WoodType BLACK_OAK            = WoodType.register(new WoodType(GotMod.MODID + ":black_oak",             BlockSetType.OAK));
     public static final WoodType PINE             = WoodType.register(new WoodType(GotMod.MODID + ":pine",              BlockSetType.OAK));
     public static final WoodType FIR              = WoodType.register(new WoodType(GotMod.MODID + ":fir",               BlockSetType.OAK));
     public static final WoodType SENTINAL         = WoodType.register(new WoodType(GotMod.MODID + ":sentinal",          BlockSetType.OAK));

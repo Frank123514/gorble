@@ -55,6 +55,16 @@ public class ModItems {
     public static final DeferredItem<Item> ALDER_FENCE_GATE = block(ModBlocks.ALDER_FENCE_GATE);
     public static final DeferredItem<Item> ALDER_PRESSURE_PLATE = block(ModBlocks.ALDER_PRESSURE_PLATE);
     public static final DeferredItem<Item> ALDER_BUTTON = block(ModBlocks.ALDER_BUTTON);
+    public static final DeferredItem<Item> BLACK_OAK_LOG = block(ModBlocks.BLACK_OAK_LOG);
+    public static final DeferredItem<Item> BLACK_OAK_WOOD = block(ModBlocks.BLACK_OAK_WOOD);
+    public static final DeferredItem<Item> BLACK_OAK_PLANKS = block(ModBlocks.BLACK_OAK_PLANKS);
+    public static final DeferredItem<Item> BLACK_OAK_LEAVES = block(ModBlocks.BLACK_OAK_LEAVES);
+    public static final DeferredItem<Item> BLACK_OAK_STAIRS = block(ModBlocks.BLACK_OAK_STAIRS);
+    public static final DeferredItem<Item> BLACK_OAK_SLAB = block(ModBlocks.BLACK_OAK_SLAB);
+    public static final DeferredItem<Item> BLACK_OAK_FENCE = block(ModBlocks.BLACK_OAK_FENCE);
+    public static final DeferredItem<Item> BLACK_OAK_FENCE_GATE = block(ModBlocks.BLACK_OAK_FENCE_GATE);
+    public static final DeferredItem<Item> BLACK_OAK_PRESSURE_PLATE = block(ModBlocks.BLACK_OAK_PRESSURE_PLATE);
+    public static final DeferredItem<Item> BLACK_OAK_BUTTON = block(ModBlocks.BLACK_OAK_BUTTON);
     public static final DeferredItem<Item> PINE_LOG = block(ModBlocks.PINE_LOG);
     public static final DeferredItem<Item> PINE_WOOD = block(ModBlocks.PINE_WOOD);
     public static final DeferredItem<Item> PINE_PLANKS = block(ModBlocks.PINE_PLANKS);
@@ -364,6 +374,14 @@ public class ModItems {
             REGISTRY.registerSimpleBlockItem("alder_roofing_stairs", ModBlocks.ALDER_ROOFING_STAIRS);
     public static final DeferredItem<BlockItem> ALDER_ROOFING_WALL =
             REGISTRY.registerSimpleBlockItem("alder_roofing_wall", ModBlocks.ALDER_ROOFING_WALL);
+    public static final DeferredItem<BlockItem> BLACK_OAK_ROOFING =
+            REGISTRY.registerSimpleBlockItem("black_oak_roofing", ModBlocks.BLACK_OAK_ROOFING);
+    public static final DeferredItem<BlockItem> BLACK_OAK_ROOFING_SLAB =
+            REGISTRY.registerSimpleBlockItem("black_oak_roofing_slab", ModBlocks.BLACK_OAK_ROOFING_SLAB);
+    public static final DeferredItem<BlockItem> BLACK_OAK_ROOFING_STAIRS =
+            REGISTRY.registerSimpleBlockItem("black_oak_roofing_stairs", ModBlocks.BLACK_OAK_ROOFING_STAIRS);
+    public static final DeferredItem<BlockItem> BLACK_OAK_ROOFING_WALL =
+            REGISTRY.registerSimpleBlockItem("black_oak_roofing_wall", ModBlocks.BLACK_OAK_ROOFING_WALL);
     public static final DeferredItem<BlockItem> APPLE_ROOFING =
             REGISTRY.registerSimpleBlockItem("apple_roofing", ModBlocks.APPLE_ROOFING);
     public static final DeferredItem<BlockItem> APPLE_ROOFING_SLAB =
@@ -1050,6 +1068,8 @@ public class ModItems {
     public static final DeferredItem<Item> WEATHERED_THATCH_SLAB    = block(ModBlocks.WEATHERED_THATCH_SLAB);
     public static final DeferredItem<Item> WEATHERED_THATCH_STAIRS  = block(ModBlocks.WEATHERED_THATCH_STAIRS);
     public static final DeferredItem<Item> WEATHERED_THATCH_WALL    = block(ModBlocks.WEATHERED_THATCH_WALL);
+    public static final DeferredItem<Item> THATCH_CARPET            = block(ModBlocks.THATCH_CARPET);
+    public static final DeferredItem<Item> WEATHERED_THATCH_CARPET  = block(ModBlocks.WEATHERED_THATCH_CARPET);
 
     public static final DeferredItem<Item> DRAGONGLASS_ORE    = block(ModBlocks.DRAGONGLASS_ORE);
     public static final DeferredItem<Item> OPAL_ORE           = block(ModBlocks.OPAL_ORE);
@@ -1189,6 +1209,7 @@ public class ModItems {
     public static final DeferredItem<Item> STRIPPED_WEIRWOOD_LOG = block(ModBlocks.STRIPPED_WEIRWOOD_LOG);
     public static final DeferredItem<Item> STRIPPED_ASPEN_LOG = block(ModBlocks.STRIPPED_ASPEN_LOG);
     public static final DeferredItem<Item> STRIPPED_ALDER_LOG = block(ModBlocks.STRIPPED_ALDER_LOG);
+    public static final DeferredItem<Item> STRIPPED_BLACK_OAK_LOG = block(ModBlocks.STRIPPED_BLACK_OAK_LOG);
     public static final DeferredItem<Item> STRIPPED_PINE_LOG = block(ModBlocks.STRIPPED_PINE_LOG);
     public static final DeferredItem<Item> STRIPPED_FIR_LOG = block(ModBlocks.STRIPPED_FIR_LOG);
     public static final DeferredItem<Item> STRIPPED_SENTINAL_LOG = block(ModBlocks.STRIPPED_SENTINAL_LOG);
@@ -1221,6 +1242,7 @@ public class ModItems {
     public static final DeferredItem<Item> STRIPPED_WEIRWOOD_WOOD         = block(ModBlocks.STRIPPED_WEIRWOOD_WOOD);
     public static final DeferredItem<Item> STRIPPED_ASPEN_WOOD            = block(ModBlocks.STRIPPED_ASPEN_WOOD);
     public static final DeferredItem<Item> STRIPPED_ALDER_WOOD            = block(ModBlocks.STRIPPED_ALDER_WOOD);
+    public static final DeferredItem<Item> STRIPPED_BLACK_OAK_WOOD            = block(ModBlocks.STRIPPED_BLACK_OAK_WOOD);
     public static final DeferredItem<Item> STRIPPED_PINE_WOOD             = block(ModBlocks.STRIPPED_PINE_WOOD);
     public static final DeferredItem<Item> STRIPPED_FIR_WOOD              = block(ModBlocks.STRIPPED_FIR_WOOD);
     public static final DeferredItem<Item> STRIPPED_SENTINAL_WOOD         = block(ModBlocks.STRIPPED_SENTINAL_WOOD);
@@ -1262,6 +1284,10 @@ public class ModItems {
     public static final DeferredItem<Item> ALDER_WOOD_STAIRS          = block(ModBlocks.ALDER_WOOD_STAIRS);
     public static final DeferredItem<Item> STRIPPED_ALDER_WOOD_SLAB   = block(ModBlocks.STRIPPED_ALDER_WOOD_SLAB);
     public static final DeferredItem<Item> STRIPPED_ALDER_WOOD_STAIRS = block(ModBlocks.STRIPPED_ALDER_WOOD_STAIRS);
+    public static final DeferredItem<Item> BLACK_OAK_WOOD_SLAB            = block(ModBlocks.BLACK_OAK_WOOD_SLAB);
+    public static final DeferredItem<Item> BLACK_OAK_WOOD_STAIRS          = block(ModBlocks.BLACK_OAK_WOOD_STAIRS);
+    public static final DeferredItem<Item> STRIPPED_BLACK_OAK_WOOD_SLAB   = block(ModBlocks.STRIPPED_BLACK_OAK_WOOD_SLAB);
+    public static final DeferredItem<Item> STRIPPED_BLACK_OAK_WOOD_STAIRS = block(ModBlocks.STRIPPED_BLACK_OAK_WOOD_STAIRS);
     public static final DeferredItem<Item> PINE_WOOD_SLAB            = block(ModBlocks.PINE_WOOD_SLAB);
     public static final DeferredItem<Item> PINE_WOOD_STAIRS          = block(ModBlocks.PINE_WOOD_STAIRS);
     public static final DeferredItem<Item> STRIPPED_PINE_WOOD_SLAB   = block(ModBlocks.STRIPPED_PINE_WOOD_SLAB);
@@ -1523,6 +1549,7 @@ public class ModItems {
     public static final DeferredItem<Item> WEIRWOOD_DOOR             = door(ModBlocks.WEIRWOOD_DOOR);
     public static final DeferredItem<Item> ASPEN_DOOR                = door(ModBlocks.ASPEN_DOOR);
     public static final DeferredItem<Item> ALDER_DOOR                = door(ModBlocks.ALDER_DOOR);
+    public static final DeferredItem<Item> BLACK_OAK_DOOR                = door(ModBlocks.BLACK_OAK_DOOR);
     public static final DeferredItem<Item> PINE_DOOR                 = door(ModBlocks.PINE_DOOR);
     public static final DeferredItem<Item> FIR_DOOR                  = door(ModBlocks.FIR_DOOR);
     public static final DeferredItem<Item> SENTINAL_DOOR             = door(ModBlocks.SENTINAL_DOOR);
@@ -1555,6 +1582,7 @@ public class ModItems {
     public static final DeferredItem<Item> WEIRWOOD_TRAPDOOR         = block(ModBlocks.WEIRWOOD_TRAPDOOR);
     public static final DeferredItem<Item> ASPEN_TRAPDOOR            = block(ModBlocks.ASPEN_TRAPDOOR);
     public static final DeferredItem<Item> ALDER_TRAPDOOR            = block(ModBlocks.ALDER_TRAPDOOR);
+    public static final DeferredItem<Item> BLACK_OAK_TRAPDOOR            = block(ModBlocks.BLACK_OAK_TRAPDOOR);
     public static final DeferredItem<Item> PINE_TRAPDOOR             = block(ModBlocks.PINE_TRAPDOOR);
     public static final DeferredItem<Item> FIR_TRAPDOOR              = block(ModBlocks.FIR_TRAPDOOR);
     public static final DeferredItem<Item> SENTINAL_TRAPDOOR         = block(ModBlocks.SENTINAL_TRAPDOOR);
@@ -1590,6 +1618,8 @@ public class ModItems {
     public static final DeferredItem<Item> STRIPPED_ASPEN_BRANCH = block(ModBlocks.STRIPPED_ASPEN_BRANCH);
     public static final DeferredItem<Item> ALDER_BRANCH            = block(ModBlocks.ALDER_BRANCH);
     public static final DeferredItem<Item> STRIPPED_ALDER_BRANCH = block(ModBlocks.STRIPPED_ALDER_BRANCH);
+    public static final DeferredItem<Item> BLACK_OAK_BRANCH            = block(ModBlocks.BLACK_OAK_BRANCH);
+    public static final DeferredItem<Item> STRIPPED_BLACK_OAK_BRANCH = block(ModBlocks.STRIPPED_BLACK_OAK_BRANCH);
     public static final DeferredItem<Item> PINE_BRANCH             = block(ModBlocks.PINE_BRANCH);
     public static final DeferredItem<Item> STRIPPED_PINE_BRANCH = block(ModBlocks.STRIPPED_PINE_BRANCH);
     public static final DeferredItem<Item> FIR_BRANCH              = block(ModBlocks.FIR_BRANCH);
@@ -1672,6 +1702,8 @@ public class ModItems {
     public static final DeferredItem<Item> ASPEN_HANGING_SIGN = REGISTRY.registerItem("aspen_hanging_sign", p -> new HangingSignItem(ModBlocks.ASPEN_HANGING_SIGN.get(), ModBlocks.ASPEN_WALL_HANGING_SIGN.get(), p));
     public static final DeferredItem<Item> ALDER_SIGN         = REGISTRY.registerItem("alder_sign",         p -> new SignItem(ModBlocks.ALDER_SIGN.get(), ModBlocks.ALDER_WALL_SIGN.get(), p));
     public static final DeferredItem<Item> ALDER_HANGING_SIGN = REGISTRY.registerItem("alder_hanging_sign", p -> new HangingSignItem(ModBlocks.ALDER_HANGING_SIGN.get(), ModBlocks.ALDER_WALL_HANGING_SIGN.get(), p));
+    public static final DeferredItem<Item> BLACK_OAK_SIGN         = REGISTRY.registerItem("black_oak_sign",         p -> new SignItem(ModBlocks.BLACK_OAK_SIGN.get(), ModBlocks.BLACK_OAK_WALL_SIGN.get(), p));
+    public static final DeferredItem<Item> BLACK_OAK_HANGING_SIGN = REGISTRY.registerItem("black_oak_hanging_sign", p -> new HangingSignItem(ModBlocks.BLACK_OAK_HANGING_SIGN.get(), ModBlocks.BLACK_OAK_WALL_HANGING_SIGN.get(), p));
     public static final DeferredItem<Item> PINE_SIGN         = REGISTRY.registerItem("pine_sign",         p -> new SignItem(ModBlocks.PINE_SIGN.get(), ModBlocks.PINE_WALL_SIGN.get(), p));
     public static final DeferredItem<Item> PINE_HANGING_SIGN = REGISTRY.registerItem("pine_hanging_sign", p -> new HangingSignItem(ModBlocks.PINE_HANGING_SIGN.get(), ModBlocks.PINE_WALL_HANGING_SIGN.get(), p));
     public static final DeferredItem<Item> FIR_SIGN         = REGISTRY.registerItem("fir_sign",         p -> new SignItem(ModBlocks.FIR_SIGN.get(), ModBlocks.FIR_WALL_SIGN.get(), p));
@@ -1735,6 +1767,8 @@ public class ModItems {
     public static final DeferredItem<Item> ASPEN_CHEST_BOAT = REGISTRY.registerItem("aspen_chest_boat", p -> new GotBoatItem(ModBoatEntities.ASPEN_CHEST_BOAT.get(), p));
     public static final DeferredItem<Item> ALDER_BOAT       = REGISTRY.registerItem("alder_boat",       p -> new GotBoatItem(ModBoatEntities.ALDER_BOAT.get(), p));
     public static final DeferredItem<Item> ALDER_CHEST_BOAT = REGISTRY.registerItem("alder_chest_boat", p -> new GotBoatItem(ModBoatEntities.ALDER_CHEST_BOAT.get(), p));
+    public static final DeferredItem<Item> BLACK_OAK_BOAT       = REGISTRY.registerItem("black_oak_boat",       p -> new GotBoatItem(ModBoatEntities.BLACK_OAK_BOAT.get(), p));
+    public static final DeferredItem<Item> BLACK_OAK_CHEST_BOAT = REGISTRY.registerItem("black_oak_chest_boat", p -> new GotBoatItem(ModBoatEntities.BLACK_OAK_CHEST_BOAT.get(), p));
     public static final DeferredItem<Item> PINE_BOAT       = REGISTRY.registerItem("pine_boat",       p -> new GotBoatItem(ModBoatEntities.PINE_BOAT.get(), p));
     public static final DeferredItem<Item> PINE_CHEST_BOAT = REGISTRY.registerItem("pine_chest_boat", p -> new GotBoatItem(ModBoatEntities.PINE_CHEST_BOAT.get(), p));
     public static final DeferredItem<Item> FIR_BOAT       = REGISTRY.registerItem("fir_boat",       p -> new GotBoatItem(ModBoatEntities.FIR_BOAT.get(), p));
@@ -1795,6 +1829,7 @@ public class ModItems {
     public static final DeferredItem<Item> WEIRWOOD_SAPLING = block(ModBlocks.WEIRWOOD_SAPLING);
     public static final DeferredItem<Item> ASPEN_SAPLING = block(ModBlocks.ASPEN_SAPLING);
     public static final DeferredItem<Item> ALDER_SAPLING = block(ModBlocks.ALDER_SAPLING);
+    public static final DeferredItem<Item> BLACK_OAK_SAPLING = block(ModBlocks.BLACK_OAK_SAPLING);
     public static final DeferredItem<Item> PINE_SAPLING = block(ModBlocks.PINE_SAPLING);
     public static final DeferredItem<Item> FIR_SAPLING = block(ModBlocks.FIR_SAPLING);
     public static final DeferredItem<Item> SENTINAL_SAPLING = block(ModBlocks.SENTINAL_SAPLING);
@@ -3082,6 +3117,9 @@ public class ModItems {
     public static final DeferredItem<Item> ALDER_ROOFING_VERTICAL_SLAB = block(ModBlocks.ALDER_ROOFING_VERTICAL_SLAB);
     public static final DeferredItem<Item> ALDER_VERTICAL_SLAB = block(ModBlocks.ALDER_VERTICAL_SLAB);
     public static final DeferredItem<Item> ALDER_WOOD_VERTICAL_SLAB = block(ModBlocks.ALDER_WOOD_VERTICAL_SLAB);
+    public static final DeferredItem<Item> BLACK_OAK_ROOFING_VERTICAL_SLAB = block(ModBlocks.BLACK_OAK_ROOFING_VERTICAL_SLAB);
+    public static final DeferredItem<Item> BLACK_OAK_VERTICAL_SLAB = block(ModBlocks.BLACK_OAK_VERTICAL_SLAB);
+    public static final DeferredItem<Item> BLACK_OAK_WOOD_VERTICAL_SLAB = block(ModBlocks.BLACK_OAK_WOOD_VERTICAL_SLAB);
     public static final DeferredItem<Item> ALMOND_ROOFING_VERTICAL_SLAB = block(ModBlocks.ALMOND_ROOFING_VERTICAL_SLAB);
     public static final DeferredItem<Item> ALMOND_VERTICAL_SLAB = block(ModBlocks.ALMOND_VERTICAL_SLAB);
     public static final DeferredItem<Item> ALMOND_WOOD_VERTICAL_SLAB = block(ModBlocks.ALMOND_WOOD_VERTICAL_SLAB);
@@ -3344,6 +3382,7 @@ public class ModItems {
     public static final DeferredItem<Item> SPRUCE_WOOD_VERTICAL_SLAB = block(ModBlocks.SPRUCE_WOOD_VERTICAL_SLAB);
     public static final DeferredItem<Item> STRIPPED_ACACIA_WOOD_VERTICAL_SLAB = block(ModBlocks.STRIPPED_ACACIA_WOOD_VERTICAL_SLAB);
     public static final DeferredItem<Item> STRIPPED_ALDER_WOOD_VERTICAL_SLAB = block(ModBlocks.STRIPPED_ALDER_WOOD_VERTICAL_SLAB);
+    public static final DeferredItem<Item> STRIPPED_BLACK_OAK_WOOD_VERTICAL_SLAB = block(ModBlocks.STRIPPED_BLACK_OAK_WOOD_VERTICAL_SLAB);
     public static final DeferredItem<Item> STRIPPED_ALMOND_WOOD_VERTICAL_SLAB = block(ModBlocks.STRIPPED_ALMOND_WOOD_VERTICAL_SLAB);
     public static final DeferredItem<Item> STRIPPED_APPLE_WOOD_VERTICAL_SLAB = block(ModBlocks.STRIPPED_APPLE_WOOD_VERTICAL_SLAB);
     public static final DeferredItem<Item> STRIPPED_APRICOT_WOOD_VERTICAL_SLAB = block(ModBlocks.STRIPPED_APRICOT_WOOD_VERTICAL_SLAB);

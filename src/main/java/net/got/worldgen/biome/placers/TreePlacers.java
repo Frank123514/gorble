@@ -3,6 +3,7 @@ package net.got.worldgen.biome.placers;
 import net.got.GotMod;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType;
+import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -56,9 +57,18 @@ public final class TreePlacers {
             FOLIAGE_PLACER_TYPES.register("got_aspen_foliage_placer",
                     () -> new FoliagePlacerType<>(AspenFoliagePlacer.CODEC));
 
+    public static final DeferredRegister<TreeDecoratorType<?>> TREE_DECORATOR_TYPES =
+            DeferredRegister.create(Registries.TREE_DECORATOR_TYPE, GotMod.MODID);
+
+    public static final DeferredHolder<TreeDecoratorType<?>, TreeDecoratorType<ShrubBranchDecorator>>
+            GOT_SHRUB_BRANCH_DECORATOR =
+            TREE_DECORATOR_TYPES.register("shrub_branch_decorator",
+                    () -> new TreeDecoratorType<>(ShrubBranchDecorator.CODEC));
+
     public static void register(IEventBus bus) {
         TRUNK_PLACER_TYPES.register(bus);
         FOLIAGE_PLACER_TYPES.register(bus);
+        TREE_DECORATOR_TYPES.register(bus);
     }
 
     private TreePlacers() {}

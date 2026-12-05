@@ -430,6 +430,33 @@ public class ModTabs {
                         safeAccept(output, Block.byItem(ModItems.ALDER_HANGING_SIGN.get()));
                         safeAccept(output, ModItems.ALDER_BOAT.get());
                         safeAccept(output, ModItems.ALDER_CHEST_BOAT.get());
+                        safeAccept(output, ModBlocks.BLACK_OAK_LOG.get());
+                        safeAccept(output, ModBlocks.BLACK_OAK_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_BLACK_OAK_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_BLACK_OAK_WOOD.get());
+                        safeAccept(output, ModBlocks.BLACK_OAK_WOOD_SLAB.get());
+                        safeAccept(output, ModBlocks.BLACK_OAK_WOOD_STAIRS.get());
+                        safeAccept(output, ModBlocks.STRIPPED_BLACK_OAK_WOOD_SLAB.get());
+                        safeAccept(output, ModBlocks.STRIPPED_BLACK_OAK_WOOD_STAIRS.get());
+                        safeAccept(output, ModBlocks.BLACK_OAK_PLANKS.get());
+                        safeAccept(output, ModBlocks.BLACK_OAK_STAIRS.get());
+                        safeAccept(output, ModBlocks.BLACK_OAK_SLAB.get());
+                        safeAccept(output, ModBlocks.BLACK_OAK_FENCE.get());
+                        safeAccept(output, ModBlocks.BLACK_OAK_FENCE_GATE.get());
+                        safeAccept(output, ModBlocks.BLACK_OAK_PRESSURE_PLATE.get());
+                        safeAccept(output, ModBlocks.BLACK_OAK_BUTTON.get());
+                        safeAccept(output, ModBlocks.BLACK_OAK_DOOR.get());
+                        safeAccept(output, ModBlocks.BLACK_OAK_TRAPDOOR.get());
+                        safeAccept(output, ModBlocks.BLACK_OAK_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_BLACK_OAK_BRANCH.get());
+                        safeAccept(output, ModBlocks.BLACK_OAK_ROOFING.get());
+                        safeAccept(output, ModBlocks.BLACK_OAK_ROOFING_SLAB.get());
+                        safeAccept(output, ModBlocks.BLACK_OAK_ROOFING_STAIRS.get());
+                        safeAccept(output, ModBlocks.BLACK_OAK_ROOFING_WALL.get());
+                        safeAccept(output, Block.byItem(ModItems.BLACK_OAK_SIGN.get()));
+                        safeAccept(output, Block.byItem(ModItems.BLACK_OAK_HANGING_SIGN.get()));
+                        safeAccept(output, ModItems.BLACK_OAK_BOAT.get());
+                        safeAccept(output, ModItems.BLACK_OAK_CHEST_BOAT.get());
 
                         safeAccept(output, ModBlocks.APPLE_LOG.get());
                         safeAccept(output, ModBlocks.APPLE_WOOD.get());
@@ -519,10 +546,12 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.THATCH_SLAB.get());
                         safeAccept(output, ModBlocks.THATCH_STAIRS.get());
                         safeAccept(output, ModBlocks.THATCH_WALL.get());
+                        safeAccept(output, ModBlocks.THATCH_CARPET.get());
                         safeAccept(output, ModBlocks.WEATHERED_THATCH.get());
                         safeAccept(output, ModBlocks.WEATHERED_THATCH_SLAB.get());
                         safeAccept(output, ModBlocks.WEATHERED_THATCH_STAIRS.get());
                         safeAccept(output, ModBlocks.WEATHERED_THATCH_WALL.get());
+                        safeAccept(output, ModBlocks.WEATHERED_THATCH_CARPET.get());
 
                         safeAccept(output, ModBlocks.BAMBOO_ROOFING.get());
                         safeAccept(output, ModBlocks.BAMBOO_ROOFING_SLAB.get());
@@ -2579,6 +2608,9 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.ALDER_ROOFING_VERTICAL_SLAB.get());
                         safeAccept(output, ModBlocks.ALDER_VERTICAL_SLAB.get());
                         safeAccept(output, ModBlocks.ALDER_WOOD_VERTICAL_SLAB.get());
+                        safeAccept(output, ModBlocks.BLACK_OAK_ROOFING_VERTICAL_SLAB.get());
+                        safeAccept(output, ModBlocks.BLACK_OAK_VERTICAL_SLAB.get());
+                        safeAccept(output, ModBlocks.BLACK_OAK_WOOD_VERTICAL_SLAB.get());
                         safeAccept(output, ModBlocks.ALMOND_ROOFING_VERTICAL_SLAB.get());
                         safeAccept(output, ModBlocks.ALMOND_VERTICAL_SLAB.get());
                         safeAccept(output, ModBlocks.ALMOND_WOOD_VERTICAL_SLAB.get());
@@ -2841,6 +2873,7 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.SPRUCE_WOOD_VERTICAL_SLAB.get());
                         safeAccept(output, ModBlocks.STRIPPED_ACACIA_WOOD_VERTICAL_SLAB.get());
                         safeAccept(output, ModBlocks.STRIPPED_ALDER_WOOD_VERTICAL_SLAB.get());
+                        safeAccept(output, ModBlocks.STRIPPED_BLACK_OAK_WOOD_VERTICAL_SLAB.get());
                         safeAccept(output, ModBlocks.STRIPPED_ALMOND_WOOD_VERTICAL_SLAB.get());
                         safeAccept(output, ModBlocks.STRIPPED_APPLE_WOOD_VERTICAL_SLAB.get());
                         safeAccept(output, ModBlocks.STRIPPED_APRICOT_WOOD_VERTICAL_SLAB.get());
@@ -3033,6 +3066,7 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.WEIRWOOD_LEAVES.get());
                         safeAccept(output, ModBlocks.ASPEN_LEAVES.get());
                         safeAccept(output, ModBlocks.ALDER_LEAVES.get());
+                        safeAccept(output, ModBlocks.BLACK_OAK_LEAVES.get());
                         safeAccept(output, ModBlocks.PINE_LEAVES.get());
                         safeAccept(output, ModBlocks.FIR_LEAVES.get());
                         safeAccept(output, ModBlocks.SENTINAL_LEAVES.get());
@@ -3091,6 +3125,7 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.WEIRWOOD_SAPLING.get());
                         safeAccept(output, ModBlocks.ASPEN_SAPLING.get());
                         safeAccept(output, ModBlocks.ALDER_SAPLING.get());
+                        safeAccept(output, ModBlocks.BLACK_OAK_SAPLING.get());
                         safeAccept(output, ModBlocks.PINE_SAPLING.get());
                         safeAccept(output, ModBlocks.FIR_SAPLING.get());
                         safeAccept(output, ModBlocks.SENTINAL_SAPLING.get());
