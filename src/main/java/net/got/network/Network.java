@@ -337,6 +337,12 @@ public final class Network {
                         be = fbe;
                     }
                     if (be != null) {
+                        if (payload.mode() == net.got.block.ForgeBlockEntity.MODE_ALLOYING
+                                && !be.hasBellowsOnBothSides(be.getLevel())) {
+                            player.displayClientMessage(
+                                    net.minecraft.network.chat.Component.translatable("got.forge.needs_bellows"), true);
+                            return;
+                        }
                         be.setMode(payload.mode());
                         player.openMenu(be);
                     }

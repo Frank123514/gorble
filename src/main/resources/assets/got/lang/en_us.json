@@ -5251,6 +5251,7 @@
   "container.got.smithing_anvil": "Smithing Anvil",
   "container.got.smithy": "Forge",
   "got.forge.heat_percent": "%s%% heated",
+  "got.forge.needs_bellows": "Alloying needs a bellows on both sides of the forge",
   "got.forge.tab.alloy": "Alloy",
   "got.forge.tab.smith": "Smith",
   "entity.got.cave_dweller": "Cave Dweller",

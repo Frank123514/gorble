@@ -1,32 +1,38 @@
 package net.got.client.model;
 
-import net.minecraft.client.animation.AnimationDefinition;
+import net.got.client.animation.BellowsAnimations;
 import net.minecraft.client.animation.KeyframeAnimation;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.util.Unit;
 
-import java.util.HashMap;
-import java.util.Map;
+public class BellowsModel extends Model<BellowsModel.State> {
 
-public class BellowsModel extends Model<Unit> {
+    /** Per-block render state; the pose is applied in setupAnim so every bellows animates independently. */
+    public record State(boolean pumping, float ageInTicks) {
+        public static final State IDLE = new State(false, 0.0F);
+    }
 
     private final ModelPart root;
     private final ModelPart topBoard;
-    private final Map<AnimationDefinition, KeyframeAnimation> bakedAnimations = new HashMap<>();
+    private final KeyframeAnimation pumpAnimation;
 
     public BellowsModel(ModelPart root) {
         super(root, RenderTypes::entityCutout);
         this.root     = root.getChild("root");
         this.topBoard = this.root.getChild("top_board");
+        this.pumpAnimation = BellowsAnimations.PUMPING.bake(this.root);
     }
 
-    public void applyAnimation(AnimationDefinition definition, float ageInTicks, float weight) {
+    @Override
+    public void setupAnim(State state) {
+        super.setupAnim(state);
         topBoard.resetPose();
-        bakedAnimations.computeIfAbsent(definition, d -> d.bake(this.root)).apply((long) (ageInTicks * 50F), weight);
+        if (state.pumping()) {
+            pumpAnimation.apply((long) (state.ageInTicks() * 50F), 1.0F);
+        }
     }
 
     public static LayerDefinition createBodyLayer() {

@@ -9,6 +9,8 @@ import net.got.recipe.AlloyRecipeInput;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.util.RandomSource;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
@@ -140,6 +142,28 @@ public class ForgeBlockEntity extends BaseContainerBlockEntity implements Worldl
         if (dirty) setChanged(level, pos, state);
     }
 
+    /** Top of the chimney, in blocks above the forge's position (model is 32px tall). */
+    private static final double CHIMNEY_TOP = 2.0;
+
+    public static void clientTick(Level level, BlockPos pos, BlockState state, ForgeBlockEntity be) {
+        if (!state.getValue(ForgeBlock.LIT)) return;
+        RandomSource random = level.getRandom();
+        if (random.nextFloat() < 0.11F) {
+            Direction facing = state.getValue(ForgeBlock.FACING);
+            // chimney sits toward the back of the block
+            double cx = pos.getX() + 0.5 - facing.getStepX() * 0.125;
+            double cz = pos.getZ() + 0.5 - facing.getStepZ() * 0.125;
+            int count = random.nextInt(2) + 2;
+            for (int i = 0; i < count; i++) {
+                level.addAlwaysVisibleParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE, true,
+                        cx + random.nextDouble() / 3.0 * (random.nextBoolean() ? 1 : -1),
+                        pos.getY() + CHIMNEY_TOP + random.nextDouble() / 2.0,
+                        cz + random.nextDouble() / 3.0 * (random.nextBoolean() ? 1 : -1),
+                        0.0, 0.07, 0.0);
+            }
+        }
+    }
+
     private boolean tickHeatTreating(ServerLevel level) {
         boolean dirty = false;
 
@@ -193,7 +217,7 @@ public class ForgeBlockEntity extends BaseContainerBlockEntity implements Worldl
         items.set(slot, result);
     }
 
-    private Direction[] getSideDirections(ServerLevel level) {
+    private Direction[] getSideDirections(Level level) {
         BlockState state = level.getBlockState(worldPosition);
         Direction facing = state.hasProperty(ForgeBlock.FACING)
                 ? state.getValue(ForgeBlock.FACING)
@@ -201,7 +225,8 @@ public class ForgeBlockEntity extends BaseContainerBlockEntity implements Worldl
         return new Direction[]{ facing.getClockWise(), facing.getCounterClockWise() };
     }
 
-    private boolean hasBellowsOnBothSides(ServerLevel level) {
+    public boolean hasBellowsOnBothSides(@Nullable Level level) {
+        if (level == null) return false;
         for (Direction side : getSideDirections(level)) {
             BlockPos neighborPos = worldPosition.relative(side);
             BlockState neighborState = level.getBlockState(neighborPos);
@@ -262,10 +287,10 @@ public class ForgeBlockEntity extends BaseContainerBlockEntity implements Worldl
             if (isLit() && canBurnAlloy(recipe)) {
                 cookingProgress++;
                 dirty = true;
-                
-                if (cookingProgress % BellowsBlockEntity.MAX_TICKS == 1) {
-                    triggerBellowsPump(level);
-                }
+
+                // keep both bellows pressing for as long as the forge is actively alloying
+                // (tryStartPump ignores a bellows that is already mid-press)
+                triggerBellowsPump(level);
                 if (cookingProgress >= cookingTotalTime) {
                     cookingProgress = 0;
                     cookingTotalTime = recipe.value().getCookingTime();

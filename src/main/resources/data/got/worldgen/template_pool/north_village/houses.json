@@ -59,7 +59,7 @@
         "element_type": "minecraft:legacy_single_pool_element",
         "location": "got:north_village/houses/north_garden_1",
         "processors": "got:street_north",
-        "projection": "terrain_matching"
+        "projection": "rigid"
       },
       "weight": 1
     },
@@ -68,7 +68,7 @@
         "element_type": "minecraft:legacy_single_pool_element",
         "location": "got:north_village/houses/north_garden_2",
         "processors": "got:street_north",
-        "projection": "terrain_matching"
+        "projection": "rigid"
       },
       "weight": 1
     },

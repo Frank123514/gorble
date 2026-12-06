@@ -87,7 +87,11 @@ public class ForgeBlock extends BaseEntityBlock {
     @Nullable @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state,
                                                                   BlockEntityType<T> type) {
-        if (level.isClientSide()) return null;
+        if (level.isClientSide()) {
+            return state.getValue(LIT)
+                    ? createTickerHelper(type, ModBlockEntities.FORGE.get(), ForgeBlockEntity::clientTick)
+                    : null;
+        }
         return createTickerHelper(type, ModBlockEntities.FORGE.get(),
                 ForgeBlockEntity::serverTick);
     }

@@ -4,7 +4,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.got.block.BellowsBlock;
 import net.got.block.BellowsBlockEntity;
-import net.got.client.animation.BellowsAnimations;
 import net.got.client.model.BellowsModel;
 import net.got.event.entity.client.model.ModelLayers;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
@@ -16,7 +15,6 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.state.CameraRenderState;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Unit;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
@@ -65,12 +63,9 @@ public class BellowsBlockEntityRenderer implements BlockEntityRenderer<BellowsBl
     public void submit(BellowsRenderState state, PoseStack poseStack, SubmitNodeCollector collector,
                        CameraRenderState cameraState) {
 
-        if (state.pumping) {
-            float ageInTicks = state.animationProgress + state.partialTick;
-            model.applyAnimation(BellowsAnimations.PUMPING, ageInTicks, 1.0F);
-        } else {
-            model.applyAnimation(BellowsAnimations.PUMPING, 0f, 0.0F);
-        }
+        BellowsModel.State modelState = state.pumping
+                ? new BellowsModel.State(true, state.animationProgress + state.partialTick)
+                : BellowsModel.State.IDLE;
 
         poseStack.pushPose();
 
@@ -81,7 +76,7 @@ public class BellowsBlockEntityRenderer implements BlockEntityRenderer<BellowsBl
 
         collector.submitModel(
                 model,
-                Unit.INSTANCE,
+                modelState,
                 poseStack,
                 RenderTypes.entityCutout(TEXTURE),
                 state.lightCoords,
