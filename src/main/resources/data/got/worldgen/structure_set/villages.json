@@ -9,18 +9,6 @@
     {
       "structure": "got:north_village",
       "weight": 1
-    },
-    {
-      "structure": "got:reach_village",
-      "weight": 1
-    },
-    {
-      "structure": "got:riverlands_village",
-      "weight": 1
-    },
-    {
-      "structure": "got:westerlands_village",
-      "weight": 1
     }
   ]
 }
