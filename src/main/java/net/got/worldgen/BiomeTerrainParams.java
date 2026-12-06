@@ -22,14 +22,18 @@ public final class BiomeTerrainParams {
 
     private static final int SEA_LEVEL = GotChunkGenerator.SEA_LEVEL;
 
-    public static final Params FALLBACK = new Params(71f, 4f, false, "got:north");
+    public static final Params FALLBACK = new Params(71f, 4f, false, "got:north", 0f);
 
     private static volatile Map<Integer, Params> colorToParams = Map.of();
 
     private BiomeTerrainParams() {}
 
+    /**
+     * @param dunes strength of the sand-dune relief layered on this biome's terrain
+     *              (0 = none, 1 = full desert dunes). Set with "dunes" in biome_colors.json.
+     */
     public record Params(float baseHeight, float heightVariation,
-                         boolean isWater, String biomeId) {}
+                         boolean isWater, String biomeId, float dunes) {}
 
     public static Params forColor(int rgb) {
         Map<Integer, Params> map = colorToParams;
@@ -75,8 +79,9 @@ public final class BiomeTerrainParams {
                     String biomeId         = obj.has("biome")
                             ? obj.get("biome").getAsString() : "got:north";
                     boolean isWater        = baseHeight < SEA_LEVEL;
+                    float  dunes           = obj.has("dunes") ? obj.get("dunes").getAsFloat() : 0f;
 
-                    map.put(rgb, new Params(baseHeight, heightVariation, isWater, biomeId));
+                    map.put(rgb, new Params(baseHeight, heightVariation, isWater, biomeId, dunes));
                 }
             }
             LOGGER.info("[GoT] Loaded {} biome color entries", map.size());

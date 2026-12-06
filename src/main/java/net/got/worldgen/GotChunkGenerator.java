@@ -123,6 +123,7 @@ public final class GotChunkGenerator extends ChunkGenerator {
         noisePermFineDetail = buildPerm(worldSeed ^ 0x9E3779B97F4A7C15L ^ 0x632BE59BD9B4E019L);
         noiseOffX = ((worldSeed       & 0xFFFFL) / 65536.0) * 1000.0;
         noiseOffZ = ((worldSeed >> 16 & 0xFFFFL) / 65536.0) * 1000.0;
+        DuneNoise.init(worldSeed);
         SubbiomeResolver.initSeed(worldSeed);
         SlopeSurfaceResolver.initSeed(worldSeed);
     }
@@ -268,6 +269,7 @@ public final class GotChunkGenerator extends ChunkGenerator {
 
         float[] h = new float[16];
         float[] v = new float[16];
+        float[] d = new float[16]; // per-cell sand-dune strength
 
         for (int row = 0; row < 4; row++) {
             for (int col = 0; col < 4; col++) {
@@ -277,6 +279,11 @@ public final class GotChunkGenerator extends ChunkGenerator {
 
                 float cellH = p.baseHeight();
                 float cellV = p.heightVariation();
+                float cellD = p.isWater() ? 0f : p.dunes();
+
+                // Dune biomes get their relief from the dune layer, so tone down the generic hills
+                // there or they would bury the dune crests and troughs.
+                if (cellD > 0f) cellV *= 1f - 0.75f * Math.min(1f, cellD);
 
                 if (!p.isWater()) {
                     float[] noiseOut = { -1f };
@@ -321,6 +328,7 @@ public final class GotChunkGenerator extends ChunkGenerator {
 
                 h[row * 4 + col] = cellH;
                 v[row * 4 + col] = cellV;
+                d[row * 4 + col] = cellD;
             }
         }
 
@@ -333,6 +341,12 @@ public final class GotChunkGenerator extends ChunkGenerator {
         double noiseVal = computeTerrainNoise(ox, oz);
 
         float finalHeight = rawHeight + (float) noiseVal * heightVariation;
+
+        // Sand dunes: smoothly faded in/out across biome borders by the same bicubic blend as the heights.
+        float duneStrength = Mth.clamp(bicubicBspline(d, fx, fz), 0f, 1.5f);
+        if (duneStrength > 0.001f) {
+            finalHeight += DuneNoise.offset(worldX, worldZ) * duneStrength;
+        }
 
         return finalHeight;
     }

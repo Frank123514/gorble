@@ -167,7 +167,8 @@
   "#969C4E": {
     "biome": "got:dorne_desert",
     "base_height": 70,
-    "height_variation": 10
+    "height_variation": 10,
+    "dunes": 1.0
   },
   "#ADB2A0": {
     "biome": "got:dry_bone_mountains",

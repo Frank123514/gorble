@@ -38,12 +38,9 @@
       "minecraft:glow_lichen",
       "minecraft:patch_cactus",
       "minecraft:patch_dead_bush",
-      "got:patch_tall_grass",
-      "got:patch_grass",
       "got:dead_oak",
       "got:acacia_sparse",
-      "got:boulder",
-      "got:noisy_patch_grass"
+      "got:boulder"
     ],
     [
       "minecraft:freeze_top_layer"
