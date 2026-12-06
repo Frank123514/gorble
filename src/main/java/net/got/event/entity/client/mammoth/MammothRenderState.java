@@ -4,17 +4,14 @@ import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 
 public class MammothRenderState extends LivingEntityRenderState {
 
-    public boolean isInWater;
+    /** Gait phase in radians, accumulated from distance travelled so feet match ground speed. */
+    public float gaitPhase;
 
-    public boolean isSprinting;
+    /** 0 = walk gait, 1 = charging run. Smoothed on the entity. */
+    public float runBlend;
 
-    public boolean isMoving;
-
-    public boolean isAngry;
-
-    public boolean isDeadOrDying;
-
-    public boolean isAttacking;
+    /** 0..1 progress through the attack, or -1 when not attacking. */
+    public float attackProgress = -1.0F;
 
     public boolean hasGiantRider;
 }

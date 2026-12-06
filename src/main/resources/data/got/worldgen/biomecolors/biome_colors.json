@@ -81,7 +81,7 @@
   },
   "#BBCCCD": {
     "biome": "got:frostfangs",
-    "base_height": 75,
+    "base_height": 250,
     "height_variation": 30
   },
   "#FFFFFF": {
@@ -184,5 +184,15 @@
     "biome": "got:white_bone_mountains",
     "base_height": 72,
     "height_variation": 30
+  },
+  "#3F853D": {
+    "biome": "got:isle_of_faces",
+    "base_height": 70,
+    "height_variation": 7
+  },
+  "#405C8C": {
+    "biome": "got:gods_eye_lake",
+    "base_height": 50,
+    "height_variation": 2
   }
 }

@@ -6,6 +6,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
@@ -36,6 +37,18 @@ public class MammothEntity extends Animal {
             SynchedEntityData.defineId(MammothEntity.class, EntityDataSerializers.BOOLEAN);
 
     private int attackAnimTicks = 0;
+    public static final int ATTACK_ANIM_TICKS = 20;
+
+    // ---- client-only animation state (ticked in tick(), interpolated with partialTick) ----
+    private static final float WALK_RAD_PER_BLOCK = 2.0F;   // gait phase gained per block travelled (walk)
+    private static final float RUN_RAD_PER_BLOCK  = 1.45F;  // ... when charging (longer stride)
+    private static final float RUN_SPEED_START    = 0.16F;  // blocks/tick where walk blends into charge
+    private static final float RUN_SPEED_FULL     = 0.22F;  // blocks/tick where it is a full charge
+    private static final float TWO_PI_X64         = (float) (Math.PI * 2.0 * 64.0);
+
+    private float gaitPhase, gaitPhaseO;
+    private float runBlend, runBlendO;
+    private int   attackTicks, attackTicksO;
 
     public MammothEntity(EntityType<? extends MammothEntity> type, Level level) {
         super(type, level);
@@ -101,6 +114,9 @@ public class MammothEntity extends Animal {
     @Override
     public void tick() {
         super.tick();
+        if (this.level().isClientSide()) {
+            tickClientAnimation();
+        }
         if (!this.level().isClientSide()) {
             if (attackAnimTicks > 0) {
                 attackAnimTicks--;
@@ -111,11 +127,42 @@ public class MammothEntity extends Animal {
         }
     }
 
+    private void tickClientAnimation() {
+        double dx = this.getX() - this.xo;
+        double dz = this.getZ() - this.zo;
+        float dist = Math.min((float) Math.sqrt(dx * dx + dz * dz), 1.0F);
+
+        float runTarget = (this.isSprinting() || this.isInWater() || (this.isAngry() && dist > 0.02F) || dist >= RUN_SPEED_FULL)
+                ? 1.0F
+                : Mth.clamp((dist - RUN_SPEED_START) / (RUN_SPEED_FULL - RUN_SPEED_START), 0.0F, 1.0F);
+        runBlendO = runBlend;
+        runBlend = Mth.approach(runBlend, runTarget, 0.10F);
+
+        gaitPhaseO = gaitPhase;
+        gaitPhase += dist * Mth.lerp(runBlend, WALK_RAD_PER_BLOCK, RUN_RAD_PER_BLOCK);
+        if (gaitPhase > TWO_PI_X64) {
+            gaitPhase -= TWO_PI_X64;
+            gaitPhaseO -= TWO_PI_X64;
+        }
+
+        attackTicksO = attackTicks;
+        attackTicks = this.isAttacking() ? Math.min(attackTicks + 1, ATTACK_ANIM_TICKS) : 0;
+    }
+
+    public float getGaitPhase(float pt) { return Mth.lerp(pt, gaitPhaseO, gaitPhase); }
+    public float getRunBlend(float pt)  { return Mth.lerp(pt, runBlendO, runBlend); }
+
+    /** 0..1 through the tusk gore/slam attack, or -1 when not attacking. */
+    public float getAttackProgress(float pt) {
+        if (!this.isAttacking()) return -1.0F;
+        return Mth.clamp(Mth.lerp(pt, attackTicksO, attackTicks) / (float) ATTACK_ANIM_TICKS, 0.0F, 1.0F);
+    }
+
     @Override
     public boolean doHurtTarget(ServerLevel level, Entity target) {
         boolean result = super.doHurtTarget(level, target);
         if (result) {
-            attackAnimTicks = 20;
+            attackAnimTicks = ATTACK_ANIM_TICKS;
             setAttacking(true);
         }
         return result;
