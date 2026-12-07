@@ -155,7 +155,7 @@ public class SmithingBenchBlock extends BaseEntityBlock {
         if (!level.isClientSide()) {
             BlockPos other = pos.relative(toPartner(state));
             level.setBlock(other, state.setValue(PART, Part.RIGHT), 3);
-            level.blockUpdated(pos, Blocks.AIR);
+            level.updateNeighborsAt(pos, Blocks.AIR);
             state.updateNeighbourShapes(level, pos, 3);
         }
     }

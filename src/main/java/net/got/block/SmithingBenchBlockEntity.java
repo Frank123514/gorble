@@ -16,10 +16,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
-/** Holds the four weapon parts laid out on the bench so they persist when the GUI is closed. */
+/** Holds the weapon parts laid out in the 3x3 assembly grid on the bench so they persist when the GUI is closed. */
 public class SmithingBenchBlockEntity extends BaseContainerBlockEntity {
 
-    public static final int NUM_SLOTS = 4;
+    public static final int NUM_SLOTS = 9;
 
     private NonNullList<ItemStack> items =
             NonNullList.withSize(NUM_SLOTS, ItemStack.EMPTY);

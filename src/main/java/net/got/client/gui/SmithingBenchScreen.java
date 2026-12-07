@@ -24,7 +24,7 @@ public class SmithingBenchScreen extends AbstractContainerScreen<SmithingBenchMe
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        g.drawString(font, this.title,                8, 6,                    C_TEXT, false);
+        g.drawString(font, this.title,                28, 6,                   C_TEXT, false);
         g.drawString(font, this.playerInventoryTitle, 8, this.imageHeight - 94, C_TEXT, false);
     }
 

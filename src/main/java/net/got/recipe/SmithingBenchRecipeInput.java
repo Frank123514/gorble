@@ -5,7 +5,7 @@ import net.minecraft.world.item.crafting.RecipeInput;
 
 import java.util.List;
 
-/** The (up to four) parts currently laid out on a Smithing Bench. */
+/** The parts currently laid out in the 3x3 grid of a Smithing Bench. */
 public record SmithingBenchRecipeInput(List<ItemStack> parts) implements RecipeInput {
 
     @Override

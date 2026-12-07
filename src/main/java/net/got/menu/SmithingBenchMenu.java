@@ -21,16 +21,19 @@ import java.util.List;
 
 public class SmithingBenchMenu extends AbstractContainerMenu {
 
-    public static final int PART_Y    = 35;
-    public static final int[] PART_X  = { 22, 44, 66, 88 };
-    public static final int OUTPUT_X  = 144;
+    /** 3x3 assembly grid, laid out like the vanilla crafting table. */
+    public static final int GRID_COLS = 3;
+    public static final int GRID_ROWS = 3;
+    public static final int GRID_X    = 30;
+    public static final int GRID_Y    = 17;
+    public static final int OUTPUT_X  = 124;
     public static final int OUTPUT_Y  = 35;
 
     private static final int PLAYER_INV_START = 0;
     private static final int PLAYER_INV_END   = 36;
     private static final int PART_START       = 36;
-    private static final int PART_END         = 40;
-    private static final int RESULT_IDX       = 40;
+    private static final int PART_END         = 45;
+    private static final int RESULT_IDX       = 45;
 
     private final Container       parts;
     private final SimpleContainer resultContainer = new SimpleContainer(1);
@@ -58,8 +61,10 @@ public class SmithingBenchMenu extends AbstractContainerMenu {
         for (int col = 0; col < 9; col++)
             this.addSlot(new Slot(playerInv, col, 8 + col * 18, 142));
 
-        for (int i = 0; i < SmithingBenchBlockEntity.NUM_SLOTS; i++)
-            this.addSlot(new PartSlot(parts, i, PART_X[i], PART_Y));
+        for (int row = 0; row < GRID_ROWS; row++)
+            for (int col = 0; col < GRID_COLS; col++)
+                this.addSlot(new PartSlot(parts, col + row * GRID_COLS,
+                        GRID_X + col * 18, GRID_Y + row * 18));
 
         this.addSlot(new BenchResultSlot(resultContainer, 0, OUTPUT_X, OUTPUT_Y));
 

@@ -2250,6 +2250,7 @@ public class ModTabs {
                         output.accept(ModItems.LONG_HILT.get());
                         output.accept(ModItems.CROSSGUARD.get());
                         output.accept(ModItems.SLOPED_CROSSGUARD.get());
+                        output.accept(ModItems.SHAFT.get());
                         output.accept(ModItems.IRON_ARMOR_PLATE.get());
 
                         output.accept(ModItems.BRONZE_SPEAR_HEAD.get());
@@ -2280,6 +2281,7 @@ public class ModTabs {
                         output.accept(ModItems.IRON_BASTARD_SWORD_CROSSGUARD_POMMEL.get());
                         output.accept(ModItems.IRON_GREATSWORD_CROSSGUARD_POMMEL.get());
                         output.accept(ModItems.IRON_CLAYMORE_SLOPED_CROSSGUARD_POMMEL.get());
+                        output.accept(ModItems.IRON_SPEAR.get());
 
                         output.accept(ModItems.BRONZE_SHORTSWORD_CROSSGUARD_POMMEL.get());
                         output.accept(ModItems.BRONZE_FALCHION_CROSSGUARD_POMMEL.get());
@@ -2287,6 +2289,7 @@ public class ModTabs {
                         output.accept(ModItems.BRONZE_BASTARD_SWORD_CROSSGUARD_POMMEL.get());
                         output.accept(ModItems.BRONZE_GREATSWORD_CROSSGUARD_POMMEL.get());
                         output.accept(ModItems.BRONZE_CLAYMORE_SLOPED_CROSSGUARD_POMMEL.get());
+                        output.accept(ModItems.BRONZE_SPEAR.get());
 
                         output.accept(ModItems.STEEL_SHORTSWORD_CROSSGUARD_POMMEL.get());
                         output.accept(ModItems.STEEL_FALCHION_CROSSGUARD_POMMEL.get());
@@ -2294,6 +2297,7 @@ public class ModTabs {
                         output.accept(ModItems.STEEL_BASTARD_SWORD_CROSSGUARD_POMMEL.get());
                         output.accept(ModItems.STEEL_GREATSWORD_CROSSGUARD_POMMEL.get());
                         output.accept(ModItems.STEEL_CLAYMORE_SLOPED_CROSSGUARD_POMMEL.get());
+                        output.accept(ModItems.STEEL_SPEAR.get());
 
                     })
                     .build());
