@@ -1,0 +1,13 @@
+{
+  "type": "got:smithing_bench",
+  "ingredients": [
+    "got:steel_greatsword_blade",
+    "got:crossguard",
+    "got:long_hilt",
+    "got:pommel"
+  ],
+  "result": {
+    "count": 1,
+    "id": "got:steel_greatsword_crossguard_pommel"
+  }
+}

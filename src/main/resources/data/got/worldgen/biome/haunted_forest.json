@@ -28,9 +28,16 @@
     [],
     [],
     [
+      "got:weirwood",
+      "got:noisy_patch_snow",
       "minecraft:glow_lichen",
       "got:patch_tall_grass",
       "got:patch_grass",
+      "got:frostfires",
+      "got:thistle",
+      "got:heather",
+      "got:thornbush",
+      "got:winter_rose_bush",
       "got:sentinal",
       "got:soldier_pine",
       "got:hawthorn",
@@ -39,14 +46,7 @@
       "got:ironwood_sparse",
       "got:fir",
       "got:pine",
-      "got:weirwood",
-      "got:oak",
-      "got:frostfires",
-      "got:thistle",
-      "got:heather",
-      "got:thornbush",
-      "got:winter_rose_bush",
-      "got:noisy_patch_snow"
+      "got:oak"
     ],
     [
       "minecraft:freeze_top_layer"

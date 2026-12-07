@@ -59,6 +59,7 @@ import net.got.client.model.HotIronIngotModel;
 import net.got.client.renderer.BellowsBlockEntityRenderer;
 import net.got.client.renderer.SmithingAnvilBlockEntityRenderer;
 import net.got.client.gui.SmithingAnvilScreen;
+import net.got.client.gui.SmithingBenchScreen;
 import net.got.client.gui.HeatTreatingScreen;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
@@ -75,6 +76,7 @@ public final class ClientSetup {
         event.register(ModMenus.SMITHY.get(), SmithyScreen::new);
         event.register(ModMenus.ALLOY.get(), AlloyScreen::new);
         event.register(ModMenus.SMITHING_ANVIL.get(), SmithingAnvilScreen::new);
+        event.register(ModMenus.SMITHING_BENCH.get(), SmithingBenchScreen::new);
         event.register(ModMenus.HEAT_TREATING.get(), HeatTreatingScreen::new);
     }
 

@@ -5,6 +5,7 @@ import net.got.menu.OvenMenu;
 import net.got.menu.SmithyMenu;
 import net.got.menu.AlloyMenu;
 import net.got.menu.SmithingAnvilMenu;
+import net.got.menu.SmithingBenchMenu;
 import net.got.menu.HeatTreatingMenu;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.flag.FeatureFlags;
@@ -36,6 +37,10 @@ public class ModMenus {
     public static final DeferredHolder<MenuType<?>, MenuType<SmithingAnvilMenu>> SMITHING_ANVIL =
             REGISTRY.register("smithing_anvil", () ->
                     new MenuType<>(SmithingAnvilMenu::new, FeatureFlags.DEFAULT_FLAGS));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<SmithingBenchMenu>> SMITHING_BENCH =
+            REGISTRY.register("smithing_bench", () ->
+                    new MenuType<>(SmithingBenchMenu::new, FeatureFlags.DEFAULT_FLAGS));
 
     public static final DeferredHolder<MenuType<?>, MenuType<HeatTreatingMenu>> HEAT_TREATING =
             REGISTRY.register("heat_treating", () ->

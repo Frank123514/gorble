@@ -35,6 +35,7 @@
     [],
     [],
     [
+      "got:noisy_patch_snow",
       "minecraft:glow_lichen",
       "got:patch_grass",
       "got:ash_sparse",
@@ -44,14 +45,13 @@
       "got:boulder",
       "got:forget_me_not",
       "got:grey_granite_boulder",
-      "got:lavender",
       "got:limestone_boulder",
       "got:liverwort",
       "got:lungwort",
       "got:patch_leaves",
       "got:pennyroyal",
       "got:slate_boulder",
-      "got:noisy_patch_snow",
+      "got:lavender",
       "got:patch_pipers_grass"
     ],
     [

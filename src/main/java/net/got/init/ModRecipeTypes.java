@@ -4,6 +4,7 @@ import net.got.GotMod;
 import net.got.recipe.OvenRecipe;
 import net.got.recipe.SmithyRecipe;
 import net.got.recipe.AlloyRecipe;
+import net.got.recipe.SmithingBenchRecipe;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -22,4 +23,7 @@ public class ModRecipeTypes {
 
     public static final DeferredHolder<RecipeType<?>, RecipeType<AlloyRecipe>> ALLOY =
             REGISTRY.register("alloy", () -> RecipeType.simple(GotMod.id("alloy")));
+
+    public static final DeferredHolder<RecipeType<?>, RecipeType<SmithingBenchRecipe>> SMITHING_BENCH =
+            REGISTRY.register("smithing_bench", () -> RecipeType.simple(GotMod.id("smithing_bench")));
 }

@@ -31,17 +31,17 @@
       "minecraft:glow_lichen",
       "got:patch_tall_grass",
       "got:patch_grass",
-      "got:beech",
-      "got:maple",
-      "got:oak",
-      "got:wild_strawberry",
       "got:blackberry_bush",
       "got:forget_me_not",
-      "got:nightshade",
       "got:shrub",
+      "got:oak",
       "got:wheatgrass",
       "got:noisy_patch_coarse_dirt",
-      "got:noisy_patch_podzol"
+      "got:noisy_patch_podzol",
+      "got:beech",
+      "got:maple",
+      "got:wild_strawberry",
+      "got:nightshade"
     ],
     [
       "minecraft:freeze_top_layer"

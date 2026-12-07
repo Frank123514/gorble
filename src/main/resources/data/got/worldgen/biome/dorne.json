@@ -39,12 +39,12 @@
       "got:patch_tall_grass",
       "got:patch_grass",
       "got:oak_sparse",
-      "got:acacia_sparse",
       "got:boulder",
       "got:grey_granite_boulder",
       "got:limestone_boulder",
       "got:shrub",
       "got:slate_boulder",
+      "got:acacia_sparse",
       "got:noisy_patch_sand",
       "got:noisy_patch_mud"
     ],

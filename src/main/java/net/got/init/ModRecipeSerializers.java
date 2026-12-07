@@ -4,6 +4,7 @@ import net.got.GotMod;
 import net.got.recipe.OvenRecipe;
 import net.got.recipe.SmithyRecipe;
 import net.got.recipe.AlloyRecipe;
+import net.got.recipe.SmithingBenchRecipe;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -22,4 +23,7 @@ public class ModRecipeSerializers {
 
     public static final DeferredHolder<RecipeSerializer<?>, AlloyRecipe.Serializer> ALLOY_RECIPE =
             REGISTRY.register("alloy", AlloyRecipe.Serializer::new);
+
+    public static final DeferredHolder<RecipeSerializer<?>, SmithingBenchRecipe.Serializer> SMITHING_BENCH_RECIPE =
+            REGISTRY.register("smithing_bench", SmithingBenchRecipe.Serializer::new);
 }

@@ -2308,6 +2308,7 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.OVEN.get());
                         safeAccept(output, ModBlocks.FORGE.get());
                         safeAccept(output, ModBlocks.SMITHING_ANVIL.get());
+                        safeAccept(output, ModBlocks.SMITHING_BENCH.get());
                         output.accept(ModItems.SMITHING_HAMMER.get());
                         safeAccept(output, ModBlocks.BELLOWS.get());
 

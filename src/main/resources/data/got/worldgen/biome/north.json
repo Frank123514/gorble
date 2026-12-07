@@ -36,7 +36,6 @@
       "minecraft:glow_lichen",
       "got:patch_tall_grass",
       "got:patch_grass",
-      "got:aspen_sparse",
       "got:fir_sparse",
       "got:oak_sparse",
       "got:pine_sparse",
@@ -54,16 +53,17 @@
       "got:slate_boulder",
       "got:thistle",
       "got:heather",
+      "got:short_reeds_patch",
+      "got:rushes_patch",
+      "got:reeds_patch",
+      "got:fallen_spruce_tree",
+      "got:aspen_sparse",
       "got:moonbloom",
       "got:coldsnaps",
       "got:wheatgrass",
       "got:noisy_patch_coarse_dirt",
-      "got:short_reeds_patch",
-      "got:rushes_patch",
-      "got:reeds_patch",
       "got:willow",
-      "got:nettle",
-      "got:fallen_spruce_tree"
+      "got:nettle"
     ],
     [
       "minecraft:freeze_top_layer"

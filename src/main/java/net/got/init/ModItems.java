@@ -2336,6 +2336,7 @@ public class ModItems {
     public static final DeferredItem<Item> OVEN = block(ModBlocks.OVEN);
     public static final DeferredItem<Item> FORGE = block(ModBlocks.FORGE);
     public static final DeferredItem<Item> SMITHING_ANVIL = block(ModBlocks.SMITHING_ANVIL);
+    public static final DeferredItem<Item> SMITHING_BENCH = block(ModBlocks.SMITHING_BENCH);
     public static final DeferredItem<Item> SMITHING_HAMMER = REGISTRY.registerItem("smithing_hammer",
             p -> new net.got.item.SmithingHammerItem(p.durability(250)));
     public static final DeferredItem<Item> BELLOWS = block(ModBlocks.BELLOWS);

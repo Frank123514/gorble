@@ -5,6 +5,7 @@ import net.got.block.OvenBlockEntity;
 import net.got.block.BellowsBlockEntity;
 import net.got.block.ForgeBlockEntity;
 import net.got.block.SmithingAnvilBlockEntity;
+import net.got.block.SmithingBenchBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
@@ -41,6 +42,11 @@ public class ModBlockEntities {
             REGISTRY.register("smithing_anvil", () ->
                     new BlockEntityType<>(SmithingAnvilBlockEntity::new,
                             Set.of(ModBlocks.SMITHING_ANVIL.get())));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SmithingBenchBlockEntity>> SMITHING_BENCH =
+            REGISTRY.register("smithing_bench", () ->
+                    new BlockEntityType<>(SmithingBenchBlockEntity::new,
+                            Set.of(ModBlocks.SMITHING_BENCH.get())));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BellowsBlockEntity>> BELLOWS =
             REGISTRY.register("bellows", () ->

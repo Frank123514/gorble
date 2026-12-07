@@ -36,11 +36,11 @@
     [],
     [
       "minecraft:glow_lichen",
+      "got:boulder",
+      "got:acacia_sparse",
       "minecraft:patch_cactus",
       "minecraft:patch_dead_bush",
-      "got:dead_oak",
-      "got:acacia_sparse",
-      "got:boulder"
+      "got:dead_oak"
     ],
     [
       "minecraft:freeze_top_layer"
