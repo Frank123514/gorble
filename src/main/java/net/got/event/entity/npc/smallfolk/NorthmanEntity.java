@@ -10,7 +10,7 @@ import net.minecraft.world.level.Level;
 
 public class NorthmanEntity extends SmallfolkEntity {
 
-    public static final int MALE_VARIANT_COUNT   = 28;
+    public static final int MALE_VARIANT_COUNT   = 3;
     
     public static final int FEMALE_VARIANT_COUNT = 16;
     
