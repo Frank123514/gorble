@@ -38,6 +38,16 @@ public class SmallfolkModel extends HumanoidModel<SmallfolkRenderState>
                         .texOffs(32, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.5F)),
                 PartPose.ZERO);
 
+        // Hair extension: same width/depth as the hat layer, hangs 4px straight down from where the hat ends
+        // (hat spans y -8.5..0.5, this spans y 0.5..4.5). Grow is x/z only so 4 texture rows = 4 model units.
+        // UV: texOffs(32, 4) makes its side faces sample the hat's bottom 4 rows (v12..16, same u columns as the
+        // hat sides: right 32-40, front 40-48, left 48-56, back 56-64), so the extension continues whatever hair
+        // is painted on the bottom of the hat layer and the skin stays 64x64. Change texOffs to move it.
+        head.addOrReplaceChild("hat_long",
+                CubeListBuilder.create()
+                        .texOffs(32, 4).addBox(-4.0F, 0.5F, -4.0F, 8.0F, 4.0F, 8.0F, new CubeDeformation(0.5F, 0.0F, 0.5F)),
+                PartPose.ZERO);
+
         head.addOrReplaceChild("armor_head",
                 CubeListBuilder.create()
                         .texOffs(32, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.5F)),
