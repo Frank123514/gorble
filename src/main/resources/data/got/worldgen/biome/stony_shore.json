@@ -55,7 +55,14 @@
   "spawners": {
     "ambient": [],
     "axolotls": [],
-    "creature": [],
+    "creature": [
+      {
+        "type": "got:got_gull",
+        "weight": 12,
+        "minCount": 2,
+        "maxCount": 5
+      }
+    ],
     "misc": [],
     "monster": [],
     "underground_water_creature": [],

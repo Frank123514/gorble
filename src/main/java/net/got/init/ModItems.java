@@ -2293,6 +2293,9 @@ public class ModItems {
     public static final DeferredItem<SpawnEggItem> GOT_HERON_SPAWN_EGG = REGISTRY.registerItem(
             "got_heron_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.GOT_HERON.get())));
 
+    public static final DeferredItem<SpawnEggItem> GOT_GULL_SPAWN_EGG = REGISTRY.registerItem(
+            "got_gull_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.GOT_GULL.get())));
+
     public static final DeferredItem<SpawnEggItem> GOT_DIREWOLF_SPAWN_EGG = REGISTRY.registerItem(
             "got_direwolf_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.GOT_DIREWOLF.get())));
 
@@ -3044,6 +3047,38 @@ public class ModItems {
     public static final DeferredItem<Item> COOKED_HERON   = REGISTRY.registerItem("cooked_heron",   p -> new Item(p), new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6f).build()));
     public static final DeferredItem<Item> RAW_VENISON         = REGISTRY.registerItem("raw_venison",         p -> new Item(p), new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3f).build()));
     public static final DeferredItem<Item> COOKED_VENISON      = REGISTRY.registerItem("cooked_venison",      p -> new Item(p), new Item.Properties().food(new FoodProperties.Builder().nutrition(7).saturationModifier(0.7f).build()));
+
+    // seafood
+    public static final DeferredItem<Item> RAW_CLAM = REGISTRY.registerItem("raw_clam", p -> new Item(p), new Item.Properties().food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.1f).build()));
+    public static final DeferredItem<Item> COOKED_CLAM = REGISTRY.registerItem("cooked_clam", p -> new Item(p), new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.5f).build()));
+    public static final DeferredItem<Item> RAW_CRAB = REGISTRY.registerItem("raw_crab", p -> new Item(p), new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.1f).build()));
+    public static final DeferredItem<Item> COOKED_CRAB = REGISTRY.registerItem("cooked_crab", p -> new Item(p), new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6f).build()));
+    public static final DeferredItem<Item> RAW_EEL = REGISTRY.registerItem("raw_eel", p -> new Item(p), new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.1f).build()));
+    public static final DeferredItem<Item> COOKED_EEL = REGISTRY.registerItem("cooked_eel", p -> new Item(p), new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.6f).build()));
+    public static final DeferredItem<Item> RAW_HERRING = REGISTRY.registerItem("raw_herring", p -> new Item(p), new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.1f).build()));
+    public static final DeferredItem<Item> COOKED_HERRING = REGISTRY.registerItem("cooked_herring", p -> new Item(p), new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.6f).build()));
+    public static final DeferredItem<Item> RAW_LAMPREY = REGISTRY.registerItem("raw_lamprey", p -> new Item(p), new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.1f).build()));
+    public static final DeferredItem<Item> COOKED_LAMPREY = REGISTRY.registerItem("cooked_lamprey", p -> new Item(p), new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.6f).build()));
+    public static final DeferredItem<Item> RAW_LOBSTER = REGISTRY.registerItem("raw_lobster", p -> new Item(p), new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.1f).build()));
+    public static final DeferredItem<Item> COOKED_LOBSTER = REGISTRY.registerItem("cooked_lobster", p -> new Item(p), new Item.Properties().food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.8f).build()));
+    public static final DeferredItem<Item> RAW_MONKFISH = REGISTRY.registerItem("raw_monkfish", p -> new Item(p), new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.1f).build()));
+    public static final DeferredItem<Item> COOKED_MONKFISH = REGISTRY.registerItem("cooked_monkfish", p -> new Item(p), new Item.Properties().food(new FoodProperties.Builder().nutrition(7).saturationModifier(0.7f).build()));
+    public static final DeferredItem<Item> RAW_MUSSEL = REGISTRY.registerItem("raw_mussel", p -> new Item(p), new Item.Properties().food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.1f).build()));
+    public static final DeferredItem<Item> COOKED_MUSSEL = REGISTRY.registerItem("cooked_mussel", p -> new Item(p), new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.5f).build()));
+    public static final DeferredItem<Item> RAW_OCTOPUS = REGISTRY.registerItem("raw_octopus", p -> new Item(p), new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.1f).build()));
+    public static final DeferredItem<Item> COOKED_OCTOPUS = REGISTRY.registerItem("cooked_octopus", p -> new Item(p), new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6f).build()));
+    public static final DeferredItem<Item> RAW_PIKE = REGISTRY.registerItem("raw_pike", p -> new Item(p), new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.1f).build()));
+    public static final DeferredItem<Item> COOKED_PIKE = REGISTRY.registerItem("cooked_pike", p -> new Item(p), new Item.Properties().food(new FoodProperties.Builder().nutrition(7).saturationModifier(0.7f).build()));
+    public static final DeferredItem<Item> RAW_SARDINE = REGISTRY.registerItem("raw_sardine", p -> new Item(p), new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.1f).build()));
+    public static final DeferredItem<Item> COOKED_SARDINE = REGISTRY.registerItem("cooked_sardine", p -> new Item(p), new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.5f).build()));
+    public static final DeferredItem<Item> RAW_TROUT = REGISTRY.registerItem("raw_trout", p -> new Item(p), new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.1f).build()));
+    public static final DeferredItem<Item> COOKED_TROUT = REGISTRY.registerItem("cooked_trout", p -> new Item(p), new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.7f).build()));
+    public static final DeferredItem<Item> RAW_WHISKERFISH = REGISTRY.registerItem("raw_whiskerfish", p -> new Item(p), new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.1f).build()));
+    public static final DeferredItem<Item> COOKED_WHISKERFISH = REGISTRY.registerItem("cooked_whiskerfish", p -> new Item(p), new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.6f).build()));
+    public static final DeferredItem<Item> RAW_WHITEFISH = REGISTRY.registerItem("raw_whitefish", p -> new Item(p), new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.1f).build()));
+    public static final DeferredItem<Item> COOKED_WHITEFISH = REGISTRY.registerItem("cooked_whitefish", p -> new Item(p), new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.6f).build()));
+    public static final DeferredItem<Item> RAW_WINKLE = REGISTRY.registerItem("raw_winkle", p -> new Item(p), new Item.Properties().food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.1f).build()));
+    public static final DeferredItem<Item> COOKED_WINKLE = REGISTRY.registerItem("cooked_winkle", p -> new Item(p), new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.5f).build()));
 
     public static final DeferredItem<Item> HEMLOCK_LOG            = block(ModBlocks.HEMLOCK_LOG);
     public static final DeferredItem<Item> HEMLOCK_WOOD           = block(ModBlocks.HEMLOCK_WOOD);

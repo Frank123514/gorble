@@ -4,6 +4,7 @@ import net.got.event.entity.brownbear.BrownBearEntity;
 import net.got.event.entity.giant.GiantEntity;
 import net.got.event.entity.stag.StagEntity;
 import net.got.event.entity.heron.HeronEntity;
+import net.got.event.entity.gull.GullEntity;
 import net.got.event.entity.npc.smallfolk.NorthmanEntity;
 import net.got.event.entity.npc.smallfolk.RiverlanderEntity;
 import net.got.event.entity.npc.smallfolk.ValemanEntity;
@@ -66,6 +67,8 @@ public class EntityEvents {
 
         event.put(ModEntities.GOT_HERON.get(), HeronEntity.createAttributes().build());
 
+        event.put(ModEntities.GOT_GULL.get(), GullEntity.createAttributes().build());
+
         event.put(ModEntities.GOT_DIREWOLF.get(), DirewolfEntity.createAttributes().build());
 
         event.put(ModEntities.GOT_CROW.get(), CrowEntity.createAttributes().build());
@@ -104,6 +107,8 @@ public class EntityEvents {
         event.register(ModEntities.GOT_STAG.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, StagEntity::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
 
         event.register(ModEntities.GOT_HERON.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, HeronEntity::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+
+        event.register(ModEntities.GOT_GULL.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, GullEntity::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
 
         event.register(ModEntities.GOT_DIREWOLF.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, DirewolfEntity::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
 

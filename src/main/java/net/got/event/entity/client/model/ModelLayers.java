@@ -16,6 +16,9 @@ public final class ModelLayers {
     public static final ModelLayerLocation GOT_HERON =
             location("got_heron");
 
+    public static final ModelLayerLocation GOT_GULL =
+            location("got_gull");
+
     public static final ModelLayerLocation GOT_DIREWOLF =
             location("got_direwolf");
 

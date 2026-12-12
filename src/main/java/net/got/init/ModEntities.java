@@ -5,6 +5,7 @@ import net.got.GotMod;
 import net.got.event.entity.brownbear.BrownBearEntity;
 import net.got.event.entity.stag.StagEntity;
 import net.got.event.entity.heron.HeronEntity;
+import net.got.event.entity.gull.GullEntity;
 import net.got.event.entity.npc.smallfolk.NorthmanEntity;
 import net.got.event.entity.npc.smallfolk.RiverlanderEntity;
 import net.got.event.entity.npc.smallfolk.ValemanEntity;
@@ -109,6 +110,14 @@ public class ModEntities {
                             .sized(0.5f, 1.4f).clientTrackingRange(10).updateInterval(3)
                             .build(ResourceKey.create(Registries.ENTITY_TYPE,
                                     Identifier.fromNamespaceAndPath(GotMod.MODID, "got_heron"))));
+
+    /** GOT Gull — a shoreline seabird that scavenges beaches and takes short flights. */
+    public static final DeferredHolder<EntityType<?>, EntityType<GullEntity>> GOT_GULL =
+            REGISTRY.register("got_gull", () ->
+                    EntityType.Builder.<GullEntity>of(GullEntity::new, MobCategory.CREATURE)
+                            .sized(0.5f, 0.8f).clientTrackingRange(8).updateInterval(3)
+                            .build(ResourceKey.create(Registries.ENTITY_TYPE,
+                                    Identifier.fromNamespaceAndPath(GotMod.MODID, "got_gull"))));
 
     /** GOT Direwolf — the great wolves of the North, symbol of House Stark. */
     public static final DeferredHolder<EntityType<?>, EntityType<DirewolfEntity>> GOT_DIREWOLF =

@@ -2373,6 +2373,38 @@ public class ModTabs {
                         output.accept(ModItems.RAW_VENISON.get());
                         output.accept(ModItems.COOKED_VENISON.get());
 
+                        // seafood
+                        output.accept(ModItems.RAW_CLAM.get());
+                        output.accept(ModItems.COOKED_CLAM.get());
+                        output.accept(ModItems.RAW_CRAB.get());
+                        output.accept(ModItems.COOKED_CRAB.get());
+                        output.accept(ModItems.RAW_EEL.get());
+                        output.accept(ModItems.COOKED_EEL.get());
+                        output.accept(ModItems.RAW_HERRING.get());
+                        output.accept(ModItems.COOKED_HERRING.get());
+                        output.accept(ModItems.RAW_LAMPREY.get());
+                        output.accept(ModItems.COOKED_LAMPREY.get());
+                        output.accept(ModItems.RAW_LOBSTER.get());
+                        output.accept(ModItems.COOKED_LOBSTER.get());
+                        output.accept(ModItems.RAW_MONKFISH.get());
+                        output.accept(ModItems.COOKED_MONKFISH.get());
+                        output.accept(ModItems.RAW_MUSSEL.get());
+                        output.accept(ModItems.COOKED_MUSSEL.get());
+                        output.accept(ModItems.RAW_OCTOPUS.get());
+                        output.accept(ModItems.COOKED_OCTOPUS.get());
+                        output.accept(ModItems.RAW_PIKE.get());
+                        output.accept(ModItems.COOKED_PIKE.get());
+                        output.accept(ModItems.RAW_SARDINE.get());
+                        output.accept(ModItems.COOKED_SARDINE.get());
+                        output.accept(ModItems.RAW_TROUT.get());
+                        output.accept(ModItems.COOKED_TROUT.get());
+                        output.accept(ModItems.RAW_WHISKERFISH.get());
+                        output.accept(ModItems.COOKED_WHISKERFISH.get());
+                        output.accept(ModItems.RAW_WHITEFISH.get());
+                        output.accept(ModItems.COOKED_WHITEFISH.get());
+                        output.accept(ModItems.RAW_WINKLE.get());
+                        output.accept(ModItems.COOKED_WINKLE.get());
+
                     })
                     .build());
 
@@ -2996,6 +3028,7 @@ public class ModTabs {
 
                         output.accept(ModItems.GOT_STAG_SPAWN_EGG.get());
                         output.accept(ModItems.GOT_HERON_SPAWN_EGG.get());
+                        output.accept(ModItems.GOT_GULL_SPAWN_EGG.get());
                         output.accept(ModItems.GOT_DIREWOLF_SPAWN_EGG.get());
                         output.accept(ModItems.GOT_CROW_SPAWN_EGG.get());
                         output.accept(ModItems.GOT_MAMMOTH_SPAWN_EGG.get());
@@ -3231,32 +3264,6 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.WILD_HORSERADISH.get());
                         safeAccept(output, ModBlocks.WILD_LEEK.get());
                         safeAccept(output, ModBlocks.WILD_STRAWBERRY.get());
-
-                        // crops
-                        safeAccept(output, ModBlocks.OAT_CROP.get());
-                        safeAccept(output, ModBlocks.RYE_CROP.get());
-                        safeAccept(output, ModBlocks.BARLEY_CROP.get());
-                        safeAccept(output, ModBlocks.COTTON_CROP.get());
-                        safeAccept(output, ModBlocks.PARSNIP_CROP.get());
-                        safeAccept(output, ModBlocks.ONION_CROP.get());
-                        safeAccept(output, ModBlocks.TURNIP_CROP.get());
-                        safeAccept(output, ModBlocks.PEAS_CROP.get());
-                        safeAccept(output, ModBlocks.CABBAGE_CROP.get());
-                        safeAccept(output, ModBlocks.GARLIC_CROP.get());
-                        safeAccept(output, ModBlocks.NEEP_CROP.get());
-                        safeAccept(output, ModBlocks.HORSERADISH_CROP.get());
-                        safeAccept(output, ModBlocks.LEEK_CROP.get());
-                        safeAccept(output, ModBlocks.PEPPERCORN_CROP.get());
-                        safeAccept(output, ModBlocks.BEAN_CROP.get());
-                        safeAccept(output, ModBlocks.CARDAMOM_CROP.get());
-                        safeAccept(output, ModBlocks.CHICKPEA_CROP.get());
-                        safeAccept(output, ModBlocks.CORN_CROP.get());
-                        safeAccept(output, ModBlocks.CUCUMBER_CROP.get());
-                        safeAccept(output, ModBlocks.HEMP_CROP.get());
-                        safeAccept(output, ModBlocks.LICORICE_CROP.get());
-                        safeAccept(output, ModBlocks.MUSTARD_PLANT_CROP.get());
-                        safeAccept(output, ModBlocks.PEPPER_PLANT_CROP.get());
-                        safeAccept(output, ModBlocks.STRAWBERRY_CROP.get());
 
                         // berry bushes
                         safeAccept(output, ModBlocks.BLACKBERRY_BUSH.get());

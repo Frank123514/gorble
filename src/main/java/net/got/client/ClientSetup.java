@@ -13,6 +13,8 @@ import net.got.event.entity.client.npc.smallfolk.SmallfolkModel;
 import net.got.event.entity.client.stag.StagModel;
 import net.got.event.entity.client.heron.HeronModel;
 import net.got.event.entity.client.heron.HeronRenderer;
+import net.got.event.entity.client.gull.GullModel;
+import net.got.event.entity.client.gull.GullRenderer;
 import net.got.event.entity.client.direwolf.DirewolfModel;
 import net.got.event.entity.client.direwolf.DirewolfRenderer;
 import net.got.event.entity.client.crow.CrowModel;
@@ -96,6 +98,7 @@ public final class ClientSetup {
         event.registerLayerDefinition(SmallfolkModel.LAYER_LOCATION, SmallfolkModel::createBodyLayer);
         event.registerLayerDefinition(ModelLayers.GOT_STAG,          StagModel::createBodyLayer);
         event.registerLayerDefinition(ModelLayers.GOT_HERON,         HeronModel::createBodyLayer);
+        event.registerLayerDefinition(ModelLayers.GOT_GULL,          GullModel::createBodyLayer);
         event.registerLayerDefinition(ModelLayers.GOT_DIREWOLF,      DirewolfModel::createBodyLayer);
         event.registerLayerDefinition(ModelLayers.GOT_CROW,          CrowModel::createBodyLayer);
         event.registerLayerDefinition(ModelLayers.GOT_MAMMOTH,       MammothModel::createBodyLayer);
@@ -322,6 +325,7 @@ public final class ClientSetup {
 
         event.registerEntityRenderer(ModEntities.GOT_STAG.get(),     StagRenderer::new);
         event.registerEntityRenderer(ModEntities.GOT_HERON.get(),    HeronRenderer::new);
+        event.registerEntityRenderer(ModEntities.GOT_GULL.get(),     GullRenderer::new);
         event.registerEntityRenderer(ModEntities.GOT_DIREWOLF.get(), DirewolfRenderer::new);
         event.registerEntityRenderer(ModEntities.GOT_CROW.get(),     CrowRenderer::new);
         event.registerEntityRenderer(ModEntities.GOT_MAMMOTH.get(),  MammothRenderer::new);
