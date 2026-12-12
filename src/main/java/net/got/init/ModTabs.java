@@ -2309,17 +2309,12 @@ public class ModTabs {
                     .icon(() -> new ItemStack(net.minecraft.world.item.Items.BREAD))
                     .displayItems((params, output) -> {
 
-                        safeAccept(output, ModBlocks.OVEN.get());
-                        safeAccept(output, ModBlocks.FORGE.get());
-                        safeAccept(output, ModBlocks.SMITHING_ANVIL.get());
-                        safeAccept(output, ModBlocks.SMITHING_BENCH.get());
-                        output.accept(ModItems.SMITHING_HAMMER.get());
-                        safeAccept(output, ModBlocks.BELLOWS.get());
-
+                        // breads
                         output.accept(ModItems.OAT_BREAD.get());
                         output.accept(ModItems.RYE_BREAD.get());
                         output.accept(ModItems.BARLEY_BREAD.get());
 
+                        // vegetables & legumes
                         output.accept(ModItems.PARSNIP.get());
                         output.accept(ModItems.ONION.get());
                         output.accept(ModItems.TURNIP.get());
@@ -2334,20 +2329,18 @@ public class ModTabs {
                         output.accept(ModItems.CHICKPEA.get());
                         output.accept(ModItems.CUCUMBER.get());
 
-                        output.accept(ModItems.CARDAMOM.get());
+                        // spices
                         output.accept(ModItems.CINNAMON.get());
                         output.accept(ModItems.CLOVE.get());
-                        output.accept(ModItems.LICORICE.get());
-                        output.accept(ModItems.PEPPER_PLANT.get());
 
-                        output.accept(ModItems.HEMP.get());
-
+                        // berries
                         output.accept(ModItems.BLACKBERRIES.get());
                         output.accept(ModItems.BLUEBERRIES.get());
                         output.accept(ModItems.SMOKEBERRIES.get());
                         output.accept(ModItems.RASPBERRIES.get());
                         output.accept(ModItems.STRAWBERRIES.get());
 
+                        // fruits & nuts
                         output.accept(ModItems.APRICOT.get());
                         output.accept(ModItems.RED_CHERRY.get());
                         output.accept(ModItems.BLACK_CHERRY.get());
@@ -2368,6 +2361,7 @@ public class ModTabs {
                         output.accept(ModItems.ALMOND.get());
                         output.accept(ModItems.NUTMEG.get());
 
+                        // meat
                         output.accept(ModItems.RAW_BEAR_MEAT.get());
                         output.accept(ModItems.COOKED_BEAR_MEAT.get());
                         output.accept(ModItems.RAW_MAMMOTH_MEAT.get());
@@ -2378,63 +2372,6 @@ public class ModTabs {
                         output.accept(ModItems.COOKED_HERON.get());
                         output.accept(ModItems.RAW_VENISON.get());
                         output.accept(ModItems.COOKED_VENISON.get());
-
-                        safeAccept(output, ModBlocks.WILD_WHEAT.get());
-                        safeAccept(output, ModBlocks.WILD_OAT.get());
-                        safeAccept(output, ModBlocks.WILD_RYE.get());
-                        safeAccept(output, ModBlocks.WILD_BARLEY.get());
-                        safeAccept(output, ModBlocks.WILD_BEETROOT.get());
-                        safeAccept(output, ModBlocks.WILD_COTTON.get());
-                        safeAccept(output, ModBlocks.WILD_PEPPERCORN.get());
-                        safeAccept(output, ModBlocks.WILD_CARROT.get());
-                        safeAccept(output, ModBlocks.WILD_PARSNIP.get());
-                        safeAccept(output, ModBlocks.WILD_ONION.get());
-                        safeAccept(output, ModBlocks.WILD_TURNIP.get());
-                        safeAccept(output, ModBlocks.WILD_NEEP.get());
-                        safeAccept(output, ModBlocks.WILD_PEAS.get());
-                        safeAccept(output, ModBlocks.WILD_CABBAGE.get());
-                        safeAccept(output, ModBlocks.WILD_GARLIC.get());
-                        safeAccept(output, ModBlocks.WILD_HORSERADISH.get());
-                        safeAccept(output, ModBlocks.WILD_LEEK.get());
-                        safeAccept(output, ModBlocks.WILD_BEAN.get());
-                        safeAccept(output, ModBlocks.WILD_CARDAMOM.get());
-                        safeAccept(output, ModBlocks.WILD_CHICKPEA.get());
-                        safeAccept(output, ModBlocks.WILD_CUCUMBER.get());
-                        safeAccept(output, ModBlocks.WILD_HEMP.get());
-                        safeAccept(output, ModBlocks.WILD_LICORICE.get());
-                        safeAccept(output, ModBlocks.WILD_MUSTARD_PLANT.get());
-                        safeAccept(output, ModBlocks.WILD_PEPPER_PLANT.get());
-
-                        safeAccept(output, ModBlocks.OAT_CROP.get());
-                        safeAccept(output, ModBlocks.RYE_CROP.get());
-                        safeAccept(output, ModBlocks.BARLEY_CROP.get());
-                        safeAccept(output, ModBlocks.COTTON_CROP.get());
-                        safeAccept(output, ModBlocks.PARSNIP_CROP.get());
-                        safeAccept(output, ModBlocks.ONION_CROP.get());
-                        safeAccept(output, ModBlocks.TURNIP_CROP.get());
-                        safeAccept(output, ModBlocks.PEAS_CROP.get());
-                        safeAccept(output, ModBlocks.CABBAGE_CROP.get());
-                        safeAccept(output, ModBlocks.GARLIC_CROP.get());
-                        safeAccept(output, ModBlocks.NEEP_CROP.get());
-                        safeAccept(output, ModBlocks.HORSERADISH_CROP.get());
-                        safeAccept(output, ModBlocks.LEEK_CROP.get());
-                        safeAccept(output, ModBlocks.PEPPERCORN_CROP.get());
-                        safeAccept(output, ModBlocks.BEAN_CROP.get());
-                        safeAccept(output, ModBlocks.CARDAMOM_CROP.get());
-                        safeAccept(output, ModBlocks.CHICKPEA_CROP.get());
-                        safeAccept(output, ModBlocks.CORN_CROP.get());
-                        safeAccept(output, ModBlocks.CUCUMBER_CROP.get());
-                        safeAccept(output, ModBlocks.HEMP_CROP.get());
-                        safeAccept(output, ModBlocks.LICORICE_CROP.get());
-                        safeAccept(output, ModBlocks.MUSTARD_PLANT_CROP.get());
-                        safeAccept(output, ModBlocks.PEPPER_PLANT_CROP.get());
-                        safeAccept(output, ModBlocks.STRAWBERRY_CROP.get());
-
-                        safeAccept(output, ModBlocks.BLACKBERRY_BUSH.get());
-                        safeAccept(output, ModBlocks.BLUEBERRY_BUSH.get());
-                        safeAccept(output, ModBlocks.SMOKEBERRY_BUSH.get());
-                        safeAccept(output, ModBlocks.RASPBERRY_BUSH.get());
-                        safeAccept(output, ModBlocks.WILD_STRAWBERRY.get());
 
                     })
                     .build());
@@ -2538,6 +2475,12 @@ public class ModTabs {
                         output.accept(ModItems.ARRYN_BANNER_PATTERN.get());
                         output.accept(ModItems.BOLTON_BANNER_PATTERN.get());
 
+                        // plant ingredients (not edible)
+                        output.accept(ModItems.CARDAMOM.get());
+                        output.accept(ModItems.LICORICE.get());
+                        output.accept(ModItems.PEPPER_PLANT.get());
+                        output.accept(ModItems.HEMP.get());
+
                     })
                     .build());
 
@@ -2547,6 +2490,14 @@ public class ModTabs {
                     .title(Component.translatable("itemGroup.got.got_misc"))
                     .icon(() -> new ItemStack(ModBlocks.OAK_VERTICAL_SLAB.get()))
                     .displayItems((params, output) -> {
+
+                        // workstations
+                        safeAccept(output, ModBlocks.OVEN.get());
+                        safeAccept(output, ModBlocks.FORGE.get());
+                        safeAccept(output, ModBlocks.SMITHING_ANVIL.get());
+                        safeAccept(output, ModBlocks.SMITHING_BENCH.get());
+                        output.accept(ModItems.SMITHING_HAMMER.get());
+                        safeAccept(output, ModBlocks.BELLOWS.get());
 
                         // gemstone blocks
                         output.accept(ModItems.BERYL_BLOCK.get());
@@ -3260,6 +3211,57 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.SHORT_REEDS.get());
                         safeAccept(output, ModBlocks.RUSHES.get());
                         safeAccept(output, ModBlocks.QUAGMIRE.get());
+
+                        // wild crops
+                        safeAccept(output, ModBlocks.WILD_WHEAT.get());
+                        safeAccept(output, ModBlocks.WILD_OAT.get());
+                        safeAccept(output, ModBlocks.WILD_RYE.get());
+                        safeAccept(output, ModBlocks.WILD_BARLEY.get());
+                        safeAccept(output, ModBlocks.WILD_BEETROOT.get());
+                        safeAccept(output, ModBlocks.WILD_COTTON.get());
+                        safeAccept(output, ModBlocks.WILD_PEPPERCORN.get());
+                        safeAccept(output, ModBlocks.WILD_CARROT.get());
+                        safeAccept(output, ModBlocks.WILD_PARSNIP.get());
+                        safeAccept(output, ModBlocks.WILD_ONION.get());
+                        safeAccept(output, ModBlocks.WILD_TURNIP.get());
+                        safeAccept(output, ModBlocks.WILD_NEEP.get());
+                        safeAccept(output, ModBlocks.WILD_PEAS.get());
+                        safeAccept(output, ModBlocks.WILD_CABBAGE.get());
+                        safeAccept(output, ModBlocks.WILD_GARLIC.get());
+                        safeAccept(output, ModBlocks.WILD_HORSERADISH.get());
+                        safeAccept(output, ModBlocks.WILD_LEEK.get());
+                        safeAccept(output, ModBlocks.WILD_STRAWBERRY.get());
+
+                        // crops
+                        safeAccept(output, ModBlocks.OAT_CROP.get());
+                        safeAccept(output, ModBlocks.RYE_CROP.get());
+                        safeAccept(output, ModBlocks.BARLEY_CROP.get());
+                        safeAccept(output, ModBlocks.COTTON_CROP.get());
+                        safeAccept(output, ModBlocks.PARSNIP_CROP.get());
+                        safeAccept(output, ModBlocks.ONION_CROP.get());
+                        safeAccept(output, ModBlocks.TURNIP_CROP.get());
+                        safeAccept(output, ModBlocks.PEAS_CROP.get());
+                        safeAccept(output, ModBlocks.CABBAGE_CROP.get());
+                        safeAccept(output, ModBlocks.GARLIC_CROP.get());
+                        safeAccept(output, ModBlocks.NEEP_CROP.get());
+                        safeAccept(output, ModBlocks.HORSERADISH_CROP.get());
+                        safeAccept(output, ModBlocks.LEEK_CROP.get());
+                        safeAccept(output, ModBlocks.PEPPERCORN_CROP.get());
+                        safeAccept(output, ModBlocks.BEAN_CROP.get());
+                        safeAccept(output, ModBlocks.CARDAMOM_CROP.get());
+                        safeAccept(output, ModBlocks.CHICKPEA_CROP.get());
+                        safeAccept(output, ModBlocks.CORN_CROP.get());
+                        safeAccept(output, ModBlocks.CUCUMBER_CROP.get());
+                        safeAccept(output, ModBlocks.HEMP_CROP.get());
+                        safeAccept(output, ModBlocks.LICORICE_CROP.get());
+                        safeAccept(output, ModBlocks.MUSTARD_PLANT_CROP.get());
+                        safeAccept(output, ModBlocks.PEPPER_PLANT_CROP.get());
+                        safeAccept(output, ModBlocks.STRAWBERRY_CROP.get());
+
+                        // berry bushes
+                        safeAccept(output, ModBlocks.BLACKBERRY_BUSH.get());
+                        safeAccept(output, ModBlocks.BLUEBERRY_BUSH.get());
+                        safeAccept(output, ModBlocks.RASPBERRY_BUSH.get());
 
                         // ores
                         output.accept(ModItems.BERYL_ORE.get());

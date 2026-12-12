@@ -14,12 +14,16 @@ public class SmallfolkModel extends HumanoidModel<SmallfolkRenderState>
             new ModelLayerLocation(Identifier.fromNamespaceAndPath("got", "smallfolk"), "main");
 
     private final ModelPart breasts;
+    private final ModelPart jacket;
+    private final ModelPart jacketFemale;
     private final ModelPart rightArmFemale;
     private final ModelPart leftArmFemale;
 
     public SmallfolkModel(ModelPart root) {
         super(root);
         this.breasts         = body.getChild("breasts");
+        this.jacket          = body.getChild("jacket");
+        this.jacketFemale    = body.getChild("jacket_female");
         this.rightArmFemale  = root.getChild("right_arm_female");
         this.leftArmFemale   = root.getChild("left_arm_female");
     }
@@ -38,14 +42,14 @@ public class SmallfolkModel extends HumanoidModel<SmallfolkRenderState>
                         .texOffs(32, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.5F)),
                 PartPose.ZERO);
 
-        // Hair extension: same footprint as the base head (8x8, NO grow), hangs 4px straight down from the
-        // bottom of the head (y 0..4). Its side faces sample the bottom 4 rows (v12..16) of the HAT layer's side
-        // faces (right 32-40, front 40-48, left 48-56, back 56-64), so whatever long hair is painted there gets
-        // continued 3D below the head. Skins with nothing painted on the hat layer's bottom rows (e.g. the male
-        // northmen) get a fully transparent extension, so it only shows up for long-haired skins.
+        // Hair extension: same width/depth as the hat layer, hangs 4px straight down from where the hat ends
+        // (hat spans y -8.5..0.5, this spans y 0.5..4.5). Grow is x/z only so 4 texture rows = 4 model units.
+        // UV: texOffs(32, 4) makes its side faces sample the hat's bottom 4 rows (v12..16, same u columns as the
+        // hat sides: right 32-40, front 40-48, left 48-56, back 56-64), so the extension continues whatever hair
+        // is painted on the bottom of the hat layer and the skin stays 64x64. Change texOffs to move it.
         head.addOrReplaceChild("hat_long",
                 CubeListBuilder.create()
-                        .texOffs(32, 4).addBox(-4.0F, 0.0F, -4.0F, 8.0F, 4.0F, 8.0F, new CubeDeformation(0.0F)),
+                        .texOffs(32, 4).addBox(-4.0F, 0.5F, -4.0F, 8.0F, 4.0F, 8.0F, new CubeDeformation(0.5F, 0.0F, 0.5F)),
                 PartPose.ZERO);
 
         head.addOrReplaceChild("armor_head",
@@ -66,6 +70,13 @@ public class SmallfolkModel extends HumanoidModel<SmallfolkRenderState>
         body.addOrReplaceChild("jacket",
                 CubeListBuilder.create()
                         .texOffs(16, 32).addBox(-4.0F, 0.0F, -2.0F, 8.0F, 12.0F, 4.0F, new CubeDeformation(0.25F)),
+                PartPose.ZERO);
+
+        // Female outer body layer: same UV as "jacket" but only 0.1 bigger than the inner body (male jacket is 0.25),
+        // so the shirt sits much closer to the torso. Toggled in setupAnim.
+        body.addOrReplaceChild("jacket_female",
+                CubeListBuilder.create()
+                        .texOffs(16, 32).addBox(-4.0F, 0.0F, -2.0F, 8.0F, 12.0F, 4.0F, new CubeDeformation(0.1F)),
                 PartPose.ZERO);
 
         body.addOrReplaceChild("cape",
@@ -198,6 +209,8 @@ public class SmallfolkModel extends HumanoidModel<SmallfolkRenderState>
         if (state.isFemale) {
 
             breasts.visible        = true;
+            jacket.visible         = false;
+            jacketFemale.visible   = true;
             rightArmFemale.visible = true;
             leftArmFemale.visible  = true;
 
@@ -219,6 +232,8 @@ public class SmallfolkModel extends HumanoidModel<SmallfolkRenderState>
         } else {
 
             breasts.visible        = false;
+            jacket.visible         = true;
+            jacketFemale.visible   = false;
             rightArmFemale.visible = false;
             leftArmFemale.visible  = false;
 
