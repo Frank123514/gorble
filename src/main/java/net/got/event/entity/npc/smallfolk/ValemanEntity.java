@@ -10,9 +10,9 @@ import net.minecraft.world.level.Level;
 
 public class ValemanEntity extends SmallfolkEntity {
 
-    public static final int MALE_VARIANT_COUNT   = 28;
+    public static final int MALE_VARIANT_COUNT   = 16;
     
-    public static final int FEMALE_VARIANT_COUNT = 15;
+    public static final int FEMALE_VARIANT_COUNT = 16;
     
     public static final Identifier[] MALE_TEXTURES   = textures("valeman", false, MALE_VARIANT_COUNT);
     

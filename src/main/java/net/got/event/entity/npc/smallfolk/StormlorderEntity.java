@@ -10,9 +10,9 @@ import net.minecraft.world.level.Level;
 
 public class StormlorderEntity extends SmallfolkEntity {
 
-    public static final int MALE_VARIANT_COUNT   = 28;
+    public static final int MALE_VARIANT_COUNT   = 16;
     
-    public static final int FEMALE_VARIANT_COUNT = 15;
+    public static final int FEMALE_VARIANT_COUNT = 16;
     
     public static final Identifier[] MALE_TEXTURES   = textures("stormlorder", false, MALE_VARIANT_COUNT);
     

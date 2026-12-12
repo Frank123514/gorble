@@ -24,7 +24,7 @@ import net.minecraft.world.level.Level;
  */
 public class CrownlanderEntity extends SmallfolkEntity {
 
-    public static final int MALE_VARIANT_COUNT   = 28;
+    public static final int MALE_VARIANT_COUNT   = 16;
     public static final int FEMALE_VARIANT_COUNT = 16;
 
     public static final Identifier[] MALE_TEXTURES   = textures("crownlander", false, MALE_VARIANT_COUNT);

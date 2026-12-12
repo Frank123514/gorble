@@ -38,14 +38,14 @@ public class SmallfolkModel extends HumanoidModel<SmallfolkRenderState>
                         .texOffs(32, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.5F)),
                 PartPose.ZERO);
 
-        // Hair extension: same width/depth as the hat layer, hangs 4px straight down from where the hat ends
-        // (hat spans y -8.5..0.5, this spans y 0.5..4.5). Grow is x/z only so 4 texture rows = 4 model units.
-        // UV: texOffs(32, 4) makes its side faces sample the hat's bottom 4 rows (v12..16, same u columns as the
-        // hat sides: right 32-40, front 40-48, left 48-56, back 56-64), so the extension continues whatever hair
-        // is painted on the bottom of the hat layer and the skin stays 64x64. Change texOffs to move it.
+        // Hair extension: same footprint as the base head (8x8, NO grow), hangs 4px straight down from the
+        // bottom of the head (y 0..4). Its side faces sample the bottom 4 rows (v12..16) of the HAT layer's side
+        // faces (right 32-40, front 40-48, left 48-56, back 56-64), so whatever long hair is painted there gets
+        // continued 3D below the head. Skins with nothing painted on the hat layer's bottom rows (e.g. the male
+        // northmen) get a fully transparent extension, so it only shows up for long-haired skins.
         head.addOrReplaceChild("hat_long",
                 CubeListBuilder.create()
-                        .texOffs(32, 4).addBox(-4.0F, 0.5F, -4.0F, 8.0F, 4.0F, 8.0F, new CubeDeformation(0.5F, 0.0F, 0.5F)),
+                        .texOffs(32, 4).addBox(-4.0F, 0.0F, -4.0F, 8.0F, 4.0F, 8.0F, new CubeDeformation(0.0F)),
                 PartPose.ZERO);
 
         head.addOrReplaceChild("armor_head",
@@ -196,7 +196,7 @@ public class SmallfolkModel extends HumanoidModel<SmallfolkRenderState>
         super.setupAnim(state);
 
         if (state.isFemale) {
-            
+
             breasts.visible        = true;
             rightArmFemale.visible = true;
             leftArmFemale.visible  = true;
@@ -217,7 +217,7 @@ public class SmallfolkModel extends HumanoidModel<SmallfolkRenderState>
             }
 
         } else {
-            
+
             breasts.visible        = false;
             rightArmFemale.visible = false;
             leftArmFemale.visible  = false;
