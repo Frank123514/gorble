@@ -13,6 +13,13 @@ public class SmallfolkModel extends HumanoidModel<SmallfolkRenderState>
     public static final ModelLayerLocation LAYER_LOCATION =
             new ModelLayerLocation(Identifier.fromNamespaceAndPath("got", "smallfolk"), "main");
 
+    // Skin is 64x128: the top 64x64 is the normal skin layout, the extra rows below hold the female hair extension.
+    public static final int TEX_W = 64;
+    public static final int TEX_H = 128;
+    private static final int HAIR_U = 0;
+    private static final int HAIR_V = 64;
+
+    private final ModelPart hairExtension;
     private final ModelPart breasts;
     private final ModelPart jacket;
     private final ModelPart jacketFemale;
@@ -21,6 +28,7 @@ public class SmallfolkModel extends HumanoidModel<SmallfolkRenderState>
 
     public SmallfolkModel(ModelPart root) {
         super(root);
+        this.hairExtension   = head.getChild("hair_extension");
         this.breasts         = body.getChild("breasts");
         this.jacket          = body.getChild("jacket");
         this.jacketFemale    = body.getChild("jacket_female");
@@ -32,17 +40,19 @@ public class SmallfolkModel extends HumanoidModel<SmallfolkRenderState>
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
 
-        // Long hair is a 2nd cube ON the head part: a real 3D box continuing the head straight down (head cube spans
-        // y -8..0, this one y 0..4), same 8x8 footprint as the head. A single 12-tall head cube isn't used because
-        // the game would unwrap its texture over rows v16..20, which is where the legs/body live on the skin, so
-        // this cube has its own UV instead: texOffs(32, 4) samples the bottom 4 rows of the hat layer's sides
-        // (v12..16; u right 32-40, front 40-48, left 48-56, back 56-64) so hair painted on the hat layer carries down
-        // onto it. The 0.1 x/z grow only stops its sides z-fighting with the body/shoulders (0 = exact head width).
         PartDefinition head = root.addOrReplaceChild("head",
                 CubeListBuilder.create()
-                        .texOffs(0, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.0F))
-                        .texOffs(32, 4).addBox(-4.0F, 0.0F, -4.0F, 8.0F, 4.0F, 8.0F, new CubeDeformation(0.1F, 0.0F, 0.1F)),
+                        .texOffs(0, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.0F)),
                 PartPose.offset(0.0F, 0.0F, 0.0F));
+
+        // Female long hair: a 2nd cube on the head that continues it straight down (head spans y -8..0, this one
+        // y 0..4, same 8x8 footprint). It has its own UV block in the extra space at the bottom of the (now 64x128)
+        // skin: texOffs(0, 64) -> sides on v72..76 (u right 0-8, front 8-16, left 16-24, back 24-32), top/bottom on
+        // v64..72. Only shown for female NPCs (see setupAnim). Exactly 8x4x8 with no grow, matching the bbmodel.
+        head.addOrReplaceChild("hair_extension",
+                CubeListBuilder.create()
+                        .texOffs(HAIR_U, HAIR_V).addBox(-4.0F, 0.0F, -4.0F, 8.0F, 4.0F, 8.0F, new CubeDeformation(0.0F)),
+                PartPose.ZERO);
 
         head.addOrReplaceChild("hat",
                 CubeListBuilder.create()
@@ -64,16 +74,17 @@ public class SmallfolkModel extends HumanoidModel<SmallfolkRenderState>
                         .texOffs(16, 32).addBox(-4.0F, 0.0F, -2.0F, 8.0F, 12.0F, 4.0F, new CubeDeformation(0.5F)),
                 PartPose.ZERO);
 
+        // Male outer body layer: scaled down from 0.25 to 0.14 so it hugs the torso more tightly.
         body.addOrReplaceChild("jacket",
                 CubeListBuilder.create()
-                        .texOffs(16, 32).addBox(-4.0F, 0.0F, -2.0F, 8.0F, 12.0F, 4.0F, new CubeDeformation(0.25F)),
+                        .texOffs(16, 32).addBox(-4.0F, 0.0F, -2.0F, 8.0F, 12.0F, 4.0F, new CubeDeformation(0.14F)),
                 PartPose.ZERO);
 
-        // Female outer body layer: same UV as "jacket" but only 0.1 bigger than the inner body (male jacket is 0.25),
-        // so the shirt sits much closer to the torso. Toggled in setupAnim.
+        // Female outer body layer: same UV and size as the male "jacket" (0.14) and the pants layers, but kept as its
+        // own part so it can be tuned separately. Toggled in setupAnim.
         body.addOrReplaceChild("jacket_female",
                 CubeListBuilder.create()
-                        .texOffs(16, 32).addBox(-4.0F, 0.0F, -2.0F, 8.0F, 12.0F, 4.0F, new CubeDeformation(0.1F)),
+                        .texOffs(16, 32).addBox(-4.0F, 0.0F, -2.0F, 8.0F, 12.0F, 4.0F, new CubeDeformation(0.14F)),
                 PartPose.ZERO);
 
         body.addOrReplaceChild("cape",
@@ -173,7 +184,7 @@ public class SmallfolkModel extends HumanoidModel<SmallfolkRenderState>
 
         rightLeg.addOrReplaceChild("right_pants",
                 CubeListBuilder.create()
-                        .texOffs(0, 32).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.25F)),
+                        .texOffs(0, 32).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.14F)),
                 PartPose.ZERO);
 
         PartDefinition leftLeg = root.addOrReplaceChild("left_leg",
@@ -193,15 +204,17 @@ public class SmallfolkModel extends HumanoidModel<SmallfolkRenderState>
 
         leftLeg.addOrReplaceChild("left_pants",
                 CubeListBuilder.create()
-                        .texOffs(0, 48).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.25F)),
+                        .texOffs(0, 48).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.14F)),
                 PartPose.ZERO);
 
-        return LayerDefinition.create(mesh, 64, 64);
+        return LayerDefinition.create(mesh, TEX_W, TEX_H);
     }
 
     @Override
     public void setupAnim(SmallfolkRenderState state) {
         super.setupAnim(state);
+
+        hairExtension.visible = state.isFemale;
 
         if (state.isFemale) {
 
