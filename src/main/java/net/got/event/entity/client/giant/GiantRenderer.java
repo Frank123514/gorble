@@ -1,23 +1,18 @@
 package net.got.event.entity.client.giant;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.got.event.entity.giant.GiantEntity;
 import net.got.event.entity.client.model.ModelLayers;
-import net.minecraft.client.animation.AnimationDefinition;
+import net.got.event.entity.giant.GiantEntity;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.Mth;
 
 public class GiantRenderer
         extends MobRenderer<GiantEntity, GiantRenderState, GiantModel> {
 
     private static final Identifier TEXTURE =
             Identifier.fromNamespaceAndPath("got", "textures/entity/giant/got_giant.png");
-
-    private static final float ATTACK_LENGTH_TICKS = 1.25F * 20F;
-    private static final float ROAR_LENGTH_TICKS   = 2.5F  * 20F;
-    private static final float DEATH_LENGTH_TICKS  = 3.0F  * 20F;
-    private static final float MOUNT_LENGTH_TICKS  = 1.5F  * 20F;
 
     public GiantRenderer(EntityRendererProvider.Context ctx) {
         super(ctx,
@@ -44,58 +39,16 @@ public class GiantRenderer
         state.isMounting    = entity.isMounting();
         state.isRiding      = entity.isRiding();
 
-        AnimationDefinition anim = chooseAnimation(state);
-        float localTime = state.ageInTicks - state.animationStartTick;
-        float clipLength = clipLengthFor(anim);
-        boolean clipDone = isOneShot(anim) && localTime >= clipLength;
+        // Animation clocks live on the entity (ticked on both sides), so one-shot
+        // animations restart cleanly instead of depending on render-state history.
+        state.attackTime = entity.attackClock < GiantEntity.ATTACK_ANIM_TICKS
+                ? entity.attackClock + partialTick : -1F;
+        state.roarTime   = entity.isRoaring()  ? entity.roarClock  + partialTick : -1F;
+        state.mountTime  = entity.isMounting() ? entity.mountClock + partialTick : -1F;
 
-        if (anim != state.lastAnimation || clipDone) {
-            
-            state.animationStartTick = state.ageInTicks;
-            state.lastAnimation      = anim;
-            localTime                = 0F;
-        }
-
-        state.animationToPlay = anim;
-        state.animationTime   = isOneShot(anim) ? localTime : state.ageInTicks;
-    }
-
-    private static AnimationDefinition chooseAnimation(GiantRenderState state) {
-        if (state.isDeadOrDying) {
-            return GiantAnimations.DEATH;
-        } else if (state.isAttacking) {
-            return GiantAnimations.ATTACK;
-        } else if (state.isRoaring) {
-            return GiantAnimations.ROAR;
-        } else if (state.isMounting) {
-            
-            return GiantAnimations.MOUNT;
-        } else if (state.isRiding) {
-            
-            return state.isMoving ? GiantAnimations.RIDE_MOVING
-                                  : GiantAnimations.RIDE_IDLE;
-        } else if (state.isSprinting || (state.isEnraged && state.isMoving)) {
-            return GiantAnimations.RUN;
-        } else if (state.isMoving) {
-            return GiantAnimations.WALK;
-        } else {
-            return GiantAnimations.IDLE;
-        }
-    }
-
-    private static boolean isOneShot(AnimationDefinition anim) {
-        return anim == GiantAnimations.ATTACK
-                || anim == GiantAnimations.ROAR
-                || anim == GiantAnimations.DEATH
-                || anim == GiantAnimations.MOUNT;
-    }
-
-    private static float clipLengthFor(AnimationDefinition anim) {
-        if (anim == GiantAnimations.ATTACK) return ATTACK_LENGTH_TICKS;
-        if (anim == GiantAnimations.ROAR)   return ROAR_LENGTH_TICKS;
-        if (anim == GiantAnimations.DEATH)  return DEATH_LENGTH_TICKS;
-        if (anim == GiantAnimations.MOUNT)  return MOUNT_LENGTH_TICKS;
-        return 0F;
+        state.deathProgress = entity.deathTime > 0
+                ? Mth.clamp((entity.deathTime + partialTick) / 20.0F, 0.0F, 1.0F)
+                : 0.0F;
     }
 
     @Override
@@ -105,7 +58,6 @@ public class GiantRenderer
 
     @Override
     protected void scale(GiantRenderState state, PoseStack poseStack) {
-        
         poseStack.scale(1.3F, 1.3F, 1.3F);
         super.scale(state, poseStack);
     }

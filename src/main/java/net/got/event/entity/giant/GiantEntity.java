@@ -51,6 +51,14 @@ public class GiantEntity extends PathfinderMob {
     /** Ticks to hold the mount animation after climbing aboard. */
     int mountAnimTicks  = 0;  // package-private: set by RideMammothGoal
 
+    /** Length of the smash animation in ticks (matches GiantModel). */
+    public static final int ATTACK_ANIM_TICKS = 18;
+
+    // Client-visible animation clocks (ticks since each animation began).
+    public int attackClock = 1000;
+    public int roarClock   = 0;
+    public int mountClock  = 0;
+
     private static final int ATTACK_HOLD_TICKS = 25;
     private static final int ROAR_HOLD_TICKS   = 50;  // ~2.5 s
     /** Must match GotGiantAnimations.MOUNT length (1.5 s x 20 ticks). */
@@ -142,6 +150,10 @@ public class GiantEntity extends PathfinderMob {
     @Override
     public void tick() {
         super.tick();
+        // Animation clocks tick on both sides; the roar/mount ones follow the synced flags.
+        if (attackClock < 1000) attackClock++;
+        roarClock  = isRoaring()  ? roarClock  + 1 : 0;
+        mountClock = isMounting() ? mountClock + 1 : 0;
         if (!this.level().isClientSide()) {
             // Count down attack animation hold
             if (attackAnimTicks > 0 && --attackAnimTicks == 0) setAttacking(false);
@@ -169,6 +181,9 @@ public class GiantEntity extends PathfinderMob {
         if (hit) {
             attackAnimTicks = ATTACK_HOLD_TICKS;
             setAttacking(true);
+            // Restart the smash animation on every landed hit (client handles event 4).
+            attackClock = 0;
+            level.broadcastEntityEvent(this, (byte) 4);
             // Huge knockback on hit
             if (target instanceof LivingEntity living) {
                 living.knockback(3.0, this.getX() - target.getX(), this.getZ() - target.getZ());
@@ -187,6 +202,15 @@ public class GiantEntity extends PathfinderMob {
             setRoaring(true);
         }
         return result;
+    }
+
+    @Override
+    public void handleEntityEvent(byte id) {
+        if (id == 4) {
+            attackClock = 0;
+        } else {
+            super.handleEntityEvent(id);
+        }
     }
 
     // ── Sounds ────────────────────────────────────────────────────────────────
