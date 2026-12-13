@@ -22,7 +22,6 @@ public final class NpcNames {
     public static final NameGenerator WESTERMAN   = gendered("westerman");
     public static final NameGenerator STORMLORDER = gendered("stormlorder");
     public static final NameGenerator IRONBORN    = gendered("ironborn");
-    public static final NameGenerator DORNISHMAN  = gendered("dornishman");
     public static final NameGenerator REACHMAN    = gendered("reachman");
 
     // Crownlands

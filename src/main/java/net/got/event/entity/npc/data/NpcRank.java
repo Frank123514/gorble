@@ -20,15 +20,17 @@ import net.minecraft.world.item.Items;
  */
 public enum NpcRank {
 
+    // Women are never levies / men-at-arms / skilled fighters outside the Free Folk (SmallfolkEntity enforces it
+    // too), so every non-freefolk fighting rank has femaleChance 0. Free Folk ranks (raider, thenn) use the clan's provider.
     //        id               title               tier              prefix  hp    dmg  armor speed femaleChance horseChance
     PEASANT   ("peasant",      "Smallfolk",        Tier.CIVILIAN,    false,  20.0, 2.0, 0.0, 0.15, -1.0F,       0.0F),
-    LEVY      ("levy",         "Levy",             Tier.LEVY,        false,  24.0, 3.0, 0.0, 0.15, -1.0F,       0.0F),
-    MAN_AT_ARMS("man_at_arms", "Man-at-Arms",      Tier.MAN_AT_ARMS, false,  30.0, 5.0, 0.0, 0.15,  0.05F,      0.0F),
+    LEVY      ("levy",         "Levy",             Tier.LEVY,        false,  24.0, 3.0, 0.0, 0.15, 0.0F,       0.0F),
+    MAN_AT_ARMS("man_at_arms", "Man-at-Arms",      Tier.MAN_AT_ARMS, false,  30.0, 5.0, 0.0, 0.15,  0.0F,      0.0F),
 
     // ---- skilled tier: regional flavours (add more as regions get theirs) ----
-    KNIGHT       ("knight",        "Ser",               Tier.SKILLED, true,  40.0, 7.0, 0.0, 0.15,  0.02F, 0.25F),
-    HEAVY_CAVALRY("heavy_cavalry", "Heavy Cavalryman",  Tier.SKILLED, false, 40.0, 7.0, 0.0, 0.15,  0.02F, 0.40F),
-    REAVER       ("reaver",        "Reaver",            Tier.SKILLED, false, 36.0, 7.0, 0.0, 0.16,  0.05F, 0.0F),
+    KNIGHT       ("knight",        "Ser",               Tier.SKILLED, true,  40.0, 7.0, 0.0, 0.15,  0.0F, 0.25F),
+    HEAVY_CAVALRY("heavy_cavalry", "Heavy Cavalryman",  Tier.SKILLED, false, 40.0, 7.0, 0.0, 0.15,  0.0F, 0.40F),
+    REAVER       ("reaver",        "Reaver",            Tier.SKILLED, false, 36.0, 7.0, 0.0, 0.16,  0.0F, 0.0F),
     // ---- Free Folk skilled tiers ----
     /** A hardened wilderness fighter of the Free Folk — the standard skilled rank for most tribes. */
     RAIDER       ("raider",        "Raider",            Tier.SKILLED, false, 36.0, 7.0, 0.0, 0.17, -1.0F, 0.0F),
@@ -36,7 +38,7 @@ public enum NpcRank {
     THENN_WARRIOR("thenn_warrior", "Thenn Warrior",     Tier.SKILLED, false, 42.0, 8.0, 2.0, 0.15, -1.0F, 0.0F),
     // ---- Crownlands skilled tier ----
     /** A Gold Cloak — a City Watch soldier of King's Landing. Well-equipped but not as heavily armoured as a knight. */
-    GOLD_CLOAK   ("gold_cloak",    "Gold Cloak",        Tier.SKILLED, false, 38.0, 7.0, 0.0, 0.15,  0.10F, 0.0F);
+    GOLD_CLOAK   ("gold_cloak",    "Gold Cloak",        Tier.SKILLED, false, 38.0, 7.0, 0.0, 0.15,  0.0F, 0.0F);
 
     public enum Tier { CIVILIAN, LEVY, MAN_AT_ARMS, SKILLED }
 

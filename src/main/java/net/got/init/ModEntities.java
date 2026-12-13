@@ -12,7 +12,6 @@ import net.got.event.entity.npc.smallfolk.ValemanEntity;
 import net.got.event.entity.npc.smallfolk.WestermanEntity;
 import net.got.event.entity.npc.smallfolk.StormlorderEntity;
 import net.got.event.entity.npc.smallfolk.IronbornEntity;
-import net.got.event.entity.npc.smallfolk.DornishmanEntity;
 import net.got.event.entity.npc.smallfolk.ReachmanEntity;
 import net.got.event.entity.npc.smallfolk.CrownlanderEntity;
 // ── Free Folk tribe imports ────────────────────────────────────────────────────
@@ -68,7 +67,6 @@ public class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<WestermanEntity>>   WESTERMAN   = smallfolk("westerman",   WestermanEntity::new);
     public static final DeferredHolder<EntityType<?>, EntityType<StormlorderEntity>> STORMLORDER = smallfolk("stormlorder", StormlorderEntity::new);
     public static final DeferredHolder<EntityType<?>, EntityType<IronbornEntity>>    IRONBORN    = smallfolk("ironborn",    IronbornEntity::new);
-    public static final DeferredHolder<EntityType<?>, EntityType<DornishmanEntity>>  DORNISHMAN  = smallfolk("dornishman",  DornishmanEntity::new);
     public static final DeferredHolder<EntityType<?>, EntityType<ReachmanEntity>>    REACHMAN    = smallfolk("reachman",    ReachmanEntity::new);
     public static final DeferredHolder<EntityType<?>, EntityType<CrownlanderEntity>> CROWNLANDER = smallfolk("crownlander", CrownlanderEntity::new);
 

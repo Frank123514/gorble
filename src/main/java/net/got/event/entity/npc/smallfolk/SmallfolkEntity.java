@@ -87,6 +87,8 @@ public abstract class SmallfolkEntity extends PathfinderMob {
 
     /** True when the rank came from saved data / a spawn egg's entity_data, so spawning must not re-roll it. */
     private boolean rankFromData;
+    /** The no-female-fighters rule is enforced once on the first server tick (covers saved NPCs). */
+    private boolean femaleRuleChecked;
 
     protected SmallfolkEntity(EntityType<? extends SmallfolkEntity> type, Level level) {
         super(type, level);
@@ -315,6 +317,41 @@ public abstract class SmallfolkEntity extends PathfinderMob {
             setMainhandItem(new ItemStack(weapons[random.nextInt(weapons.length)]));
         }
         net.got.event.entity.npc.data.NpcLoadout.apply(this, rank, getRegionId(), random);
+        if (wearsBoots()) {
+            setBoots(new ItemStack(net.got.init.ModItems.LEATHER_BOOTS.get()));
+        }
+    }
+
+    /** Every NPC wears the got leather boots. Barefoot peoples (the Hornfoots) override this to false. */
+    protected boolean wearsBoots() { return true; }
+
+    /**
+     * Women only fight among the Free Folk. Everywhere else a woman is always a civilian: never a levy,
+     * man-at-arms or skilled fighter of any kind.
+     */
+    private boolean femaleMayHoldRank(NpcRank rank) {
+        return rank.civilian || this instanceof FreefolkEntity;
+    }
+
+    /** Safety net for saved / hand-edited NPCs: a non-freefolk woman with a fighting rank goes back to being smallfolk. */
+    private void enforceNoFemaleFighters() {
+        if (!isFemale() || femaleMayHoldRank(getRank())) return;
+        setRank(NpcRank.PEASANT);
+        setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+        setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
+        setItemSlot(EquipmentSlot.LEGS, ItemStack.EMPTY);
+        net.got.gambeson.GambesonSlotData.set(this, ItemStack.EMPTY);
+        net.got.hauberk.HauberkSlotData.set(this, ItemStack.EMPTY);
+        net.got.brigandine.BrigandineSlotData.set(this, ItemStack.EMPTY);
+        net.got.coif.CoifSlotData.set(this, ItemStack.EMPTY);
+        net.got.cloak.CloakSlotData.set(this, ItemStack.EMPTY);
+        for (net.got.plate.PlatePiece piece : net.got.plate.PlatePiece.values()) {
+            net.got.plate.PlateSlotData.set(this, piece, ItemStack.EMPTY);
+        }
+        if (shouldHaveOccupation()) {
+            NpcOccupation[] pool = NpcOccupation.HIREABLE_FEMALE;
+            setOccupation(pool[random.nextInt(pool.length)]);
+        }
     }
 
     private void trySpawnMounted(ServerLevel serverLevel) {
@@ -329,9 +366,10 @@ public abstract class SmallfolkEntity extends PathfinderMob {
 
     protected void assignIdentityFromRandom(RandomSource rand) {
         NpcRank rank = getRank();
-        boolean male = rank.femaleChance >= 0f
-                ? rand.nextFloat() >= rank.femaleChance
-                : getGenderProvider().isMale(rand);
+        boolean male = !femaleMayHoldRank(rank)      // non-freefolk fighters are always male
+                || (rank.femaleChance >= 0f
+                    ? rand.nextFloat() >= rank.femaleChance
+                    : getGenderProvider().isMale(rand));
         setGender(male ? NpcGender.MALE : NpcGender.FEMALE);
 
         int vpg = getVariantsPerGender();
@@ -378,6 +416,10 @@ public abstract class SmallfolkEntity extends PathfinderMob {
     public void tick() {
         super.tick();
         if (!level().isClientSide()) {
+            if (!femaleRuleChecked) {
+                femaleRuleChecked = true;
+                enforceNoFemaleFighters();
+            }
             talkAnimations.serverTick();
             if (speechCooldown < Integer.MAX_VALUE) speechCooldown++;
 

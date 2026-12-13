@@ -15,6 +15,7 @@ import net.minecraft.world.item.ItemStack;
 
 /**
  * What an NPC wears for its rank (and region). Weapons are handled by the entity itself.
+ * Leather boots are NOT handled here: every NPC gets them in SmallfolkEntity#equipForRank (Hornfoots excepted).
  *
  * <ul>
  *   <li>Peasant: nothing.</li>
@@ -71,7 +72,6 @@ public final class NpcLoadout {
         HauberkSlotData.set(e, new ItemStack(ModItems.HAUBERK.get()));
         BrigandineSlotData.set(e, new ItemStack(ModItems.BOILED_LEATHER_JERKIN.get()));   // jerkin lives in the outer-layer slot
         e.setItemSlot(EquipmentSlot.LEGS, new ItemStack(ModItems.WOOL_BREECHES.get()));
-        e.setItemSlot(EquipmentSlot.FEET, new ItemStack(ModItems.LEATHER_BOOTS.get()));
 
         // Head variation: bascinet alone, mail coif under a bascinet, or just a mail coif.
         float r = rand.nextFloat();

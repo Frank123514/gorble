@@ -32,24 +32,21 @@ public class SmallfolkModel extends HumanoidModel<SmallfolkRenderState>
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
 
+        // Long hair is a 2nd cube ON the head part: a real 3D box continuing the head straight down (head cube spans
+        // y -8..0, this one y 0..4), same 8x8 footprint as the head. A single 12-tall head cube isn't used because
+        // the game would unwrap its texture over rows v16..20, which is where the legs/body live on the skin, so
+        // this cube has its own UV instead: texOffs(32, 4) samples the bottom 4 rows of the hat layer's sides
+        // (v12..16; u right 32-40, front 40-48, left 48-56, back 56-64) so hair painted on the hat layer carries down
+        // onto it. The 0.1 x/z grow only stops its sides z-fighting with the body/shoulders (0 = exact head width).
         PartDefinition head = root.addOrReplaceChild("head",
                 CubeListBuilder.create()
-                        .texOffs(0, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.0F)),
+                        .texOffs(0, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.0F))
+                        .texOffs(32, 4).addBox(-4.0F, 0.0F, -4.0F, 8.0F, 4.0F, 8.0F, new CubeDeformation(0.1F, 0.0F, 0.1F)),
                 PartPose.offset(0.0F, 0.0F, 0.0F));
 
         head.addOrReplaceChild("hat",
                 CubeListBuilder.create()
                         .texOffs(32, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.5F)),
-                PartPose.ZERO);
-
-        // Hair extension: same width/depth as the hat layer, hangs 4px straight down from where the hat ends
-        // (hat spans y -8.5..0.5, this spans y 0.5..4.5). Grow is x/z only so 4 texture rows = 4 model units.
-        // UV: texOffs(32, 4) makes its side faces sample the hat's bottom 4 rows (v12..16, same u columns as the
-        // hat sides: right 32-40, front 40-48, left 48-56, back 56-64), so the extension continues whatever hair
-        // is painted on the bottom of the hat layer and the skin stays 64x64. Change texOffs to move it.
-        head.addOrReplaceChild("hat_long",
-                CubeListBuilder.create()
-                        .texOffs(32, 4).addBox(-4.0F, 0.5F, -4.0F, 8.0F, 4.0F, 8.0F, new CubeDeformation(0.5F, 0.0F, 0.5F)),
                 PartPose.ZERO);
 
         head.addOrReplaceChild("armor_head",

@@ -11,7 +11,6 @@ import net.got.event.entity.npc.smallfolk.ValemanEntity;
 import net.got.event.entity.npc.smallfolk.WestermanEntity;
 import net.got.event.entity.npc.smallfolk.StormlorderEntity;
 import net.got.event.entity.npc.smallfolk.IronbornEntity;
-import net.got.event.entity.npc.smallfolk.DornishmanEntity;
 import net.got.event.entity.npc.smallfolk.ReachmanEntity;
 
 import net.got.event.entity.npc.smallfolk.CrownlanderEntity;
@@ -48,7 +47,6 @@ public class EntityEvents {
         event.put(ModEntities.WESTERMAN.get(),   WestermanEntity.createAttributes().build());
         event.put(ModEntities.STORMLORDER.get(), StormlorderEntity.createAttributes().build());
         event.put(ModEntities.IRONBORN.get(),    IronbornEntity.createAttributes().build());
-        event.put(ModEntities.DORNISHMAN.get(),  DornishmanEntity.createAttributes().build());
         event.put(ModEntities.REACHMAN.get(),    ReachmanEntity.createAttributes().build());
 
         event.put(ModEntities.CROWNLANDER.get(), CrownlanderEntity.createAttributes().build());
@@ -89,7 +87,6 @@ public class EntityEvents {
         event.register(ModEntities.WESTERMAN.get(),   SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, WestermanEntity::checkSpawnRules,   RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(ModEntities.STORMLORDER.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, StormlorderEntity::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(ModEntities.IRONBORN.get(),    SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, IronbornEntity::checkSpawnRules,    RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(ModEntities.DORNISHMAN.get(),  SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, DornishmanEntity::checkSpawnRules,  RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(ModEntities.REACHMAN.get(),    SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ReachmanEntity::checkSpawnRules,    RegisterSpawnPlacementsEvent.Operation.REPLACE);
 
         event.register(ModEntities.CROWNLANDER.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, CrownlanderEntity::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);

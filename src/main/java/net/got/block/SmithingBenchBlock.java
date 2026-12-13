@@ -56,20 +56,18 @@ public class SmithingBenchBlock extends BaseEntityBlock {
 
     // ---- collision / outline shapes (built for FACING = north, rotated for the other directions) ----
     //
-    // Table top spans the whole half. The crossed legs sit at the two ends of the bench, crossing in
-    // the plane perpendicular to its length, so each end is approximated by one solid box. A stretcher
-    // beam runs between the two ends.
-    private static final VoxelShape TOP = Block.box(0, 12, 0, 16, 15, 16);
+    // Table top spans the whole half and is 4px thick (y 11..15). The crossed legs sit at the two ends of the
+    // bench, crossing in the plane perpendicular to its length, so each end is approximated by one solid box.
+    // There is NO stretcher beam between the two ends in the model, so there is none in the hitbox either.
+    private static final VoxelShape TOP = Block.box(0, 11, 0, 16, 15, 16);
 
     private static final VoxelShape RIGHT_NORTH = Shapes.or(
             TOP,
-            Block.box(1.5, 0, 2,   4.5, 12, 14),
-            Block.box(3,   6, 6.5, 16,  8,  9.5)
+            Block.box(1.5, 0, 2, 4.5, 11, 14)
     );
     private static final VoxelShape LEFT_NORTH = Shapes.or(
             TOP,
-            Block.box(11.5, 0, 2,   14.5, 12, 14),
-            Block.box(0,    6, 6.5, 13,   8,  9.5)
+            Block.box(11.5, 0, 2, 14.5, 11, 14)
     );
 
     private static final Map<Part, Map<Direction, VoxelShape>> SHAPES = buildShapes();

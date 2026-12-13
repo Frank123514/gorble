@@ -3019,7 +3019,6 @@ public class ModTabs {
                         output.accept(ModItems.WESTERMAN_SPAWN_EGG.get());
                         output.accept(ModItems.STORMLORDER_SPAWN_EGG.get());
                         output.accept(ModItems.IRONBORN_SPAWN_EGG.get());
-                        output.accept(ModItems.DORNISHMAN_SPAWN_EGG.get());
                         output.accept(ModItems.REACHMAN_SPAWN_EGG.get());
                         output.accept(ModItems.CROWNLANDER_SPAWN_EGG.get());
 

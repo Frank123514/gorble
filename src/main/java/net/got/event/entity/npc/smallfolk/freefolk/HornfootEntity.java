@@ -35,6 +35,10 @@ public class HornfootEntity extends FreefolkEntity {
     @Override
     protected NameGenerator getNameGenerator() { return NpcNames.FREEFOLK_GENERIC; }
 
+    /** Hornfoots go barefoot, so they are the one NPC type that does not get the leather boots. */
+    @Override
+    protected boolean wearsBoots() { return false; }
+
     public static AttributeSupplier.Builder createAttributes() {
         // Hornfoots are extremely fast runners — they never wear boots
         return FreefolkEntity.createAttributes()

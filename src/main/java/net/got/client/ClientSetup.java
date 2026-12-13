@@ -40,7 +40,6 @@ import net.got.event.entity.npc.smallfolk.ValemanEntity;
 import net.got.event.entity.npc.smallfolk.WestermanEntity;
 import net.got.event.entity.npc.smallfolk.StormlorderEntity;
 import net.got.event.entity.npc.smallfolk.IronbornEntity;
-import net.got.event.entity.npc.smallfolk.DornishmanEntity;
 import net.got.event.entity.npc.smallfolk.ReachmanEntity;
 
 import net.got.event.entity.client.stag.StagRenderer;
@@ -308,7 +307,6 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModEntities.WESTERMAN.get(),   ctx -> new SmallfolkRenderer<>(ctx, WestermanEntity.MALE_TEXTURES,   WestermanEntity.FEMALE_TEXTURES));
         event.registerEntityRenderer(ModEntities.STORMLORDER.get(), ctx -> new SmallfolkRenderer<>(ctx, StormlorderEntity.MALE_TEXTURES, StormlorderEntity.FEMALE_TEXTURES));
         event.registerEntityRenderer(ModEntities.IRONBORN.get(),    ctx -> new SmallfolkRenderer<>(ctx, IronbornEntity.MALE_TEXTURES,    IronbornEntity.FEMALE_TEXTURES));
-        event.registerEntityRenderer(ModEntities.DORNISHMAN.get(),  ctx -> new SmallfolkRenderer<>(ctx, DornishmanEntity.MALE_TEXTURES,  DornishmanEntity.FEMALE_TEXTURES));
         event.registerEntityRenderer(ModEntities.REACHMAN.get(),    ctx -> new SmallfolkRenderer<>(ctx, ReachmanEntity.MALE_TEXTURES,    ReachmanEntity.FEMALE_TEXTURES));
 
         event.registerEntityRenderer(ModEntities.CROWNLANDER.get(), ctx -> new SmallfolkRenderer<>(ctx, CrownlanderEntity.MALE_TEXTURES, CrownlanderEntity.FEMALE_TEXTURES));
