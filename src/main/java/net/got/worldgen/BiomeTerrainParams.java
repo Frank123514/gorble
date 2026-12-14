@@ -26,7 +26,17 @@ public final class BiomeTerrainParams {
 
     private static volatile Map<Integer, Params> colorToParams = Map.of();
 
+    private static volatile Map<String, Cliffs> cliffBiomes = Map.of();
+
     private BiomeTerrainParams() {}
+
+    /** Sea cliff settings: "sea_cliffs": { "rock": [bands], "beach": block } in biome_colors.json. */
+    public record Cliffs(List<String> rock, String beach) {}
+
+    /** @return the biome's sea cliff settings, or null if it has none. */
+    public static Cliffs cliffs(String biomeId) {
+        return biomeId == null ? null : cliffBiomes.get(biomeId);
+    }
 
     /**
      * @param dunes strength of the sand-dune relief layered on this biome's terrain
@@ -60,6 +70,7 @@ public final class BiomeTerrainParams {
 
     public static Map<Integer, Params> load(ResourceManager manager) {
         Map<Integer, Params> map = new LinkedHashMap<>();
+        Map<String, Cliffs> cliffs = new HashMap<>();
         try {
             Optional<Resource> res = manager.getResource(COLORS_LOC);
             if (res.isEmpty()) {
@@ -81,9 +92,19 @@ public final class BiomeTerrainParams {
                     boolean isWater        = baseHeight < SEA_LEVEL;
                     float  dunes           = obj.has("dunes") ? obj.get("dunes").getAsFloat() : 0f;
 
+                    if (obj.has("sea_cliffs")) {
+                        JsonObject sc = obj.getAsJsonObject("sea_cliffs");
+                        List<String> rock = new ArrayList<>();
+                        sc.getAsJsonArray("rock").forEach(e -> rock.add(e.getAsString()));
+                        if (!rock.isEmpty()) {
+                            cliffs.put(biomeId, new Cliffs(List.copyOf(rock), sc.get("beach").getAsString()));
+                        }
+                    }
+
                     map.put(rgb, new Params(baseHeight, heightVariation, isWater, biomeId, dunes));
                 }
             }
+            cliffBiomes = Map.copyOf(cliffs);
             LOGGER.info("[GoT] Loaded {} biome color entries", map.size());
 
         } catch (Exception e) {

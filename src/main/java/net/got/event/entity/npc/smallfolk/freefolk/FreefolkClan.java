@@ -25,8 +25,6 @@ public enum FreefolkClan {
             "Cave-dwellers of the far north; feared by other clans for their savage habits."),
     THENN("thenn", NpcNames.THENN, Stance.HOSTILE,
             "The Thenns of Thenn Valley, ruled by a Magnar; bronze-armed and disciplined, unlike most Free Folk."),
-    SKAGOSSI("skagossi", NpcNames.SKAGOSSI, Stance.WARY,
-            "Islanders of Skagos, apart from both the Free Folk and the kneelers."),
     SPEARWIFE("spearwife", NpcNames.FREEFOLK_FEMALE, Stance.NEUTRAL,
             "Women who fight, hunt and raid alongside the men; they are not kneelers' wives and answer to no lord.");
 

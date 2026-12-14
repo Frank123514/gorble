@@ -23,24 +23,16 @@ import net.got.event.entity.client.mammoth.MammothModel;
 import net.got.event.entity.client.mammoth.MammothRenderer;
 import net.got.event.entity.client.npc.smallfolk.SmallfolkRenderer;
 
-import net.got.event.entity.npc.smallfolk.CrownlanderEntity;
 import net.got.event.entity.npc.smallfolk.freefolk.ThennEntity;
 import net.got.event.entity.npc.smallfolk.freefolk.HornfootEntity;
 import net.got.event.entity.npc.smallfolk.freefolk.IceRiverClanEntity;
 import net.got.event.entity.npc.smallfolk.freefolk.FrozenShoreEntity;
 import net.got.event.entity.npc.smallfolk.freefolk.NightrunnerEntity;
-import net.got.event.entity.npc.smallfolk.freefolk.SkagossiEntity;
 import net.got.event.entity.npc.smallfolk.freefolk.CaveDwellerEntity;
 import net.got.event.entity.npc.smallfolk.freefolk.SpearwifeEntity;
 import net.got.event.entity.npc.smallfolk.freefolk.HauntedForestClanEntity;
 import net.got.event.entity.npc.smallfolk.freefolk.MilkwaterClanEntity;
 import net.got.event.entity.npc.smallfolk.NorthmanEntity;
-import net.got.event.entity.npc.smallfolk.RiverlanderEntity;
-import net.got.event.entity.npc.smallfolk.ValemanEntity;
-import net.got.event.entity.npc.smallfolk.WestermanEntity;
-import net.got.event.entity.npc.smallfolk.StormlorderEntity;
-import net.got.event.entity.npc.smallfolk.IronbornEntity;
-import net.got.event.entity.npc.smallfolk.ReachmanEntity;
 
 import net.got.event.entity.client.stag.StagRenderer;
 import net.got.init.*;
@@ -306,20 +298,12 @@ public final class ClientSetup {
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
 
         event.registerEntityRenderer(ModEntities.NORTHMAN.get(),    ctx -> new SmallfolkRenderer<>(ctx, NorthmanEntity.MALE_TEXTURES,    NorthmanEntity.FEMALE_TEXTURES));
-        event.registerEntityRenderer(ModEntities.RIVERLANDER.get(), ctx -> new SmallfolkRenderer<>(ctx, RiverlanderEntity.MALE_TEXTURES, RiverlanderEntity.FEMALE_TEXTURES));
-        event.registerEntityRenderer(ModEntities.VALEMAN.get(),     ctx -> new SmallfolkRenderer<>(ctx, ValemanEntity.MALE_TEXTURES,     ValemanEntity.FEMALE_TEXTURES));
-        event.registerEntityRenderer(ModEntities.WESTERMAN.get(),   ctx -> new SmallfolkRenderer<>(ctx, WestermanEntity.MALE_TEXTURES,   WestermanEntity.FEMALE_TEXTURES));
-        event.registerEntityRenderer(ModEntities.STORMLORDER.get(), ctx -> new SmallfolkRenderer<>(ctx, StormlorderEntity.MALE_TEXTURES, StormlorderEntity.FEMALE_TEXTURES));
-        event.registerEntityRenderer(ModEntities.IRONBORN.get(),    ctx -> new SmallfolkRenderer<>(ctx, IronbornEntity.MALE_TEXTURES,    IronbornEntity.FEMALE_TEXTURES));
-        event.registerEntityRenderer(ModEntities.REACHMAN.get(),    ctx -> new SmallfolkRenderer<>(ctx, ReachmanEntity.MALE_TEXTURES,    ReachmanEntity.FEMALE_TEXTURES));
 
-        event.registerEntityRenderer(ModEntities.CROWNLANDER.get(), ctx -> new SmallfolkRenderer<>(ctx, CrownlanderEntity.MALE_TEXTURES, CrownlanderEntity.FEMALE_TEXTURES));
         event.registerEntityRenderer(ModEntities.THENN.get(), ctx -> new SmallfolkRenderer<>(ctx, ThennEntity.MALE_TEXTURES, ThennEntity.FEMALE_TEXTURES));
         event.registerEntityRenderer(ModEntities.HORNFOOT.get(), ctx -> new SmallfolkRenderer<>(ctx, HornfootEntity.MALE_TEXTURES, HornfootEntity.FEMALE_TEXTURES));
         event.registerEntityRenderer(ModEntities.ICE_RIVER_CLAN.get(), ctx -> new SmallfolkRenderer<>(ctx, IceRiverClanEntity.MALE_TEXTURES, IceRiverClanEntity.FEMALE_TEXTURES));
         event.registerEntityRenderer(ModEntities.FROZEN_SHORE.get(), ctx -> new SmallfolkRenderer<>(ctx, FrozenShoreEntity.MALE_TEXTURES, FrozenShoreEntity.FEMALE_TEXTURES));
         event.registerEntityRenderer(ModEntities.NIGHTRUNNER.get(), ctx -> new SmallfolkRenderer<>(ctx, NightrunnerEntity.MALE_TEXTURES, NightrunnerEntity.FEMALE_TEXTURES));
-        event.registerEntityRenderer(ModEntities.SKAGOSSI.get(), ctx -> new SmallfolkRenderer<>(ctx, SkagossiEntity.MALE_TEXTURES, SkagossiEntity.FEMALE_TEXTURES));
         event.registerEntityRenderer(ModEntities.CAVE_DWELLER.get(), ctx -> new SmallfolkRenderer<>(ctx, CaveDwellerEntity.MALE_TEXTURES, CaveDwellerEntity.FEMALE_TEXTURES));
         event.registerEntityRenderer(ModEntities.SPEARWIFE.get(), ctx -> new SmallfolkRenderer<>(ctx, SpearwifeEntity.MALE_TEXTURES, SpearwifeEntity.FEMALE_TEXTURES));
         event.registerEntityRenderer(ModEntities.HAUNTED_FOREST_CLAN.get(), ctx -> new SmallfolkRenderer<>(ctx, HauntedForestClanEntity.MALE_TEXTURES, HauntedForestClanEntity.FEMALE_TEXTURES));

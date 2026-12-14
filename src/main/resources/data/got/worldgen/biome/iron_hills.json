@@ -1,8 +1,8 @@
 {
   "carvers": [],
-  "downfall": 0.3,
+  "downfall": 0.8,
   "effects": {
-    "grass_color": 294167,
+    "grass_color": 7176014,
     "water_color": 4159204
   },
   "features": [
@@ -28,7 +28,10 @@
     [],
     [],
     [
-      "minecraft:glow_lichen"
+      "minecraft:glow_lichen",
+      "got:boulder",
+      "got:slate_boulder",
+      "got:stony_splatter"
     ],
     [
       "minecraft:freeze_top_layer"
@@ -41,10 +44,10 @@
     "axolotls": [],
     "creature": [
       {
-        "type": "got:northman",
-        "weight": 10,
+        "type": "got:got_gull",
+        "weight": 12,
         "minCount": 2,
-        "maxCount": 4
+        "maxCount": 5
       }
     ],
     "misc": [],

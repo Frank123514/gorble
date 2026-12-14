@@ -183,6 +183,7 @@ public final class GotChunkGenerator extends ChunkGenerator {
         vanilla.buildSurface(region, structures, random, chunk);
         WallWorldGen.buildWallInChunk(chunk);
         SlopeSurfaceResolver.applySlopeBlocks(chunk, region);
+        CoastalSurface.apply(chunk, getMinY());
     }
 
     private static final int STRUCTURE_WATER_AVOID_RADIUS = 12;
@@ -257,6 +258,27 @@ public final class GotChunkGenerator extends ChunkGenerator {
     }
 
     private static float computeRawSurfaceYUncached(int worldX, int worldZ) {
+        return coastalColumn(worldX, worldZ).height();
+    }
+
+    /** The finished column: natural terrain with sea cliffs applied where the ocean meets a cliff biome. */
+    static CoastalCliffs.Column coastalColumn(int worldX, int worldZ) {
+        CoastalCliffs cliffs = new CoastalCliffs(
+                GotChunkGenerator::coastCell,
+                GotChunkGenerator::computeTerrainNoiseAtWorldPos,
+                BiomemapLoader.MAP_SCALE, BiomemapLoader.getWidth(), BiomemapLoader.getHeight(),
+                SEA_LEVEL);
+        return cliffs.column(worldX, worldZ, computeNaturalSurfaceY(worldX, worldZ));
+    }
+
+    private static CoastalCliffs.Cell coastCell(int px, int pz) {
+        BiomeTerrainParams.Params p = paramsAt(px, pz);
+        boolean ocean = p.biomeId().equals("got:ocean") || p.biomeId().equals("got:deep_ocean");
+        String cliffBiome = BiomeTerrainParams.cliffs(p.biomeId()) != null ? p.biomeId() : null;
+        return new CoastalCliffs.Cell(ocean, cliffBiome, p.baseHeight(), p.heightVariation());
+    }
+
+    private static float computeNaturalSurfaceY(int worldX, int worldZ) {
         float cx = worldX / (float) BiomemapLoader.MAP_SCALE
                 + BiomemapLoader.getWidth()  * 0.5f;
         float cz = worldZ / (float) BiomemapLoader.MAP_SCALE

@@ -6,20 +6,12 @@ import net.got.event.entity.stag.StagEntity;
 import net.got.event.entity.heron.HeronEntity;
 import net.got.event.entity.gull.GullEntity;
 import net.got.event.entity.npc.smallfolk.NorthmanEntity;
-import net.got.event.entity.npc.smallfolk.RiverlanderEntity;
-import net.got.event.entity.npc.smallfolk.ValemanEntity;
-import net.got.event.entity.npc.smallfolk.WestermanEntity;
-import net.got.event.entity.npc.smallfolk.StormlorderEntity;
-import net.got.event.entity.npc.smallfolk.IronbornEntity;
-import net.got.event.entity.npc.smallfolk.ReachmanEntity;
 
-import net.got.event.entity.npc.smallfolk.CrownlanderEntity;
 import net.got.event.entity.npc.smallfolk.freefolk.ThennEntity;
 import net.got.event.entity.npc.smallfolk.freefolk.HornfootEntity;
 import net.got.event.entity.npc.smallfolk.freefolk.IceRiverClanEntity;
 import net.got.event.entity.npc.smallfolk.freefolk.FrozenShoreEntity;
 import net.got.event.entity.npc.smallfolk.freefolk.NightrunnerEntity;
-import net.got.event.entity.npc.smallfolk.freefolk.SkagossiEntity;
 import net.got.event.entity.npc.smallfolk.freefolk.CaveDwellerEntity;
 import net.got.event.entity.npc.smallfolk.freefolk.SpearwifeEntity;
 import net.got.event.entity.npc.smallfolk.freefolk.HauntedForestClanEntity;
@@ -42,20 +34,12 @@ public class EntityEvents {
     public static void onAttributeCreate(EntityAttributeCreationEvent event) {
 
         event.put(ModEntities.NORTHMAN.get(),    NorthmanEntity.createAttributes().build());
-        event.put(ModEntities.RIVERLANDER.get(), RiverlanderEntity.createAttributes().build());
-        event.put(ModEntities.VALEMAN.get(),     ValemanEntity.createAttributes().build());
-        event.put(ModEntities.WESTERMAN.get(),   WestermanEntity.createAttributes().build());
-        event.put(ModEntities.STORMLORDER.get(), StormlorderEntity.createAttributes().build());
-        event.put(ModEntities.IRONBORN.get(),    IronbornEntity.createAttributes().build());
-        event.put(ModEntities.REACHMAN.get(),    ReachmanEntity.createAttributes().build());
 
-        event.put(ModEntities.CROWNLANDER.get(), CrownlanderEntity.createAttributes().build());
         event.put(ModEntities.THENN.get(), ThennEntity.createAttributes().build());
         event.put(ModEntities.HORNFOOT.get(), HornfootEntity.createAttributes().build());
         event.put(ModEntities.ICE_RIVER_CLAN.get(), IceRiverClanEntity.createAttributes().build());
         event.put(ModEntities.FROZEN_SHORE.get(), FrozenShoreEntity.createAttributes().build());
         event.put(ModEntities.NIGHTRUNNER.get(), NightrunnerEntity.createAttributes().build());
-        event.put(ModEntities.SKAGOSSI.get(), SkagossiEntity.createAttributes().build());
         event.put(ModEntities.CAVE_DWELLER.get(), CaveDwellerEntity.createAttributes().build());
         event.put(ModEntities.SPEARWIFE.get(), SpearwifeEntity.createAttributes().build());
         event.put(ModEntities.HAUNTED_FOREST_CLAN.get(), HauntedForestClanEntity.createAttributes().build());
@@ -82,20 +66,12 @@ public class EntityEvents {
     public static void onSpawnPlacements(RegisterSpawnPlacementsEvent event) {
 
         event.register(ModEntities.NORTHMAN.get(),    SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, NorthmanEntity::checkSpawnRules,    RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(ModEntities.RIVERLANDER.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, RiverlanderEntity::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(ModEntities.VALEMAN.get(),     SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ValemanEntity::checkSpawnRules,     RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(ModEntities.WESTERMAN.get(),   SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, WestermanEntity::checkSpawnRules,   RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(ModEntities.STORMLORDER.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, StormlorderEntity::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(ModEntities.IRONBORN.get(),    SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, IronbornEntity::checkSpawnRules,    RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(ModEntities.REACHMAN.get(),    SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ReachmanEntity::checkSpawnRules,    RegisterSpawnPlacementsEvent.Operation.REPLACE);
 
-        event.register(ModEntities.CROWNLANDER.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, CrownlanderEntity::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(ModEntities.THENN.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ThennEntity::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(ModEntities.HORNFOOT.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, HornfootEntity::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(ModEntities.ICE_RIVER_CLAN.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, IceRiverClanEntity::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(ModEntities.FROZEN_SHORE.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, FrozenShoreEntity::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(ModEntities.NIGHTRUNNER.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, NightrunnerEntity::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(ModEntities.SKAGOSSI.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, SkagossiEntity::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(ModEntities.CAVE_DWELLER.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, CaveDwellerEntity::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(ModEntities.SPEARWIFE.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, SpearwifeEntity::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(ModEntities.HAUNTED_FOREST_CLAN.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, HauntedForestClanEntity::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);

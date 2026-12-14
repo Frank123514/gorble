@@ -7,20 +7,12 @@ import net.got.event.entity.stag.StagEntity;
 import net.got.event.entity.heron.HeronEntity;
 import net.got.event.entity.gull.GullEntity;
 import net.got.event.entity.npc.smallfolk.NorthmanEntity;
-import net.got.event.entity.npc.smallfolk.RiverlanderEntity;
-import net.got.event.entity.npc.smallfolk.ValemanEntity;
-import net.got.event.entity.npc.smallfolk.WestermanEntity;
-import net.got.event.entity.npc.smallfolk.StormlorderEntity;
-import net.got.event.entity.npc.smallfolk.IronbornEntity;
-import net.got.event.entity.npc.smallfolk.ReachmanEntity;
-import net.got.event.entity.npc.smallfolk.CrownlanderEntity;
 // ── Free Folk tribe imports ────────────────────────────────────────────────────
 import net.got.event.entity.npc.smallfolk.freefolk.ThennEntity;
 import net.got.event.entity.npc.smallfolk.freefolk.HornfootEntity;
 import net.got.event.entity.npc.smallfolk.freefolk.IceRiverClanEntity;
 import net.got.event.entity.npc.smallfolk.freefolk.FrozenShoreEntity;
 import net.got.event.entity.npc.smallfolk.freefolk.NightrunnerEntity;
-import net.got.event.entity.npc.smallfolk.freefolk.SkagossiEntity;
 import net.got.event.entity.npc.smallfolk.freefolk.CaveDwellerEntity;
 import net.got.event.entity.npc.smallfolk.freefolk.SpearwifeEntity;
 import net.got.event.entity.npc.smallfolk.freefolk.HauntedForestClanEntity;
@@ -62,13 +54,6 @@ public class ModEntities {
     // ── Tier-1 Smallfolk (civilians) ──────────────────────────────────────────
 
     public static final DeferredHolder<EntityType<?>, EntityType<NorthmanEntity>>    NORTHMAN    = smallfolk("northman",    NorthmanEntity::new);
-    public static final DeferredHolder<EntityType<?>, EntityType<RiverlanderEntity>> RIVERLANDER = smallfolk("riverlander", RiverlanderEntity::new);
-    public static final DeferredHolder<EntityType<?>, EntityType<ValemanEntity>>     VALEMAN     = smallfolk("valeman",     ValemanEntity::new);
-    public static final DeferredHolder<EntityType<?>, EntityType<WestermanEntity>>   WESTERMAN   = smallfolk("westerman",   WestermanEntity::new);
-    public static final DeferredHolder<EntityType<?>, EntityType<StormlorderEntity>> STORMLORDER = smallfolk("stormlorder", StormlorderEntity::new);
-    public static final DeferredHolder<EntityType<?>, EntityType<IronbornEntity>>    IRONBORN    = smallfolk("ironborn",    IronbornEntity::new);
-    public static final DeferredHolder<EntityType<?>, EntityType<ReachmanEntity>>    REACHMAN    = smallfolk("reachman",    ReachmanEntity::new);
-    public static final DeferredHolder<EntityType<?>, EntityType<CrownlanderEntity>> CROWNLANDER = smallfolk("crownlander", CrownlanderEntity::new);
 
     // ── Free Folk Tribes ──────────────────────────────────────────────────────
 
@@ -82,8 +67,6 @@ public class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<FrozenShoreEntity>>      FROZEN_SHORE       = smallfolk("frozen_shore",         FrozenShoreEntity::new);
     /** Nightrunners — shadowy raiders who strike under cover of darkness. */
     public static final DeferredHolder<EntityType<?>, EntityType<NightrunnerEntity>>      NIGHTRUNNER        = smallfolk("nightrunner",          NightrunnerEntity::new);
-    /** Skagossi (Stoneborn) — fierce islanders of Skagos, rumoured to ride unicorns. */
-    public static final DeferredHolder<EntityType<?>, EntityType<SkagossiEntity>>         SKAGOSSI           = smallfolk("skagossi",             SkagossiEntity::new);
     /** Cave Dwellers — the most primitive of the Free Folk, living in deep warrens. */
     public static final DeferredHolder<EntityType<?>, EntityType<CaveDwellerEntity>>      CAVE_DWELLER       = smallfolk("cave_dweller",         CaveDwellerEntity::new);
     /** Spear-Wife — a Free Folk woman warrior, found across all tribes. Always a fighter. */

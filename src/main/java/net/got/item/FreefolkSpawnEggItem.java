@@ -30,7 +30,6 @@ import java.util.function.Supplier;
 
 /**
  * A normal spawn egg that spawns a random Free Folk clan each time, all equally likely.
- * Skagossi are NOT in the pool (separate people, own egg).
  *
  * Registered like every other egg (p.spawnEgg(...)); the type given there is only a placeholder.
  * Block-click, water-click and dispenser spawning are overridden to pick a random clan instead.

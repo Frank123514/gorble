@@ -2267,26 +2267,10 @@ public class ModItems {
 
     public static final DeferredItem<SpawnEggItem> NORTHMAN_SPAWN_EGG = REGISTRY.registerItem(
             "northman_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.NORTHMAN.get())));
-    public static final DeferredItem<SpawnEggItem> RIVERLANDER_SPAWN_EGG = REGISTRY.registerItem(
-            "riverlander_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.RIVERLANDER.get())));
-    public static final DeferredItem<SpawnEggItem> VALEMAN_SPAWN_EGG = REGISTRY.registerItem(
-            "valeman_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.VALEMAN.get())));
-    public static final DeferredItem<SpawnEggItem> IRONBORN_SPAWN_EGG = REGISTRY.registerItem(
-            "ironborn_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.IRONBORN.get())));
-    public static final DeferredItem<SpawnEggItem> WESTERMAN_SPAWN_EGG = REGISTRY.registerItem(
-            "westerman_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.WESTERMAN.get())));
-    public static final DeferredItem<SpawnEggItem> REACHMAN_SPAWN_EGG = REGISTRY.registerItem(
-            "reachman_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.REACHMAN.get())));
-    public static final DeferredItem<SpawnEggItem> STORMLORDER_SPAWN_EGG = REGISTRY.registerItem(
-            "stormlorder_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.STORMLORDER.get())));
-    public static final DeferredItem<SpawnEggItem> CROWNLANDER_SPAWN_EGG = REGISTRY.registerItem(
-            "crownlander_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.CROWNLANDER.get())));
 
     // ── Free Folk Spawn Eggs ──────────────────────────────────────────────────
     public static final DeferredItem<SpawnEggItem> FREEFOLK_SPAWN_EGG = REGISTRY.registerItem(
             "freefolk_spawn_egg", p -> new net.got.item.FreefolkSpawnEggItem(p.spawnEgg(ModEntities.THENN.get())));
-    public static final DeferredItem<SpawnEggItem> SKAGOSSI_SPAWN_EGG = REGISTRY.registerItem(
-            "skagossi_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.SKAGOSSI.get())));
 
 
     public static final DeferredItem<SpawnEggItem> GOT_STAG_SPAWN_EGG = REGISTRY.registerItem(

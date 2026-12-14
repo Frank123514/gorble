@@ -55,6 +55,14 @@
     { "min_slope": 22, "block": "minecraft:coarse_dirt",  "depth": 2, "jitter": 4 }
   ],
 
+  "got:iron_islands_forest": [
+    { "min_slope": 20, "block": "minecraft:stone",       "depth": 3, "jitter": 4 }
+  ],
+
+  "got:iron_islands": [
+    { "min_slope": 20, "block": "minecraft:stone",       "depth": 3, "jitter": 4 }
+  ],
+
   "got:flint_cliffs": [
     { "min_slope": 20, "block": "minecraft:stone",       "depth": 3, "jitter": 4 }
   ],

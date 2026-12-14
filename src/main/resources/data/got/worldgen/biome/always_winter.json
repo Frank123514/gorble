@@ -102,12 +102,6 @@
         "weight": 1,
         "minCount": 2,
         "maxCount": 4
-      },
-      {
-        "type": "got:skagossi",
-        "weight": 1,
-        "minCount": 2,
-        "maxCount": 3
       }
     ],
     "misc": [],

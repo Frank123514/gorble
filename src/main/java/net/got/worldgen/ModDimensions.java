@@ -67,7 +67,7 @@ public final class ModDimensions {
 
     public static final List<ResourceKey<Biome>> KNOWNWORLD_BIOMES = List.of(
             biome("north"), biome("barrowlands"), biome("stony_shore"), biome("north_hills"),
-            biome("flint_cliffs"), biome("gift"), biome("neck"), biome("ironwood"),
+            biome("flint_cliffs"), biome("iron_islands"), biome("iron_islands_forest"), biome("gift"), biome("neck"), biome("ironwood"),
             biome("wolfswood"), biome("north_forest"), biome("ocean"), biome("deep_ocean"),
             biome("river"), biome("neck_river"), biome("frozen_river"), biome("beyond_the_wall"),
             biome("frostfangs"), biome("always_winter"), biome("north_mountains"), biome("haunted_forest"),

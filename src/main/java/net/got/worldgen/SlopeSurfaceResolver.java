@@ -69,6 +69,9 @@ public final class SlopeSurfaceResolver {
                 int wx = baseX + lx;
                 int wz = baseZ + lz;
 
+                // sea cliffs do their own outcrops; the slope rules would turn them solid stone
+                if (GotChunkGenerator.coastalColumn(wx, wz).strength() >= 0.5f) continue;
+
                 int surfaceY = GotChunkGenerator.computeSurfaceY(wx, wz);
                 if (surfaceY <= region.getMinY()) continue;
 

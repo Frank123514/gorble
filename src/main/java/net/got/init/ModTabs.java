@@ -3015,16 +3015,8 @@ public class ModTabs {
                     .displayItems((params, output) -> {
 
                         output.accept(ModItems.NORTHMAN_SPAWN_EGG.get());
-                        output.accept(ModItems.RIVERLANDER_SPAWN_EGG.get());
-                        output.accept(ModItems.VALEMAN_SPAWN_EGG.get());
-                        output.accept(ModItems.WESTERMAN_SPAWN_EGG.get());
-                        output.accept(ModItems.STORMLORDER_SPAWN_EGG.get());
-                        output.accept(ModItems.IRONBORN_SPAWN_EGG.get());
-                        output.accept(ModItems.REACHMAN_SPAWN_EGG.get());
-                        output.accept(ModItems.CROWNLANDER_SPAWN_EGG.get());
 
                         output.accept(ModItems.FREEFOLK_SPAWN_EGG.get());
-                        output.accept(ModItems.SKAGOSSI_SPAWN_EGG.get());
 
                         output.accept(ModItems.GOT_STAG_SPAWN_EGG.get());
                         output.accept(ModItems.GOT_HERON_SPAWN_EGG.get());

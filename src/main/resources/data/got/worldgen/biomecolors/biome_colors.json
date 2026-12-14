@@ -19,11 +19,11 @@
     "base_height": 75,
     "height_variation": 18
   },
-  "#91AFAB": {
-    "biome": "got:flint_cliffs",
-    "base_height": 80,
-    "height_variation": 5
-  },
+  "#91AFAB": { "biome": "got:flint_cliffs", "base_height": 86, "height_variation": 5,
+    "sea_cliffs": { "beach": "minecraft:sand", "rock": ["minecraft:stone", "minecraft:stone", "got:flint_rock", "minecraft:stone", "minecraft:andesite", "got:flint_rock"] } },
+  "#325239": {"biome": "got:iron_islands_forest", "base_height": 75, "height_variation": 10, "sea_cliffs": {"beach": "minecraft:gravel", "rock": ["got:slate_rock", "got:slate_rock", "minecraft:deepslate", "got:slate_rock", "minecraft:stone"]}},
+  "#6D935F": { "biome": "got:iron_islands", "base_height": 75, "height_variation": 10,
+    "sea_cliffs": { "beach": "minecraft:gravel", "rock": ["got:slate_rock", "got:slate_rock", "minecraft:deepslate", "got:slate_rock", "minecraft:stone"] } },
   "#5E876E": {
     "biome": "got:stony_shore",
     "base_height": 70,
@@ -56,7 +56,7 @@
   },
   "#0C44A6": {
     "biome": "got:ocean",
-    "base_height": 35,
+    "base_height": 45,
     "height_variation": 4
   },
   "#110751": {
@@ -99,10 +99,10 @@
     "base_height": 70,
     "height_variation": 3
   },
-  "#6B5C3E": {
+  "#5A6B5F": {
     "biome": "got:iron_hills",
-    "base_height": 70,
-    "height_variation": 20
+    "base_height": 100,
+    "height_variation": 26
   },
   "#C8B87A": {
     "biome": "got:sheepshead_hills",
@@ -141,8 +141,8 @@
   },
   "#B1B9A3": {
     "biome": "got:western_hills",
-    "base_height": 90,
-    "height_variation": 28
+    "base_height": 100,
+    "height_variation": 30
   },
   "#4C9644": {
     "biome": "got:reach",
