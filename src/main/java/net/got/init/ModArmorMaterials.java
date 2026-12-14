@@ -183,6 +183,9 @@ public class ModArmorMaterials {
     /** Plain woven wool legwear: very light protection, cheap. Worn in the leggings slot. */
     public static final Holder<ArmorMaterial> WOOL_BREECHES =
             singlePiece("wool_breeches", 10, ArmorType.LEGGINGS, 1, 12, 0.0f, SoundEvents.ARMOR_EQUIP_LEATHER);
+    /** Leather smithing apron (clothing, not armor): worn in the chestplate slot, protects almost nothing. */
+    public static final Holder<ArmorMaterial> SMITHING_APRON =
+            chestOnly("smithing_apron", 6, 1, 12, 0.0f, SoundEvents.ARMOR_EQUIP_LEATHER);
     /** Plain leather boots. Worn in the boots slot. */
     public static final Holder<ArmorMaterial> LEATHER_BOOTS =
             singlePiece("leather_boots", 8, ArmorType.BOOTS, 1, 12, 0.0f, SoundEvents.ARMOR_EQUIP_LEATHER);

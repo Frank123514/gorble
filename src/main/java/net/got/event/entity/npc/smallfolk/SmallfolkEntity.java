@@ -255,6 +255,28 @@ public abstract class SmallfolkEntity extends PathfinderMob {
     public void setOccupation(NpcOccupation o) {
         occupation = o;
         entityData.set(DATA_OCCUPATION, o.id);
+        applyOccupationGear();
+    }
+
+    /**
+     * Work gear that goes with the occupation. A smith wears the smithing apron (chestplate slot) and
+     * carries a smithing hammer (main hand); someone who stops being a smith loses both again. Only fills
+     * EMPTY slots, so anything else the NPC already holds or wears is left alone, and it is safe to call
+     * repeatedly (spawn, loading a saved NPC, a later hire). Server side only.
+     */
+    protected void applyOccupationGear() {
+        if (level().isClientSide()) return;
+
+        ItemStack chest = getItemBySlot(EquipmentSlot.CHEST);
+        ItemStack hand  = getItemBySlot(EquipmentSlot.MAINHAND);
+
+        if (occupation == NpcOccupation.SMITH) {
+            if (chest.isEmpty()) setChestplate(new ItemStack(net.got.init.ModItems.SMITHING_APRON.get()));
+            if (hand.isEmpty())  setMainhandItem(new ItemStack(net.got.init.ModItems.SMITHING_HAMMER.get()));
+        } else {
+            if (chest.is(net.got.init.ModItems.SMITHING_APRON.get())) setChestplate(ItemStack.EMPTY);
+            if (hand.is(net.got.init.ModItems.SMITHING_HAMMER.get())) setMainhandItem(ItemStack.EMPTY);
+        }
     }
 
     public NpcInventory getNpcInventory() {
@@ -342,6 +364,7 @@ public abstract class SmallfolkEntity extends PathfinderMob {
         if (wearsBoots()) {
             setBoots(new ItemStack(net.got.init.ModItems.LEATHER_BOOTS.get()));
         }
+        applyOccupationGear();   // the occupation is rolled before the rank gear, which may have replaced the main hand
     }
 
     /** Every NPC wears the got leather boots, except beggars (barefoot). Barefoot peoples (the Hornfoots) override this to false. */

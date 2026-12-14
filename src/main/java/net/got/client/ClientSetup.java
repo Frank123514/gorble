@@ -123,6 +123,7 @@ public final class ClientSetup {
         event.registerLayerDefinition(BoiledLeatherJerkinModel.LAYER_LOCATION, BoiledLeatherJerkinModel::createBodyLayer);
         event.registerLayerDefinition(WoolBreechesModel.LAYER_LOCATION, WoolBreechesModel::createBodyLayer);
         event.registerLayerDefinition(LeatherBootsModel.LAYER_LOCATION, LeatherBootsModel::createBodyLayer);
+        event.registerLayerDefinition(SmithingApronModel.LAYER_LOCATION, SmithingApronModel::createBodyLayer);
     }
 
     @SubscribeEvent
@@ -140,6 +141,9 @@ public final class ClientSetup {
         // Chest-slot body armor (torso + arms + the pants cubes on the legs).
         registerHelm(event, ModItems.GAMBESON.get(),   GambesonModel.LAYER_LOCATION,   root -> new GotBodyArmorModel(root, true));
         registerHelm(event, ModItems.BRIGANDINE.get(), BrigandineModel.LAYER_LOCATION, root -> new GotBodyArmorModel(root, true));
+
+        // Smith's apron: chest-slot clothing (bib on the torso + skirt flaps on the legs).
+        registerHelm(event, ModItems.SMITHING_APRON.get(), SmithingApronModel.LAYER_LOCATION, root -> new GotBodyArmorModel(root, true));
 
         // Leg-slot and feet-slot armor with custom models (vanilla leggings / boots slots).
         event.registerItem(new GotLegwearClientExtensions(WoolBreechesModel.LAYER_LOCATION,

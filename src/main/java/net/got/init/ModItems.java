@@ -2139,6 +2139,10 @@ public class ModItems {
             p -> new Item(p.humanoidArmor(ModArmorMaterials.WOOL_BREECHES.value(), ArmorType.LEGGINGS)));
     public static final DeferredItem<Item> LEATHER_BOOTS = REGISTRY.registerItem("leather_boots",
             p -> new Item(p.humanoidArmor(ModArmorMaterials.LEATHER_BOOTS.value(), ArmorType.BOOTS)));
+    // Smith's leather apron: plain clothing in the vanilla chestplate slot, drawn with its own model
+    // (SmithingApronModel through GotBodyArmorModel, hooked up in ClientSetup). Smith NPCs wear it.
+    public static final DeferredItem<Item> SMITHING_APRON = REGISTRY.registerItem("smithing_apron",
+            p -> new Item(p.humanoidArmor(ModArmorMaterials.SMITHING_APRON.value(), ArmorType.CHESTPLATE)));
     // The hauberk is worn in its own slot too (net.got.hauberk), between the gambeson slot and the brigandine slot.
     public static final DeferredItem<Item> HAUBERK = REGISTRY.registerItem("hauberk",
             p -> new net.got.hauberk.HauberkItem(p.humanoidArmor(ModArmorMaterials.HAUBERK.value(), ArmorType.CHESTPLATE)));

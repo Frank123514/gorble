@@ -19,6 +19,11 @@ public class GullModel extends EntityModel<GullRenderState> {
     private final ModelPart tail;
     private final ModelPart wingLeft;
     private final ModelPart wingRight;
+    // Spread wings used only while flying (the folded wings above are hidden then).
+    private final ModelPart flightWingLeft;
+    private final ModelPart flightWingRight;
+    private final ModelPart flightTipLeft;
+    private final ModelPart flightTipRight;
     private final ModelPart legLeft;
     private final ModelPart legRight;
 
@@ -29,6 +34,10 @@ public class GullModel extends EntityModel<GullRenderState> {
         this.tail      = body.getChild("tail");
         this.wingLeft  = body.getChild("wing_left");
         this.wingRight = body.getChild("wing_right");
+        this.flightWingLeft  = body.getChild("flight_wing_left");
+        this.flightWingRight = body.getChild("flight_wing_right");
+        this.flightTipLeft   = flightWingLeft.getChild("flight_tip_left");
+        this.flightTipRight  = flightWingRight.getChild("flight_tip_right");
         this.legLeft   = body.getChild("leg_left");
         this.legRight  = body.getChild("leg_right");
     }
@@ -43,7 +52,7 @@ public class GullModel extends EntityModel<GullRenderState> {
                         .addBox(-2.5F, -3.0F, -5.0F, 5.0F, 6.0F, 10.0F, new CubeDeformation(0.0F)),
                 PartPose.offset(0.0F, 18.0F, 2.0F));
 
-        // Wings hinge at the shoulder (top, inner edge) so they can flap outward.
+        // Folded wings (standing / swimming): a slab lying against the side of the body.
         body.addOrReplaceChild("wing_left",
                 CubeListBuilder.create().texOffs(0, 16)
                         .addBox(0.0F, 0.0F, 0.0F, 1.0F, 4.0F, 12.0F, new CubeDeformation(0.0F)),
@@ -53,6 +62,28 @@ public class GullModel extends EntityModel<GullRenderState> {
                 CubeListBuilder.create().texOffs(26, 16)
                         .addBox(-1.0F, 0.0F, 0.0F, 1.0F, 4.0F, 12.0F, new CubeDeformation(0.0F)),
                 PartPose.offset(-2.5F, -3.0F, -4.0F));
+
+        // Spread wings (flying). Each one is a flat plate that sticks straight out sideways from
+        // the body, so it is completely clear of the torso. The part's origin is the wing's
+        // top-front-inner corner, which is also the pivot, so every flap swings about that corner.
+        // An outer "hand" segment is hinged at the end of the arm and trails the flap a little.
+        PartDefinition flightLeft = body.addOrReplaceChild("flight_wing_left",
+                CubeListBuilder.create().texOffs(0, 44)
+                        .addBox(0.0F, 0.0F, 0.0F, 11.0F, 1.0F, 4.0F, new CubeDeformation(0.0F)),
+                PartPose.offset(2.5F, -3.0F, -4.0F));
+        flightLeft.addOrReplaceChild("flight_tip_left",
+                CubeListBuilder.create().texOffs(0, 50)
+                        .addBox(0.0F, 0.0F, 0.0F, 4.0F, 1.0F, 4.0F, new CubeDeformation(0.0F)),
+                PartPose.offset(11.0F, 0.0F, 0.0F));
+
+        PartDefinition flightRight = body.addOrReplaceChild("flight_wing_right",
+                CubeListBuilder.create().texOffs(32, 44)
+                        .addBox(-11.0F, 0.0F, 0.0F, 11.0F, 1.0F, 4.0F, new CubeDeformation(0.0F)),
+                PartPose.offset(-2.5F, -3.0F, -4.0F));
+        flightRight.addOrReplaceChild("flight_tip_right",
+                CubeListBuilder.create().texOffs(16, 50)
+                        .addBox(-4.0F, 0.0F, 0.0F, 4.0F, 1.0F, 4.0F, new CubeDeformation(0.0F)),
+                PartPose.offset(-11.0F, 0.0F, 0.0F));
 
         body.addOrReplaceChild("head",
                 CubeListBuilder.create()
@@ -89,12 +120,22 @@ public class GullModel extends EntityModel<GullRenderState> {
         tail.resetPose();
         wingLeft.resetPose();
         wingRight.resetPose();
+        flightWingLeft.resetPose();
+        flightWingRight.resetPose();
+        flightTipLeft.resetPose();
+        flightTipRight.resetPose();
         legLeft.resetPose();
         legRight.resetPose();
 
         final float age   = s.ageInTicks;
         final float pos   = s.walkAnimationPos;
         final float speed = Mth.clamp(s.walkAnimationSpeed, 0.0F, 1.0F);
+
+        // Folded wings on the ground / water, spread wings in the air.
+        wingLeft.visible  = !s.isFlying;
+        wingRight.visible = !s.isFlying;
+        flightWingLeft.visible  = s.isFlying;
+        flightWingRight.visible = s.isFlying;
 
         // Head tracking (always on, layered over the gait below).
         head.yRot += Mth.clamp(s.yRot, -50.0F, 50.0F) * Mth.DEG_TO_RAD;
@@ -153,21 +194,39 @@ public class GullModel extends EntityModel<GullRenderState> {
         tail.xRot += 0.1F;
     }
 
-    /** Strong sine flap with downstroke lift, tucked feet and a fanned tail. */
+    /**
+     * Wings stretch out sideways and flap about their top-front corner (the shoulder).
+     * zRot is the flap itself, xRot pitches the wing about its own span (leading edge dips on the
+     * downstroke), yRot sweeps it forward on the downstroke / back on the upstroke, and the outer
+     * segment lags the arm by a phase offset so the wing bends like a real one.
+     */
     private void animateFlight(float age) {
         float phase = age * 0.65F;
-        float flap  = Mth.sin(phase);
+        float flap  = Mth.sin(phase);   // +1 = wings fully up
+        float lift  = Mth.cos(phase);   // wing velocity: > 0 going up, < 0 on the downstroke
 
-        float angle = 0.55F + flap * 0.75F;
-        wingLeft.zRot  = -angle;
-        wingRight.zRot =  angle;
-        // Wing tips sweep slightly forward on the downstroke.
-        wingLeft.yRot  =  flap * 0.12F;
-        wingRight.yRot = -flap * 0.12F;
+        // Flap angle: from about -35 deg (down) to +65 deg (up).
+        float angle = 0.25F + flap * 0.85F;
+        flightWingLeft.zRot  = -angle;
+        flightWingRight.zRot =  angle;
+
+        // Pitch about the span: leading edge dips on the downstroke, rises on the upstroke.
+        flightWingLeft.xRot  = -lift * 0.2F;
+        flightWingRight.xRot = -lift * 0.2F;
+
+        // Sweep: slightly swept back, forward on the downstroke.
+        float sweep = 0.12F + lift * 0.15F;
+        flightWingLeft.yRot  = -sweep;
+        flightWingRight.yRot =  sweep;
+
+        // Outer segment trails the arm.
+        float tip = Mth.sin(phase - 1.1F) * 0.5F;
+        flightTipLeft.zRot  = -tip;
+        flightTipRight.zRot =  tip;
 
         // Body rises on the downstroke and pitches with the beat.
-        body.y    += Mth.cos(phase) * 0.6F;
-        body.xRot  = -0.05F + Mth.cos(phase) * 0.06F;
+        body.y    += lift * 0.6F;
+        body.xRot  = -0.05F + lift * 0.06F;
 
         // Feet tucked back.
         legLeft.xRot  = 0.9F + Mth.sin(age * 0.3F) * 0.03F;
