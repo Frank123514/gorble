@@ -175,6 +175,12 @@ public abstract class SmallfolkEntity extends PathfinderMob {
                     Component.literal(rank.title));
         }
 
+        if (isBeggar()) {
+            return Component.translatable("entity.got.npc.named_military",
+                    Component.literal(personal),
+                    Component.literal("Beggar"));
+        }
+
         NpcOccupation occ = getOccupation();
         if (occ.isEmployed()) {
             return Component.translatable("entity.got.npc.named_with_occupation",
@@ -262,6 +268,22 @@ public abstract class SmallfolkEntity extends PathfinderMob {
 
     public int getVariant() { return entityData.get(DATA_VARIANT); }
 
+    // ── Beggar ────────────────────────────────────────────────────────────────
+
+    /** Chance that a freshly spawned male civilian is a beggar. */
+    protected static final float BEGGAR_CHANCE = 0.06F;
+
+    /**
+     * Whether this NPC type has a beggar skin. It is always the LAST male skin (male_16), which is reserved for
+     * beggars: ordinary men never roll it. The Free Folk have no beggars.
+     */
+    protected boolean hasBeggarSkin() { return getVariantsPerGender() > 1 && !(this instanceof FreefolkEntity); }
+
+    /** A beggar is a man wearing the beggar skin (the last male variant). */
+    public boolean isBeggar() {
+        return hasBeggarSkin() && isMale() && getVariant() == getVariantsPerGender() - 1;
+    }
+
     protected void setVariant(int v) { entityData.set(DATA_VARIANT, v); }
 
     public boolean isCivilian() { return getRank().civilian; }
@@ -322,8 +344,8 @@ public abstract class SmallfolkEntity extends PathfinderMob {
         }
     }
 
-    /** Every NPC wears the got leather boots. Barefoot peoples (the Hornfoots) override this to false. */
-    protected boolean wearsBoots() { return true; }
+    /** Every NPC wears the got leather boots, except beggars (barefoot). Barefoot peoples (the Hornfoots) override this to false. */
+    protected boolean wearsBoots() { return !isBeggar(); }
 
     /**
      * Women only fight among the Free Folk. Everywhere else a woman is always a civilian: never a levy,
@@ -373,15 +395,22 @@ public abstract class SmallfolkEntity extends PathfinderMob {
         setGender(male ? NpcGender.MALE : NpcGender.FEMALE);
 
         int vpg = getVariantsPerGender();
-        int variant = male
-                ? rand.nextInt(Math.max(1, vpg))
-                : vpg + rand.nextInt(Math.max(1, getFemaleVariantsPerGender()));
+        boolean beggarSkin = hasBeggarSkin();
+        boolean beggar = male && beggarSkin && rank.civilian && rand.nextFloat() < BEGGAR_CHANCE;
+        int variant;
+        if (!male) {
+            variant = vpg + rand.nextInt(Math.max(1, getFemaleVariantsPerGender()));
+        } else if (beggar) {
+            variant = vpg - 1;                                           // the beggar skin
+        } else {
+            variant = rand.nextInt(Math.max(1, beggarSkin ? vpg - 1 : vpg)); // everyone else skips it
+        }
         setVariant(variant);
 
         setNpcName(getNameGenerator().generateName(rand, male));
         personality = NpcPersonality.random(rand);
 
-        if (shouldHaveOccupation()) {
+        if (shouldHaveOccupation() && !beggar) {
             NpcOccupation[] pool = male
                     ? NpcOccupation.HIREABLE
                     : NpcOccupation.HIREABLE_FEMALE;

@@ -18,7 +18,7 @@ public class BrigandineModel {
 	 * hauberk (0.5), so it has to be larger than both to stack without clipping.
 	 * Texture UVs don't change with deformation, so no texture edits are needed.
 	 */
-	private static final float BRIGANDINE_DEFORM = 0.75F;
+	private static final float BRIGANDINE_DEFORM = 0.80F;
 
 	public static final ModelLayerLocation LAYER_LOCATION =
 			new ModelLayerLocation(Identifier.fromNamespaceAndPath("got", "brigandine"), "main");

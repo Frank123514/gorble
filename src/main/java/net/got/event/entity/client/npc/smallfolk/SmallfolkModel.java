@@ -34,6 +34,24 @@ public class SmallfolkModel extends HumanoidModel<SmallfolkRenderState>
         this.jacketFemale    = body.getChild("jacket_female");
         this.rightArmFemale  = root.getChild("right_arm_female");
         this.leftArmFemale   = root.getChild("left_arm_female");
+
+        // The mesh also carries "armor_*" duplicates of the outer layers at deform 0.5 (same UVs as the jacket,
+        // sleeves and pants). Nothing ever hid them, so they were what you actually saw in-game and they covered the
+        // real outer layers (jacket / jacket_female / sleeves / pants), which is why resizing those changed nothing.
+        // Hidden so the layers below are the visible ones.
+        hide(body,                          "armor_body");
+        hide(rightArm,                      "armor_right_arm");
+        hide(leftArm,                       "armor_left_arm");
+        hide(rightArmFemale,                "armor_right_arm_female");
+        hide(leftArmFemale,                 "armor_left_arm_female");
+        hide(rightLeg,                      "armor_right_leg");
+        hide(rightLeg,                      "armor_right_boot");
+        hide(leftLeg,                       "armor_left_leg");
+        hide(leftLeg,                       "armor_left_boot");
+    }
+
+    private static void hide(ModelPart parent, String child) {
+        parent.getChild(child).visible = false;
     }
 
     public static LayerDefinition createBodyLayer() {
@@ -74,17 +92,17 @@ public class SmallfolkModel extends HumanoidModel<SmallfolkRenderState>
                         .texOffs(16, 32).addBox(-4.0F, 0.0F, -2.0F, 8.0F, 12.0F, 4.0F, new CubeDeformation(0.5F)),
                 PartPose.ZERO);
 
-        // Male outer body layer: scaled down from 0.25 to 0.14 so it hugs the torso more tightly.
+        // Male outer body layer: same size as the gambeson model's layers (0.25).
         body.addOrReplaceChild("jacket",
                 CubeListBuilder.create()
-                        .texOffs(16, 32).addBox(-4.0F, 0.0F, -2.0F, 8.0F, 12.0F, 4.0F, new CubeDeformation(0.14F)),
+                        .texOffs(16, 32).addBox(-4.0F, 0.0F, -2.0F, 8.0F, 12.0F, 4.0F, new CubeDeformation(0.25F)),
                 PartPose.ZERO);
 
-        // Female outer body layer: same UV and size as the male "jacket" (0.14) and the pants layers, but kept as its
+        // Female outer body layer: same UV and size as the male "jacket" (0.25, the gambeson's size) and the pants layers, but kept as its
         // own part so it can be tuned separately. Toggled in setupAnim.
         body.addOrReplaceChild("jacket_female",
                 CubeListBuilder.create()
-                        .texOffs(16, 32).addBox(-4.0F, 0.0F, -2.0F, 8.0F, 12.0F, 4.0F, new CubeDeformation(0.14F)),
+                        .texOffs(16, 32).addBox(-4.0F, 0.0F, -2.0F, 8.0F, 12.0F, 4.0F, new CubeDeformation(0.25F)),
                 PartPose.ZERO);
 
         body.addOrReplaceChild("cape",
@@ -184,7 +202,7 @@ public class SmallfolkModel extends HumanoidModel<SmallfolkRenderState>
 
         rightLeg.addOrReplaceChild("right_pants",
                 CubeListBuilder.create()
-                        .texOffs(0, 32).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.14F)),
+                        .texOffs(0, 32).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.25F)),
                 PartPose.ZERO);
 
         PartDefinition leftLeg = root.addOrReplaceChild("left_leg",
@@ -204,7 +222,7 @@ public class SmallfolkModel extends HumanoidModel<SmallfolkRenderState>
 
         leftLeg.addOrReplaceChild("left_pants",
                 CubeListBuilder.create()
-                        .texOffs(0, 48).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.14F)),
+                        .texOffs(0, 48).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.25F)),
                 PartPose.ZERO);
 
         return LayerDefinition.create(mesh, TEX_W, TEX_H);

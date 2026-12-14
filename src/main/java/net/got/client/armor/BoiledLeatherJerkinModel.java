@@ -19,7 +19,7 @@ public class BoiledLeatherJerkinModel {
 	 * Outermost layer (same slot as the brigandine): larger than the gambeson (0.25) and the
 	 * hauberk (0.5) so it stacks over both without clipping. UVs don't change with deformation.
 	 */
-	private static final float DEFORM = 0.75F;
+	private static final float DEFORM = 0.80F;
 
 	private static final float SKIRT_FLARE = 0.0873F;
 

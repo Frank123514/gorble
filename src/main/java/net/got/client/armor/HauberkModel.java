@@ -14,7 +14,7 @@ import net.minecraft.resources.Identifier;
 public class HauberkModel {
 
 	/** Outer layer: larger than the gambeson (0.25) so the two stack without clipping. */
-	private static final float HAUBERK_DEFORM = 0.5F;
+	private static final float HAUBERK_DEFORM = 0.55F;
 
 	public static final ModelLayerLocation LAYER_LOCATION =
 			new ModelLayerLocation(Identifier.fromNamespaceAndPath("got", "hauberk"), "main");

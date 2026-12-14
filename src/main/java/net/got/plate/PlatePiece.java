@@ -9,17 +9,17 @@ import net.minecraft.resources.Identifier;
  * Slot positions live in {@link net.got.armorpanel.ArmorPanelLayout}.
  */
 public enum PlatePiece {
-    //            id             armor  tough  deform (inner layer; outer = +0.25, so outer lands on the brigandine's 0.75)
-    GORGET     ("gorget",       1.0,   0.0,   0.80F),
-    SPAULDERS  ("spaulders",    2.0,   0.0,   0.58F),
-    VAMBRACES  ("vambraces",    1.0,   0.0,   0.52F),
-    BREASTPLATE("breastplate",  5.0,   0.5,   0.52F),
-    CUISSES    ("cuisses",      3.0,   0.0,   0.52F);
+    //            id             armor  tough  deform (inner layer; outer = +0.25, so outer lands just over the brigandine's 0.80)
+    GORGET     ("gorget",       1.0,   0.0,   0.85F),
+    SPAULDERS  ("spaulders",    2.0,   0.0,   0.63F),
+    VAMBRACES  ("vambraces",    1.0,   0.0,   0.57F),
+    BREASTPLATE("breastplate",  5.0,   0.5,   0.57F),
+    CUISSES    ("cuisses",      3.0,   0.0,   0.57F);
 
     public final String id;
     public final double armor;
     public final double toughness;
-    /** Inflate of the inner texture layer; the outer layer is this + 0.25. Outer layer is ~brigandine size (0.75); the tiny +0.02 offsets keep plate from z-fighting with the brigandine and with each other (gorget over breastplate, spaulders over vambraces). */
+    /** Inflate of the inner texture layer; the outer layer is this + 0.25. Outer layer is ~brigandine size (0.80); the tiny +0.02 offsets keep plate from z-fighting with the brigandine and with each other (gorget over breastplate, spaulders over vambraces). */
     public final float deform;
 
     PlatePiece(String id, double armor, double toughness, float deform) {

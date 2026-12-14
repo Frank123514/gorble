@@ -14,9 +14,9 @@ import net.minecraft.resources.Identifier;
 public class LeatherBootsModel {
 
 	/** Inner (foot) layer: same size as the breeches so the two meet cleanly. Well under the jerkin's 0.75. */
-	private static final float DEFORM = 0.4F;
+	private static final float DEFORM = 0.45F;
 	/** Outer cuff layer: inner + 0.15 so it never z-fights with the foot layer. */
-	private static final float CUFF_DEFORM = 0.55F;
+	private static final float CUFF_DEFORM = 0.60F;
 
 	public static final ModelLayerLocation LAYER_LOCATION =
 			new ModelLayerLocation(Identifier.fromNamespaceAndPath("got", "leather_boots"), "main");

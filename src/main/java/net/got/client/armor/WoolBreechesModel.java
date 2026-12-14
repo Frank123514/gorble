@@ -18,7 +18,7 @@ public class WoolBreechesModel {
 	 * Slimmer than the boiled leather jerkin (0.75) and the hauberk (0.5): it sits between the gambeson
 	 * (0.25) and the hauberk, so heavier armor stacks over it without clipping. UVs don't change with deformation.
 	 */
-	private static final float DEFORM = 0.4F;
+	private static final float DEFORM = 0.45F;
 
 	public static final ModelLayerLocation LAYER_LOCATION =
 			new ModelLayerLocation(Identifier.fromNamespaceAndPath("got", "wool_breeches"), "main");
