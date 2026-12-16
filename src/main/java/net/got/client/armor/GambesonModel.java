@@ -46,13 +46,13 @@ public class GambesonModel {
 		PartDefinition rightLeg = partdefinition.addOrReplaceChild("right_leg", CubeListBuilder.create(), PartPose.offset(-1.9F, 12.0F, 0.0F));
 		rightLeg.addOrReplaceChild("right_pants",
 				CubeListBuilder.create()
-						.texOffs(0, 32).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.30F)),
+						.texOffs(0, 32).mirror().addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.30F)),
 				PartPose.ZERO);
 
 		PartDefinition leftLeg = partdefinition.addOrReplaceChild("left_leg", CubeListBuilder.create(), PartPose.offset(1.9F, 12.0F, 0.0F));
 		leftLeg.addOrReplaceChild("left_pants",
 				CubeListBuilder.create()
-						.texOffs(0, 48).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.30F)),
+						.texOffs(0, 48).mirror().addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, new CubeDeformation(0.30F)),
 				PartPose.ZERO);
 
 		return LayerDefinition.create(meshdefinition, 64, 64);

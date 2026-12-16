@@ -1,342 +1,453 @@
 package net.got.client.gui;
 
+import net.got.event.entity.npc.NpcDialogue;
 import net.got.event.entity.npc.data.NpcOccupation;
 import net.got.event.entity.npc.data.NpcTrades;
-import net.got.network.CloseInteractScreenPayload;
-import net.got.network.ExecuteSellPayload;
+import net.got.item.Coin;
+import net.got.item.CoinWallet;
+import net.got.network.ExecuteTradeBasketPayload;
+import net.got.network.StartBarterPayload;
+import net.got.network.TradeResultPayload;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
-import net.neoforged.neoforge.network.PacketDistributor;
 
-import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
-import java.util.stream.Collectors;
 
+/**
+ * KCD-inspired Trade & Basket screen allowing direct payment or entry into Barter/Haggle.
+ */
 public class NpcTradeScreen extends Screen {
 
-    private static final int GUI_W       = 252;
-    private static final int GUI_H       = 260;
-    private static final int COLS        = 5;
-    private static final int CELL        = 40;
-    private static final int ICON_PAD    = 12;
-    private static final int GRID_X      = 14;
-    private static final int GRID_Y      = 36;
-    private static final int TAB_Y       = 8;
-    private static final int TAB_W       = 60;
-    private static final int TAB_H       = 18;
-    private static final int MAX_ROWS    = 4;
+    private static final int PANEL_W = 286;
+    private static final int ROW_H = 26;
+    private static final int VISIBLE_ROWS = 5;
 
-    private static final int C_BG        = 0xFF_C6C6C6;
-    private static final int C_HILITE    = 0xFF_FFFFFF;
-    private static final int C_SHADOW    = 0xFF_555555;
-    private static final int C_BORDER    = 0xFF_000000;
-    private static final int C_SLOT      = 0xFF_8B8B8B;
-    private static final int C_SLOT_BDR  = 0xFF_373737;
-    private static final int C_TAB_ON    = 0xFF_C6C6C6;
-    private static final int C_TAB_OFF   = 0xFF_9E9E9E;
-    private static final int C_TEXT      = 0xFF_404040;
-    private static final int C_GOLD      = 0xFF_FFFF55;
-    private static final int C_WHITE     = 0xFF_FFFFFF;
-    private static final int TINT_BAD    = 0x88_FF2020;
-    private static final int TINT_HOVER  = 0x55_FFFFFF;
-    private static final int TINT_GOOD   = 0x33_40FF40;
+    private static final int C_BG = 0xE215120F;
+    private static final int C_BORDER = 0xFF6B5A3E;
+    private static final int C_PARCHMENT = 0xEAE8DFCD;
+    private static final int C_ROW = 0xAA221D18;
+    private static final int C_ROW_SEL = 0xCC33291E;
+    private static final int C_GOLD = 0xFFE6C87A;
+    private static final int C_TEXT = 0xFFF0EAD6;
+    private static final int C_MUTED = 0xFFAFA593;
+    private static final int C_GOOD = 0xFF7AD67A;
+    private static final int C_BAD = 0xFFE06C6C;
 
-    private final int            entityId;
+    private final int entityId;
     private final NpcOccupation occupation;
-    private final String         npcName;
-    private int  tab     = 0;
-    private int  scrollY = 0;
+    private final String npcName;
+    private final List<NpcTrades.BuyOffer> buyOffers;
+    private final List<NpcTrades.SellOffer> sellOffers;
+    private final int[] buyCounts;
+    private final int[] sellCounts;
 
-    private List<NpcTrades.BuyOffer>  buyOffers;
-    private List<NpcTrades.SellOffer> sellOffers;
+    private int tab = 0; // 0 = Buy, 1 = Sell
+    private int scrollY = 0;
+    private String merchantLine;
+    private boolean merchantLineError;
+
+    private Button confirmBtn;
+    private Button barterBtn;
+    private Button clearBtn;
 
     private NpcTradeScreen(int entityId, String occupationId, String npcName) {
         super(Component.empty());
-        this.entityId   = entityId;
+        this.entityId = entityId;
         this.occupation = NpcOccupation.fromString(occupationId);
-        this.npcName    = npcName;
-        this.buyOffers  = NpcTrades.getBuyOffers(this.occupation);
+        this.npcName = npcName == null ? "" : npcName;
+        this.buyOffers = NpcTrades.getBuyOffers(this.occupation);
         this.sellOffers = NpcTrades.getSellOffers(this.occupation);
+        this.buyCounts = new int[this.buyOffers.size()];
+        this.sellCounts = new int[this.sellOffers.size()];
+        this.merchantLine = NpcDialogue.randomTradeOpen(RandomSource.create());
     }
 
     public static void open(int entityId, String occupationId, String npcName) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc != null) mc.setScreen(new NpcTradeScreen(entityId, occupationId, npcName));
+        if (mc != null) {
+            mc.setScreen(new NpcTradeScreen(entityId, occupationId, npcName));
+        }
     }
 
-    @Override public boolean isPauseScreen() { return false; }
+    public static void onTradeResult(TradeResultPayload payload) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc != null && mc.screen instanceof NpcTradeScreen screen && screen.entityId == payload.entityId()) {
+            screen.merchantLine = payload.message();
+            screen.merchantLineError = !payload.success();
+            if (payload.success()) {
+                screen.clearBasket();
+            }
+            screen.refreshButtons();
+        }
+    }
+
+    public void onBarterFinished(boolean accepted, String line) {
+        if (accepted) {
+            clearBasket();
+        }
+        if (line != null && !line.isEmpty()) {
+            merchantLine = line;
+            merchantLineError = !accepted;
+        }
+        refreshButtons();
+    }
+
+    public int getEntityId() {
+        return entityId;
+    }
+
+    @Override
+    public boolean isPauseScreen() { return false; }
+
+    private int panelX() {
+        return (width - PANEL_W) / 2;
+    }
+
+    private int panelHeight() {
+        return Math.min(height - 24, 304);
+    }
+
+    private int panelTop() {
+        return Math.max(12, (height - panelHeight()) / 2);
+    }
+
+    private int listTop() {
+        return panelTop() + 92;
+    }
+
+    private int visibleRows() {
+        int available = panelHeight() - 92 - 80;
+        return Math.max(3, Math.min(VISIBLE_ROWS, available / ROW_H));
+    }
+
+    @Override
+    protected void init() {
+        super.init();
+
+        int px = panelX();
+        int py = panelTop();
+        int ph = panelHeight();
+        int btnY = py + ph - 26;
+
+        confirmBtn = addRenderableWidget(Button.builder(
+                Component.literal("Deal"),
+                btn -> ClientPacketDistributor.sendToServer(
+                        new ExecuteTradeBasketPayload(entityId, buyCounts.clone(), sellCounts.clone()))
+        ).bounds(px + 8, btnY, 64, 18).build());
+
+        barterBtn = addRenderableWidget(Button.builder(
+                Component.literal("Haggle"),
+                btn -> ClientPacketDistributor.sendToServer(
+                        new StartBarterPayload(entityId, buyCounts.clone(), sellCounts.clone()))
+        ).bounds(px + 76, btnY, 66, 18).build());
+
+        clearBtn = addRenderableWidget(Button.builder(
+                Component.literal("Clear"),
+                btn -> {
+                    clearBasket();
+                    refreshButtons();
+                }
+        ).bounds(px + 146, btnY, 54, 18).build());
+
+        addRenderableWidget(Button.builder(
+                Component.literal("Back"),
+                btn -> onClose()
+        ).bounds(px + PANEL_W - 72, btnY, 64, 18).build());
+
+        refreshButtons();
+    }
+
+    private void clearBasket() {
+        Arrays.fill(buyCounts, 0);
+        Arrays.fill(sellCounts, 0);
+    }
+
+    private BasketSummary computeSummary() {
+        long buyTotal = 0L;
+        long sellTotal = 0L;
+        boolean hasItems = false;
+
+        for (int i = 0; i < buyOffers.size(); i++) {
+            int q = buyCounts[i];
+            if (q > 0) {
+                hasItems = true;
+                buyTotal += buyOffers.get(i).halfpennyValue() * q;
+            }
+        }
+        for (int i = 0; i < sellOffers.size(); i++) {
+            int q = sellCounts[i];
+            if (q > 0) {
+                hasItems = true;
+                sellTotal += sellOffers.get(i).halfpennyValue() * q;
+            }
+        }
+
+        Minecraft mc = Minecraft.getInstance();
+        Inventory inv = mc.player != null ? mc.player.getInventory() : null;
+        long wealth = inv != null ? Coin.totalWealth(inv) : 0L;
+        long net = buyTotal - sellTotal;
+        boolean canAfford = net <= 0 || wealth >= net;
+
+        boolean hasSellItems = true;
+        if (inv != null) {
+            for (int i = 0; i < sellOffers.size(); i++) {
+                int q = sellCounts[i];
+                if (q > 0 && CoinWallet.countItem(inv, sellOffers.get(i).costItem()) < sellOffers.get(i).costCount() * q) {
+                    hasSellItems = false;
+                    break;
+                }
+            }
+        }
+        return new BasketSummary(buyTotal, sellTotal, net, wealth, hasItems, canAfford && hasSellItems);
+    }
+
+    private void refreshButtons() {
+        BasketSummary sum = computeSummary();
+        if (confirmBtn != null) confirmBtn.active = sum.hasItems() && sum.executable();
+        if (barterBtn != null) barterBtn.active = sum.hasItems() && sum.net() != 0L;
+        if (clearBtn != null) clearBtn.active = sum.hasItems();
+    }
 
     @Override
     public void render(GuiGraphics g, int mx, int my, float delta) {
-        int px = (width  - GUI_W) / 2;
-        int py = (height - GUI_H) / 2;
+        int px = panelX();
+        int py = panelTop();
+        int ph = panelHeight();
 
-        drawPanel(g, px, py);
-        drawTabs(g, px, py, mx, my);
-        drawGrid(g, px, py, mx, my);
-        super.render(g, mx, my, delta);
-        drawHoveredTooltip(g, px, py, mx, my);
-    }
+        g.fill(px - 1, py - 1, px + PANEL_W + 1, py + ph + 1, C_BORDER);
+        g.fill(px, py, px + PANEL_W, py + ph, C_BG);
 
-    private void drawPanel(GuiGraphics g, int px, int py) {
+        String title = (npcName.isEmpty() ? occupation.label : npcName) + " (" + occupation.label + ")";
+        g.drawString(font, title, px + 10, py + 8, C_GOLD, true);
 
-        g.fill(px - 1, py - 1, px + GUI_W + 1, py + GUI_H + 1, C_BORDER);
+        int quoteY = py + 21;
+        int quoteH = 38;
+        g.fill(px + 8, quoteY, px + PANEL_W - 8, quoteY + quoteH, C_PARCHMENT);
+        g.fill(px + 8, quoteY, px + 11, quoteY + quoteH, merchantLineError ? 0xFFA12A2A : 0xFF8C2D23);
+        List<FormattedCharSequence> lines = font.split(Component.literal(merchantLine), PANEL_W - 28);
+        int qy = quoteY + 6;
+        for (int i = 0; i < Math.min(3, lines.size()); i++) {
+            g.drawString(font, lines.get(i), px + 16, qy, 0xFF231B12, false);
+            qy += font.lineHeight + 1;
+        }
 
-        g.fill(px, py, px + GUI_W, py + GUI_H, C_BG);
+        int tabY = py + 65;
+        drawTab(g, px + 8, tabY, 88, 18, "Buy Wares", tab == 0, mx, my);
+        drawTab(g, px + 100, tabY, 88, 18, "Sell Goods", tab == 1, mx, my);
 
-        g.fill(px, py, px + GUI_W, py + 1, C_HILITE);
-        g.fill(px, py, px + 1, py + GUI_H, C_HILITE);
+        BasketSummary sum = computeSummary();
+        String purseText = CoinWallet.formatCompact(sum.wealth());
+        g.drawString(font, purseText, px + PANEL_W - 10 - font.width(purseText), tabY + 5, C_GOLD, true);
 
-        g.fill(px, py + GUI_H - 1, px + GUI_W, py + GUI_H, C_SHADOW);
-        g.fill(px + GUI_W - 1, py, px + GUI_W, py + GUI_H, C_SHADOW);
+        int listY = listTop();
+        int vis = visibleRows();
+        int totalRows = tab == 0 ? buyOffers.size() : sellOffers.size();
+        int maxScroll = Math.max(0, totalRows - vis);
+        if (scrollY > maxScroll) scrollY = maxScroll;
 
-        g.drawCenteredString(font, npcName.isEmpty() ? capitalize(occupation.id) : npcName,
-                px + GUI_W / 2, py + 2, C_TEXT);
-    }
+        Inventory inv = Minecraft.getInstance().player != null
+                ? Minecraft.getInstance().player.getInventory() : null;
 
-    private void drawTabs(GuiGraphics g, int px, int py, int mx, int my) {
-        drawTab(g, px + 4,            py + TAB_Y, TAB_W, TAB_H, "Buy",  tab == 0, mx, my);
-        drawTab(g, px + 4 + TAB_W + 4, py + TAB_Y, TAB_W, TAB_H, "Sell", tab == 1, mx, my);
-    }
+        for (int i = 0; i < vis; i++) {
+            int idx = scrollY + i;
+            if (idx >= totalRows) break;
+            int ry = listY + i * ROW_H;
+            int rx = px + 8;
+            int rw = PANEL_W - 16;
 
-    private void drawTab(GuiGraphics g, int x, int y, int w, int h,
-                         String label, boolean active, int mx, int my) {
-        g.fill(x, y, x + w, y + h, active ? C_TAB_ON : C_TAB_OFF);
-        g.fill(x, y, x + w, y + 1, C_HILITE);
-        g.fill(x, y, x + 1, y + h, C_HILITE);
-        if (!active) {
-            g.fill(x, y + h - 1, x + w, y + h, C_SHADOW);
-            g.fill(x + w - 1, y, x + w, y + h, C_SHADOW);
-            if (inRect(mx, my, x, y, w, h))
-                g.fill(x + 1, y + 1, x + w - 1, y + h - 1, 0x22_FFFFFF);
+            int qty = tab == 0 ? buyCounts[idx] : sellCounts[idx];
+            boolean hovered = mx >= rx && mx <= rx + rw && my >= ry && my < ry + ROW_H - 2;
+            int bg = qty > 0 ? C_ROW_SEL : (hovered ? 0xBB2C241C : C_ROW);
+            g.fill(rx, ry, rx + rw, ry + ROW_H - 2, bg);
+            if (qty > 0) {
+                g.fill(rx, ry, rx + 2, ry + ROW_H - 2, C_GOLD);
+            }
+
+            if (tab == 0) {
+                NpcTrades.BuyOffer offer = buyOffers.get(idx);
+                ItemStack stack = offer.payStack();
+                g.renderItem(stack, rx + 4, ry + 4);
+                String label = offer.payCount() + "x " + stack.getHoverName().getString();
+                if (font.width(label) > 122) {
+                    label = font.plainSubstrByWidth(label, 118) + "..";
+                }
+                g.drawString(font, label, rx + 24, ry + 3, C_TEXT, false);
+                g.drawString(font, CoinWallet.formatCompact(offer.halfpennyValue()), rx + 24, ry + 13, C_GOLD, false);
+            } else {
+                NpcTrades.SellOffer offer = sellOffers.get(idx);
+                ItemStack stack = offer.costStack();
+                int held = inv != null ? CoinWallet.countItem(inv, offer.costItem()) : 0;
+                g.renderItem(stack, rx + 4, ry + 4);
+                String label = offer.costCount() + "x " + stack.getHoverName().getString() + " (" + held + ")";
+                if (font.width(label) > 122) {
+                    label = font.plainSubstrByWidth(label, 118) + "..";
+                }
+                int col = held >= offer.costCount() ? C_TEXT : C_MUTED;
+                g.drawString(font, label, rx + 24, ry + 3, col, false);
+                g.drawString(font, "+" + CoinWallet.formatCompact(offer.halfpennyValue()), rx + 24, ry + 13, C_GOOD, false);
+            }
+
+            int minusX = rx + rw - 54;
+            int plusX = rx + rw - 20;
+            int btnTop = ry + 4;
+            drawMiniBtn(g, minusX, btnTop, 16, 16, "-", qty > 0, mx, my);
+            String qStr = String.valueOf(qty);
+            g.drawString(font, qStr, minusX + 16 + (18 - font.width(qStr)) / 2, ry + 8,
+                    qty > 0 ? C_GOLD : C_MUTED, false);
+            drawMiniBtn(g, plusX, btnTop, 16, 16, "+", true, mx, my);
+        }
+
+        int sumY = py + ph - 74;
+        g.fill(px + 8, sumY, px + PANEL_W - 8, sumY + 42, 0xCC1E1914);
+        g.fill(px + 8, sumY, px + PANEL_W - 8, sumY + 1, C_BORDER);
+
+        String buyLine = "Buy: " + CoinWallet.formatCompact(sum.buyTotal());
+        String sellLine = "Sell: " + CoinWallet.formatCompact(sum.sellTotal());
+        g.drawString(font, buyLine, px + 14, sumY + 6, C_TEXT, false);
+        g.drawString(font, sellLine, px + PANEL_W - 14 - font.width(sellLine), sumY + 6, C_GOOD, false);
+
+        String netLabel;
+        int netCol;
+        if (!sum.hasItems()) {
+            netLabel = "Select items to trade or haggle";
+            netCol = C_MUTED;
+        } else if (sum.net() > 0) {
+            netLabel = "You Pay: " + CoinWallet.formatAmount(sum.net());
+            netCol = sum.canAfford() ? C_GOLD : C_BAD;
+        } else if (sum.net() < 0) {
+            netLabel = "Merchant Pays: " + CoinWallet.formatAmount(-sum.net());
+            netCol = C_GOOD;
         } else {
-            g.fill(x + w - 1, y, x + w, y + h, C_SHADOW);
+            netLabel = "Even Swap: 0 Halfpennies";
+            netCol = C_TEXT;
         }
-        g.drawCenteredString(font, label, x + w / 2, y + (h - 8) / 2, C_TEXT);
+        g.drawString(font, netLabel, px + 14, sumY + 20, netCol, true);
+
+        super.render(g, mx, my, delta);
     }
 
-    private void drawGrid(GuiGraphics g, int px, int py, int mx, int my) {
-        List<?> offers = (tab == 0) ? buyOffers : sellOffers;
-        Inventory inv = (minecraft != null && minecraft.player != null)
-                ? minecraft.player.getInventory() : null;
-
-        int rows = (int) Math.ceil((double) offers.size() / COLS);
-        int visRows = Math.min(rows, MAX_ROWS);
-
-        for (int row = scrollY; row < scrollY + visRows && row < rows; row++) {
-            for (int col = 0; col < COLS; col++) {
-                int idx = row * COLS + col;
-                if (idx >= offers.size()) break;
-
-                int cx = px + GRID_X + col * CELL;
-                int cy = py + GRID_Y + (row - scrollY) * CELL;
-                boolean hov = inRect(mx, my, cx, cy, CELL - 2, CELL - 2);
-
-                boolean canDo = (inv != null) && canExecute(idx, inv);
-
-                g.fill(cx - 1, cy - 1, cx + CELL - 3, cy + CELL - 3, C_SLOT_BDR);
-                g.fill(cx, cy, cx + CELL - 4, cy + CELL - 4, C_SLOT);
-
-                if (!canDo)
-                    g.fill(cx, cy, cx + CELL - 4, cy + CELL - 4, TINT_BAD);
-                else if (hov)
-                    g.fill(cx, cy, cx + CELL - 4, cy + CELL - 4, TINT_HOVER);
-
-                ItemStack stack = getDisplayStack(idx);
-                g.renderItem(stack, cx + ICON_PAD, cy + ICON_PAD);
-
-                int count = stack.getCount();
-                if (count > 1) {
-                    String cnt = String.valueOf(count);
-                    g.drawString(font, cnt,
-                            cx + ICON_PAD + 16 - font.width(cnt),
-                            cy + ICON_PAD + 8, C_WHITE, true);
-                }
-            }
+    private void drawTab(GuiGraphics g, int x, int y, int w, int h, String label, boolean selected, int mx, int my) {
+        boolean hov = mx >= x && mx <= x + w && my >= y && my <= y + h;
+        g.fill(x, y, x + w, y + h, selected ? 0xFF3A2F22 : (hov ? 0xCC2A221A : 0xAA1B1612));
+        if (selected) {
+            g.fill(x, y + h - 2, x + w, y + h, C_GOLD);
         }
-
-        int arrowX = px + GUI_W - 14;
-        if (scrollY > 0)
-            g.drawString(font, "▲", arrowX, py + GRID_Y, C_WHITE, true);
-        if (scrollY + visRows < rows)
-            g.drawString(font, "▼", arrowX, py + GRID_Y + visRows * CELL - 10, C_WHITE, true);
+        int tw = font.width(label);
+        g.drawString(font, label, x + (w - tw) / 2, y + 5, selected ? C_GOLD : C_MUTED, true);
     }
 
-    private void drawHoveredTooltip(GuiGraphics g, int px, int py, int mx, int my) {
-        List<?> offers = (tab == 0) ? buyOffers : sellOffers;
-        Inventory inv = (minecraft != null && minecraft.player != null)
-                ? minecraft.player.getInventory() : null;
-
-        int rows = (int) Math.ceil((double) offers.size() / COLS);
-        int visRows = Math.min(rows, MAX_ROWS);
-
-        for (int row = scrollY; row < scrollY + visRows && row < rows; row++) {
-            for (int col = 0; col < COLS; col++) {
-                int idx = row * COLS + col;
-                if (idx >= offers.size()) break;
-
-                int cx = px + GRID_X + col * CELL;
-                int cy = py + GRID_Y + (row - scrollY) * CELL;
-
-                if (!inRect(mx, my, cx, cy, CELL - 2, CELL - 2)) continue;
-
-                List<Component> tooltip = new ArrayList<>();
-                ItemStack stack = getDisplayStack(idx);
-                tooltip.add(stack.getHoverName());
-
-                if (tab == 0) {
-                    NpcTrades.BuyOffer offer = buyOffers.get(idx);
-                    String coinName = capitalize(offer.coinType().id);
-                    tooltip.add(Component.literal("§7Cost: §e" + offer.coinCost() + " " + coinName));
-                    boolean can = inv != null && canExecute(idx, inv);
-                    tooltip.add(Component.literal(can ? "§aLeft-click to buy" : "§cNot enough coins"));
-                } else {
-                    NpcTrades.SellOffer offer = sellOffers.get(idx);
-                    String coinName = capitalize(offer.coinType().id);
-                    tooltip.add(Component.literal("§7Need: §f" + offer.costCount() + "x "
-                            + new ItemStack(offer.costItem()).getHoverName().getString()));
-                    tooltip.add(Component.literal("§7Sell for: §e" + offer.coinPay() + " " + coinName));
-                    boolean can = inv != null && canExecute(idx, inv);
-                    tooltip.add(Component.literal(can ? "§aLeft-click to sell" : "§cNot enough items"));
-                }
-
-                List<FormattedCharSequence> tooltipLines = tooltip.stream()
-                        .map(Component::getVisualOrderText)
-                        .collect(Collectors.toList());
-                g.setTooltipForNextFrame(font, tooltipLines, mx, my);
-                return;
-            }
-        }
+    private void drawMiniBtn(GuiGraphics g, int x, int y, int w, int h, String label, boolean enabled, int mx, int my) {
+        boolean hov = enabled && mx >= x && mx <= x + w && my >= y && my <= y + h;
+        g.fill(x, y, x + w, y + h, !enabled ? 0x55181512 : (hov ? 0xFF4B3D2C : 0xCC2E251C));
+        g.drawString(font, label, x + (w - font.width(label)) / 2, y + 4,
+                !enabled ? C_MUTED : C_TEXT, false);
     }
 
     @Override
-    public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent __event, boolean __doubleClick){
-        if (__event.button() != 0) return super.mouseClicked(__event, __doubleClick);
-        int px = (width - GUI_W) / 2, py = (height - GUI_H) / 2;
+    public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
+        double mx = event.x();
+        double my = event.y();
+        int px = panelX();
+        int py = panelTop();
+        int tabY = py + 65;
 
-        if (inRect(__event.x(), __event.y(), px + 4, py + TAB_Y, TAB_W, TAB_H)) {
-            tab = 0; scrollY = 0; return true;
-        }
-        if (inRect(__event.x(), __event.y(), px + 4 + TAB_W + 4, py + TAB_Y, TAB_W, TAB_H)) {
-            tab = 1; scrollY = 0; return true;
-        }
-
-        List<?> offers = (tab == 0) ? buyOffers : sellOffers;
-        int rows = (int) Math.ceil((double) offers.size() / COLS);
-        int visRows = Math.min(rows, MAX_ROWS);
-
-        for (int row = scrollY; row < scrollY + visRows && row < rows; row++) {
-            for (int col = 0; col < COLS; col++) {
-                int idx = row * COLS + col;
-                if (idx >= offers.size()) break;
-                int cx = px + GRID_X + col * CELL;
-                int cy = py + GRID_Y + (row - scrollY) * CELL;
-                if (inRect(__event.x(), __event.y(), cx, cy, CELL - 2, CELL - 2)) {
-                    if (tab == 0) executeBuy(idx);
-                    else          executeSell(idx);
-                    return true;
-                }
+        if (event.button() == 0) {
+            if (inRect(mx, my, px + 8, tabY, 88, 18)) {
+                tab = 0;
+                scrollY = 0;
+                return true;
+            }
+            if (inRect(mx, my, px + 100, tabY, 88, 18)) {
+                tab = 1;
+                scrollY = 0;
+                return true;
             }
         }
 
-        return super.mouseClicked(__event, __doubleClick);
+        int listY = listTop();
+        int vis = visibleRows();
+        int totalRows = tab == 0 ? buyOffers.size() : sellOffers.size();
+        for (int i = 0; i < vis; i++) {
+            int idx = scrollY + i;
+            if (idx >= totalRows) break;
+            int ry = listY + i * ROW_H;
+            int rx = px + 8;
+            int rw = PANEL_W - 16;
+
+            int minusX = rx + rw - 54;
+            int plusX = rx + rw - 20;
+            int btnTop = ry + 4;
+
+            if (event.button() == 0 && inRect(mx, my, minusX, btnTop, 16, 16)) {
+                adjustCount(idx, -1);
+                return true;
+            }
+            if (event.button() == 0 && inRect(mx, my, plusX, btnTop, 16, 16)) {
+                adjustCount(idx, 1);
+                return true;
+            }
+            if (inRect(mx, my, rx, ry, rw - 58, ROW_H - 2)) {
+                if (event.button() == 0) adjustCount(idx, 1);
+                else if (event.button() == 1) adjustCount(idx, -1);
+                return true;
+            }
+        }
+
+        return super.mouseClicked(event, doubleClick);
+    }
+
+    private void adjustCount(int idx, int delta) {
+        if (tab == 0) {
+            buyCounts[idx] = Math.max(0, Math.min(99, buyCounts[idx] + delta));
+        } else {
+            sellCounts[idx] = Math.max(0, Math.min(99, sellCounts[idx] + delta));
+        }
+        refreshButtons();
     }
 
     @Override
     public boolean mouseScrolled(double mx, double my, double dx, double dy) {
-        List<?> offers = (tab == 0) ? buyOffers : sellOffers;
-        int rows = (int) Math.ceil((double) offers.size() / COLS);
-        int maxScroll = Math.max(0, rows - MAX_ROWS);
-        if (dy < 0) scrollY = Math.min(scrollY + 1, maxScroll);
-        else        scrollY = Math.max(scrollY - 1, 0);
+        int totalRows = tab == 0 ? buyOffers.size() : sellOffers.size();
+        int maxScroll = Math.max(0, totalRows - visibleRows());
+        if (dy < 0) scrollY = Math.min(maxScroll, scrollY + 1);
+        else if (dy > 0) scrollY = Math.max(0, scrollY - 1);
         return true;
     }
 
     @Override
-    public boolean keyPressed(net.minecraft.client.input.KeyEvent __event){
-        if (__event.key() == 256) { onClose(); return true; }
-        return super.keyPressed(__event);
+    public void onClose() {
+        NpcInteractScreen.returnToConversation(entityId, merchantLine);
     }
 
     @Override
-    public void onClose() {
-        ClientPacketDistributor.sendToServer(new CloseInteractScreenPayload(entityId));
-        super.onClose();
+    public boolean keyPressed(net.minecraft.client.input.KeyEvent event) {
+        if (event.key() == 256) {
+            onClose();
+            return true;
+        }
+        return super.keyPressed(event);
     }
 
     @Override
     public void renderBackground(GuiGraphics g, int mx, int my, float delta) {}
 
-    private boolean canExecute(int idx, Inventory inv) {
-        if (tab == 0) {
-            if (idx >= buyOffers.size()) return false;
-            NpcTrades.BuyOffer o = buyOffers.get(idx);
-            return o.coinType().countIn(inv) >= o.coinCost();
-        } else {
-            if (idx >= sellOffers.size()) return false;
-            NpcTrades.SellOffer o = sellOffers.get(idx);
-            int have = 0;
-            for (int i = 0; i < inv.getContainerSize(); i++) {
-                ItemStack s = inv.getItem(i);
-                if (s.is(o.costItem())) have += s.getCount();
-            }
-            return have >= o.costCount();
+    private static boolean inRect(double x, double y, int rx, int ry, int rw, int rh) {
+        return x >= rx && x <= rx + rw && y >= ry && y <= ry + rh;
+    }
+
+    private record BasketSummary(
+            long buyTotal, long sellTotal, long net, long wealth, boolean hasItems, boolean executable) {
+        boolean canAfford() {
+            return net <= 0 || wealth >= net;
         }
-    }
-
-    private ItemStack getDisplayStack(int idx) {
-        if (tab == 0) {
-            NpcTrades.BuyOffer o = buyOffers.get(idx);
-            return o.payStack();
-        } else {
-            NpcTrades.SellOffer o = sellOffers.get(idx);
-            return o.costStack();
-        }
-    }
-
-    private void executeBuy(int idx) {
-        if (idx >= buyOffers.size() || minecraft == null || minecraft.player == null) return;
-        NpcTrades.BuyOffer offer = buyOffers.get(idx);
-        Inventory inv = minecraft.player.getInventory();
-        if (!canExecute(idx, inv)) return;
-        offer.coinType().removeFrom(inv, offer.coinCost());
-        inv.add(offer.payStack());
-        inv.setChanged();
-    }
-
-    private void executeSell(int idx) {
-        if (idx >= sellOffers.size() || minecraft == null || minecraft.player == null) return;
-        if (!canExecute(idx, minecraft.player.getInventory())) return;
-        ClientPacketDistributor.sendToServer(new ExecuteSellPayload(entityId, idx));
-
-        NpcTrades.SellOffer offer = sellOffers.get(idx);
-        Inventory inv = minecraft.player.getInventory();
-        int toRemove = offer.costCount();
-        for (int i = 0; i < inv.getContainerSize() && toRemove > 0; i++) {
-            ItemStack s = inv.getItem(i);
-            if (s.is(offer.costItem())) {
-                int take = Math.min(toRemove, s.getCount());
-                s.shrink(take);
-                toRemove -= take;
-                if (s.isEmpty()) inv.setItem(i, ItemStack.EMPTY);
-            }
-        }
-        inv.add(offer.coinStack());
-        inv.setChanged();
-    }
-
-    private static boolean inRect(double mx, double my, int x, int y, int w, int h) {
-        return mx >= x && mx < x + w && my >= y && my < y + h;
-    }
-
-    private static String capitalize(String s) {
-        return s == null || s.isEmpty() ? s
-                : Character.toUpperCase(s.charAt(0)) + s.substring(1);
     }
 }

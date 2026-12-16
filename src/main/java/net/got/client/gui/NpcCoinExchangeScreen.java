@@ -1,7 +1,7 @@
 package net.got.client.gui;
 
-import net.got.network.CloseInteractScreenPayload;
 import net.got.item.Coin;
+import net.got.network.CloseInteractScreenPayload;
 import net.got.network.CoinExchangePayload;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -11,7 +11,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
-import net.neoforged.neoforge.network.PacketDistributor;
+import org.jetbrains.annotations.Nullable;
 
 public class NpcCoinExchangeScreen extends Screen {
 
@@ -39,13 +39,19 @@ public class NpcCoinExchangeScreen extends Screen {
     private static final Coin[] COINS = Coin.values();
 
     private final int entityId;
+    private final @Nullable Screen parent;
 
     private int panelH;
     private int px, py;
 
     public NpcCoinExchangeScreen(int entityId) {
+        this(entityId, null);
+    }
+
+    public NpcCoinExchangeScreen(int entityId, @Nullable Screen parent) {
         super(Component.literal("Coin Exchange"));
         this.entityId = entityId;
+        this.parent = parent;
     }
 
     @Override public boolean isPauseScreen() { return false; }
@@ -57,7 +63,7 @@ public class NpcCoinExchangeScreen extends Screen {
         int rows    = COINS.length;
         panelH = ROW_Y0 + rows * ROW_H + ROW_H + 6;
 
-        px = (width  - GUI_W) / 2;
+        px = (width - GUI_W) / 2;
         py = (height - panelH) / 2;
 
         for (int i = 0; i < rows; i++) {
@@ -82,7 +88,7 @@ public class NpcCoinExchangeScreen extends Screen {
         }
 
         addRenderableWidget(Button.builder(
-                Component.literal("Close"),
+                Component.literal(parent != null ? "Back" : "Close"),
                 btn -> onClose()
         ).bounds(px + (GUI_W - CLOSE_W) / 2,
                   py + panelH - ROW_H - 4,
@@ -145,7 +151,7 @@ public class NpcCoinExchangeScreen extends Screen {
         for (var renderable : renderables) {
             if (!(renderable instanceof Button b)) continue;
             String lbl = b.getMessage().getString();
-            if (lbl.equals("Close")) continue;
+            if (lbl.equals("Close") || lbl.equals("Back")) continue;
 
             int row = btnIdx / 2;
             if (row >= rows) break;
@@ -163,8 +169,12 @@ public class NpcCoinExchangeScreen extends Screen {
 
     @Override
     public void onClose() {
-        ClientPacketDistributor.sendToServer(new CloseInteractScreenPayload(entityId));
-        super.onClose();
+        if (parent != null) {
+            Minecraft.getInstance().setScreen(parent);
+        } else {
+            ClientPacketDistributor.sendToServer(new CloseInteractScreenPayload(entityId));
+            super.onClose();
+        }
     }
 
     @Override

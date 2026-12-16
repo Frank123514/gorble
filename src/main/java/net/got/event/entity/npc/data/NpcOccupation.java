@@ -16,7 +16,9 @@ public enum NpcOccupation implements StringRepresentable {
     FLORIST   ("florist",    "Florist",   false),
     BUTCHER   ("butcher",    "Butcher",   false),
     BAKER     ("baker",      "Baker",     false),
-    FISHERMAN ("fisherman",  "Fisherman", false);
+    FISHERMAN ("fisherman",  "Fisherman", false),
+    CROFTER   ("crofter",    "Crofter",   false),
+    SHEPHERD  ("shepherd",   "Shepherd",  false);
 
     public final String  id;
     public final String  label;
@@ -38,9 +40,13 @@ public enum NpcOccupation implements StringRepresentable {
 
     public boolean isEmployed() { return this != NONE; }
 
+    public boolean canTrade() {
+        return this == SMITH || this == BAKER || this == BARKEEP || this == FARMER;
+    }
+
     public static final NpcOccupation[] HIREABLE = {
         SMITH, FARMER, FARMHAND, BARKEEP, MINER,
-        FORESTER, MASON, BREWER, FLORIST, BUTCHER, BAKER, FISHERMAN
+        FORESTER, MASON, BREWER, FLORIST, BUTCHER, BAKER, FISHERMAN, CROFTER, SHEPHERD
     };
 
     public static final NpcOccupation[] HIREABLE_FEMALE = java.util.Arrays.stream(HIREABLE)

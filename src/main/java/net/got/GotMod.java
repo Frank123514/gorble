@@ -73,6 +73,7 @@ public final class GotMod {
         net.got.brigandine.BrigandineAttachments.register(modBus);
         net.got.coif.CoifAttachments.register(modBus);
         net.got.plate.PlateAttachments.register(modBus);
+        net.got.event.entity.npc.ShepherdAttachments.register(modBus);
 
         ModEntities.REGISTRY.register(modBus);
 

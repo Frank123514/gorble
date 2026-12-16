@@ -1,5 +1,6 @@
 package net.got.network;
 
+import net.got.event.entity.npc.BarterManager;
 import net.got.event.entity.npc.data.NpcTrades;
 import net.got.event.entity.npc.smallfolk.SmallfolkEntity;
 import net.got.event.PlayerEvents;
@@ -51,7 +52,8 @@ public final class Network {
                 (payload, ctx) -> ctx.enqueueWork(() -> {
                     if (FMLEnvironment.getDist() == Dist.CLIENT) {
                         net.got.client.gui.NpcInteractScreen.open(
-                                payload.entityId(), payload.occupationId(), payload.npcName(), payload.militaryTitle());
+                                payload.entityId(), payload.occupationId(),
+                                payload.npcName(), payload.militaryTitle(), payload.dialogueLine());
                     }
                 }));
 
@@ -59,6 +61,7 @@ public final class Network {
                 (payload, ctx) -> ctx.enqueueWork(() -> {
                     ServerPlayer player = (ServerPlayer) ctx.player();
                     if (player == null) return;
+                    BarterManager.clearSession(player.getUUID());
                     Entity entity = ((ServerLevel) player.level()).getEntity(payload.entityId());
                     if (entity instanceof SmallfolkEntity npc) npc.stopTalking();
                 }));
@@ -69,11 +72,10 @@ public final class Network {
                     if (player == null) return;
                     Entity entity = ((ServerLevel) player.level()).getEntity(payload.entityId());
                     if (!(entity instanceof SmallfolkEntity npc)) return;
-                    if (!npc.getOccupation().isEmployed()) return;
+                    if (!npc.isCivilian() || !npc.getOccupation().canTrade()) return;
                     if (npc.distanceTo(player) > 12.0f) return;
 
-                    npc.startTalkingTo(player);
-                    npc.extendTalkTimer(600);
+                    npc.extendTalkTimer(1200);
 
                     String npcName = npc.getNpcName().isEmpty()
                             ? npc.getType().getDescription().getString()
@@ -92,6 +94,58 @@ public final class Network {
                     }
                 }));
 
+        r.playToServer(ExecuteTradeBasketPayload.TYPE, ExecuteTradeBasketPayload.STREAM_CODEC,
+                (payload, ctx) -> ctx.enqueueWork(() -> {
+                    ServerPlayer player = (ServerPlayer) ctx.player();
+                    if (player == null) return;
+                    Entity entity = ((ServerLevel) player.level()).getEntity(payload.entityId());
+                    if (!(entity instanceof SmallfolkEntity npc)) return;
+                    if (!npc.isCivilian() || !npc.getOccupation().canTrade()) return;
+                    if (npc.distanceTo(player) > 12.0f) return;
+
+                    BarterManager.handleDirectTrade(
+                            player, npc, payload.buyCounts(), payload.sellCounts());
+                }));
+
+        r.playToClient(TradeResultPayload.TYPE, TradeResultPayload.STREAM_CODEC,
+                (payload, ctx) -> ctx.enqueueWork(() -> {
+                    if (FMLEnvironment.getDist() == Dist.CLIENT) {
+                        net.got.client.gui.NpcTradeScreen.onTradeResult(payload);
+                    }
+                }));
+
+        r.playToServer(StartBarterPayload.TYPE, StartBarterPayload.STREAM_CODEC,
+                (payload, ctx) -> ctx.enqueueWork(() -> {
+                    ServerPlayer player = (ServerPlayer) ctx.player();
+                    if (player == null) return;
+                    Entity entity = ((ServerLevel) player.level()).getEntity(payload.entityId());
+                    if (!(entity instanceof SmallfolkEntity npc)) return;
+                    if (!npc.isCivilian() || !npc.getOccupation().canTrade()) return;
+                    if (npc.distanceTo(player) > 12.0f) return;
+
+                    BarterManager.startBarter(
+                            player, npc, payload.buyCounts(), payload.sellCounts());
+                }));
+
+        r.playToServer(BarterOfferPayload.TYPE, BarterOfferPayload.STREAM_CODEC,
+                (payload, ctx) -> ctx.enqueueWork(() -> {
+                    ServerPlayer player = (ServerPlayer) ctx.player();
+                    if (player == null) return;
+                    Entity entity = ((ServerLevel) player.level()).getEntity(payload.entityId());
+                    if (!(entity instanceof SmallfolkEntity npc)) return;
+                    if (!npc.isCivilian() || !npc.getOccupation().canTrade()) return;
+                    if (npc.distanceTo(player) > 12.0f) return;
+
+                    BarterManager.handleOffer(player, npc, payload.offerAmount());
+                }));
+
+        r.playToClient(BarterResponsePayload.TYPE, BarterResponsePayload.STREAM_CODEC,
+                (payload, ctx) -> ctx.enqueueWork(() -> {
+                    if (FMLEnvironment.getDist() == Dist.CLIENT) {
+                        net.got.client.gui.NpcBarterScreen.onBarterResponse(payload);
+                    }
+                }));
+
         r.playToServer(ExecuteSellPayload.TYPE, ExecuteSellPayload.STREAM_CODEC,
                 (payload, ctx) -> ctx.enqueueWork(() -> {
                     ServerPlayer player = (ServerPlayer) ctx.player();
@@ -99,7 +153,7 @@ public final class Network {
 
                     Entity entity = ((ServerLevel) player.level()).getEntity(payload.entityId());
                     if (!(entity instanceof SmallfolkEntity npc)) return;
-                    if (!npc.getOccupation().isEmployed()) return;
+                    if (!npc.isCivilian() || !npc.getOccupation().canTrade()) return;
                     if (npc.distanceTo(player) > 12.0f) return;
 
                     List<NpcTrades.SellOffer> sellOffers =

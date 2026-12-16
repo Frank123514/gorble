@@ -12,6 +12,7 @@
     "InventoryMenuPlateMixin",
     "LevelMixin",
     "ServerLevelMixin",
+    "SinglePoolElementMixin",
     "SlotAccessor",
     "SlotPositionAccessor"
   ],

@@ -1,9 +1,11 @@
 package net.got.event.entity.npc.smallfolk;
 
+import net.got.event.entity.npc.NpcDialogue;
 import net.got.event.entity.npc.NpcSpeechBank;
 import net.got.event.entity.npc.NpcTalkAnimations;
 import net.got.event.entity.npc.NpcGender;
 import net.got.event.entity.npc.NpcInventory;
+import net.got.event.entity.npc.ShepherdAttachments;
 import net.got.event.entity.npc.data.GenderProvider;
 import net.got.event.entity.npc.data.NpcOccupation;
 import net.got.event.entity.npc.data.NpcPersonality;
@@ -15,12 +17,15 @@ import net.got.event.entity.npc.goal.NearestTargetGoal;
 import net.got.network.OpenInteractScreenPayload;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.SectionPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.WorldGenRegion;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.*;
@@ -33,7 +38,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jetbrains.annotations.Nullable;
@@ -80,6 +87,7 @@ public abstract class SmallfolkEntity extends PathfinderMob {
     private static final int TALK_DURATION = 80;
 
     private @Nullable Player talkingPlayer;
+    private long barterCooldownUntilTick;
 
     private NpcOccupation occupation = NpcOccupation.NONE;
 
@@ -212,12 +220,57 @@ public abstract class SmallfolkEntity extends PathfinderMob {
     public void startTalkingTo(Player player) {
         if (!level().isClientSide()) {
             setTalking(true);
-            talkTimer = TALK_DURATION;
+            talkTimer = 1200;
             talkingPlayer = player;
-            String line = getSpeechBank().randomLine(getRandom());
+            String line = NpcDialogue.greetingFor(getOccupation(), isBeggar(), getRandom());
             entityData.set(DATA_DIALOGUE_LINE, line);
             getNavigation().stop();
+            setDeltaMovement(0.0, Math.min(0.0, getDeltaMovement().y), 0.0);
+            faceTalkingPlayer(1.0f);
         }
+    }
+
+    public boolean isBarterOnCooldown() {
+        return level().getGameTime() < barterCooldownUntilTick;
+    }
+
+    public int getRemainingBarterCooldownSeconds() {
+        long rem = barterCooldownUntilTick - level().getGameTime();
+        return rem > 0 ? (int) Math.ceil(rem / 20.0) : 0;
+    }
+
+    public void triggerBarterCooldown(int ticks) {
+        barterCooldownUntilTick = level().getGameTime() + Math.max(0, ticks);
+    }
+
+    public @Nullable Player getTalkingPlayer() {
+        return talkingPlayer;
+    }
+
+    private void faceTalkingPlayer(float lerpFactor) {
+        if (talkingPlayer == null || !talkingPlayer.isAlive()) return;
+        double dx = talkingPlayer.getX() - getX();
+        double dy = talkingPlayer.getEyeY() - getEyeY();
+        double dz = talkingPlayer.getZ() - getZ();
+        double horiz = Math.sqrt(dx * dx + dz * dz);
+        float targetYaw = (float) (Mth.atan2(dz, dx) * (180.0 / Math.PI)) - 90.0f;
+        float targetPitch = (float) (-(Mth.atan2(dy, horiz) * (180.0 / Math.PI)));
+
+        float nextYaw = lerpFactor >= 1.0f ? targetYaw : Mth.rotLerp(lerpFactor, getYRot(), targetYaw);
+        float nextBody = lerpFactor >= 1.0f ? targetYaw : Mth.rotLerp(lerpFactor, yBodyRot, targetYaw);
+        float nextHead = lerpFactor >= 1.0f ? targetYaw : Mth.rotLerp(lerpFactor, yHeadRot, targetYaw);
+        float nextPitch = lerpFactor >= 1.0f ? Mth.clamp(targetPitch, -40f, 40f)
+                : Mth.lerp(lerpFactor, getXRot(), Mth.clamp(targetPitch, -40f, 40f));
+
+        setYRot(nextYaw);
+        yRotO = nextYaw;
+        yBodyRot = nextBody;
+        yBodyRotO = nextBody;
+        yHeadRot = nextHead;
+        yHeadRotO = nextHead;
+        setXRot(nextPitch);
+        xRotO = nextPitch;
+        getLookControl().setLookAt(talkingPlayer.getX(), talkingPlayer.getEyeY(), talkingPlayer.getZ(), 45f, 45f);
     }
 
     public void extendTalkTimer(int ticks) {
@@ -238,6 +291,11 @@ public abstract class SmallfolkEntity extends PathfinderMob {
             talkingPlayer = null;
             entityData.set(DATA_DIALOGUE_LINE, "");
         }
+    }
+
+    @Override
+    public boolean isPushable() {
+        return !isTalking() && super.isPushable();
     }
 
     protected NpcSpeechBank getSpeechBank() {
@@ -409,21 +467,54 @@ public abstract class SmallfolkEntity extends PathfinderMob {
         if (serverLevel.tryAddFreshEntityWithPassengers(horse)) startRiding(horse, true, true);
     }
 
+    /**
+     * Spawn group data for structure-placed smallfolk that need a deterministic civilian role
+     * (e.g. Baker, Smith, Farmer, Farmhand, Barkeep, Brewer, Crofter) or Beggar appearance.
+     */
+    public static final class RoleSpawnData implements SpawnGroupData {
+        public final NpcOccupation occupation;
+        public final boolean beggar;
+
+        private RoleSpawnData(NpcOccupation occupation, boolean beggar) {
+            this.occupation = occupation;
+            this.beggar = beggar;
+        }
+
+        public static RoleSpawnData occupation(NpcOccupation occupation) {
+            return new RoleSpawnData(occupation, false);
+        }
+
+        public static RoleSpawnData beggar() {
+            return new RoleSpawnData(NpcOccupation.NONE, true);
+        }
+    }
+
     protected void assignIdentityFromRandom(RandomSource rand) {
         NpcRank rank = getRank();
         boolean male = !femaleMayHoldRank(rank)      // non-freefolk fighters are always male
                 || (rank.femaleChance >= 0f
                     ? rand.nextFloat() >= rank.femaleChance
                     : getGenderProvider().isMale(rand));
+        boolean beggar = male && hasBeggarSkin() && rank.civilian && rand.nextFloat() < BEGGAR_CHANCE;
+        NpcOccupation occ = NpcOccupation.NONE;
+        if (shouldHaveOccupation() && !beggar) {
+            NpcOccupation[] pool = male
+                    ? NpcOccupation.HIREABLE
+                    : NpcOccupation.HIREABLE_FEMALE;
+            occ = pool[rand.nextInt(pool.length)];
+        }
+        applyIdentity(rand, male, beggar, occ);
+    }
+
+    private void applyIdentity(RandomSource rand, boolean male, boolean beggar, NpcOccupation occ) {
         setGender(male ? NpcGender.MALE : NpcGender.FEMALE);
 
         int vpg = getVariantsPerGender();
         boolean beggarSkin = hasBeggarSkin();
-        boolean beggar = male && beggarSkin && rank.civilian && rand.nextFloat() < BEGGAR_CHANCE;
         int variant;
         if (!male) {
             variant = vpg + rand.nextInt(Math.max(1, getFemaleVariantsPerGender()));
-        } else if (beggar) {
+        } else if (beggar && beggarSkin) {
             variant = vpg - 1;                                           // the beggar skin
         } else {
             variant = rand.nextInt(Math.max(1, beggarSkin ? vpg - 1 : vpg)); // everyone else skips it
@@ -432,21 +523,26 @@ public abstract class SmallfolkEntity extends PathfinderMob {
 
         setNpcName(getNameGenerator().generateName(rand, male));
         personality = NpcPersonality.random(rand);
-
-        if (shouldHaveOccupation() && !beggar) {
-            NpcOccupation[] pool = male
-                    ? NpcOccupation.HIREABLE
-                    : NpcOccupation.HIREABLE_FEMALE;
-            setOccupation(pool[rand.nextInt(pool.length)]);
-        } else {
-            setOccupation(NpcOccupation.NONE);
-        }
+        setOccupation(occ);
     }
 
     @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty,
                                         EntitySpawnReason reason, @Nullable SpawnGroupData groupData) {
         SpawnGroupData result = super.finalizeSpawn(level, difficulty, reason, groupData);
+
+        if (groupData instanceof RoleSpawnData role) {
+            setRank(NpcRank.PEASANT);
+            boolean male = role.beggar
+                    || role.occupation.maleOnly
+                    || getGenderProvider().isMale(random);
+            NpcOccupation occ = role.beggar ? NpcOccupation.NONE : role.occupation;
+            applyIdentity(random, male, role.beggar, occ);
+            setHealth(getMaxHealth());
+            equipForRank(NpcRank.PEASANT);
+            setPersistenceRequired();
+            return result;
+        }
 
         // Rank first: gender, occupation, stats and gear all depend on it.
         if (!rankFromData) setRank(rollRank(random));
@@ -461,7 +557,53 @@ public abstract class SmallfolkEntity extends PathfinderMob {
                 && random.nextFloat() < rank.horseChance) {
             trySpawnMounted(serverLevel);
         }
+
+        if (getOccupation() == NpcOccupation.SHEPHERD
+                && reason != EntitySpawnReason.STRUCTURE
+                && level.getBrightness(LightLayer.SKY, blockPosition()) >= 8) {
+            spawnShepherdFlock(level, reason);
+        }
         return result;
+    }
+
+    private void spawnShepherdFlock(ServerLevelAccessor level, EntitySpawnReason reason) {
+        int sheepCount = 2 + random.nextInt(2);
+        int goatCount  = 1 + random.nextInt(2);
+        for (int i = 0; i < sheepCount; i++) {
+            spawnFlockAnimal(level, reason, EntityType.SHEEP);
+        }
+        for (int i = 0; i < goatCount; i++) {
+            spawnFlockAnimal(level, reason, EntityType.GOAT);
+        }
+    }
+
+    private <T extends AgeableMob> void spawnFlockAnimal(
+            ServerLevelAccessor level, EntitySpawnReason reason, EntityType<T> animalType) {
+        int dx = random.nextInt(7) - 3;
+        int dz = random.nextInt(7) - 3;
+        if (dx == 0 && dz == 0) dx = 2;
+
+        int x = getBlockX() + dx;
+        int z = getBlockZ() + dz;
+        if (level instanceof WorldGenRegion region
+                && !region.hasChunk(SectionPos.blockToSectionCoord(x), SectionPos.blockToSectionCoord(z))) {
+            x = getBlockX();
+            z = getBlockZ();
+        }
+
+        int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+        if (y <= level.getMinY() || y >= level.getMaxY() - 2) {
+            y = getBlockY();
+        }
+
+        T animal = animalType.create(level.getLevel(), reason);
+        if (animal == null) return;
+
+        animal.snapTo(x + 0.5, y, z + 0.5, random.nextFloat() * 360.0F, 0.0F);
+        animal.finalizeSpawn(level, level.getCurrentDifficultyAt(new BlockPos(x, y, z)),
+                reason, new AgeableMob.AgeableMobGroupData(false));
+        ShepherdAttachments.setShepherd(animal, getUUID());
+        level.addFreshEntity(animal);
     }
 
     @Override
@@ -476,14 +618,21 @@ public abstract class SmallfolkEntity extends PathfinderMob {
             if (speechCooldown < Integer.MAX_VALUE) speechCooldown++;
 
             if (isTalking()) {
-                getNavigation().stop();
-                if (talkingPlayer != null && talkingPlayer.isAlive()) {
-                    getLookControl().setLookAt(talkingPlayer, 30f, 30f);
-                }
-                if (talkTimer > 0) {
-                    talkTimer--;
-                } else {
+                if (talkingPlayer == null || !talkingPlayer.isAlive() || talkingPlayer.distanceToSqr(this) > 144.0) {
                     stopTalking();
+                } else {
+                    getNavigation().stop();
+                    zza = 0f;
+                    xxa = 0f;
+                    yya = 0f;
+                    setJumping(false);
+                    setDeltaMovement(0.0, Math.min(0.0, getDeltaMovement().y), 0.0);
+                    faceTalkingPlayer(0.45f);
+                    if (talkTimer > 0) {
+                        talkTimer--;
+                    } else {
+                        stopTalking();
+                    }
                 }
             }
         }
@@ -563,14 +712,15 @@ public abstract class SmallfolkEntity extends PathfinderMob {
         }
 
         if (!level().isClientSide() && player instanceof ServerPlayer sp) {
+            startTalkingTo(player);
+            extendTalkTimer(600);
             String npcName = getNpcName().isEmpty()
                     ? getType().getDescription().getString() : getNpcName();
             String milTitle = isCivilian() ? "" : (getMilitaryTitle() != null ? getMilitaryTitle() : "");
+            String occId = isBeggar() ? "beggar" : getOccupation().id;
             PacketDistributor.sendToPlayer(sp,
                     new OpenInteractScreenPayload(
-                            getId(), getOccupation().id, npcName, milTitle));
-            startTalkingTo(player);
-            extendTalkTimer(600);
+                            getId(), occId, npcName, milTitle, getCurrentDialogueLine()));
         }
         return InteractionResult.SUCCESS;
     }
