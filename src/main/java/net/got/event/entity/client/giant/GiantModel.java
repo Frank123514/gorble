@@ -7,7 +7,7 @@ import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.util.Mth;
 
 /**
- * Giant model (ported from the Blockbench export).
+ * Giant model (ported from the Blockbench export: GotGiant.bbmodel, 256x256 texture).
  *
  * Joints are re-pivoted at the shoulders, hips and neck so limbs can swing, and the
  * feet are grouped with the leg they actually sit under. Animation is procedural,
@@ -44,45 +44,68 @@ public class GiantModel extends EntityModel<GiantRenderState> {
         PartDefinition root = mesh.getRoot();
 
         // Body pivots at the hips (21 px above the ground) so the torso can lean and roll.
+        // Upper chest, lower torso, a pelvis/loincloth block, and two flat plates on the back.
         PartDefinition body = root.addOrReplaceChild("body",
                 CubeListBuilder.create()
                         .texOffs(0, 28).addBox(-11.0F, -34.0F, -3.0F, 22.0F, 18.0F, 9.0F, new CubeDeformation(0.0F))
-                        .texOffs(0, 0).addBox(-12.0F, -16.0F, -4.0F, 24.0F, 17.0F, 11.0F, new CubeDeformation(0.0F)),
+                        .texOffs(0, 0).addBox(-12.0F, -16.0F, -4.0F, 24.0F, 17.0F, 11.0F, new CubeDeformation(0.0F))
+                        .texOffs(0, 55).addBox(-12.0F, 1.0F, -4.0F, 24.0F, 8.0F, 11.0F, new CubeDeformation(0.0F))   // pelvis
+                        .texOffs(62, 28).addBox(4.0F, -32.0F, 6.0F, 0.0F, 21.0F, 4.0F, new CubeDeformation(0.0F))    // back plate
+                        .texOffs(62, 28).mirror().addBox(-4.0F, -32.0F, 6.0F, 0.0F, 21.0F, 4.0F, new CubeDeformation(0.0F)), // back plate (mirrored)
                 PartPose.offset(0.0F, 3.0F, 0.0F));
 
-        // Head pivots at the neck.
+        // Head pivots at the neck. Skull + chin/jaw block, brow ridge and two flat tusks
+        // all ride on the head so they follow every head animation.
         PartDefinition head = body.addOrReplaceChild("head",
-                CubeListBuilder.create().texOffs(48, 84)
-                        .addBox(-5.0F, -10.0F, -5.0F, 10.0F, 12.0F, 10.0F, new CubeDeformation(0.0F)),
+                CubeListBuilder.create()
+                        .texOffs(94, 17).addBox(-5.0F, -10.0F, -5.0F, 10.0F, 12.0F, 10.0F, new CubeDeformation(0.0F))
+                        .texOffs(36, 74).addBox(-5.0F, 0.0F, -5.5F, 10.0F, 5.0F, 3.0F, new CubeDeformation(0.0F))    // chin
+                        .texOffs(36, 82).addBox(-5.0F, -1.0F, -5.5F, 10.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))   // brow
+                        .texOffs(62, 74).addBox(-3.0F, 2.0F, -5.0F, 0.0F, 9.0F, 3.0F, new CubeDeformation(0.0F))     // tusk
+                        .texOffs(94, 56).addBox(3.0F, 2.0F, -5.0F, 0.0F, 9.0F, 3.0F, new CubeDeformation(0.0F)),     // tusk
                 PartPose.offset(0.0F, -32.0F, -1.0F));
 
         head.addOrReplaceChild("nose",
-                CubeListBuilder.create().texOffs(62, 46)
+                CubeListBuilder.create().texOffs(94, 68)
                         .addBox(-1.0F, -5.0F, -1.0F, 3.0F, 3.0F, 2.0F, new CubeDeformation(0.0F)),
                 PartPose.offsetAndRotation(-0.5F, 0.0F, -4.7F, -0.0873F, 0.0F, 0.0F));
 
-        // Arms hang from the shoulders (52 px up).
+        // Ears flare outward 50 degrees; the right one uses the mirrored UV.
+        head.addOrReplaceChild("ear_left",
+                CubeListBuilder.create().texOffs(36, 84)
+                        .addBox(-1.0F, -2.0F, -1.0F, 2.0F, 3.0F, 1.0F, new CubeDeformation(0.0F)),
+                PartPose.offsetAndRotation(5.0F, -5.0F, -0.5F, 0.0F, -0.8727F, 0.0F));
+
+        head.addOrReplaceChild("ear_right",
+                CubeListBuilder.create().texOffs(36, 84).mirror()
+                        .addBox(-1.0F, -2.0F, -1.0F, 2.0F, 3.0F, 1.0F, new CubeDeformation(0.0F)),
+                PartPose.offsetAndRotation(-5.0F, -5.0F, -0.5F, 0.0F, 0.8727F, 0.0F));
+
+        // Arms hang from the shoulders (52 px up). Each arm is 37 px long with a chunky
+        // fist block wrapped around the bottom 9 px.
         body.addOrReplaceChild("arm_right",
-                CubeListBuilder.create().texOffs(24, 55)
-                        .addBox(-2.5F, -2.0F, -3.5F, 5.0F, 39.0F, 7.0F, new CubeDeformation(0.0F)),
+                CubeListBuilder.create()
+                        .texOffs(70, 44).addBox(-2.5F, -2.0F, -3.5F, 5.0F, 37.0F, 7.0F, new CubeDeformation(0.0F))
+                        .texOffs(94, 39).addBox(-3.1F, 26.0F, -4.0F, 6.0F, 9.0F, 8.0F, new CubeDeformation(0.0F)),
                 PartPose.offset(-13.5F, -31.0F, 1.5F));
 
         body.addOrReplaceChild("arm_left",
-                CubeListBuilder.create().texOffs(0, 55)
-                        .addBox(-2.5F, -2.0F, -3.5F, 5.0F, 39.0F, 7.0F, new CubeDeformation(0.0F)),
+                CubeListBuilder.create()
+                        .texOffs(70, 0).addBox(-2.5F, -2.0F, -3.5F, 5.0F, 37.0F, 7.0F, new CubeDeformation(0.0F))
+                        .texOffs(94, 39).mirror().addBox(-2.9F, 26.0F, -4.0F, 6.0F, 9.0F, 8.0F, new CubeDeformation(0.0F)),
                 PartPose.offset(13.5F, -31.0F, 1.5F));
 
         // Legs hang from the hips; each foot is grouped with the leg it sits under.
         root.addOrReplaceChild("leg_right",
                 CubeListBuilder.create()
-                        .texOffs(48, 55).addBox(-4.5F, -1.0F, -4.5F, 9.0F, 20.0F, 9.0F, new CubeDeformation(0.0F))
-                        .texOffs(62, 29).addBox(-4.5F, 19.0F, -9.5F, 9.0F, 2.0F, 15.0F, new CubeDeformation(0.0F)),
+                        .texOffs(0, 74).addBox(-4.5F, -1.0F, -4.5F, 9.0F, 20.0F, 9.0F, new CubeDeformation(0.0F))
+                        .texOffs(72, 88).addBox(-4.5F, 19.0F, -9.5F, 9.0F, 2.0F, 15.0F, new CubeDeformation(0.0F)),
                 PartPose.offset(-6.5F, 3.0F, 1.5F));
 
         root.addOrReplaceChild("leg_left",
                 CubeListBuilder.create()
-                        .texOffs(70, 0).addBox(-4.5F, -1.0F, -4.5F, 9.0F, 20.0F, 9.0F, new CubeDeformation(0.0F))
-                        .texOffs(84, 46).addBox(-4.5F, 19.0F, -9.5F, 9.0F, 2.0F, 15.0F, new CubeDeformation(0.0F)),
+                        .texOffs(36, 88).addBox(-4.5F, -1.0F, -4.5F, 9.0F, 20.0F, 9.0F, new CubeDeformation(0.0F))
+                        .texOffs(94, 0).addBox(-4.5F, 19.0F, -9.5F, 9.0F, 2.0F, 15.0F, new CubeDeformation(0.0F)),
                 PartPose.offset(6.5F, 3.0F, 1.5F));
 
         return LayerDefinition.create(mesh, 256, 256);
