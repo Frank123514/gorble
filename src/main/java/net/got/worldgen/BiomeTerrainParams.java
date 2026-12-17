@@ -39,8 +39,8 @@ public final class BiomeTerrainParams {
     }
 
     /**
-     * @param dunes strength of the sand-dune relief layered on this biome's terrain
-     *              (0 = none, 1 = full desert dunes). Set with "dunes" in biome_colors.json.
+     * @param dunes how much of this biome's terrain noise is the desert-tuned simplex noise instead of the
+     *              normal one (0 = normal, 1 = full desert). Set with "dunes" in biome_colors.json.
      */
     public record Params(float baseHeight, float heightVariation,
                          boolean isWater, String biomeId, float dunes) {}

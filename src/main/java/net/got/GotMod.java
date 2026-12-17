@@ -88,8 +88,6 @@ public final class GotMod {
 
     private void commonSetup(final FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
-            net.got.item.FreefolkSpawnEggItem.registerDispenserBehavior(
-                    (net.got.item.FreefolkSpawnEggItem) ModItems.FREEFOLK_SPAWN_EGG.get());
             HashSet<net.minecraft.world.level.block.Block> blocks =
                     new HashSet<>(BlockEntityType.HANGING_SIGN.validBlocks);
             Arrays.asList(

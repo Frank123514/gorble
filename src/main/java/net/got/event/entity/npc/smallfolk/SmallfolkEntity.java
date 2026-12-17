@@ -13,6 +13,9 @@ import net.got.event.entity.npc.data.NpcRank;
 import net.got.event.entity.npc.data.name.NameGenerator;
 import net.got.event.entity.npc.goal.GotHurtByTargetGoal;
 import net.got.event.entity.npc.goal.GotMeleeAttackGoal;
+import net.got.event.entity.npc.goal.HomeStrollGoal;
+import net.got.event.entity.npc.goal.LeaveUpperFloorGoal;
+import net.got.event.entity.npc.goal.SleepInBedGoal;
 import net.got.event.entity.npc.goal.NearestTargetGoal;
 import net.got.network.OpenInteractScreenPayload;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -36,6 +39,7 @@ import net.minecraft.world.entity.animal.equine.Horse;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.entity.ai.goal.*;
+import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
@@ -93,6 +97,12 @@ public abstract class SmallfolkEntity extends PathfinderMob {
 
     private final NpcInventory npcInventory = new NpcInventory();
 
+    /** The structure this NPC spawned in (null for NPCs that wander freely). They stay around it and sleep there. */
+    private @Nullable BlockPos home;
+    private static final int HOME_RADIUS_BUSINESS = 6;
+    private static final int HOME_RADIUS_DEFAULT  = 14;
+    private static final int HOME_RADIUS_BEGGAR   = 20;
+
     /** True when the rank came from saved data / a spawn egg's entity_data, so spawning must not re-roll it. */
     private boolean rankFromData;
     /** The no-female-fighters rule is enforced once on the first server tick (covers saved NPCs). */
@@ -100,6 +110,25 @@ public abstract class SmallfolkEntity extends PathfinderMob {
 
     protected SmallfolkEntity(EntityType<? extends SmallfolkEntity> type, Level level) {
         super(type, level);
+        if (getNavigation() instanceof GroundPathNavigation nav) nav.setCanOpenDoors(true);
+    }
+
+    // ── Home / night ──────────────────────────────────────────────────────────
+
+    public @Nullable BlockPos getHome() { return home; }
+
+    public void setHome(@Nullable BlockPos pos) { this.home = pos; }
+
+    /** How far from home this NPC strolls: shop and trade owners stay close, beggars roam the streets. */
+    public int getHomeRadius() {
+        if (isBeggar()) return HOME_RADIUS_BEGGAR;
+        return getOccupation().isBusiness() ? HOME_RADIUS_BUSINESS : HOME_RADIUS_DEFAULT;
+    }
+
+    /** Bedtime: from sunset (12000) until just before dawn (23500). */
+    public static boolean isNight(Level level) {
+        long t = level.getDayTime() % 24000L;
+        return t >= 12000L && t < 23500L;
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -355,9 +384,9 @@ public abstract class SmallfolkEntity extends PathfinderMob {
 
     /**
      * Whether this NPC type has a beggar skin. It is always the LAST male skin (male_16), which is reserved for
-     * beggars: ordinary men never roll it. The Free Folk have no beggars.
+     * beggars: ordinary men never roll it.
      */
-    protected boolean hasBeggarSkin() { return getVariantsPerGender() > 1 && !(this instanceof FreefolkEntity); }
+    protected boolean hasBeggarSkin() { return getVariantsPerGender() > 1; }
 
     /** A beggar is a man wearing the beggar skin (the last male variant). */
     public boolean isBeggar() {
@@ -425,18 +454,15 @@ public abstract class SmallfolkEntity extends PathfinderMob {
         applyOccupationGear();   // the occupation is rolled before the rank gear, which may have replaced the main hand
     }
 
-    /** Every NPC wears the got leather boots, except beggars (barefoot). Barefoot peoples (the Hornfoots) override this to false. */
+    /** Every NPC wears the got leather boots, except beggars (barefoot). Subclasses may override this. */
     protected boolean wearsBoots() { return !isBeggar(); }
 
-    /**
-     * Women only fight among the Free Folk. Everywhere else a woman is always a civilian: never a levy,
-     * man-at-arms or skilled fighter of any kind.
-     */
+    /** A woman is always a civilian: never a levy, man-at-arms or skilled fighter of any kind. */
     private boolean femaleMayHoldRank(NpcRank rank) {
-        return rank.civilian || this instanceof FreefolkEntity;
+        return rank.civilian;
     }
 
-    /** Safety net for saved / hand-edited NPCs: a non-freefolk woman with a fighting rank goes back to being smallfolk. */
+    /** Safety net for saved / hand-edited NPCs: a woman with a fighting rank goes back to being smallfolk. */
     private void enforceNoFemaleFighters() {
         if (!isFemale() || femaleMayHoldRank(getRank())) return;
         setRank(NpcRank.PEASANT);
@@ -491,7 +517,7 @@ public abstract class SmallfolkEntity extends PathfinderMob {
 
     protected void assignIdentityFromRandom(RandomSource rand) {
         NpcRank rank = getRank();
-        boolean male = !femaleMayHoldRank(rank)      // non-freefolk fighters are always male
+        boolean male = !femaleMayHoldRank(rank)      // fighters are always male
                 || (rank.femaleChance >= 0f
                     ? rand.nextFloat() >= rank.femaleChance
                     : getGenderProvider().isMale(rand));
@@ -617,6 +643,16 @@ public abstract class SmallfolkEntity extends PathfinderMob {
             talkAnimations.serverTick();
             if (speechCooldown < Integer.MAX_VALUE) speechCooldown++;
 
+            if (isSleeping()) {
+                // asleep: stay put, and get up at dawn (also covers NPCs that were saved asleep)
+                getNavigation().stop();
+                zza = 0f;
+                xxa = 0f;
+                yya = 0f;
+                setJumping(false);
+                if (!isNight(level()) || home == null) stopSleeping();
+            }
+
             if (isTalking()) {
                 if (talkingPlayer == null || !talkingPlayer.isAlive() || talkingPlayer.distanceToSqr(this) > 144.0) {
                     stopTalking();
@@ -653,6 +689,12 @@ public abstract class SmallfolkEntity extends PathfinderMob {
         output.putString("Personality", personality.id);
         output.putString(NpcOccupation.NBT_KEY, occupation.id);
         output.putString(NpcRank.NBT_KEY, getRank().id);
+        output.putInt("HasHome", home != null ? 1 : 0);
+        if (home != null) {
+            output.putInt("HomeX", home.getX());
+            output.putInt("HomeY", home.getY());
+            output.putInt("HomeZ", home.getZ());
+        }
         npcInventory.save(output);
     }
 
@@ -673,6 +715,9 @@ public abstract class SmallfolkEntity extends PathfinderMob {
         } else {
             setOccupation(NpcOccupation.NONE);
         }
+        home = input.getIntOr("HasHome", 0) == 1
+                ? new BlockPos(input.getIntOr("HomeX", 0), input.getIntOr("HomeY", 0), input.getIntOr("HomeZ", 0))
+                : null;
         npcInventory.load(input);
     }
 
@@ -687,8 +732,10 @@ public abstract class SmallfolkEntity extends PathfinderMob {
 
         if (rank.civilian) {
             goalSelector.addGoal(1, new PanicGoal(this, 1.25));
+            goalSelector.addGoal(2, new SleepInBedGoal(this));
+            goalSelector.addGoal(3, new LeaveUpperFloorGoal(this));
             goalSelector.addGoal(4, new OpenDoorGoal(this, true));
-            goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 1.0));
+            goalSelector.addGoal(5, new HomeStrollGoal(this, 1.0));
             goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 8.0f, 0.02f));
             goalSelector.addGoal(6, new LookAtPlayerGoal(this, SmallfolkEntity.class, 5.0f, 0.02f));
             goalSelector.addGoal(7, new RandomLookAroundGoal(this));
@@ -712,6 +759,7 @@ public abstract class SmallfolkEntity extends PathfinderMob {
         }
 
         if (!level().isClientSide() && player instanceof ServerPlayer sp) {
+            if (isSleeping()) stopSleeping();
             startTalkingTo(player);
             extendTalkTimer(600);
             String npcName = getNpcName().isEmpty()

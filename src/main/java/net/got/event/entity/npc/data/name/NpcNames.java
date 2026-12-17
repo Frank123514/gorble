@@ -20,11 +20,5 @@ public final class NpcNames {
 
     // Crownlands
 
-    // Free Folk (beyond the Wall). One generic bank plus distinct banks for peoples with their own naming.
-    public static final NameGenerator FREEFOLK_GENERIC = gendered("freefolk");
-    /** Female-only bank (spearwives); used for either gender flag so it never yields a male name. */
-    public static final NameGenerator FREEFOLK_FEMALE  = new SimpleGenderedNameGenerator(
-            rl("freefolk_female"), rl("freefolk_female"));
-    public static final NameGenerator THENN    = gendered("thenn");
 
 }

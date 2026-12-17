@@ -69,11 +69,11 @@ public final class SlopeSurfaceResolver {
                 int wx = baseX + lx;
                 int wz = baseZ + lz;
 
-                // sea cliffs do their own outcrops; the slope rules would turn them solid stone
-                if (GotChunkGenerator.coastalColumn(wx, wz).strength() >= 0.5f) continue;
 
                 int surfaceY = GotChunkGenerator.computeSurfaceY(wx, wz);
                 if (surfaceY <= region.getMinY()) continue;
+                // cliff stretches of a rocky coast do their own banded rock; the slope rules would turn them solid stone
+                if (GotChunkGenerator.coastZone(wx, wz) >= 0.5f && GotChunkGenerator.beachMask(wx, wz) <= 0.5f) continue;
 
                 String biomeId = region.getBiome(new BlockPos(wx, surfaceY, wz))
                         .unwrapKey()

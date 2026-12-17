@@ -44,6 +44,12 @@ public enum NpcOccupation implements StringRepresentable {
         return this == SMITH || this == BAKER || this == BARKEEP || this == FARMER;
     }
 
+    /** Trades with a shop, workshop or tavern of their own: they stay close to it. */
+    public boolean isBusiness() {
+        return this == SMITH || this == BAKER || this == BARKEEP || this == BREWER
+                || this == BUTCHER || this == FLORIST || this == FARMER;
+    }
+
     public static final NpcOccupation[] HIREABLE = {
         SMITH, FARMER, FARMHAND, BARKEEP, MINER,
         FORESTER, MASON, BREWER, FLORIST, BUTCHER, BAKER, FISHERMAN, CROFTER, SHEPHERD

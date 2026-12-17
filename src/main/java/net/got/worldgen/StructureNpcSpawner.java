@@ -113,6 +113,8 @@ public final class StructureNpcSpawner {
                     ? SmallfolkEntity.RoleSpawnData.beggar()
                     : SmallfolkEntity.RoleSpawnData.occupation(entry.occupation());
             npc.finalizeSpawn(level, level.getCurrentDifficultyAt(spawnPos), EntitySpawnReason.STRUCTURE, roleData);
+            // home = the middle of the piece it spawned in: it stays around it and goes back there to sleep
+            npc.setHome(new BlockPos(centerX, spawnPos.getY(), centerZ));
             level.addFreshEntity(npc);
         }
     }

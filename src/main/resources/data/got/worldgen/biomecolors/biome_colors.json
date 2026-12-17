@@ -101,8 +101,8 @@
   },
   "#5A6B5F": {
     "biome": "got:iron_hills",
-    "base_height": 100,
-    "height_variation": 26
+    "base_height": 240,
+    "height_variation": 30
   },
   "#C8B87A": {
     "biome": "got:sheepshead_hills",
@@ -141,7 +141,7 @@
   },
   "#B1B9A3": {
     "biome": "got:western_hills",
-    "base_height": 100,
+    "base_height": 160,
     "height_variation": 30
   },
   "#4C9644": {
@@ -167,7 +167,7 @@
   "#969C4E": {
     "biome": "got:dorne_desert",
     "base_height": 70,
-    "height_variation": 10,
+    "height_variation": 26,
     "dunes": 1.0
   },
   "#ADB2A0": {
