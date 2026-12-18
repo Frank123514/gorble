@@ -10,27 +10,27 @@ import net.minecraft.world.level.Level;
 
 public class NorthmanEntity extends SmallfolkEntity {
 
+    /**
+     * Variants no longer pick a texture -- skins are combined from parts when the NPC is rendered (see
+     * GeneratedSkins). The counts only decide the gender split and which variant is the beggar (the last male one).
+     */
     public static final int MALE_VARIANT_COUNT   = 16;
-    
-    public static final int FEMALE_VARIANT_COUNT = 16;
-    
-    public static final Identifier[] MALE_TEXTURES   = textures("northman", false, MALE_VARIANT_COUNT);
-    
-    public static final Identifier[] FEMALE_TEXTURES = textures("northman", true,  FEMALE_VARIANT_COUNT);
 
-    private static Identifier[] textures(String id, boolean female, int count) {
-        String prefix = female ? "female" : "male";
-        Identifier[] arr = new Identifier[Math.max(1, count)];
-        for (int i = 0; i < arr.length; i++) {
-            arr[i] = Identifier.fromNamespaceAndPath("got",
-                    "textures/entity/npc/smallfolk/" + id + "/generated/" + prefix + "_" + String.format("%02d", i + 1) + ".png");
-        }
-        return arr;
-    }
+    public static final int FEMALE_VARIANT_COUNT = 16;
+
+    /** Only used if the skin parts fail to load (vanilla Steve, so the NPC is at least visible). */
+    private static final Identifier FALLBACK = Identifier.withDefaultNamespace("textures/entity/player/wide/steve.png");
+
+    public static final Identifier[] MALE_TEXTURES   = { FALLBACK };
+
+    public static final Identifier[] FEMALE_TEXTURES = { FALLBACK };
 
     public NorthmanEntity(EntityType<? extends NorthmanEntity> type, Level level) {
         super(type, level);
     }
+
+    @Override
+    public boolean usesGeneratedSkin() { return true; }
 
     @Override
     protected GenderProvider getGenderProvider() { return GenderProvider.MALE_OR_FEMALE; }

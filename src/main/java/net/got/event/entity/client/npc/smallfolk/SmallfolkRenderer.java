@@ -2,6 +2,7 @@ package net.got.event.entity.client.npc.smallfolk;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.got.event.entity.client.model.ModelLayers;
+import net.got.event.entity.client.npc.smallfolk.skin.GeneratedSkins;
 import net.got.event.entity.npc.NpcGender;
 import net.got.event.entity.npc.smallfolk.SmallfolkEntity;
 import net.minecraft.client.model.HumanoidModel;
@@ -62,17 +63,28 @@ public final class SmallfolkRenderer<T extends SmallfolkEntity>
         state.variant  = entity.getVariant();
         state.variantsPerGender = entity.getVariantsPerGender();
 
-        if (female) {
-            int idx = entity.getVariant() - entity.getVariantsPerGender();
-            state.texture = femaleTextures[Math.abs(idx) % femaleTextures.length];
-        } else {
-            state.texture = maleTextures[entity.getVariant() % maleTextures.length];
-        }
+        state.texture = resolveTexture(entity, female);
 
         state.isTalking    = entity.isTalking();
         state.talkHeadYaw  = entity.getTalkHeadYaw();
         state.talkHeadPitch = entity.getTalkHeadPitch();
         state.talkGesture  = entity.getTalkGesture();
+    }
+
+    /**
+     * NPC types that combine skins live (usesGeneratedSkin) get a texture built from their UUID (beggars use the
+     * beggar outfit parts); everything else, and any failure, uses the static texture arrays.
+     */
+    private Identifier resolveTexture(T entity, boolean female) {
+        if (entity.usesGeneratedSkin()) {
+            Identifier generated = GeneratedSkins.get(entity.getUUID(), female, entity.isBeggar());
+            if (generated != null) return generated;
+        }
+        if (female) {
+            int idx = entity.getVariant() - entity.getVariantsPerGender();
+            return femaleTextures[Math.abs(idx) % femaleTextures.length];
+        }
+        return maleTextures[entity.getVariant() % maleTextures.length];
     }
 
     @Override

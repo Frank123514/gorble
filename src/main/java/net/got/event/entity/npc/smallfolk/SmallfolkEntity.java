@@ -377,6 +377,12 @@ public abstract class SmallfolkEntity extends PathfinderMob {
 
     public int getVariant() { return entityData.get(DATA_VARIANT); }
 
+    /**
+     * True if this NPC type builds its skin live from cut-out parts (hair, beard, shirt, ...) when it is rendered,
+     * instead of picking a pre-made PNG by variant. The look is derived from the entity UUID.
+     */
+    public boolean usesGeneratedSkin() { return false; }
+
     // ── Beggar ────────────────────────────────────────────────────────────────
 
     /** Chance that a freshly spawned male civilian is a beggar. */
