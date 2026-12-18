@@ -512,6 +512,7 @@ public abstract class SmallfolkEntity extends PathfinderMob {
         if (!isFemale() || femaleMayHoldRank(getRank())) return;
         setRank(NpcRank.PEASANT);
         setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+        setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY);
         setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
         setItemSlot(EquipmentSlot.LEGS, ItemStack.EMPTY);
         net.got.gambeson.GambesonSlotData.set(this, ItemStack.EMPTY);

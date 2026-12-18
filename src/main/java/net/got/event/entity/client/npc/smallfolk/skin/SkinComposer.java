@@ -65,6 +65,12 @@ public final class SkinComposer {
     }
     private static double[] d(double... v) { return v; }
 
+    /** Under this age an NPC is a child: no beard, no greying / receding, and never one of the already-balding hairs. */
+    public static final int CHILD_AGE = 16;
+
+    /** male hair parts drawn already balding (bare top, side hair only) -- children never get these */
+    private static final Set<String> BALDING_HAIR = Set.of("hair_male_01", "hair_male_08");
+
     /** chance that a part gets re-dyed (combine.py RECOLOR_*) */
     private static final double RECOLOR_HAIR = 0.85, RECOLOR_BOOTS = 0.55, RECOLOR_EYES = 0.6;
     private static final double MALE_CLEAN_SHAVEN = 0.18, MALE_NO_SHIRT = 0.10;
@@ -115,7 +121,13 @@ public final class SkinComposer {
 
     /** Same, aged: {@code stage} comes from {@link #ageStage}. */
     public int[] generate(boolean female, boolean beggar, long seed, int stage) throws IOException {
-        Choice c = roll(female, beggar, new Random(seed));
+        return generate(female, beggar, false, seed, stage);
+    }
+
+    /** Same, for a child ({@code child} = age < {@link #CHILD_AGE}): children ignore {@code stage} (no greying / receding). */
+    public int[] generate(boolean female, boolean beggar, boolean child, long seed, int stage) throws IOException {
+        Choice c = roll(female, beggar, child, new Random(seed));
+        if (child) stage = 0;
         c.stage = stage;
         c.seed = seed;
         return render(female, c);
@@ -124,8 +136,8 @@ public final class SkinComposer {
     // ---- ageing --------------------------------------------------------------------------------------------------------
 
     /**
-     * How an NPC of this age looks: hair greys from the late 20s-40s on (each NPC starts earlier or later), and men
-     * recede (receding hairline, then bare forehead, then a horseshoe) -- some never, some badly. Everything is a pure
+     * How an NPC of this age looks: hair is tinted greyer from the late 20s-40s on (each NPC starts earlier or later), and men
+     * recede (hairline pulls back, then bare forehead, then a horseshoe) -- some never, some badly. Everything is a pure
      * function of (age, gender, seed). Returns (grey step 0..8) << 3 | recede level 0..4.
      */
     public static int ageStage(int age, boolean female, long seed) {
@@ -144,17 +156,29 @@ public final class SkinComposer {
 
     /** Picks the parts and colours for one NPC. */
     public Choice roll(boolean female, boolean beggar, Random rng) {
+        return roll(female, beggar, false, rng);
+    }
+
+    /** Same, for a child: hair is picked only from parts that are not already balding, no beard, always a shirt. */
+    public Choice roll(boolean female, boolean beggar, boolean child, Random rng) {
         String g = female ? "female" : "male";
         Choice c = new Choice();
-        c.hair = pickName(rng, g, "hair");
-        if (!female) {
+        if (child) {
+            List<String> hairs = new ArrayList<>(names(g, "hair"));
+            hairs.removeAll(BALDING_HAIR);
+            if (hairs.isEmpty()) throw new IllegalStateException("no non-balding hair parts for " + g);
+            c.hair = hairs.get(rng.nextInt(hairs.size()));
+        } else {
+            c.hair = pickName(rng, g, "hair");
+        }
+        if (!female && !child) {
             List<String> beards = names(g, "beard");
             if (rng.nextDouble() > MALE_CLEAN_SHAVEN && !beards.isEmpty()) c.beard = pickName(rng, g, "beard");
         }
         if (rng.nextDouble() < RECOLOR_HAIR) c.hairColor = weighted(rng, HAIR);
         c.eyes = pickName(rng, g, "eyes");
         if (rng.nextDouble() < RECOLOR_EYES) c.iris = uniform(rng, IRIS);
-        double noShirt = female ? 0.0 : MALE_NO_SHIRT;
+        double noShirt = (female || child) ? 0.0 : MALE_NO_SHIRT;
         if (!names(g, "shirt").isEmpty() && !(rng.nextDouble() < noShirt)) {
             c.shirt = pickName(rng, g, "shirt");
             c.shirtColor = uniform(rng, SHIRT);
@@ -177,18 +201,15 @@ public final class SkinComposer {
         String g = female ? "female" : "male";
         Map<String, int[]> layers = new HashMap<>();
 
-        // receding hairline: men with an aged look use the pre-cut "receding" variant of their hair part, if there is one
+        // ageing: hair is tinted greyer step by step (no extra textures), men's hairline recedes step by step
         int recede = c.stage & 7;
-        String hairKind = "hair", hairName = c.hair;
-        if (!female && recede > 0 && names(g, "receding").contains(c.hair + "_r" + recede)) {
-            hairKind = "receding";
-            hairName = c.hair + "_r" + recede;
-        }
         double grey = (c.stage >> 3) / 8.0;
         double[] hairTarget = c.hairColor != null ? HAIR.get(c.hairColor) : null;
-        int[] hair = dyeHair(evenBackOfHead(part(g, hairKind, hairName)), hairTarget, grey, c.seed, 1);
+        int[] hairSrc = evenBackOfHead(part(g, "hair", c.hair));
+        int[] hair = dyeHair(hairSrc, hairTarget, grey);
+        if (!female && recede > 0) hair = recede(hair, recede);
         int[] beard = c.beard != null
-                ? dyeHair(part(g, "beard", c.beard), hairTarget, Math.min(1, grey * 1.15), c.seed, 2) : null;
+                ? dyeHair(part(g, "beard", c.beard), hairTarget, Math.min(1, grey * 1.15)) : null;
         layers.put("hair", hair);
         if (beard != null) layers.put("beard", beard);
 
@@ -223,53 +244,45 @@ public final class SkinComposer {
     // ---- helpers -------------------------------------------------------------------------------------------------------
 
     /**
-     * Dyes a hair / beard part to {@code target} (null = keep its painted colour) and greys it by {@code grey} (0..1):
-     * a growing share of the strands turn grey, the earliest ones white, starting at the temples and sideburns.
-     * Strands are vertical runs of pixels, so the greying looks like hair, not noise.
+     * Dyes a hair / beard part to {@code target} (null = keep its painted colour), then tints it greyer by {@code grey}
+     * (0..1): every hair pixel moves that share of the way toward a light grey of its own brightness, so the shading
+     * of the hair stays and the whole head greys evenly, a little more each age step.
      */
-    private int[] dyeHair(int[] src, double[] target, double grey, long seed, int salt) {
+    private int[] dyeHair(int[] src, double[] target, double grey) {
         int[] base = target != null ? recolor(src, target, false) : src;
         if (grey <= 0) return base;
-        double[] hsv = target != null ? target : medianHsv(src);
-        double bs = target != null ? target[1] : hsv[1], bv = target != null ? target[2] : hsv[2];
-        if (bs < 0.10 && bv > 0.50) return base;                         // already grey / white hair
-        double greyV = Math.min(0.76, Math.max(0.48, bv + 0.20));
-        int[] greyPx = recolor(src, d(.10, .05, greyV), false);
-        int[] whitePx = recolor(src, d(.10, .03, Math.min(0.86, greyV + 0.12)), false);
         int[] out = base.clone();
-        for (int y = 0; y < H; y++) for (int x = 0; x < W; x++) {
-            int i = y * W + x;
-            if ((src[i] >>> 24) == 0 || skinPalette.contains(src[i] & 0xFFFFFF)) continue;
-            double n = noise(seed, salt, x, y / 4);
-            boolean temple = y >= 8 && y <= 13 && ((x >= 4 && x <= 7) || (x >= 16 && x <= 19));
-            if (temple) n -= 0.20;
-            if (n < grey) out[i] = (n < grey - 0.35) ? whitePx[i] : greyPx[i];
+        for (int i = 0; i < out.length; i++) {
+            int p = src[i];
+            if ((p >>> 24) == 0 || skinPalette.contains(p & 0xFFFFFF)) continue;
+            int px = base[i];
+            double r = (px >> 16) & 255, gr = (px >> 8) & 255, b = px & 255;
+            double lum = (0.299 * r + 0.587 * gr + 0.114 * b) / 255.0;
+            double t = (lum + (0.82 - lum) * 0.6) * 255.0;                 // light grey, keeps some of the pixel's shading
+            int nr = (int) Math.rint(r + (t - r) * grey), ng = (int) Math.rint(gr + (t - gr) * grey), nb = (int) Math.rint(b + (t - b) * grey);
+            out[i] = (px & 0xFF000000) | (nr << 16) | (ng << 8) | nb;
         }
         return out;
     }
 
-    /** deterministic [0,1) value per (seed, salt, x, y) */
-    private static double noise(long seed, int salt, int x, int y) {
-        long z = seed ^ (salt * 0x9E3779B97F4A7C15L) ^ ((long) x * 0xBF58476D1CE4E5B9L) ^ ((long) y * 0x94D049BB133111EBL);
-        z = (z ^ (z >>> 30)) * 0xBF58476D1CE4E5B9L;
-        z = (z ^ (z >>> 27)) * 0x94D049BB133111EBL;
-        z ^= z >>> 31;
-        return (z >>> 11) * 0x1.0p-53;
-    }
-
-    /** median {hue, sat, val} of a part's non-skin pixels */
-    private double[] medianHsv(int[] px) {
-        List<double[]> l = new ArrayList<>();
-        for (int p : px) {
-            if ((p >>> 24) == 0 || skinPalette.contains(p & 0xFFFFFF)) continue;
-            l.add(rgbToHsv(((p >> 16) & 255) / 255.0, ((p >> 8) & 255) / 255.0, (p & 255) / 255.0));
-        }
-        if (l.isEmpty()) return new double[]{0, 0, 0};
-        double[] out = new double[3];
-        for (int k = 0; k < 3; k++) {
-            double[] a = new double[l.size()];
-            for (int i = 0; i < a.length; i++) a[i] = l.get(i)[k];
-            out[k] = median(a);
+    /**
+     * Receding hairline: erases hair from the forehead back over the top of the head. Front face (x 8..15, y 8..15) and
+     * top face (x 8..15, y 0..7) join at y=8, so {@code p = 8 - y} runs forward -> back across both. Everything with
+     * {@code p <= limit} goes. Level 1 bites the temples (M shape), 2-3 push the line back, 4 leaves a horseshoe
+     * (sides and back of the head only). Side hair (sideburns) and the back stay.
+     */
+    private static int[] recede(int[] hair, int level) {
+        int[] base = {-1, -1, 1, 3, 5};                  // limit at the centre of the forehead, per level
+        double[] bonus = {1.5, 1.0, 0.0, -1.0};          // extra at the temples (|x-3.5| = 3.5, 2.5, 1.5, 0.5)
+        int[] out = hair.clone();
+        for (int x = 8; x < 16; x++) {
+            double dist = Math.abs((x - 8) - 3.5);
+            double b = dist > 3 ? bonus[0] : dist > 2 ? bonus[1] : dist > 1 ? bonus[2] : bonus[3];
+            double limit = level >= 4 ? 5 : base[level] + b * (4 - level) / 3.0;
+            int lim = (int) Math.round(limit);
+            for (int y = 0; y < 16; y++) {
+                if (y <= 10 && 8 - y <= lim) out[y * W + x] = 0;   // y > 10 = eyebrows, always stay
+            }
         }
         return out;
     }

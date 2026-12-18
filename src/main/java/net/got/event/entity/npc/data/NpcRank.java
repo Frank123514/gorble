@@ -78,11 +78,12 @@ public enum NpcRank {
     public Item[] weapons() {
         return switch (this) {
             case PEASANT      -> new Item[0];
-            case LEVY         -> new Item[] { Items.STONE_AXE };
+            case LEVY         -> new Item[] { ModItems.IRON_SPEAR.get(), ModItems.STEEL_SPEAR.get() };   // 50/50 iron / steel
             case MAN_AT_ARMS  -> new Item[] { ModItems.IRON_SHORTSWORD_CROSSGUARD_POMMEL.get(),
                                               ModItems.IRON_LONGSWORD_CROSSGUARD_POMMEL.get() };
-            case KNIGHT, HEAVY_CAVALRY -> new Item[] { ModItems.STEEL_LONGSWORD_CROSSGUARD_POMMEL.get(),
-                                                       ModItems.STEEL_BASTARD_SWORD_CROSSGUARD_POMMEL.get() };
+            case HEAVY_CAVALRY -> new Item[] { ModItems.STEEL_SPEAR.get() };
+            case KNIGHT       -> new Item[] { ModItems.STEEL_LONGSWORD_CROSSGUARD_POMMEL.get(),
+                                              ModItems.STEEL_BASTARD_SWORD_CROSSGUARD_POMMEL.get() };
             case REAVER       -> new Item[] { Items.IRON_AXE, ModItems.STEEL_SHORTSWORD_CROSSGUARD_POMMEL.get() };
             // Gold Cloaks: trained city guards — shortswords and spears
             case GOLD_CLOAK   -> new Item[] { ModItems.IRON_SHORTSWORD_CROSSGUARD_POMMEL.get(),

@@ -58,14 +58,15 @@ public final class GeneratedSkins {
         long seed = npc.getMostSignificantBits() ^ Long.rotateLeft(npc.getLeastSignificantBits(), 32);
         seed = mix(seed ^ (female ? 0x9E3779B97F4A7C15L : 0L) ^ (beggar ? 0x632BE59BD9B4E019L : 0L));
         // how aged the hair looks (grey step + receding level); a new skin is only built when that changes
-        int stage = SkinComposer.ageStage(age, female, seed);
-        long key = stage == 0 ? seed : mix(seed ^ (stage * 0x9E3779B97F4A7C15L));
+        boolean child = age < SkinComposer.CHILD_AGE;
+        int stage = child ? 0 : SkinComposer.ageStage(age, female, seed);
+        long key = mix(seed ^ (stage * 0x9E3779B97F4A7C15L) ^ (child ? 0x5851F42D4C957F2DL : 0L));
         Identifier cached = CACHE.get(key);
         if (cached != null) return cached;
         if (failed) return null;
         try {
             if (composer == null) composer = new SkinComposer(new ResourceSource(Minecraft.getInstance().getResourceManager()));
-            BufferedImage img = SkinComposer.toImage(composer.generate(female, beggar, seed, stage));
+            BufferedImage img = SkinComposer.toImage(composer.generate(female, beggar, child, seed, stage));
             ByteArrayOutputStream png = new ByteArrayOutputStream();
             ImageIO.write(img, "png", png);
             NativeImage ni = NativeImage.read(new ByteArrayInputStream(png.toByteArray()));

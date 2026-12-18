@@ -18,7 +18,8 @@ import net.minecraft.world.item.ItemStack;
  * Leather boots are NOT handled here: every NPC gets them in SmallfolkEntity#equipForRank (Hornfoots excepted).
  *
  * <ul>
- *   <li>Peasant: nothing.</li>
+ *   <li>Peasant: nothing, except a {@link #CIVILIAN_PADDED_COIF} chance of a padded coif.</li>
+ *   <li>Every fighter (levy and up): a kite shield in the off hand; heavy cavalry a round shield.</li>
  *   <li>Levy (every region): gambeson + padded coif.</li>
  *   <li>Man-at-arms and skilled, NORTH ONLY for now: gambeson, hauberk, boiled leather jerkin, wool breeches,
  *       leather boots, and a head variation (bascinet / mail coif + bascinet / mail coif alone).
@@ -34,6 +35,9 @@ public final class NpcLoadout {
 
     public static final String NORTH = "north";
 
+    /** Chance that a civilian (non-freefolk) wears a padded coif. */
+    private static final float CIVILIAN_PADDED_COIF = 0.40F;
+
     // ---- Free Folk gear odds (one roll per NPC; each slice is exclusive, the rest wear nothing) ----
     private static final float FREEFOLK_HELM_ONLY      = 0.17F;   // cap / skull cap / half helm
     private static final float FREEFOLK_SPAULDERS_ONLY = 0.12F;   // spaulders
@@ -47,12 +51,26 @@ public final class NpcLoadout {
     }
 
     public static void apply(LivingEntity e, NpcRank rank, String region, RandomSource rand) {
+        applyBody(e, rank, region, rand);
+        // Shields: every fighter carries a kite shield, heavy cavalry a round one. Civilians carry none.
+        if (rank.tier != NpcRank.Tier.CIVILIAN) {
+            e.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(
+                    rank == NpcRank.HEAVY_CAVALRY ? ModItems.ROUND_SHIELD.get() : ModItems.KITE_SHIELD.get()));
+        }
+    }
+
+    private static void applyBody(LivingEntity e, NpcRank rank, String region, RandomSource rand) {
         if (isFreefolk(region)) {          // before the tier switch so they never get the gambeson placeholder
             freefolk(e, rand);
             return;
         }
         switch (rank.tier) {
-            case CIVILIAN -> { }
+            case CIVILIAN -> {
+                // some smallfolk wear a padded coif
+                if (rand.nextFloat() < CIVILIAN_PADDED_COIF) {
+                    e.setItemSlot(EquipmentSlot.HEAD, new ItemStack(ModItems.PADDED_COIF.get()));
+                }
+            }
             case LEVY -> {
                 gambeson(e);
                 e.setItemSlot(EquipmentSlot.HEAD, new ItemStack(ModItems.PADDED_COIF.get()));
