@@ -28,7 +28,8 @@ public final class SkinComposer {
 
     // ---- palettes: {hue, sat, val[, weight]} -- identical to combine.py -------------------------------------------------
     private static final Map<String, double[]> HAIR = new LinkedHashMap<>();
-    private static final Map<String, double[]> CLOTH = new LinkedHashMap<>();
+    private static final Map<String, double[]> SHIRT = new LinkedHashMap<>();
+    private static final Map<String, double[]> PANTS = new LinkedHashMap<>();
     private static final Map<String, double[]> LEATHER = new LinkedHashMap<>();
     private static final Map<String, double[]> IRIS = new LinkedHashMap<>();
     static {
@@ -39,14 +40,19 @@ public final class SkinComposer {
         HAIR.put("ash", d(.10,.12,.36, 1));        HAIR.put("grey", d(.10,.05,.56, 1));
         HAIR.put("white", d(.10,.03,.84, .5));
 
-        CLOTH.put("undyed", d(.11,.16,.84));   CLOTH.put("flax", d(.11,.30,.70));
-        CLOTH.put("brown", d(.07,.50,.40));    CLOTH.put("dark_brown", d(.07,.50,.28));
-        CLOTH.put("grey", d(.08,.08,.46));     CLOTH.put("charcoal", d(.08,.06,.27));
-        CLOTH.put("moss", d(.25,.40,.38));     CLOTH.put("pine", d(.33,.45,.27));
-        CLOTH.put("slate_blue", d(.58,.30,.42)); CLOTH.put("grey_blue", d(.58,.18,.50));
-        CLOTH.put("rust", d(.03,.60,.45));     CLOTH.put("maroon", d(.99,.50,.30));
-        CLOTH.put("ochre", d(.12,.60,.55));    CLOTH.put("olive", d(.18,.40,.40));
-        CLOTH.put("tan", d(.09,.35,.60));
+        // shirts: the current whites (kept as painted), burgundy, ashy black, dull tan brown, grey
+        SHIRT.put("white", d(.11,.14,.89));
+        SHIRT.put("burgundy", d(.97,.60,.34));
+        SHIRT.put("ashy_black", d(.07,.07,.19));
+        SHIRT.put("dull_tan_brown", d(.09,.32,.48));
+        SHIRT.put("grey", d(.08,.08,.46));
+
+        // pants: dark brown, richer lighter brown, tan, grey blue, burgundy
+        PANTS.put("dark_brown", d(.07,.52,.22));
+        PANTS.put("rich_brown", d(.07,.64,.44));
+        PANTS.put("tan", d(.09,.38,.58));
+        PANTS.put("grey_blue", d(.58,.18,.45));
+        PANTS.put("burgundy", d(.97,.60,.30));
 
         LEATHER.put("brown", d(.07,.55,.36));  LEATHER.put("dark", d(.07,.55,.24));
         LEATHER.put("tan", d(.08,.45,.50));    LEATHER.put("black", d(.07,.35,.15));
@@ -60,7 +66,7 @@ public final class SkinComposer {
     private static double[] d(double... v) { return v; }
 
     /** chance that a part gets re-dyed (combine.py RECOLOR_*) */
-    private static final double RECOLOR_HAIR = 0.85, RECOLOR_CLOTH = 0.65, RECOLOR_BOOTS = 0.55, RECOLOR_EYES = 0.6;
+    private static final double RECOLOR_HAIR = 0.85, RECOLOR_BOOTS = 0.55, RECOLOR_EYES = 0.6;
     private static final double MALE_CLEAN_SHAVEN = 0.18, MALE_NO_SHIRT = 0.10;
 
     private static final int MOUTH_ARGB = argb(255, 176, 112, 98);
@@ -96,11 +102,44 @@ public final class SkinComposer {
         public String shirt /*null = none*/, shirtColor;
         public String pants, pantsColor;
         public String boots, bootsColor;
+        /** age look: (grey step 0..8) << 3 | receding level 0..4, see {@link #ageStage}; 0 = young */
+        public int stage;
+        /** the skin seed, so greying is stable for one NPC */
+        public long seed;
     }
 
     /** Rolls a random look from {@code seed} and renders it (ARGB pixels, W*H, row-major). Same seed -> same skin. */
     public int[] generate(boolean female, boolean beggar, long seed) throws IOException {
-        return render(female, roll(female, beggar, new Random(seed)));
+        return generate(female, beggar, seed, 0);
+    }
+
+    /** Same, aged: {@code stage} comes from {@link #ageStage}. */
+    public int[] generate(boolean female, boolean beggar, long seed, int stage) throws IOException {
+        Choice c = roll(female, beggar, new Random(seed));
+        c.stage = stage;
+        c.seed = seed;
+        return render(female, c);
+    }
+
+    // ---- ageing --------------------------------------------------------------------------------------------------------
+
+    /**
+     * How an NPC of this age looks: hair greys from the late 20s-40s on (each NPC starts earlier or later), and men
+     * recede (receding hairline, then bare forehead, then a horseshoe) -- some never, some badly. Everything is a pure
+     * function of (age, gender, seed). Returns (grey step 0..8) << 3 | recede level 0..4.
+     */
+    public static int ageStage(int age, boolean female, long seed) {
+        Random r = new Random(seed ^ 0x2545F4914F6CDD1DL);
+        double greyOnset = 24 + r.nextInt(19);                                    // 24..42
+        double susceptibility = r.nextDouble() < 0.30 ? 0.0 : 0.45 + 0.55 * r.nextDouble();
+        double grey = Math.min(1, Math.max(0, (age - greyOnset) / 38.0));
+        int greyStep = (int) Math.round(grey * 8);
+        int recede = 0;
+        if (!female) {
+            double p = Math.min(1, Math.max(0, (age - 25) / 50.0)) * susceptibility;
+            recede = (int) Math.floor(p * 4.99);
+        }
+        return (greyStep << 3) | recede;
     }
 
     /** Picks the parts and colours for one NPC. */
@@ -118,11 +157,11 @@ public final class SkinComposer {
         double noShirt = female ? 0.0 : MALE_NO_SHIRT;
         if (!names(g, "shirt").isEmpty() && !(rng.nextDouble() < noShirt)) {
             c.shirt = pickName(rng, g, "shirt");
-            if (rng.nextDouble() < RECOLOR_CLOTH) c.shirtColor = uniform(rng, CLOTH);
+            c.shirtColor = uniform(rng, SHIRT);
         }
         if (!names(g, "pants").isEmpty()) {
             c.pants = pickName(rng, g, "pants");
-            if (rng.nextDouble() < RECOLOR_CLOTH) c.pantsColor = uniform(rng, CLOTH);
+            c.pantsColor = uniform(rng, PANTS);
         }
         if (!names(g, "boots").isEmpty()) {
             c.boots = pickName(rng, g, "boots");
@@ -138,12 +177,18 @@ public final class SkinComposer {
         String g = female ? "female" : "male";
         Map<String, int[]> layers = new HashMap<>();
 
-        int[] hair = evenBackOfHead(part(g, "hair", c.hair));
-        int[] beard = c.beard != null ? part(g, "beard", c.beard) : null;
-        if (c.hairColor != null) {
-            hair = recolor(hair, HAIR.get(c.hairColor), false);
-            if (beard != null) beard = recolor(beard, HAIR.get(c.hairColor), false);
+        // receding hairline: men with an aged look use the pre-cut "receding" variant of their hair part, if there is one
+        int recede = c.stage & 7;
+        String hairKind = "hair", hairName = c.hair;
+        if (!female && recede > 0 && names(g, "receding").contains(c.hair + "_r" + recede)) {
+            hairKind = "receding";
+            hairName = c.hair + "_r" + recede;
         }
+        double grey = (c.stage >> 3) / 8.0;
+        double[] hairTarget = c.hairColor != null ? HAIR.get(c.hairColor) : null;
+        int[] hair = dyeHair(evenBackOfHead(part(g, hairKind, hairName)), hairTarget, grey, c.seed, 1);
+        int[] beard = c.beard != null
+                ? dyeHair(part(g, "beard", c.beard), hairTarget, Math.min(1, grey * 1.15), c.seed, 2) : null;
         layers.put("hair", hair);
         if (beard != null) layers.put("beard", beard);
 
@@ -159,8 +204,8 @@ public final class SkinComposer {
             layers.put("mouth", mouth);
         }
 
-        if (c.shirt != null) layers.put("shirt", dyed(part(g, "shirt", c.shirt), c.shirtColor, CLOTH));
-        if (c.pants != null) layers.put("pants", dyed(part(g, "pants", c.pants), c.pantsColor, CLOTH));
+        if (c.shirt != null) layers.put("shirt", dyed(part(g, "shirt", c.shirt), c.shirtColor, SHIRT));
+        if (c.pants != null) layers.put("pants", dyed(part(g, "pants", c.pants), c.pantsColor, PANTS));
         if (c.boots != null) layers.put("boots", dyed(part(g, "boots", c.boots), c.bootsColor, LEATHER));
 
         int[] out = bodies.get(g).clone();
@@ -177,8 +222,75 @@ public final class SkinComposer {
 
     // ---- helpers -------------------------------------------------------------------------------------------------------
 
+    /**
+     * Dyes a hair / beard part to {@code target} (null = keep its painted colour) and greys it by {@code grey} (0..1):
+     * a growing share of the strands turn grey, the earliest ones white, starting at the temples and sideburns.
+     * Strands are vertical runs of pixels, so the greying looks like hair, not noise.
+     */
+    private int[] dyeHair(int[] src, double[] target, double grey, long seed, int salt) {
+        int[] base = target != null ? recolor(src, target, false) : src;
+        if (grey <= 0) return base;
+        double[] hsv = target != null ? target : medianHsv(src);
+        double bs = target != null ? target[1] : hsv[1], bv = target != null ? target[2] : hsv[2];
+        if (bs < 0.10 && bv > 0.50) return base;                         // already grey / white hair
+        double greyV = Math.min(0.76, Math.max(0.48, bv + 0.20));
+        int[] greyPx = recolor(src, d(.10, .05, greyV), false);
+        int[] whitePx = recolor(src, d(.10, .03, Math.min(0.86, greyV + 0.12)), false);
+        int[] out = base.clone();
+        for (int y = 0; y < H; y++) for (int x = 0; x < W; x++) {
+            int i = y * W + x;
+            if ((src[i] >>> 24) == 0 || skinPalette.contains(src[i] & 0xFFFFFF)) continue;
+            double n = noise(seed, salt, x, y / 4);
+            boolean temple = y >= 8 && y <= 13 && ((x >= 4 && x <= 7) || (x >= 16 && x <= 19));
+            if (temple) n -= 0.20;
+            if (n < grey) out[i] = (n < grey - 0.35) ? whitePx[i] : greyPx[i];
+        }
+        return out;
+    }
+
+    /** deterministic [0,1) value per (seed, salt, x, y) */
+    private static double noise(long seed, int salt, int x, int y) {
+        long z = seed ^ (salt * 0x9E3779B97F4A7C15L) ^ ((long) x * 0xBF58476D1CE4E5B9L) ^ ((long) y * 0x94D049BB133111EBL);
+        z = (z ^ (z >>> 30)) * 0xBF58476D1CE4E5B9L;
+        z = (z ^ (z >>> 27)) * 0x94D049BB133111EBL;
+        z ^= z >>> 31;
+        return (z >>> 11) * 0x1.0p-53;
+    }
+
+    /** median {hue, sat, val} of a part's non-skin pixels */
+    private double[] medianHsv(int[] px) {
+        List<double[]> l = new ArrayList<>();
+        for (int p : px) {
+            if ((p >>> 24) == 0 || skinPalette.contains(p & 0xFFFFFF)) continue;
+            l.add(rgbToHsv(((p >> 16) & 255) / 255.0, ((p >> 8) & 255) / 255.0, (p & 255) / 255.0));
+        }
+        if (l.isEmpty()) return new double[]{0, 0, 0};
+        double[] out = new double[3];
+        for (int k = 0; k < 3; k++) {
+            double[] a = new double[l.size()];
+            for (int i = 0; i < a.length; i++) a[i] = l.get(i)[k];
+            out[k] = median(a);
+        }
+        return out;
+    }
+
     private int[] dyed(int[] px, String color, Map<String, double[]> table) {
-        return color == null ? px : recolor(px, table.get(color), false);
+        if (color == null) return px;
+        // "white" keeps a shirt that is already painted white/cream exactly as drawn; brown-painted shirts get re-dyed to white
+        if (table == SHIRT && color.equals("white") && isLight(px)) return px;
+        return recolor(px, table.get(color), false);
+    }
+
+    /** true if the (non-skin) pixels of a part are light overall, i.e. it is already a white / cream cloth */
+    private boolean isLight(int[] px) {
+        List<Double> vs = new ArrayList<>();
+        for (int p : px) {
+            if ((p >>> 24) == 0 || skinPalette.contains(p & 0xFFFFFF)) continue;
+            vs.add(Math.max(((p >> 16) & 255), Math.max((p >> 8) & 255, p & 255)) / 255.0);
+        }
+        if (vs.isEmpty()) return false;
+        java.util.Collections.sort(vs);
+        return vs.get(vs.size() / 2) >= 0.8;
     }
 
     /**

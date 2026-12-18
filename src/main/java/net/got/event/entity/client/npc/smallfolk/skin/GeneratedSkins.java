@@ -35,7 +35,7 @@ public final class GeneratedSkins {
 
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final String NS = "got";
-    private static final String PARTS_DIR = "parts";
+    private static final String PARTS_DIR = "textures/parts";
     /** how many generated skins stay in memory / on the GPU (evicted oldest-unused first and released) */
     private static final int MAX_CACHED = 512;
 
@@ -54,21 +54,24 @@ public final class GeneratedSkins {
     private GeneratedSkins() {}
 
     /** The combined skin for this NPC, or {@code null} if the parts could not be loaded (caller falls back). */
-    public static Identifier get(UUID npc, boolean female, boolean beggar) {
+    public static Identifier get(UUID npc, boolean female, boolean beggar, int age) {
         long seed = npc.getMostSignificantBits() ^ Long.rotateLeft(npc.getLeastSignificantBits(), 32);
         seed = mix(seed ^ (female ? 0x9E3779B97F4A7C15L : 0L) ^ (beggar ? 0x632BE59BD9B4E019L : 0L));
-        Identifier cached = CACHE.get(seed);
+        // how aged the hair looks (grey step + receding level); a new skin is only built when that changes
+        int stage = SkinComposer.ageStage(age, female, seed);
+        long key = stage == 0 ? seed : mix(seed ^ (stage * 0x9E3779B97F4A7C15L));
+        Identifier cached = CACHE.get(key);
         if (cached != null) return cached;
         if (failed) return null;
         try {
             if (composer == null) composer = new SkinComposer(new ResourceSource(Minecraft.getInstance().getResourceManager()));
-            BufferedImage img = SkinComposer.toImage(composer.generate(female, beggar, seed));
+            BufferedImage img = SkinComposer.toImage(composer.generate(female, beggar, seed, stage));
             ByteArrayOutputStream png = new ByteArrayOutputStream();
             ImageIO.write(img, "png", png);
             NativeImage ni = NativeImage.read(new ByteArrayInputStream(png.toByteArray()));
-            Identifier id = Identifier.fromNamespaceAndPath(NS, "npc_skin/" + Long.toHexString(seed));
+            Identifier id = Identifier.fromNamespaceAndPath(NS, "npc_skin/" + Long.toHexString(key));
             Minecraft.getInstance().getTextureManager().register(id, new DynamicTexture(() -> "got npc skin " + id, ni));
-            CACHE.put(seed, id);
+            CACHE.put(key, id);
             return id;
         } catch (Exception e) {
             failed = true;
@@ -93,7 +96,7 @@ public final class GeneratedSkins {
         return z ^ (z >>> 31);
     }
 
-    /** Reads parts from assets/got/parts/<gender>/<kind>/<name>.png and the bodies from assets/got/parts/<gender>/body.png. */
+    /** Reads parts from assets/got/textures/parts/<gender>/<kind>/<name>.png and the bodies from assets/got/textures/parts/<gender>/body.png. */
     private static final class ResourceSource implements SkinPartSource {
         private final ResourceManager rm;
         ResourceSource(ResourceManager rm) { this.rm = rm; }

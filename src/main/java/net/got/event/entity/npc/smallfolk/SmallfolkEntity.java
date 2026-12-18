@@ -78,6 +78,9 @@ public abstract class SmallfolkEntity extends PathfinderMob {
             SynchedEntityData.defineId(SmallfolkEntity.class, EntityDataSerializers.STRING);
 
     /** Rank / station (peasant, levy, man-at-arms, cavalryman, knight). See {@link NpcRank}. */
+    /** age in years, from the calendar (birth year is saved on the server); synced so the client can grey / recede the hair */
+    protected static final EntityDataAccessor<Integer> DATA_AGE             =
+            SynchedEntityData.defineId(SmallfolkEntity.class, EntityDataSerializers.INT);
     protected static final EntityDataAccessor<String>  DATA_RANK            =
             SynchedEntityData.defineId(SmallfolkEntity.class, EntityDataSerializers.STRING);
 
@@ -103,6 +106,10 @@ public abstract class SmallfolkEntity extends PathfinderMob {
     private static final int HOME_RADIUS_DEFAULT  = 14;
     private static final int HOME_RADIUS_BEGGAR   = 20;
 
+    private static final int NO_BIRTH_YEAR = Integer.MIN_VALUE;
+    /** Calendar year (AC) this NPC was born in; rolled on the first server tick for NPCs that have none (new or old saves). */
+    private int birthYear = NO_BIRTH_YEAR;
+
     /** True when the rank came from saved data / a spawn egg's entity_data, so spawning must not re-roll it. */
     private boolean rankFromData;
     /** The no-female-fighters rule is enforced once on the first server tick (covers saved NPCs). */
@@ -111,6 +118,37 @@ public abstract class SmallfolkEntity extends PathfinderMob {
     protected SmallfolkEntity(EntityType<? extends SmallfolkEntity> type, Level level) {
         super(type, level);
         if (getNavigation() instanceof GroundPathNavigation nav) nav.setCanOpenDoors(true);
+    }
+
+    // ── Age ───────────────────────────────────────────────────────────────────
+
+    /** Age in years by the mod's calendar. */
+    public int getNpcAge() { return entityData.get(DATA_AGE); }
+
+    /** Makes this NPC {@code years} old right now (server side); the birth year follows from the calendar. */
+    public void setNpcAge(int years) {
+        if (level() instanceof ServerLevel sl) {
+            birthYear = net.got.calendar.Calendar.get(sl).getYear() - Math.max(0, years);
+            updateAge(sl);
+        }
+    }
+
+    /** Adults of every age: mostly 16-59, a good number of old folk. Beggars skew older. */
+    protected int rollAge() {
+        float f = random.nextFloat();
+        int age = f < 0.28f ? 16 + random.nextInt(14)
+                : f < 0.58f ? 30 + random.nextInt(15)
+                : f < 0.82f ? 45 + random.nextInt(15)
+                : 60 + random.nextInt(20);
+        if (isBeggar()) age = Math.min(80, age + 8 + random.nextInt(8));
+        return age;
+    }
+
+    private void updateAge(ServerLevel sl) {
+        int year = net.got.calendar.Calendar.get(sl).getYear();
+        if (birthYear == NO_BIRTH_YEAR) birthYear = year - rollAge();
+        int age = Math.max(0, year - birthYear);
+        if (age != getNpcAge()) entityData.set(DATA_AGE, age);
     }
 
     // ── Home / night ──────────────────────────────────────────────────────────
@@ -170,6 +208,7 @@ public abstract class SmallfolkEntity extends PathfinderMob {
         builder.define(DATA_DIALOGUE_LINE,   "");
         builder.define(DATA_OCCUPATION,      NpcOccupation.NONE.id);
         builder.define(DATA_RANK,            NpcRank.PEASANT.id);
+        builder.define(DATA_AGE,             30);
     }
 
     protected GenderProvider getGenderProvider() {
@@ -646,6 +685,9 @@ public abstract class SmallfolkEntity extends PathfinderMob {
                 femaleRuleChecked = true;
                 enforceNoFemaleFighters();
             }
+            if ((birthYear == NO_BIRTH_YEAR || tickCount % 200 == 0) && level() instanceof ServerLevel sl) {
+                updateAge(sl);
+            }
             talkAnimations.serverTick();
             if (speechCooldown < Integer.MAX_VALUE) speechCooldown++;
 
@@ -695,6 +737,7 @@ public abstract class SmallfolkEntity extends PathfinderMob {
         output.putString("Personality", personality.id);
         output.putString(NpcOccupation.NBT_KEY, occupation.id);
         output.putString(NpcRank.NBT_KEY, getRank().id);
+        if (birthYear != NO_BIRTH_YEAR) output.putInt("BirthYear", birthYear);
         output.putInt("HasHome", home != null ? 1 : 0);
         if (home != null) {
             output.putInt("HomeX", home.getX());
@@ -711,6 +754,7 @@ public abstract class SmallfolkEntity extends PathfinderMob {
         setVariant(input.getIntOr("Variant", 0));
         setNpcName(input.getStringOr("NpcName", ""));
         personality = NpcPersonality.fromString(input.getStringOr("Personality", ""));
+        birthYear = input.getIntOr("BirthYear", NO_BIRTH_YEAR);
         String savedRank = input.getStringOr(NpcRank.NBT_KEY, "");
         if (NpcRank.isValid(savedRank)) {
             rankFromData = true;
@@ -760,6 +804,8 @@ public abstract class SmallfolkEntity extends PathfinderMob {
 
     @Override
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
+        // Shift + right click: no dialogue (e.g. to use an item on / near the NPC, or just click past them)
+        if (player.isShiftKeyDown()) return InteractionResult.PASS;
         if (hand != InteractionHand.MAIN_HAND || !isAlive()) {
             return super.mobInteract(player, hand);
         }

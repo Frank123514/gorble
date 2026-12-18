@@ -77,7 +77,7 @@ public final class SmallfolkRenderer<T extends SmallfolkEntity>
      */
     private Identifier resolveTexture(T entity, boolean female) {
         if (entity.usesGeneratedSkin()) {
-            Identifier generated = GeneratedSkins.get(entity.getUUID(), female, entity.isBeggar());
+            Identifier generated = GeneratedSkins.get(entity.getUUID(), female, entity.isBeggar(), entity.getNpcAge());
             if (generated != null) return generated;
         }
         if (female) {
