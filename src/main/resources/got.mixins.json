@@ -19,6 +19,7 @@
   "client": [
     "ArmorPanelClickMixin",
     "BiomeColorsMixin",
+    "CloudRendererMixin",
     "CreativeModeInventoryScreenMixin",
     "CreativeSlotWrapperAccessor",
     "WeatherEffectRendererMixin"
