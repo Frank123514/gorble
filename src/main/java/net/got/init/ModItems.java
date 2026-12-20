@@ -1891,7 +1891,6 @@ public class ModItems {
     public static final DeferredItem<Item> NIGHTSHADE         = block(ModBlocks.NIGHTSHADE);
     public static final DeferredItem<Item> PENNYROYAL         = block(ModBlocks.PENNYROYAL);
     public static final DeferredItem<Item> POISON_KISSES      = block(ModBlocks.POISON_KISSES);
-    public static final DeferredItem<Item> THORNBUSH          = block(ModBlocks.THORNBUSH);
     public static final DeferredItem<Item> OPIUM_POPPY        = block(ModBlocks.OPIUM_POPPY);
     public static final DeferredItem<Item> GOLDEN_ROSE        = block(ModBlocks.GOLDEN_ROSE);
     public static final DeferredItem<Item> RED_ROSE           = block(ModBlocks.RED_ROSE);
@@ -2028,13 +2027,9 @@ public class ModItems {
     public static final DeferredItem<Item> WILD_PEPPER_PLANT  = block(ModBlocks.WILD_PEPPER_PLANT);
     public static final DeferredItem<Item> PEPPER_PLANT       = REGISTRY.registerItem("pepper_plant",  p -> new Item(p));
     public static final DeferredItem<Item> PINCHFIRE          = block(ModBlocks.PINCHFIRE);
-    public static final DeferredItem<Item> PRICKLY_BEN        = block(ModBlocks.PRICKLY_BEN);
-    public static final DeferredItem<Item> SANDWILLOW         = block(ModBlocks.SANDWILLOW);
     public static final DeferredItem<Item> SMOKEBERRY_BUSH    = block(ModBlocks.SMOKEBERRY_BUSH);
     public static final DeferredItem<Item> SMOKEBERRIES       = REGISTRY.registerItem("smokeberries",  p -> new Item(p), new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.4f).build()));
-    public static final DeferredItem<Item> SOURLEAF           = block(ModBlocks.SOURLEAF);
     public static final DeferredItem<Item> STING_ME_NOT       = block(ModBlocks.STING_ME_NOT);
-    public static final DeferredItem<Item> WASPWILLOW         = block(ModBlocks.WASPWILLOW);
 
     public static final DeferredItem<Item> BLACKBERRIES = REGISTRY.registerItem("blackberries", p -> new Item(p), new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.4f).build()));
     public static final DeferredItem<Item> BLUEBERRIES  = REGISTRY.registerItem("blueberries", p -> new Item(p), new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.4f).build()));

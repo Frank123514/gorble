@@ -1586,7 +1586,6 @@ public class ModBlocks {
     public static final DeferredBlock<Block> NIGHTSHADE         = flowerBlock("nightshade");
     public static final DeferredBlock<Block> PENNYROYAL         = flowerBlock("pennyroyal");
     public static final DeferredBlock<Block> POISON_KISSES      = flowerBlock("poison_kisses");
-    public static final DeferredBlock<Block> THORNBUSH          = flowerBlock("thornbush");
     public static final DeferredBlock<Block> OPIUM_POPPY        = flowerBlock("opium_poppy");
     public static final DeferredBlock<Block> GOLDEN_ROSE        = flowerBlock("golden_rose");
     public static final DeferredBlock<Block> RED_ROSE           = flowerBlock("red_rose");
@@ -1680,12 +1679,8 @@ public class ModBlocks {
     public static final DeferredBlock<Block> NETTLE            = flowerBlock("nettle");
     public static final DeferredBlock<Block> WILD_PEPPER_PLANT  = flowerBlock("wild_pepper_plant");
     public static final DeferredBlock<Block> PINCHFIRE         = flowerBlock("pinchfire");
-    public static final DeferredBlock<Block> PRICKLY_BEN       = flowerBlock("prickly_ben");
-    public static final DeferredBlock<Block> SANDWILLOW        = flowerBlock("sandwillow");
     public static final DeferredBlock<Block> SMOKEBERRY_BUSH   = berryBushBlock("smokeberry_bush",   () -> ModItems.SMOKEBERRIES.get());
-    public static final DeferredBlock<Block> SOURLEAF          = flowerBlock("sourleaf");
     public static final DeferredBlock<Block> STING_ME_NOT      = wildflowerBlock("sting_me_not");
-    public static final DeferredBlock<Block> WASPWILLOW        = flowerBlock("waspwillow");
 
     public static final DeferredBlock<Block> POTTED_WILD_BEAN           = pottedBlock("potted_wild_bean",       () -> WILD_BEAN);
 
@@ -1712,12 +1707,8 @@ public class ModBlocks {
     public static final DeferredBlock<Block> POTTED_NETTLE         = pottedBlock("potted_nettle",         () -> NETTLE);
     public static final DeferredBlock<Block> POTTED_WILD_PEPPER_PLANT   = pottedBlock("potted_wild_pepper_plant",   () -> WILD_PEPPER_PLANT);
     public static final DeferredBlock<Block> POTTED_PINCHFIRE      = pottedBlock("potted_pinchfire",      () -> PINCHFIRE);
-    public static final DeferredBlock<Block> POTTED_PRICKLY_BEN    = pottedBlock("potted_prickly_ben",    () -> PRICKLY_BEN);
-    public static final DeferredBlock<Block> POTTED_SANDWILLOW     = pottedBlock("potted_sandwillow",     () -> SANDWILLOW);
 
-    public static final DeferredBlock<Block> POTTED_SOURLEAF       = pottedBlock("potted_sourleaf",       () -> SOURLEAF);
     public static final DeferredBlock<Block> POTTED_STING_ME_NOT   = pottedBlock("potted_sting_me_not",   () -> STING_ME_NOT);
-    public static final DeferredBlock<Block> POTTED_WASPWILLOW     = pottedBlock("potted_waspwillow",     () -> WASPWILLOW);
 
     public static final DeferredBlock<Block> POTTED_BELLFLOWER         = pottedBlock("potted_bellflower",         () -> BELLFLOWER);
     public static final DeferredBlock<Block> POTTED_BLACK_LOTUS        = pottedBlock("potted_black_lotus",        () -> BLACK_LOTUS);
@@ -1741,7 +1732,6 @@ public class ModBlocks {
     public static final DeferredBlock<Block> POTTED_NIGHTSHADE         = pottedBlock("potted_nightshade",         () -> NIGHTSHADE);
     public static final DeferredBlock<Block> POTTED_PENNYROYAL         = pottedBlock("potted_pennyroyal",         () -> PENNYROYAL);
     public static final DeferredBlock<Block> POTTED_POISON_KISSES      = pottedBlock("potted_poison_kisses",      () -> POISON_KISSES);
-    public static final DeferredBlock<Block> POTTED_THORNBUSH          = pottedBlock("potted_thornbush",          () -> THORNBUSH);
     public static final DeferredBlock<Block> POTTED_OPIUM_POPPY        = pottedBlock("potted_opium_poppy",        () -> OPIUM_POPPY);
     public static final DeferredBlock<Block> POTTED_GOLDEN_ROSE        = pottedBlock("potted_golden_rose",        () -> GOLDEN_ROSE);
     public static final DeferredBlock<Block> POTTED_RED_ROSE           = pottedBlock("potted_red_rose",           () -> RED_ROSE);

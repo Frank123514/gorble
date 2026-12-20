@@ -3483,7 +3483,6 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.SPICEFLOWER.get());
                         safeAccept(output, ModBlocks.TANSY.get());
                         safeAccept(output, ModBlocks.THISTLE.get());
-                        safeAccept(output, ModBlocks.THORNBUSH.get());
                         safeAccept(output, ModBlocks.WILD_RADISH.get());
 
                         safeAccept(output, ModBlocks.WILD_BEAN.get());
@@ -3511,12 +3510,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.NETTLE.get());
                         safeAccept(output, ModBlocks.WILD_PEPPER_PLANT.get());
                         safeAccept(output, ModBlocks.PINCHFIRE.get());
-                        safeAccept(output, ModBlocks.PRICKLY_BEN.get());
-                        safeAccept(output, ModBlocks.SANDWILLOW.get());
                         safeAccept(output, ModBlocks.SMOKEBERRY_BUSH.get());
-                        safeAccept(output, ModBlocks.SOURLEAF.get());
                         safeAccept(output, ModBlocks.STING_ME_NOT.get());
-                        safeAccept(output, ModBlocks.WASPWILLOW.get());
 
                         safeAccept(output, ModBlocks.DEVILGRASS.get());
                         safeAccept(output, ModBlocks.GHOST_GRASS.get());

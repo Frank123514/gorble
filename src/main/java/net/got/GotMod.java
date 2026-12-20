@@ -175,7 +175,6 @@ public final class GotMod {
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(Identifier.fromNamespaceAndPath("got", "nightshade"), ModBlocks.POTTED_NIGHTSHADE);
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(Identifier.fromNamespaceAndPath("got", "pennyroyal"), ModBlocks.POTTED_PENNYROYAL);
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(Identifier.fromNamespaceAndPath("got", "poison_kisses"), ModBlocks.POTTED_POISON_KISSES);
-            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(Identifier.fromNamespaceAndPath("got", "thornbush"), ModBlocks.POTTED_THORNBUSH);
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(Identifier.fromNamespaceAndPath("got", "opium_poppy"), ModBlocks.POTTED_OPIUM_POPPY);
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(Identifier.fromNamespaceAndPath("got", "golden_rose"), ModBlocks.POTTED_GOLDEN_ROSE);
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(Identifier.fromNamespaceAndPath("got", "red_rose"), ModBlocks.POTTED_RED_ROSE);
@@ -227,11 +226,7 @@ public final class GotMod {
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(Identifier.fromNamespaceAndPath("got", "nettle"),         ModBlocks.POTTED_NETTLE);
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(Identifier.fromNamespaceAndPath("got", "wild_pepper_plant"),   ModBlocks.POTTED_WILD_PEPPER_PLANT);
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(Identifier.fromNamespaceAndPath("got", "pinchfire"),      ModBlocks.POTTED_PINCHFIRE);
-            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(Identifier.fromNamespaceAndPath("got", "prickly_ben"),    ModBlocks.POTTED_PRICKLY_BEN);
-            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(Identifier.fromNamespaceAndPath("got", "sandwillow"),     ModBlocks.POTTED_SANDWILLOW);
-            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(Identifier.fromNamespaceAndPath("got", "sourleaf"),       ModBlocks.POTTED_SOURLEAF);
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(Identifier.fromNamespaceAndPath("got", "sting_me_not"),   ModBlocks.POTTED_STING_ME_NOT);
-            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(Identifier.fromNamespaceAndPath("got", "waspwillow"),     ModBlocks.POTTED_WASPWILLOW);
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(Identifier.fromNamespaceAndPath("got", "weirwood_sapling"), ModBlocks.POTTED_WEIRWOOD_SAPLING);
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(Identifier.fromNamespaceAndPath("got", "aspen_sapling"), ModBlocks.POTTED_ASPEN_SAPLING);
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(Identifier.fromNamespaceAndPath("got", "alder_sapling"), ModBlocks.POTTED_ALDER_SAPLING);
