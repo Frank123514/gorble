@@ -44,9 +44,7 @@
       "got:limestone_boulder",
       "got:shrub",
       "got:slate_boulder",
-      "got:acacia_sparse",
-      "got:noisy_patch_sand",
-      "got:noisy_patch_mud"
+      "got:acacia_sparse"
     ],
     [
       "minecraft:freeze_top_layer"

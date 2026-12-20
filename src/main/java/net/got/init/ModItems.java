@@ -1207,6 +1207,15 @@ public class ModItems {
     public static final DeferredItem<Item> PLATINUM_INGOT       = simple("platinum_ingot");
     public static final DeferredItem<Item> ZINC_INGOT           = simple("zinc_ingot");
 
+    public static final DeferredItem<Item> SILVER_NUGGET = simple("silver_nugget");
+    public static final DeferredItem<Item> TIN_NUGGET = simple("tin_nugget");
+    public static final DeferredItem<Item> LEAD_NUGGET = simple("lead_nugget");
+    public static final DeferredItem<Item> PLATINUM_NUGGET = simple("platinum_nugget");
+    public static final DeferredItem<Item> ZINC_NUGGET = simple("zinc_nugget");
+    public static final DeferredItem<Item> COBALT_NUGGET = simple("cobalt_nugget");
+    public static final DeferredItem<Item> VALYRIAN_STEEL_NUGGET = simple("valyrian_steel_nugget");
+    public static final DeferredItem<Item> BRONZE_NUGGET = simple("bronze_nugget");
+
     public static final DeferredItem<Item> STRIPPED_WEIRWOOD_LOG = block(ModBlocks.STRIPPED_WEIRWOOD_LOG);
     public static final DeferredItem<Item> STRIPPED_ASPEN_LOG = block(ModBlocks.STRIPPED_ASPEN_LOG);
     public static final DeferredItem<Item> STRIPPED_ALDER_LOG = block(ModBlocks.STRIPPED_ALDER_LOG);
@@ -2276,34 +2285,44 @@ public class ModItems {
 
     public static final DeferredItem<Item> STARK_BANNER_PATTERN =
             REGISTRY.registerItem("stark_banner_pattern",
-                    p -> new Item(p.component(DataComponents.PROVIDES_BANNER_PATTERNS, ModBannerPatterns.STARK_PATTERN_TAG)));
+                    p -> new Item(p.rarity(net.minecraft.world.item.Rarity.EPIC)
+                            .component(DataComponents.PROVIDES_BANNER_PATTERNS, ModBannerPatterns.STARK_PATTERN_TAG)));
     public static final DeferredItem<Item> LANNISTER_BANNER_PATTERN =
             REGISTRY.registerItem("lannister_banner_pattern",
-                    p -> new Item(p.component(DataComponents.PROVIDES_BANNER_PATTERNS, ModBannerPatterns.LANNISTER_PATTERN_TAG)));
+                    p -> new Item(p.rarity(net.minecraft.world.item.Rarity.EPIC)
+                            .component(DataComponents.PROVIDES_BANNER_PATTERNS, ModBannerPatterns.LANNISTER_PATTERN_TAG)));
     public static final DeferredItem<Item> TARGARYEN_BANNER_PATTERN =
             REGISTRY.registerItem("targaryen_banner_pattern",
-                    p -> new Item(p.component(DataComponents.PROVIDES_BANNER_PATTERNS, ModBannerPatterns.TARGARYEN_PATTERN_TAG)));
+                    p -> new Item(p.rarity(net.minecraft.world.item.Rarity.EPIC)
+                            .component(DataComponents.PROVIDES_BANNER_PATTERNS, ModBannerPatterns.TARGARYEN_PATTERN_TAG)));
     public static final DeferredItem<Item> BARATHEON_BANNER_PATTERN =
             REGISTRY.registerItem("baratheon_banner_pattern",
-                    p -> new Item(p.component(DataComponents.PROVIDES_BANNER_PATTERNS, ModBannerPatterns.BARATHEON_PATTERN_TAG)));
+                    p -> new Item(p.rarity(net.minecraft.world.item.Rarity.EPIC)
+                            .component(DataComponents.PROVIDES_BANNER_PATTERNS, ModBannerPatterns.BARATHEON_PATTERN_TAG)));
     public static final DeferredItem<Item> GREYJOY_BANNER_PATTERN =
             REGISTRY.registerItem("greyjoy_banner_pattern",
-                    p -> new Item(p.component(DataComponents.PROVIDES_BANNER_PATTERNS, ModBannerPatterns.GREYJOY_PATTERN_TAG)));
+                    p -> new Item(p.rarity(net.minecraft.world.item.Rarity.EPIC)
+                            .component(DataComponents.PROVIDES_BANNER_PATTERNS, ModBannerPatterns.GREYJOY_PATTERN_TAG)));
     public static final DeferredItem<Item> TYRELL_BANNER_PATTERN =
             REGISTRY.registerItem("tyrell_banner_pattern",
-                    p -> new Item(p.component(DataComponents.PROVIDES_BANNER_PATTERNS, ModBannerPatterns.TYRELL_PATTERN_TAG)));
+                    p -> new Item(p.rarity(net.minecraft.world.item.Rarity.EPIC)
+                            .component(DataComponents.PROVIDES_BANNER_PATTERNS, ModBannerPatterns.TYRELL_PATTERN_TAG)));
     public static final DeferredItem<Item> MARTELL_BANNER_PATTERN =
             REGISTRY.registerItem("martell_banner_pattern",
-                    p -> new Item(p.component(DataComponents.PROVIDES_BANNER_PATTERNS, ModBannerPatterns.MARTELL_PATTERN_TAG)));
+                    p -> new Item(p.rarity(net.minecraft.world.item.Rarity.EPIC)
+                            .component(DataComponents.PROVIDES_BANNER_PATTERNS, ModBannerPatterns.MARTELL_PATTERN_TAG)));
     public static final DeferredItem<Item> TULLY_BANNER_PATTERN =
             REGISTRY.registerItem("tully_banner_pattern",
-                    p -> new Item(p.component(DataComponents.PROVIDES_BANNER_PATTERNS, ModBannerPatterns.TULLY_PATTERN_TAG)));
+                    p -> new Item(p.rarity(net.minecraft.world.item.Rarity.EPIC)
+                            .component(DataComponents.PROVIDES_BANNER_PATTERNS, ModBannerPatterns.TULLY_PATTERN_TAG)));
     public static final DeferredItem<Item> ARRYN_BANNER_PATTERN =
             REGISTRY.registerItem("arryn_banner_pattern",
-                    p -> new Item(p.component(DataComponents.PROVIDES_BANNER_PATTERNS, ModBannerPatterns.ARRYN_PATTERN_TAG)));
+                    p -> new Item(p.rarity(net.minecraft.world.item.Rarity.EPIC)
+                            .component(DataComponents.PROVIDES_BANNER_PATTERNS, ModBannerPatterns.ARRYN_PATTERN_TAG)));
     public static final DeferredItem<Item> BOLTON_BANNER_PATTERN =
             REGISTRY.registerItem("bolton_banner_pattern",
-                    p -> new Item(p.component(DataComponents.PROVIDES_BANNER_PATTERNS, ModBannerPatterns.BOLTON_PATTERN_TAG)));
+                    p -> new Item(p.rarity(net.minecraft.world.item.Rarity.EPIC)
+                            .component(DataComponents.PROVIDES_BANNER_PATTERNS, ModBannerPatterns.BOLTON_PATTERN_TAG)));
 
     public static final DeferredItem<Item> OVEN = block(ModBlocks.OVEN);
     public static final DeferredItem<Item> FORGE = block(ModBlocks.FORGE);

@@ -2456,6 +2456,15 @@ public class ModTabs {
                         output.accept(ModItems.PLATINUM_INGOT.get());
                         output.accept(ModItems.ZINC_INGOT.get());
 
+                        output.accept(ModItems.SILVER_NUGGET.get());
+                        output.accept(ModItems.TIN_NUGGET.get());
+                        output.accept(ModItems.LEAD_NUGGET.get());
+                        output.accept(ModItems.PLATINUM_NUGGET.get());
+                        output.accept(ModItems.ZINC_NUGGET.get());
+                        output.accept(ModItems.COBALT_NUGGET.get());
+                        output.accept(ModItems.VALYRIAN_STEEL_NUGGET.get());
+                        output.accept(ModItems.BRONZE_NUGGET.get());
+
                         output.accept(ModItems.OAT_SEEDS.get());
                         output.accept(ModItems.RYE_SEEDS.get());
                         output.accept(ModItems.BARLEY_SEEDS.get());

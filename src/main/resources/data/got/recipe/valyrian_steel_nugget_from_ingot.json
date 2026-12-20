@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "valyrian_steel_nugget",
+  "ingredients": [
+    "got:valyrian_steel_ingot"
+  ],
+  "result": {
+    "count": 9,
+    "id": "got:valyrian_steel_nugget"
+  }
+}

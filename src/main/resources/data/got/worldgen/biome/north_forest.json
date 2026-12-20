@@ -50,10 +50,8 @@
       "got:soldier_pine",
       "got:pine",
       "got:birch",
-      "got:noisy_patch_coarse_dirt",
       "got:spruce",
-      "got:spruce_shrub",
-      "got:noisy_patch_podzol"
+      "got:spruce_shrub"
     ],
     [
       "minecraft:freeze_top_layer"

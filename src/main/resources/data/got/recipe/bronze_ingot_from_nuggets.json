@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "bronze_ingot",
+  "ingredients": [
+    "got:bronze_nugget",
+    "got:bronze_nugget",
+    "got:bronze_nugget",
+    "got:bronze_nugget",
+    "got:bronze_nugget",
+    "got:bronze_nugget",
+    "got:bronze_nugget",
+    "got:bronze_nugget",
+    "got:bronze_nugget"
+  ],
+  "result": {
+    "count": 1,
+    "id": "got:bronze_ingot"
+  }
+}

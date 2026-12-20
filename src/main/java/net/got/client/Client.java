@@ -12,8 +12,6 @@ public final class Client {
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener(Client::onClientTick);
-        RiverCurrentParticles.init();
-        RiverCurrentClientPush.init();
     }
 
     private static void onClientTick(ClientTickEvent.Post event) {

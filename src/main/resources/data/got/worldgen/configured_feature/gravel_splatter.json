@@ -1,0 +1,25 @@
+{
+  "type": "got:splatter",
+  "config": {
+    "block": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:gravel"
+      }
+    },
+    "targets": [
+      {
+        "Name": "minecraft:grass_block",
+        "Properties": {
+          "snowy": "false"
+        }
+      },
+      {
+        "Name": "minecraft:dirt_path"
+      }
+    ],
+    "radius": 7,
+    "density": 0.8,
+    "surface_range": 4
+  }
+}

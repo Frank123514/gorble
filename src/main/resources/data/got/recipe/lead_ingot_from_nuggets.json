@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "lead_ingot",
+  "ingredients": [
+    "got:lead_nugget",
+    "got:lead_nugget",
+    "got:lead_nugget",
+    "got:lead_nugget",
+    "got:lead_nugget",
+    "got:lead_nugget",
+    "got:lead_nugget",
+    "got:lead_nugget",
+    "got:lead_nugget"
+  ],
+  "result": {
+    "count": 1,
+    "id": "got:lead_ingot"
+  }
+}

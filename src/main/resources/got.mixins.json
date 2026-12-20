@@ -21,7 +21,6 @@
     "BiomeColorsMixin",
     "CreativeModeInventoryScreenMixin",
     "CreativeSlotWrapperAccessor",
-    "LiquidBlockRendererMixin",
     "WeatherEffectRendererMixin"
   ],
   "injectors": {

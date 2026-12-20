@@ -687,7 +687,62 @@ public final class GotChunkGenerator extends ChunkGenerator {
                              @NotNull BiomeManager biomeManager,
                              @NotNull StructureManager structures,
                              @NotNull ChunkAccess chunk) {
+        NoiseSettings ns = settings.value().noiseSettings();
+        int minY = ns.minY();
+        int maxY = minY + ns.height();
+        int sea  = getSeaLevel();
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+
+        // Remember where the real terrain top is in every column BEFORE carving. fillFromNoise only ever
+        // places stone below it and water/air above it, so anything that turns up as water underneath it
+        // after carving came from the carver's aquifer.
+        int[] floor = new int[256];
+        for (int lx = 0; lx < 16; lx++) {
+            for (int lz = 0; lz < 16; lz++) {
+                int y = maxY - 1;
+                while (y >= minY) {
+                    BlockState st = chunk.getBlockState(pos.set(lx, y, lz));
+                    if (!st.isAir() && st.getFluidState().isEmpty()) break;
+                    y--;
+                }
+                floor[(lz << 4) | lx] = y;
+            }
+        }
+
         vanilla.applyCarvers(region, seed, random, biomeManager, structures, chunk);
+
+        // Vanilla's aquifer decides cave fluid from the vanilla noise router's own idea of where the
+        // surface is, which has nothing to do with our custom heightmap terrain. So it thinks big chunks
+        // of our land are open sky/sea and floods every carved cave below sea level. Fix it up here:
+        //  - carved cells are dry (air), and
+        //  - the only water kept is a vertical shaft straight down from an open seabed/riverbed/lakebed,
+        //    so a cave that breaks through the floor of a body of water doesn't leave air pockets under it.
+        // Lava (carver lava at the bottom, aquifer lava pockets) is left alone.
+        BlockState water = Blocks.WATER.defaultBlockState();
+        BlockState air   = Blocks.AIR.defaultBlockState();
+        for (int lx = 0; lx < 16; lx++) {
+            for (int lz = 0; lz < 16; lz++) {
+                int top = floor[(lz << 4) | lx];
+                if (top < minY) continue;
+
+                boolean wet = top < sea;
+                for (int y = top; y >= minY; y--) {
+                    pos.set(lx, y, lz);
+                    BlockState st = chunk.getBlockState(pos);
+                    boolean isWater = st.is(Blocks.WATER);
+                    if (!isWater && !st.isAir()) {   // solid rock or lava: ends any flooded shaft
+                        wet = false;
+                        continue;
+                    }
+                    if (wet) {
+                        if (!isWater) chunk.setBlockState(pos, water, 3);
+                        chunk.markPosForPostprocessing(pos);
+                    } else if (isWater) {
+                        chunk.setBlockState(pos, air, 3);
+                    }
+                }
+            }
+        }
     }
 
     @Override

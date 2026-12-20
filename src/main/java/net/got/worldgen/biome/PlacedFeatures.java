@@ -123,10 +123,6 @@ public final class PlacedFeatures {
     public static final ResourceKey<PlacedFeature> DISK_QUAGMIRE     = key("disk_quagmire");
     public static final ResourceKey<PlacedFeature> REEDS_PATCH       = key("reeds_patch");
 
-    public static final ResourceKey<PlacedFeature> NOISY_PATCH_MUD    = key("noisy_patch_mud");
-    public static final ResourceKey<PlacedFeature> NOISY_PATCH_GRAVEL = key("noisy_patch_gravel");
-    public static final ResourceKey<PlacedFeature> NOISY_PATCH_SAND   = key("noisy_patch_sand");
-    public static final ResourceKey<PlacedFeature> NOISY_PATCH_DIRT   = key("noisy_patch_dirt");
 
     public static final ResourceKey<PlacedFeature> ORE_BASALT_ROCK        = key("ore_basalt_rock");
     public static final ResourceKey<PlacedFeature> ORE_FLINT_ROCK         = key("ore_flint_rock");
@@ -369,30 +365,6 @@ public final class PlacedFeatures {
                 List.of(CountPlacement.of(1),
                         InSquarePlacement.spread(),
                         HeightmapPlacement.onHeightmap(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG),
-                        BiomeFilter.biome()));
-
-        register(ctx, NOISY_PATCH_MUD, cf.getOrThrow(ConfiguredFeatures.NOISY_PATCH_MUD),
-                List.of(RarityFilter.onAverageOnceEvery(4),
-                        InSquarePlacement.spread(),
-                        PlacementUtils.HEIGHTMAP,
-                        BiomeFilter.biome()));
-
-        register(ctx, NOISY_PATCH_GRAVEL, cf.getOrThrow(ConfiguredFeatures.NOISY_PATCH_GRAVEL),
-                List.of(RarityFilter.onAverageOnceEvery(4),
-                        InSquarePlacement.spread(),
-                        PlacementUtils.HEIGHTMAP,
-                        BiomeFilter.biome()));
-
-        register(ctx, NOISY_PATCH_SAND, cf.getOrThrow(ConfiguredFeatures.NOISY_PATCH_SAND),
-                List.of(RarityFilter.onAverageOnceEvery(4),
-                        InSquarePlacement.spread(),
-                        PlacementUtils.HEIGHTMAP,
-                        BiomeFilter.biome()));
-
-        register(ctx, NOISY_PATCH_DIRT, cf.getOrThrow(ConfiguredFeatures.NOISY_PATCH_DIRT),
-                List.of(RarityFilter.onAverageOnceEvery(4),
-                        InSquarePlacement.spread(),
-                        PlacementUtils.HEIGHTMAP,
                         BiomeFilter.biome()));
 
         register(ctx, ORE_BASALT_ROCK, cf.getOrThrow(ConfiguredFeatures.ORE_BASALT_ROCK),

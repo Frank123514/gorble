@@ -93,13 +93,9 @@ public final class ConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> DISK_QUAGMIRE    = key("disk_quagmire");
     public static final ResourceKey<ConfiguredFeature<?, ?>> REEDS_PATCH       = key("reeds_patch");
 
-    public static final ResourceKey<ConfiguredFeature<?, ?>> NOISY_PATCH_MUD     = key("noisy_patch_mud");
     
-    public static final ResourceKey<ConfiguredFeature<?, ?>> NOISY_PATCH_GRAVEL  = key("noisy_patch_gravel");
     
-    public static final ResourceKey<ConfiguredFeature<?, ?>> NOISY_PATCH_SAND    = key("noisy_patch_sand");
     
-    public static final ResourceKey<ConfiguredFeature<?, ?>> NOISY_PATCH_DIRT    = key("noisy_patch_dirt");
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_BASALT_ROCK        = key("ore_basalt_rock");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_FLINT_ROCK         = key("ore_flint_rock");
@@ -583,73 +579,6 @@ public final class ConfiguredFeatures {
                 net.got.registry.WorldgenRegistries.TRIPLE_REEDS_PATCH.get(),
                 NoneFeatureConfiguration.INSTANCE);
 
-        register(ctx, NOISY_PATCH_MUD,
-                net.got.registry.WorldgenRegistries.NOISY_BLOCK_PATCH.get(),
-                new net.got.worldgen.biome.placers.NoisyBlockPatchFeature.Config(
-                        BlockStateProvider.simple(Blocks.MUD),
-                        List.of(Blocks.DIRT.defaultBlockState(),
-                                Blocks.GRASS_BLOCK.defaultBlockState(),
-                                Blocks.CLAY.defaultBlockState()),
-                        8,
-                        net.got.worldgen.biome.placers.NoisyBlockPatchFeature.Mode.BLOB,
-                        1.8,
-                        1.0,
-                        0.10,
-                        0.55,
-                        0.18,
-                        0.42,
-                        0.25,
-                        false));
-        register(ctx, NOISY_PATCH_GRAVEL,
-                net.got.registry.WorldgenRegistries.NOISY_BLOCK_PATCH.get(),
-                new net.got.worldgen.biome.placers.NoisyBlockPatchFeature.Config(
-                        BlockStateProvider.simple(Blocks.GRAVEL),
-                        List.of(Blocks.DIRT.defaultBlockState(),
-                                Blocks.GRASS_BLOCK.defaultBlockState(),
-                                Blocks.SAND.defaultBlockState()),
-                        7,
-                        net.got.worldgen.biome.placers.NoisyBlockPatchFeature.Mode.BLOB,
-                        2.0,
-                        1.0,
-                        0.20,
-                        0.70,
-                        0.22,
-                        0.55,
-                        0.30,
-                        false));
-        register(ctx, NOISY_PATCH_SAND,
-                net.got.registry.WorldgenRegistries.NOISY_BLOCK_PATCH.get(),
-                new net.got.worldgen.biome.placers.NoisyBlockPatchFeature.Config(
-                        BlockStateProvider.simple(Blocks.SAND),
-                        List.of(Blocks.DIRT.defaultBlockState(),
-                                Blocks.GRASS_BLOCK.defaultBlockState(),
-                                Blocks.GRAVEL.defaultBlockState()),
-                        9,
-                        net.got.worldgen.biome.placers.NoisyBlockPatchFeature.Mode.BLOB,
-                        1.6,
-                        1.0,
-                        0.05,
-                        0.40,
-                        0.14,
-                        0.35,
-                        0.20,
-                        false));
-        register(ctx, NOISY_PATCH_DIRT,
-                net.got.registry.WorldgenRegistries.NOISY_BLOCK_PATCH.get(),
-                new net.got.worldgen.biome.placers.NoisyBlockPatchFeature.Config(
-                        BlockStateProvider.simple(Blocks.DIRT),
-                        List.of(Blocks.GRASS_BLOCK.defaultBlockState(),
-                                Blocks.DIRT_PATH.defaultBlockState()),
-                        7,
-                        net.got.worldgen.biome.placers.NoisyBlockPatchFeature.Mode.BLOB,
-                        1.7,
-                        1.0,
-                        0.12,
-                        0.60,
-                        0.20,
-                        0.45,
-                        0.28,
-                        false));
         
         register(ctx, ORE_BASALT_ROCK, Feature.ORE, new OreConfiguration(
                 List.of(OreConfiguration.target(baseStone,

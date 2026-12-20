@@ -23,12 +23,6 @@ public abstract class BiomeColorsMixin {
                 : SeasonFoliageColorProvider.blendColors(
                 biomeColor, SeasonFoliageColorProvider.getGrassSeasonColor(), blend);
 
-        float deadGrassBlend = SeasonFoliageColorProvider.getDeadGrassBlend(pos.getX(), pos.getZ());
-        if (deadGrassBlend > 0f) {
-            int deadGrassColor = SeasonFoliageColorProvider.getDeadGrassColor(pos.getX(), pos.getZ());
-            color = SeasonFoliageColorProvider.blendColors(color, deadGrassColor, deadGrassBlend);
-        }
-
         float variation = SeasonFoliageColorProvider.getGrassPatchVariation(pos.getX(), pos.getZ());
         cir.setReturnValue(SeasonFoliageColorProvider.applyBrightness(color, variation));
     }

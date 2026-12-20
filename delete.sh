@@ -1,54 +1,64 @@
 #!/usr/bin/env bash
-# Removes Wheatgrass from the mod: block, item, models, textures, loot table,
-# worldgen features, biome references, tags, lang entries and the Java registrations.
+# Removes the Noisy Block Patch feature from the mod: the feature class, its registry entry,
+# the configured/placed feature JSONs, the Java-defined noisy_patch_* features and any biome references.
 # Run from the project root (the folder containing src/). Safe to run more than once.
 set -e
 
 RES=src/main/resources
-ASSETS=$RES/assets/got
 DATA=$RES/data/got
 JAVA=src/main/java/net/got
 
-# GNU vs BSD (macOS) sed -i
-sedi() { if sed --version >/dev/null 2>&1; then sed -i "$@"; else sed -i '' "$@"; fi; }
+echo "== Feature class =="
+rm -fv $JAVA/worldgen/biome/placers/NoisyBlockPatchFeature.java
 
-echo "== Asset / data files =="
-rm -fv $ASSETS/blockstates/wheatgrass.json
-rm -fv $ASSETS/items/wheatgrass.json
-rm -fv $ASSETS/models/block/wheatgrass.json
-rm -fv $ASSETS/models/item/wheatgrass.json
-rm -fv $ASSETS/textures/block/wheatgrass.png
-rm -fv $ASSETS/textures/block/wheatgrass_overlay.png
-rm -fv $ASSETS/textures/item/wheatgrass.png
-rm -fv $DATA/loot_table/blocks/wheatgrass.json
-rm -fv $DATA/worldgen/configured_feature/wheatgrass.json
-rm -fv $DATA/worldgen/placed_feature/wheatgrass.json
+echo "== Configured / placed feature JSONs =="
+rm -fv $DATA/worldgen/configured_feature/noisy_patch_*.json
+rm -fv $DATA/worldgen/placed_feature/noisy_patch_*.json
 
-echo "== Language entries =="
-sedi '/"block\.got\.wheatgrass"/d; /"item\.got\.wheatgrass"/d' $ASSETS/lang/en_us.json
+echo "== Java registrations and Java-defined features =="
+python3 - <<'PY'
+import re, glob
 
-echo "== Replaceable plants tag =="
-sedi '/"got:wheatgrass"/d' $RES/data/minecraft/tags/block/replaceable_plants.json
+def edit(path, fn):
+    s = open(path).read()
+    t = fn(s)
+    if t != s:
+        open(path, 'w').write(t)
+        print("edited", path)
 
-echo "== Biome feature lists =="
-for f in \
-  $DATA/worldgen/biome/north.json \
-  $DATA/worldgen/biome/north_forest.json \
-  $DATA/worldgen/biome/wolfswood.json \
-  $DATA/worldgen/biome/subbiome/beech_maple_forest.json \
-  $DATA/worldgen/biome/subbiome/oak_forest.json
-do
-  sedi '/"got:wheatgrass"/d' "$f"
-done
+J = 'src/main/java/net/got/'
 
-echo "== Java registrations =="
-# ModBlocks: 3-line registerBlock("wheatgrass", PlantBlock::new, properties)
-sedi '/registerBlock("wheatgrass"/,+2d' $JAVA/init/ModBlocks.java
-sedi '/DeferredItem<Item> WHEATGRASS /d'  $JAVA/init/ModItems.java
-sedi '/ModBlocks\.WHEATGRASS\.get()/d'    $JAVA/init/ModTabs.java
-sedi '/ModBlocks\.WHEATGRASS\.get()/d'    $JAVA/client/color/SeasonFoliageColorProvider.java
+# registry: import + NOISY_BLOCK_PATCH holder
+def reg(s):
+    s = re.sub(r'import net\.got\.worldgen\.biome\.placers\.NoisyBlockPatchFeature;\n', '', s)
+    s = re.sub(r'    public static final [^\n]*NoisyBlockPatchFeature> NOISY_BLOCK_PATCH = FEATURES\.register\(\n[^\n]*\n[^\n]*\n\n?', '', s)
+    return s
+edit(J + 'registry/WorldgenRegistries.java', reg)
+
+# ConfiguredFeatures: key constants + register(...) blocks
+def cfs(s):
+    s = re.sub(r'[^\n]*ResourceKey<ConfiguredFeature<\?, \?>> NOISY_PATCH_\w+\s*=[^\n]*\n', '', s)
+    s = re.sub(r'        register\(ctx, NOISY_PATCH_\w+,.*?false\)\);\n', '', s, flags=re.S)
+    return s
+edit(J + 'worldgen/biome/ConfiguredFeatures.java', cfs)
+
+# PlacedFeatures: key constants + register(...) blocks
+def pfs(s):
+    s = re.sub(r'[^\n]*ResourceKey<PlacedFeature> NOISY_PATCH_\w+\s*=[^\n]*\n', '', s)
+    s = re.sub(r'        register\(ctx, NOISY_PATCH_\w+, .*?BiomeFilter\.biome\(\)\)\);\n\n?', '', s, flags=re.S)
+    return s
+edit(J + 'worldgen/biome/PlacedFeatures.java', pfs)
+
+# biome JSONs: drop got:noisy_patch_* entries, fixing trailing commas
+for f in glob.glob('src/main/resources/data/got/worldgen/biome/**/*.json', recursive=True):
+    def biome(s):
+        s = re.sub(r'[ \t]*"got:noisy_patch_\w+",?[ \t]*\n', '', s)
+        s = re.sub(r',(\s*\])', r'\1', s)
+        return s
+    edit(f, biome)
+PY
 
 echo "== Leftover references (should be empty) =="
-grep -rIil "wheatgrass" src || echo "none"
+grep -rIil "noisy" src || echo "none"
 
 echo "Done."

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "cobalt_ingot",
+  "ingredients": [
+    "got:cobalt_nugget",
+    "got:cobalt_nugget",
+    "got:cobalt_nugget",
+    "got:cobalt_nugget",
+    "got:cobalt_nugget",
+    "got:cobalt_nugget",
+    "got:cobalt_nugget",
+    "got:cobalt_nugget",
+    "got:cobalt_nugget"
+  ],
+  "result": {
+    "count": 1,
+    "id": "got:cobalt_ingot"
+  }
+}

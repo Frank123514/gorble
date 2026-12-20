@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "zinc_nugget",
+  "ingredients": [
+    "got:zinc_ingot"
+  ],
+  "result": {
+    "count": 9,
+    "id": "got:zinc_nugget"
+  }
+}

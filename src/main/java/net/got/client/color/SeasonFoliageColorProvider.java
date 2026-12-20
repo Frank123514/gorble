@@ -207,34 +207,6 @@ public final class SeasonFoliageColorProvider {
         };
     }
 
-    private static final net.got.climate.LatitudeClimateConfig LATITUDE_CONFIG =
-            net.got.climate.LatitudeClimateConfig.get();
-
-    private static final int DEAD_GRASS_LINE_MAP_X0 = LATITUDE_CONFIG.deadGrassMapX0();
-    private static final int DEAD_GRASS_LINE_ROW_X0  = LATITUDE_CONFIG.deadGrassRowX0();
-    private static final int DEAD_GRASS_LINE_MAP_X1  = LATITUDE_CONFIG.deadGrassMapX1();
-    private static final int DEAD_GRASS_LINE_ROW_X1  = LATITUDE_CONFIG.deadGrassRowX1();
-
-    private static final float DEAD_GRASS_FADE_ROWS = LATITUDE_CONFIG.deadGrassFadeRows();
-
-    public static final int DEAD_GRASS_COLOR_DARK  = LATITUDE_CONFIG.deadGrassColorDark();
-    public static final int DEAD_GRASS_COLOR_LIGHT = LATITUDE_CONFIG.deadGrassColorLight();
-
-    public static float getDeadGrassBlend(int worldX, int worldZ) {
-        float mapX = worldX / (float) net.got.worldgen.BiomemapLoader.MAP_SCALE
-                + net.got.worldgen.BiomemapLoader.getWidth() * 0.5f;
-        float mapY = worldZ / (float) net.got.worldgen.BiomemapLoader.MAP_SCALE
-                + net.got.worldgen.BiomemapLoader.getHeight() * 0.5f;
-
-        float t = net.minecraft.util.Mth.clamp(
-                (mapX - DEAD_GRASS_LINE_MAP_X0) / (float) (DEAD_GRASS_LINE_MAP_X1 - DEAD_GRASS_LINE_MAP_X0),
-                0f, 1f);
-        float thresholdRow = DEAD_GRASS_LINE_ROW_X0 + (DEAD_GRASS_LINE_ROW_X1 - DEAD_GRASS_LINE_ROW_X0) * t;
-
-        float rowsNorth = thresholdRow - mapY;
-        return net.minecraft.util.Mth.clamp(rowsNorth / DEAD_GRASS_FADE_ROWS, 0f, 1f);
-    }
-
     private static final double GRASS_VARIATION_SCALE = 0.02;
     private static final float  GRASS_VARIATION_STRENGTH = 0.10f;
 
@@ -242,20 +214,6 @@ public final class SeasonFoliageColorProvider {
         double n = net.got.worldgen.SimplexNoise.noise(
                 x * GRASS_VARIATION_SCALE, z * GRASS_VARIATION_SCALE);
         return 1f + (float) n * GRASS_VARIATION_STRENGTH;
-    }
-
-    private static float getGrassPatchNoise01(int x, int z) {
-        double n = net.got.worldgen.SimplexNoise.noise(
-                x * GRASS_VARIATION_SCALE, z * GRASS_VARIATION_SCALE);
-        return (float) (n * 0.5 + 0.5);
-    }
-
-    private static final float DEAD_GRASS_PATCH_CONTRAST = 0.35f;
-
-    public static int getDeadGrassColor(int x, int z) {
-        float t = getGrassPatchNoise01(x, z);
-        float softened = 0.5f + (t - 0.5f) * DEAD_GRASS_PATCH_CONTRAST;
-        return blendColors(DEAD_GRASS_COLOR_DARK, DEAD_GRASS_COLOR_LIGHT, softened);
     }
 
     public static int applyBrightness(int color, float factor) {

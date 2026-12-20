@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "platinum_nugget",
+  "ingredients": [
+    "got:platinum_ingot"
+  ],
+  "result": {
+    "count": 9,
+    "id": "got:platinum_nugget"
+  }
+}

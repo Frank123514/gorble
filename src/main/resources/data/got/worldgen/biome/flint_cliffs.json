@@ -44,9 +44,7 @@
       "got:lungwort",
       "got:pennyroyal",
       "got:shrub",
-      "got:slate_boulder",
-      "got:noisy_patch_gravel",
-      "got:noisy_patch_stone"
+      "got:slate_boulder"
     ],
     [
       "minecraft:freeze_top_layer"

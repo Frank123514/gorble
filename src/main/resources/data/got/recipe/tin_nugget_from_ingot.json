@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "tin_nugget",
+  "ingredients": [
+    "got:tin_ingot"
+  ],
+  "result": {
+    "count": 9,
+    "id": "got:tin_nugget"
+  }
+}
