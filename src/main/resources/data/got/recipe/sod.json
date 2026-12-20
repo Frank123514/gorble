@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:grass_block",
+    "minecraft:short_grass"
+  ],
+  "result": {
+    "count": 1,
+    "id": "got:sod"
+  }
+}

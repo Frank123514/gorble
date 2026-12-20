@@ -1,0 +1,31 @@
+{
+  "variants": {
+    "facing=north,type=single": {
+      "model": "got:block/sod_vertical_slab"
+    },
+    "facing=north,type=double": {
+      "model": "got:block/sod"
+    },
+    "facing=east,type=single": {
+      "model": "got:block/sod_vertical_slab",
+      "y": 90
+    },
+    "facing=east,type=double": {
+      "model": "got:block/sod"
+    },
+    "facing=south,type=single": {
+      "model": "got:block/sod_vertical_slab",
+      "y": 180
+    },
+    "facing=south,type=double": {
+      "model": "got:block/sod"
+    },
+    "facing=west,type=single": {
+      "model": "got:block/sod_vertical_slab",
+      "y": 270
+    },
+    "facing=west,type=double": {
+      "model": "got:block/sod"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "got:block/sod"
+      },
+      {
+        "model": "got:block/sod",
+        "y": 90
+      },
+      {
+        "model": "got:block/sod",
+        "y": 180
+      },
+      {
+        "model": "got:block/sod",
+        "y": 270
+      }
+    ]
+  }
+}

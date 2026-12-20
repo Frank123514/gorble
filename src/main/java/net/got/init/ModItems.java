@@ -1130,6 +1130,9 @@ public class ModItems {
     public static final DeferredItem<Item> PODZOL_STAIRS      = block(ModBlocks.PODZOL_STAIRS);
     public static final DeferredItem<Item> GRASS_BLOCK_SLAB   = block(ModBlocks.GRASS_BLOCK_SLAB);
     public static final DeferredItem<Item> GRASS_BLOCK_STAIRS = block(ModBlocks.GRASS_BLOCK_STAIRS);
+    public static final DeferredItem<Item> SOD                = block(ModBlocks.SOD);
+    public static final DeferredItem<Item> SOD_SLAB           = block(ModBlocks.SOD_SLAB);
+    public static final DeferredItem<Item> SOD_STAIRS         = block(ModBlocks.SOD_STAIRS);
     public static final DeferredItem<Item> RAW_COBALT_BLOCK   = block(ModBlocks.RAW_COBALT_BLOCK);
     public static final DeferredItem<Item> RAW_LEAD_BLOCK     = block(ModBlocks.RAW_LEAD_BLOCK);
     public static final DeferredItem<Item> RAW_PLATINUM_BLOCK = block(ModBlocks.RAW_PLATINUM_BLOCK);
@@ -3231,6 +3234,7 @@ public class ModItems {
     public static final DeferredItem<Item> GOLDENHEART_VERTICAL_SLAB = block(ModBlocks.GOLDENHEART_VERTICAL_SLAB);
     public static final DeferredItem<Item> GOLDENHEART_WOOD_VERTICAL_SLAB = block(ModBlocks.GOLDENHEART_WOOD_VERTICAL_SLAB);
     public static final DeferredItem<Item> GRASS_BLOCK_VERTICAL_SLAB = block(ModBlocks.GRASS_BLOCK_VERTICAL_SLAB);
+    public static final DeferredItem<Item> SOD_VERTICAL_SLAB = block(ModBlocks.SOD_VERTICAL_SLAB);
     public static final DeferredItem<Item> GRAY_WOOL_VERTICAL_SLAB = block(ModBlocks.GRAY_WOOL_VERTICAL_SLAB);
     public static final DeferredItem<Item> GREEN_WOOL_VERTICAL_SLAB = block(ModBlocks.GREEN_WOOL_VERTICAL_SLAB);
     public static final DeferredItem<Item> GREY_GRANITE_BRICK_VERTICAL_SLAB = block(ModBlocks.GREY_GRANITE_BRICK_VERTICAL_SLAB);

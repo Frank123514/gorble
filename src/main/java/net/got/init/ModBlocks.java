@@ -1804,12 +1804,12 @@ public class ModBlocks {
 
     public static final DeferredBlock<Block> PARSNIP_CROP = produceCropBlock("parsnip_crop", () -> ModItems.PARSNIP.get());
     public static final DeferredBlock<Block> ONION_CROP   = produceCropBlock("onion_crop",   () -> ModItems.ONION.get());
-    public static final DeferredBlock<Block> TURNIP_CROP  = produceCropBlock("turnip_crop",  () -> ModItems.TURNIP.get());
+    public static final DeferredBlock<Block> TURNIP_CROP  = shortProduceCropBlock("turnip_crop",  () -> ModItems.TURNIP.get());
     public static final DeferredBlock<Block> PEAS_CROP    = produceCropBlock("peas_crop",    () -> ModItems.PEAS.get());
     public static final DeferredBlock<Block> CABBAGE_CROP = shortSeedCropBlock("cabbage_crop", () -> ModItems.CABBAGE_PLANT_SEEDS.get());
     public static final DeferredBlock<Block> GARLIC_CROP      = produceCropBlock("garlic_crop",      () -> ModItems.GARLIC.get());
-    public static final DeferredBlock<Block> NEEP_CROP        = produceCropBlock("neep_crop",        () -> ModItems.NEEP.get());
-    public static final DeferredBlock<Block> HORSERADISH_CROP = produceCropBlock("horseradish_crop", () -> ModItems.HORSERADISH.get());
+    public static final DeferredBlock<Block> NEEP_CROP        = shortProduceCropBlock("neep_crop",        () -> ModItems.NEEP.get());
+    public static final DeferredBlock<Block> HORSERADISH_CROP = shortProduceCropBlock("horseradish_crop", () -> ModItems.HORSERADISH.get());
     public static final DeferredBlock<Block> LEEK_CROP        = produceCropBlock("leek_crop",        () -> ModItems.LEEK.get());
 
     public static final DeferredBlock<Block> BLACKBERRY_BUSH  = berryBushBlock("blackberry_bush",  () -> ModItems.BLACKBERRIES.get());
@@ -1932,6 +1932,9 @@ public class ModBlocks {
     public static final DeferredBlock<Block> PODZOL_STAIRS      = registerPodzol("podzol_stairs", p -> new StairBlock(Blocks.PODZOL.defaultBlockState(), p));
     public static final DeferredBlock<Block> GRASS_BLOCK_SLAB   = registerGrassBlock("grass_block_slab", p -> new GrassBlockSlabBlock(p, ModBlocks.DIRT_PATH_SLAB));
     public static final DeferredBlock<Block> GRASS_BLOCK_STAIRS = registerGrassBlock("grass_block_stairs", p -> new GrassBlockStairsBlock(p, ModBlocks.DIRT_PATH_STAIRS));
+    public static final DeferredBlock<Block> SOD                = registerGrassBlock("sod", SodBlock::new);
+    public static final DeferredBlock<Block> SOD_SLAB           = registerGrassBlock("sod_slab", p -> new GrassBlockSlabBlock(p, ModBlocks.DIRT_PATH_SLAB));
+    public static final DeferredBlock<Block> SOD_STAIRS         = registerGrassBlock("sod_stairs", p -> new GrassBlockStairsBlock(p, ModBlocks.DIRT_PATH_STAIRS));
 
     private static DeferredBlock<Block> oreIronDeep(String name) {
         return REGISTRY.registerSimpleBlock(name,
@@ -3594,6 +3597,7 @@ public class ModBlocks {
     public static final DeferredBlock<Block> GOLDENHEART_VERTICAL_SLAB = verticalSlab("goldenheart_vertical_slab", ModBlocks.GOLDENHEART_SLAB);
     public static final DeferredBlock<Block> GOLDENHEART_WOOD_VERTICAL_SLAB = verticalSlab("goldenheart_wood_vertical_slab", ModBlocks.GOLDENHEART_WOOD_SLAB);
     public static final DeferredBlock<Block> GRASS_BLOCK_VERTICAL_SLAB = verticalSlab("grass_block_vertical_slab", ModBlocks.GRASS_BLOCK_SLAB);
+    public static final DeferredBlock<Block> SOD_VERTICAL_SLAB = verticalSlab("sod_vertical_slab", ModBlocks.SOD_SLAB);
     public static final DeferredBlock<Block> GRAY_WOOL_VERTICAL_SLAB = verticalSlab("gray_wool_vertical_slab", ModBlocks.GRAY_WOOL_SLAB);
     public static final DeferredBlock<Block> GREEN_WOOL_VERTICAL_SLAB = verticalSlab("green_wool_vertical_slab", ModBlocks.GREEN_WOOL_SLAB);
     public static final DeferredBlock<Block> GREY_GRANITE_BRICK_VERTICAL_SLAB = verticalSlab("grey_granite_brick_vertical_slab", ModBlocks.GREY_GRANITE_BRICK_SLAB);

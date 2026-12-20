@@ -430,6 +430,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.GRASS_BLOCK_SLAB.get());
                         safeAccept(output, ModBlocks.GRASS_BLOCK_VERTICAL_SLAB.get());
                         safeAccept(output, ModBlocks.GRASS_BLOCK_STAIRS.get());
+                        safeAccept(output, ModBlocks.SOD.get());
+                        safeAccept(output, ModBlocks.SOD_SLAB.get());
+                        safeAccept(output, ModBlocks.SOD_VERTICAL_SLAB.get());
+                        safeAccept(output, ModBlocks.SOD_STAIRS.get());
 
                         safeAccept(output, ModBlocks.FIELDSTONE.get());
                         safeAccept(output, ModBlocks.FIELDSTONE_SLAB.get());

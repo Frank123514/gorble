@@ -23,7 +23,7 @@
           "condition": "minecraft:block_state_property",
           "block": "got:neep_crop",
           "properties": {
-            "age": "7"
+            "age": "3"
           }
         }
       ],

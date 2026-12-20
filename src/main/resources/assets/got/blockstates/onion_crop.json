@@ -4,25 +4,25 @@
       "model": "got:block/onion_crop_stage0"
     },
     "age=1": {
-      "model": "got:block/onion_crop_stage1"
+      "model": "got:block/onion_crop_stage0"
     },
     "age=2": {
-      "model": "got:block/onion_crop_stage2"
+      "model": "got:block/onion_crop_stage1"
     },
     "age=3": {
-      "model": "got:block/onion_crop_stage3"
+      "model": "got:block/onion_crop_stage1"
     },
     "age=4": {
-      "model": "got:block/onion_crop_stage4"
+      "model": "got:block/onion_crop_stage2"
     },
     "age=5": {
-      "model": "got:block/onion_crop_stage5"
+      "model": "got:block/onion_crop_stage2"
     },
     "age=6": {
-      "model": "got:block/onion_crop_stage6"
+      "model": "got:block/onion_crop_stage2"
     },
     "age=7": {
-      "model": "got:block/onion_crop_stage7"
+      "model": "got:block/onion_crop_stage3"
     }
   }
 }
