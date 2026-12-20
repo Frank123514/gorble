@@ -1913,7 +1913,6 @@ public class ModItems {
     public static final DeferredItem<Item> GHOST_GRASS        = block(ModBlocks.GHOST_GRASS);
     public static final DeferredItem<Item> HRANNA             = block(ModBlocks.HRANNA);
     public static final DeferredItem<Item> PIPERS_GRASS       = block(ModBlocks.PIPERS_GRASS);
-    public static final DeferredItem<Item> WHEATGRASS       = block(ModBlocks.WHEATGRASS);
 
     public static final DeferredItem<Item> WILD_WHEAT = block(ModBlocks.WILD_WHEAT);
     public static final DeferredItem<Item> WILD_OAT = block(ModBlocks.WILD_OAT);

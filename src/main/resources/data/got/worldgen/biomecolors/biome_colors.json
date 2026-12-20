@@ -34,10 +34,15 @@
     "base_height": 85,
     "height_variation": 24
   },
-  "#2F4A33": {
+  "#53785C": {
     "biome": "got:neck",
-    "base_height": 70,
-    "height_variation": 12
+    "base_height": 65,
+    "height_variation": 10
+  },
+  "#496B4C": {
+    "biome": "got:deep_neck",
+    "base_height": 65,
+    "height_variation": 10
   },
   "#02450D": {
     "biome": "got:ironwood",
@@ -71,7 +76,7 @@
   },
   "#35A180": {
     "biome": "got:neck_river",
-    "base_height": 45,
+    "base_height": 55,
     "height_variation": 1
   },
   "#4B91E6": {

@@ -7,6 +7,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -34,7 +35,11 @@ public class TripleReedsPatchFeature extends Feature<NoneFeatureConfiguration> {
             int dx = rand.nextInt(XZ_SPREAD * 2 + 1) - XZ_SPREAD;
             int dz = rand.nextInt(XZ_SPREAD * 2 + 1) - XZ_SPREAD;
 
-            BlockPos ground = origin.offset(dx, 0, dz);
+            int x = origin.getX() + dx;
+            int z = origin.getZ() + dz;
+            // the placement heightmap gives the block ABOVE the floor, so look up the real floor of each column
+            int y = level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z) - 1;
+            BlockPos ground = new BlockPos(x, y, z);
 
             if (!isValidGround(level, ground)) continue;
 

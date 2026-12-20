@@ -3513,7 +3513,6 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.GHOST_GRASS.get());
                         safeAccept(output, ModBlocks.HRANNA.get());
                         safeAccept(output, ModBlocks.PIPERS_GRASS.get());
-                        safeAccept(output, ModBlocks.WHEATGRASS.get());
                         safeAccept(output, ModBlocks.REEDS.get());
                         safeAccept(output, ModBlocks.SHORT_REEDS.get());
                         safeAccept(output, ModBlocks.RUSHES.get());

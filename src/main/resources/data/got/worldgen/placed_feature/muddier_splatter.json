@@ -1,9 +1,9 @@
 {
-  "feature": "got:wheatgrass",
+  "feature": "got:muddier_splatter",
   "placement": [
     {
-      "type": "minecraft:count",
-      "count": 1
+      "type": "minecraft:rarity_filter",
+      "chance": 1
     },
     {
       "type": "minecraft:in_square"

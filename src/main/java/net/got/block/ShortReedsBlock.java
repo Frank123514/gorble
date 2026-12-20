@@ -63,15 +63,7 @@ public class ShortReedsBlock extends DoublePlantBlock implements SimpleWaterlogg
         
         BlockPos groundPos = pos.below();
         if (!mayPlaceOn(level.getBlockState(groundPos), level, groundPos)) return false;
-        return state.getValue(WATERLOGGED) || hasAdjacentWater(level, pos);
-    }
-
-    private boolean hasAdjacentWater(LevelReader level, BlockPos pos) {
-        for (Direction dir : Direction.Plane.HORIZONTAL) {
-            if (level.getFluidState(pos.relative(dir)).is(FluidTags.WATER)) return true;
-            if (level.getFluidState(pos.relative(dir).below()).is(FluidTags.WATER)) return true;
-        }
-        return false;
+        return true;
     }
 
     @Override

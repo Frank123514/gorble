@@ -3,7 +3,7 @@
   "downfall": 0.9,
   "effects": {
     "foliage_color": 9285927,
-    "grass_color_modifier": "swamp",
+    "grass_color": 5470300,
     "water_color": 3832426
   },
   "features": [
@@ -27,12 +27,19 @@
       "minecraft:ore_tuff",
       "got:disk_sand",
       "got:disk_clay",
-      "minecraft:disk_gravel"
+      "minecraft:disk_gravel",
+      "got:muddier_splatter"
     ],
     [],
     [],
     [
-      "minecraft:glow_lichen"
+      "minecraft:glow_lichen",
+      "got:patch_tall_grass",
+      "got:patch_grass",
+      "got:short_reeds_patch",
+      "got:reeds_patch",
+      "got:willow",
+      "got:cottonwood"
     ],
     [
       "minecraft:freeze_top_layer"

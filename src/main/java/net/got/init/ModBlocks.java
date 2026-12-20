@@ -1629,9 +1629,6 @@ public class ModBlocks {
     public static final DeferredBlock<Block> PIPERS_GRASS = REGISTRY.registerBlock("pipers_grass",
             PlantBlock::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.SHORT_GRASS));
-    public static final DeferredBlock<Block> WHEATGRASS = REGISTRY.registerBlock("wheatgrass",
-            PlantBlock::new,
-            BlockBehaviour.Properties.ofFullCopy(Blocks.SHORT_GRASS));
 
     public static final DeferredBlock<Block> WILD_WHEAT = flowerBlock("wild_wheat");
     public static final DeferredBlock<Block> WILD_OAT = flowerBlock("wild_oat");
@@ -1783,6 +1780,7 @@ public class ModBlocks {
                     .speedFactor(0.1F)
                     .strength(6f)
                     .noOcclusion()
+                    .forceSolidOn()
                     .isValidSpawn((state, level, pos, type) -> false)
                     .pushReaction(PushReaction.BLOCK));
 
