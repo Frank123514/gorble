@@ -2056,26 +2056,8 @@ public class ModItems {
     public static final DeferredItem<HoeItem>    STEEL_HOE       = REGISTRY.registerItem("steel_hoe",
             p -> new HoeItem(ModTiers.STEEL, 0.0f, -3.0f, p));
 
-    public static final DeferredItem<Item> BRONZE_HELMET     = REGISTRY.registerItem("bronze_helmet",
-            p -> new Item(p.humanoidArmor(ModArmorMaterials.BRONZE.value(), ArmorType.HELMET)));
-    public static final DeferredItem<Item> BRONZE_CHESTPLATE = REGISTRY.registerItem("bronze_chestplate",
-            p -> new Item(p.humanoidArmor(ModArmorMaterials.BRONZE.value(), ArmorType.CHESTPLATE)));
-    public static final DeferredItem<Item> BRONZE_LEGGINGS   = REGISTRY.registerItem("bronze_leggings",
-            p -> new Item(p.humanoidArmor(ModArmorMaterials.BRONZE.value(), ArmorType.LEGGINGS)));
-    public static final DeferredItem<Item> BRONZE_BOOTS      = REGISTRY.registerItem("bronze_boots",
-            p -> new Item(p.humanoidArmor(ModArmorMaterials.BRONZE.value(), ArmorType.BOOTS)));
-
     public static final DeferredItem<BowItem> LONGBOW = REGISTRY.registerItem("longbow",
             p -> new BowItem(p.durability(384).enchantable(1)));
-
-    public static final DeferredItem<Item> STEEL_HELMET      = REGISTRY.registerItem("steel_helmet",
-            p -> new Item(p.humanoidArmor(ModArmorMaterials.STEEL.value(), ArmorType.HELMET)));
-    public static final DeferredItem<Item> STEEL_CHESTPLATE  = REGISTRY.registerItem("steel_chestplate",
-            p -> new Item(p.humanoidArmor(ModArmorMaterials.STEEL.value(), ArmorType.CHESTPLATE)));
-    public static final DeferredItem<Item> STEEL_LEGGINGS    = REGISTRY.registerItem("steel_leggings",
-            p -> new Item(p.humanoidArmor(ModArmorMaterials.STEEL.value(), ArmorType.LEGGINGS)));
-    public static final DeferredItem<Item> STEEL_BOOTS       = REGISTRY.registerItem("steel_boots",
-            p -> new Item(p.humanoidArmor(ModArmorMaterials.STEEL.value(), ArmorType.BOOTS)));
 
     // Custom headwear from the AWOIAF Armament#Headwear page -- each renders
     // with its own custom model via GotHelmItem instead of vanilla's flat head box.

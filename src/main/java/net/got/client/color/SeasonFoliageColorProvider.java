@@ -174,7 +174,6 @@ public final class SeasonFoliageColorProvider {
                 (state, level, pos, tintIndex) ->
                         bc.getColor(Blocks.SHORT_GRASS.defaultBlockState(),
                                 level, pos, tintIndex),
-                ModBlocks.DEVILGRASS.get(),
                 ModBlocks.WHEATGRASS.get(),
                 ModBlocks.IVY.get(),
                 ModBlocks.NETTLE.get(),

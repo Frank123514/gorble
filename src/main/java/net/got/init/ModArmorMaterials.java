@@ -37,48 +37,6 @@ public class ModArmorMaterials {
     }
 
     /**
-     * Steel: 3/6/5/3 defense, enchantability 10, 1.0 toughness.
-     */
-    public static final Holder<ArmorMaterial> STEEL = Holder.direct(
-            new ArmorMaterial(
-                    800,
-                    Map.of(
-                            ArmorType.HELMET,     3,
-                            ArmorType.CHESTPLATE, 6,
-                            ArmorType.LEGGINGS,   5,
-                            ArmorType.BOOTS,      3
-                    ),
-                    10,
-                    SoundEvents.ARMOR_EQUIP_IRON,
-                    1.0f,
-                    0.0f,
-                    repairTag("repairs_steel_armor"),
-                    equipmentKey("steel")
-            )
-    );
-
-    /**
-     * Bronze: 3/6/5/3 defense, enchantability 10, 0.5 toughness.
-     */
-    public static final Holder<ArmorMaterial> BRONZE = Holder.direct(
-            new ArmorMaterial(
-                    400,
-                    Map.of(
-                            ArmorType.HELMET,     3,
-                            ArmorType.CHESTPLATE, 6,
-                            ArmorType.LEGGINGS,   5,
-                            ArmorType.BOOTS,      3
-                    ),
-                    10,
-                    SoundEvents.ARMOR_EQUIP_IRON,
-                    0.5f,
-                    0.0f,
-                    repairTag("repairs_bronze_armor"),
-                    equipmentKey("bronze")  // ← ResourceKey<EquipmentAsset>, not Identifier
-            )
-    );
-
-    /**
      * Helmet-only materials for the distinct headwear types from the AWOIAF
      * Armament#Headwear page. Each gets its own equipment asset so it renders
      * with its own texture; durability/defense follow the wiki's rough

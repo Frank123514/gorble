@@ -2202,16 +2202,6 @@ public class ModTabs {
                         output.accept(ModItems.KITE_SHIELD.get());
                         output.accept(ModItems.ROUND_SHIELD.get());
 
-                        output.accept(ModItems.BRONZE_HELMET.get());
-                        output.accept(ModItems.BRONZE_CHESTPLATE.get());
-                        output.accept(ModItems.BRONZE_LEGGINGS.get());
-                        output.accept(ModItems.BRONZE_BOOTS.get());
-
-                        output.accept(ModItems.STEEL_HELMET.get());
-                        output.accept(ModItems.STEEL_CHESTPLATE.get());
-                        output.accept(ModItems.STEEL_LEGGINGS.get());
-                        output.accept(ModItems.STEEL_BOOTS.get());
-
                         output.accept(ModItems.SKULL_CAP.get());
                         output.accept(ModItems.CONICAL_CAP.get());
                         output.accept(ModItems.KETTLE_HELM.get());
@@ -3035,123 +3025,417 @@ public class ModTabs {
                     .icon(() -> new ItemStack(ModBlocks.WEIRWOOD_LEAVES.get()))
                     .displayItems((params, output) -> {
 
+                        safeAccept(output, ModBlocks.WEIRWOOD_LOG.get());
+                        safeAccept(output, ModBlocks.WEIRWOOD_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_WEIRWOOD_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_WEIRWOOD_WOOD.get());
                         safeAccept(output, ModBlocks.WEIRWOOD_LEAVES.get());
-                        safeAccept(output, ModBlocks.ASPEN_LEAVES.get());
-                        safeAccept(output, ModBlocks.ALDER_LEAVES.get());
-                        safeAccept(output, ModBlocks.BLACK_OAK_LEAVES.get());
-                        safeAccept(output, ModBlocks.PINE_LEAVES.get());
-                        safeAccept(output, ModBlocks.FIR_LEAVES.get());
-                        safeAccept(output, ModBlocks.SENTINAL_LEAVES.get());
-                        safeAccept(output, ModBlocks.IRONWOOD_LEAVES.get());
-                        safeAccept(output, ModBlocks.BEECH_LEAVES.get());
-                        safeAccept(output, ModBlocks.SOLDIER_PINE_LEAVES.get());
-                        safeAccept(output, ModBlocks.ASH_LEAVES.get());
-                        safeAccept(output, ModBlocks.HAWTHORN_LEAVES.get());
-                        safeAccept(output, ModBlocks.BLACKBARK_LEAVES.get());
-                        safeAccept(output, ModBlocks.BLOODWOOD_LEAVES.get());
-                        safeAccept(output, ModBlocks.BLUE_MAHOE_LEAVES.get());
-                        safeAccept(output, ModBlocks.COTTONWOOD_LEAVES.get());
-                        safeAccept(output, ModBlocks.BLACK_COTTONWOOD_LEAVES.get());
-                        safeAccept(output, ModBlocks.CINNAMON_LEAVES.get());
-                        safeAccept(output, ModBlocks.CLOVE_LEAVES.get());
-                        safeAccept(output, ModBlocks.EBONY_LEAVES.get());
-                        safeAccept(output, ModBlocks.ELM_LEAVES.get());
-                        safeAccept(output, ModBlocks.CEDAR_LEAVES.get());
-                        safeAccept(output, ModBlocks.APPLE_LEAVES.get());
-                        safeAccept(output, ModBlocks.GOLDENHEART_LEAVES.get());
-                        safeAccept(output, ModBlocks.LINDEN_LEAVES.get());
-                        safeAccept(output, ModBlocks.MAHOGANY_LEAVES.get());
-                        safeAccept(output, ModBlocks.MAPLE_LEAVES.get());
-                        safeAccept(output, ModBlocks.MYRRH_LEAVES.get());
-                        safeAccept(output, ModBlocks.REDWOOD_LEAVES.get());
-                        safeAccept(output, ModBlocks.CHESTNUT_LEAVES.get());
-                        safeAccept(output, ModBlocks.WILLOW_LEAVES.get());
-                        safeAccept(output, ModBlocks.WORMTREE_LEAVES.get());
-                        safeAccept(output, ModBlocks.NIGHTWOOD_LEAVES.get());
-                        safeAccept(output, ModBlocks.PURPLEHEART_LEAVES.get());
-                        safeAccept(output, ModBlocks.TIGERWOOD_LEAVES.get());
-                        safeAccept(output, ModBlocks.SANDALWOOD_LEAVES.get());
-                        safeAccept(output, ModBlocks.SANDBEGGAR_LEAVES.get());
-                        safeAccept(output, ModBlocks.APRICOT_LEAVES.get());
-                        safeAccept(output, ModBlocks.BLACKTHORN_LEAVES.get());
-                        safeAccept(output, ModBlocks.RED_CHERRY_LEAVES.get());
-                        safeAccept(output, ModBlocks.BLACK_CHERRY_LEAVES.get());
-                        safeAccept(output, ModBlocks.WHITE_CHERRY_LEAVES.get());
-                        safeAccept(output, ModBlocks.CRABAPPLE_LEAVES.get());
-                        safeAccept(output, ModBlocks.DATE_PALM_LEAVES.get());
-                        safeAccept(output, ModBlocks.FIG_LEAVES.get());
-                        safeAccept(output, ModBlocks.LEMON_LEAVES.get());
-                        safeAccept(output, ModBlocks.LIME_LEAVES.get());
-                        safeAccept(output, ModBlocks.OLIVE_LEAVES.get());
-                        safeAccept(output, ModBlocks.ORANGE_LEAVES.get());
-                        safeAccept(output, ModBlocks.PEACH_LEAVES.get());
-                        safeAccept(output, ModBlocks.PEAR_LEAVES.get());
-                        safeAccept(output, ModBlocks.PERSIMMON_LEAVES.get());
-                        safeAccept(output, ModBlocks.PINK_IVORY_LEAVES.get());
-                        safeAccept(output, ModBlocks.PLUM_LEAVES.get());
-                        safeAccept(output, ModBlocks.POMEGRANATE_LEAVES.get());
-                        safeAccept(output, ModBlocks.PRUNE_LEAVES.get());
-                        safeAccept(output, ModBlocks.ALMOND_LEAVES.get());
-                        safeAccept(output, ModBlocks.NUTMEG_LEAVES.get());
-                        safeAccept(output, ModBlocks.HEMLOCK_LEAVES.get());
                         safeAccept(output, ModBlocks.WEIRWOOD_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.ASPEN_LOG.get());
+                        safeAccept(output, ModBlocks.ASPEN_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_ASPEN_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_ASPEN_WOOD.get());
+                        safeAccept(output, ModBlocks.ASPEN_LEAVES.get());
                         safeAccept(output, ModBlocks.ASPEN_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.ALDER_LOG.get());
+                        safeAccept(output, ModBlocks.ALDER_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_ALDER_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_ALDER_WOOD.get());
+                        safeAccept(output, ModBlocks.ALDER_LEAVES.get());
                         safeAccept(output, ModBlocks.ALDER_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.BLACK_OAK_LOG.get());
+                        safeAccept(output, ModBlocks.BLACK_OAK_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_BLACK_OAK_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_BLACK_OAK_WOOD.get());
+                        safeAccept(output, ModBlocks.BLACK_OAK_LEAVES.get());
                         safeAccept(output, ModBlocks.BLACK_OAK_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.PINE_LOG.get());
+                        safeAccept(output, ModBlocks.PINE_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_PINE_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_PINE_WOOD.get());
+                        safeAccept(output, ModBlocks.PINE_LEAVES.get());
                         safeAccept(output, ModBlocks.PINE_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.FIR_LOG.get());
+                        safeAccept(output, ModBlocks.FIR_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_FIR_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_FIR_WOOD.get());
+                        safeAccept(output, ModBlocks.FIR_LEAVES.get());
                         safeAccept(output, ModBlocks.FIR_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.SENTINAL_LOG.get());
+                        safeAccept(output, ModBlocks.SENTINAL_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_SENTINAL_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_SENTINAL_WOOD.get());
+                        safeAccept(output, ModBlocks.SENTINAL_LEAVES.get());
                         safeAccept(output, ModBlocks.SENTINAL_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.IRONWOOD_LOG.get());
+                        safeAccept(output, ModBlocks.IRONWOOD_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_IRONWOOD_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_IRONWOOD_WOOD.get());
+                        safeAccept(output, ModBlocks.IRONWOOD_LEAVES.get());
                         safeAccept(output, ModBlocks.IRONWOOD_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.BEECH_LOG.get());
+                        safeAccept(output, ModBlocks.BEECH_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_BEECH_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_BEECH_WOOD.get());
+                        safeAccept(output, ModBlocks.BEECH_LEAVES.get());
                         safeAccept(output, ModBlocks.BEECH_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.SOLDIER_PINE_LOG.get());
+                        safeAccept(output, ModBlocks.SOLDIER_PINE_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_SOLDIER_PINE_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_SOLDIER_PINE_WOOD.get());
+                        safeAccept(output, ModBlocks.SOLDIER_PINE_LEAVES.get());
                         safeAccept(output, ModBlocks.SOLDIER_PINE_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.ASH_LOG.get());
+                        safeAccept(output, ModBlocks.ASH_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_ASH_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_ASH_WOOD.get());
+                        safeAccept(output, ModBlocks.ASH_LEAVES.get());
                         safeAccept(output, ModBlocks.ASH_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.HAWTHORN_LOG.get());
+                        safeAccept(output, ModBlocks.HAWTHORN_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_HAWTHORN_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_HAWTHORN_WOOD.get());
+                        safeAccept(output, ModBlocks.HAWTHORN_LEAVES.get());
                         safeAccept(output, ModBlocks.HAWTHORN_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.BLACKBARK_LOG.get());
+                        safeAccept(output, ModBlocks.BLACKBARK_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_BLACKBARK_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_BLACKBARK_WOOD.get());
+                        safeAccept(output, ModBlocks.BLACKBARK_LEAVES.get());
                         safeAccept(output, ModBlocks.BLACKBARK_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.BLOODWOOD_LOG.get());
+                        safeAccept(output, ModBlocks.BLOODWOOD_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_BLOODWOOD_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_BLOODWOOD_WOOD.get());
+                        safeAccept(output, ModBlocks.BLOODWOOD_LEAVES.get());
                         safeAccept(output, ModBlocks.BLOODWOOD_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.BLUE_MAHOE_LOG.get());
+                        safeAccept(output, ModBlocks.BLUE_MAHOE_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_BLUE_MAHOE_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_BLUE_MAHOE_WOOD.get());
+                        safeAccept(output, ModBlocks.BLUE_MAHOE_LEAVES.get());
                         safeAccept(output, ModBlocks.BLUE_MAHOE_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.COTTONWOOD_LOG.get());
+                        safeAccept(output, ModBlocks.COTTONWOOD_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_COTTONWOOD_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_COTTONWOOD_WOOD.get());
+                        safeAccept(output, ModBlocks.COTTONWOOD_LEAVES.get());
                         safeAccept(output, ModBlocks.COTTONWOOD_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.BLACK_COTTONWOOD_LOG.get());
+                        safeAccept(output, ModBlocks.BLACK_COTTONWOOD_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_BLACK_COTTONWOOD_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_BLACK_COTTONWOOD_WOOD.get());
+                        safeAccept(output, ModBlocks.BLACK_COTTONWOOD_LEAVES.get());
                         safeAccept(output, ModBlocks.BLACK_COTTONWOOD_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.CINNAMON_LOG.get());
+                        safeAccept(output, ModBlocks.CINNAMON_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_CINNAMON_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_CINNAMON_WOOD.get());
+                        safeAccept(output, ModBlocks.CINNAMON_LEAVES.get());
                         safeAccept(output, ModBlocks.CINNAMON_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.CLOVE_LOG.get());
+                        safeAccept(output, ModBlocks.CLOVE_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_CLOVE_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_CLOVE_WOOD.get());
+                        safeAccept(output, ModBlocks.CLOVE_LEAVES.get());
                         safeAccept(output, ModBlocks.CLOVE_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.EBONY_LOG.get());
+                        safeAccept(output, ModBlocks.EBONY_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_EBONY_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_EBONY_WOOD.get());
+                        safeAccept(output, ModBlocks.EBONY_LEAVES.get());
                         safeAccept(output, ModBlocks.EBONY_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.ELM_LOG.get());
+                        safeAccept(output, ModBlocks.ELM_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_ELM_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_ELM_WOOD.get());
+                        safeAccept(output, ModBlocks.ELM_LEAVES.get());
                         safeAccept(output, ModBlocks.ELM_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.CEDAR_LOG.get());
+                        safeAccept(output, ModBlocks.CEDAR_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_CEDAR_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_CEDAR_WOOD.get());
+                        safeAccept(output, ModBlocks.CEDAR_LEAVES.get());
                         safeAccept(output, ModBlocks.CEDAR_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.APPLE_LOG.get());
+                        safeAccept(output, ModBlocks.APPLE_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_APPLE_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_APPLE_WOOD.get());
+                        safeAccept(output, ModBlocks.APPLE_LEAVES.get());
                         safeAccept(output, ModBlocks.APPLE_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.GOLDENHEART_LOG.get());
+                        safeAccept(output, ModBlocks.GOLDENHEART_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_GOLDENHEART_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_GOLDENHEART_WOOD.get());
+                        safeAccept(output, ModBlocks.GOLDENHEART_LEAVES.get());
                         safeAccept(output, ModBlocks.GOLDENHEART_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.LINDEN_LOG.get());
+                        safeAccept(output, ModBlocks.LINDEN_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_LINDEN_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_LINDEN_WOOD.get());
+                        safeAccept(output, ModBlocks.LINDEN_LEAVES.get());
                         safeAccept(output, ModBlocks.LINDEN_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.MAHOGANY_LOG.get());
+                        safeAccept(output, ModBlocks.MAHOGANY_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_MAHOGANY_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_MAHOGANY_WOOD.get());
+                        safeAccept(output, ModBlocks.MAHOGANY_LEAVES.get());
                         safeAccept(output, ModBlocks.MAHOGANY_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.MAPLE_LOG.get());
+                        safeAccept(output, ModBlocks.MAPLE_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_MAPLE_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_MAPLE_WOOD.get());
+                        safeAccept(output, ModBlocks.MAPLE_LEAVES.get());
                         safeAccept(output, ModBlocks.MAPLE_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.MYRRH_LOG.get());
+                        safeAccept(output, ModBlocks.MYRRH_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_MYRRH_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_MYRRH_WOOD.get());
+                        safeAccept(output, ModBlocks.MYRRH_LEAVES.get());
                         safeAccept(output, ModBlocks.MYRRH_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.REDWOOD_LOG.get());
+                        safeAccept(output, ModBlocks.REDWOOD_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_REDWOOD_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_REDWOOD_WOOD.get());
+                        safeAccept(output, ModBlocks.REDWOOD_LEAVES.get());
                         safeAccept(output, ModBlocks.REDWOOD_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.CHESTNUT_LOG.get());
+                        safeAccept(output, ModBlocks.CHESTNUT_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_CHESTNUT_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_CHESTNUT_WOOD.get());
+                        safeAccept(output, ModBlocks.CHESTNUT_LEAVES.get());
                         safeAccept(output, ModBlocks.CHESTNUT_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.WILLOW_LOG.get());
+                        safeAccept(output, ModBlocks.WILLOW_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_WILLOW_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_WILLOW_WOOD.get());
+                        safeAccept(output, ModBlocks.WILLOW_LEAVES.get());
                         safeAccept(output, ModBlocks.WILLOW_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.WORMTREE_LOG.get());
+                        safeAccept(output, ModBlocks.WORMTREE_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_WORMTREE_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_WORMTREE_WOOD.get());
+                        safeAccept(output, ModBlocks.WORMTREE_LEAVES.get());
                         safeAccept(output, ModBlocks.WORMTREE_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.NIGHTWOOD_LOG.get());
+                        safeAccept(output, ModBlocks.NIGHTWOOD_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_NIGHTWOOD_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_NIGHTWOOD_WOOD.get());
+                        safeAccept(output, ModBlocks.NIGHTWOOD_LEAVES.get());
                         safeAccept(output, ModBlocks.NIGHTWOOD_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.PURPLEHEART_LOG.get());
+                        safeAccept(output, ModBlocks.PURPLEHEART_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_PURPLEHEART_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_PURPLEHEART_WOOD.get());
+                        safeAccept(output, ModBlocks.PURPLEHEART_LEAVES.get());
                         safeAccept(output, ModBlocks.PURPLEHEART_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.TIGERWOOD_LOG.get());
+                        safeAccept(output, ModBlocks.TIGERWOOD_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_TIGERWOOD_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_TIGERWOOD_WOOD.get());
+                        safeAccept(output, ModBlocks.TIGERWOOD_LEAVES.get());
                         safeAccept(output, ModBlocks.TIGERWOOD_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.SANDALWOOD_LOG.get());
+                        safeAccept(output, ModBlocks.SANDALWOOD_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_SANDALWOOD_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_SANDALWOOD_WOOD.get());
+                        safeAccept(output, ModBlocks.SANDALWOOD_LEAVES.get());
                         safeAccept(output, ModBlocks.SANDALWOOD_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.SANDBEGGAR_LOG.get());
+                        safeAccept(output, ModBlocks.SANDBEGGAR_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_SANDBEGGAR_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_SANDBEGGAR_WOOD.get());
+                        safeAccept(output, ModBlocks.SANDBEGGAR_LEAVES.get());
                         safeAccept(output, ModBlocks.SANDBEGGAR_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.APRICOT_LOG.get());
+                        safeAccept(output, ModBlocks.APRICOT_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_APRICOT_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_APRICOT_WOOD.get());
+                        safeAccept(output, ModBlocks.APRICOT_LEAVES.get());
                         safeAccept(output, ModBlocks.APRICOT_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.BLACKTHORN_LOG.get());
+                        safeAccept(output, ModBlocks.BLACKTHORN_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_BLACKTHORN_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_BLACKTHORN_WOOD.get());
+                        safeAccept(output, ModBlocks.BLACKTHORN_LEAVES.get());
                         safeAccept(output, ModBlocks.BLACKTHORN_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.RED_CHERRY_LOG.get());
+                        safeAccept(output, ModBlocks.RED_CHERRY_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_RED_CHERRY_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_RED_CHERRY_WOOD.get());
+                        safeAccept(output, ModBlocks.RED_CHERRY_LEAVES.get());
                         safeAccept(output, ModBlocks.RED_CHERRY_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.BLACK_CHERRY_LOG.get());
+                        safeAccept(output, ModBlocks.BLACK_CHERRY_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_BLACK_CHERRY_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_BLACK_CHERRY_WOOD.get());
+                        safeAccept(output, ModBlocks.BLACK_CHERRY_LEAVES.get());
                         safeAccept(output, ModBlocks.BLACK_CHERRY_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.WHITE_CHERRY_LOG.get());
+                        safeAccept(output, ModBlocks.WHITE_CHERRY_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_WHITE_CHERRY_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_WHITE_CHERRY_WOOD.get());
+                        safeAccept(output, ModBlocks.WHITE_CHERRY_LEAVES.get());
                         safeAccept(output, ModBlocks.WHITE_CHERRY_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.CRABAPPLE_LOG.get());
+                        safeAccept(output, ModBlocks.CRABAPPLE_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_CRABAPPLE_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_CRABAPPLE_WOOD.get());
+                        safeAccept(output, ModBlocks.CRABAPPLE_LEAVES.get());
                         safeAccept(output, ModBlocks.CRABAPPLE_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.DATE_PALM_LOG.get());
+                        safeAccept(output, ModBlocks.DATE_PALM_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_DATE_PALM_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_DATE_PALM_WOOD.get());
+                        safeAccept(output, ModBlocks.DATE_PALM_LEAVES.get());
                         safeAccept(output, ModBlocks.DATE_PALM_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.FIG_LOG.get());
+                        safeAccept(output, ModBlocks.FIG_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_FIG_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_FIG_WOOD.get());
+                        safeAccept(output, ModBlocks.FIG_LEAVES.get());
                         safeAccept(output, ModBlocks.FIG_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.LEMON_LOG.get());
+                        safeAccept(output, ModBlocks.LEMON_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_LEMON_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_LEMON_WOOD.get());
+                        safeAccept(output, ModBlocks.LEMON_LEAVES.get());
                         safeAccept(output, ModBlocks.LEMON_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.LIME_LOG.get());
+                        safeAccept(output, ModBlocks.LIME_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_LIME_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_LIME_WOOD.get());
+                        safeAccept(output, ModBlocks.LIME_LEAVES.get());
                         safeAccept(output, ModBlocks.LIME_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.OLIVE_LOG.get());
+                        safeAccept(output, ModBlocks.OLIVE_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_OLIVE_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_OLIVE_WOOD.get());
+                        safeAccept(output, ModBlocks.OLIVE_LEAVES.get());
                         safeAccept(output, ModBlocks.OLIVE_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.ORANGE_LOG.get());
+                        safeAccept(output, ModBlocks.ORANGE_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_ORANGE_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_ORANGE_WOOD.get());
+                        safeAccept(output, ModBlocks.ORANGE_LEAVES.get());
                         safeAccept(output, ModBlocks.ORANGE_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.PEACH_LOG.get());
+                        safeAccept(output, ModBlocks.PEACH_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_PEACH_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_PEACH_WOOD.get());
+                        safeAccept(output, ModBlocks.PEACH_LEAVES.get());
                         safeAccept(output, ModBlocks.PEACH_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.PEAR_LOG.get());
+                        safeAccept(output, ModBlocks.PEAR_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_PEAR_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_PEAR_WOOD.get());
+                        safeAccept(output, ModBlocks.PEAR_LEAVES.get());
                         safeAccept(output, ModBlocks.PEAR_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.PERSIMMON_LOG.get());
+                        safeAccept(output, ModBlocks.PERSIMMON_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_PERSIMMON_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_PERSIMMON_WOOD.get());
+                        safeAccept(output, ModBlocks.PERSIMMON_LEAVES.get());
                         safeAccept(output, ModBlocks.PERSIMMON_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.PINK_IVORY_LOG.get());
+                        safeAccept(output, ModBlocks.PINK_IVORY_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_PINK_IVORY_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_PINK_IVORY_WOOD.get());
+                        safeAccept(output, ModBlocks.PINK_IVORY_LEAVES.get());
                         safeAccept(output, ModBlocks.PINK_IVORY_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.PLUM_LOG.get());
+                        safeAccept(output, ModBlocks.PLUM_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_PLUM_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_PLUM_WOOD.get());
+                        safeAccept(output, ModBlocks.PLUM_LEAVES.get());
                         safeAccept(output, ModBlocks.PLUM_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.POMEGRANATE_LOG.get());
+                        safeAccept(output, ModBlocks.POMEGRANATE_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_POMEGRANATE_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_POMEGRANATE_WOOD.get());
+                        safeAccept(output, ModBlocks.POMEGRANATE_LEAVES.get());
                         safeAccept(output, ModBlocks.POMEGRANATE_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.PRUNE_LOG.get());
+                        safeAccept(output, ModBlocks.PRUNE_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_PRUNE_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_PRUNE_WOOD.get());
+                        safeAccept(output, ModBlocks.PRUNE_LEAVES.get());
                         safeAccept(output, ModBlocks.PRUNE_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.ALMOND_LOG.get());
+                        safeAccept(output, ModBlocks.ALMOND_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_ALMOND_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_ALMOND_WOOD.get());
+                        safeAccept(output, ModBlocks.ALMOND_LEAVES.get());
                         safeAccept(output, ModBlocks.ALMOND_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.NUTMEG_LOG.get());
+                        safeAccept(output, ModBlocks.NUTMEG_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_NUTMEG_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_NUTMEG_WOOD.get());
+                        safeAccept(output, ModBlocks.NUTMEG_LEAVES.get());
                         safeAccept(output, ModBlocks.NUTMEG_SAPLING.get());
+
+                        safeAccept(output, ModBlocks.HEMLOCK_LOG.get());
+                        safeAccept(output, ModBlocks.HEMLOCK_WOOD.get());
+                        safeAccept(output, ModBlocks.STRIPPED_HEMLOCK_LOG.get());
+                        safeAccept(output, ModBlocks.STRIPPED_HEMLOCK_WOOD.get());
+                        safeAccept(output, ModBlocks.HEMLOCK_LEAVES.get());
                         safeAccept(output, ModBlocks.HEMLOCK_SAPLING.get());
 
                         safeAccept(output, ModBlocks.BELLFLOWER.get());
