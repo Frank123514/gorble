@@ -1,0 +1,7 @@
+{
+  "parent": "got:block/template_bench_end_right",
+  "textures": {
+    "wood": "minecraft:block/stripped_cherry_log",
+    "particle": "minecraft:block/stripped_cherry_log"
+  }
+}

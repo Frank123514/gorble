@@ -291,6 +291,7 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModEntities.NORTHMAN.get(),    ctx -> new SmallfolkRenderer<>(ctx, NorthmanEntity.MALE_TEXTURES,    NorthmanEntity.FEMALE_TEXTURES));
 
 
+        event.registerEntityRenderer(ModEntities.SEAT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.GOT_STAG.get(),     StagRenderer::new);
         event.registerEntityRenderer(ModEntities.GOT_HERON.get(),    HeronRenderer::new);
         event.registerEntityRenderer(ModEntities.GOT_GULL.get(),     GullRenderer::new);

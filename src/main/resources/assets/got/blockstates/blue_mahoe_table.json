@@ -1,7 +1,65 @@
 {
-  "variants": {
-    "": {
-      "model": "got:block/blue_mahoe_table"
+  "multipart": [
+    {
+      "apply": {
+        "model": "got:block/blue_mahoe_table_top"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "got:block/blue_mahoe_table_leg_nw"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "got:block/blue_mahoe_table_leg_ne"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "got:block/blue_mahoe_table_leg_sw"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "got:block/blue_mahoe_table_leg_se"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "got:block/blue_mahoe_table_crossbar_n"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "east": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "got:block/blue_mahoe_table_crossbar_s"
+      }
     }
-  }
+  ]
 }

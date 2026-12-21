@@ -1,0 +1,7 @@
+{
+  "parent": "got:block/template_table_leg_sw",
+  "textures": {
+    "wood": "minecraft:block/stripped_cherry_log",
+    "particle": "minecraft:block/stripped_cherry_log"
+  }
+}

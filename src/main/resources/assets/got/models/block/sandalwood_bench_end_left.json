@@ -1,0 +1,7 @@
+{
+  "parent": "got:block/template_bench_end_left",
+  "textures": {
+    "wood": "got:block/stripped_sandalwood_log_side",
+    "particle": "got:block/stripped_sandalwood_log_side"
+  }
+}

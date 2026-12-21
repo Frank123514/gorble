@@ -12,6 +12,7 @@ import net.got.event.entity.direwolf.DirewolfEntity;
 import net.got.event.entity.crow.CrowEntity;
 import net.got.event.entity.mammoth.MammothEntity;
 import net.got.event.entity.giant.GiantEntity;
+import net.got.event.entity.seat.SeatEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
@@ -111,4 +112,13 @@ public class ModEntities {
                             .sized(2.0f, 5.0f).clientTrackingRange(20).updateInterval(3)
                             .build(ResourceKey.create(Registries.ENTITY_TYPE,
                                     Identifier.fromNamespaceAndPath(GotMod.MODID, "got_giant"))));
+
+    /** Invisible seat ridden by players sitting on benches. Never summoned; SeatEntity removes itself when empty. */
+    public static final DeferredHolder<EntityType<?>, EntityType<SeatEntity>> SEAT =
+            REGISTRY.register("seat", () ->
+                    EntityType.Builder.<SeatEntity>of(SeatEntity::new, MobCategory.MISC)
+                            .sized(0.0f, 0.0f).clientTrackingRange(10).updateInterval(20)
+                            .noSummon().fireImmune()
+                            .build(ResourceKey.create(Registries.ENTITY_TYPE,
+                                    Identifier.fromNamespaceAndPath(GotMod.MODID, "seat"))));
 }

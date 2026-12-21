@@ -1,0 +1,7 @@
+{
+  "parent": "got:block/template_table_leg_nw",
+  "textures": {
+    "wood": "got:block/stripped_apple_log_side",
+    "particle": "got:block/stripped_apple_log_side"
+  }
+}

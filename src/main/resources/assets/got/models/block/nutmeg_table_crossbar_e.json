@@ -1,0 +1,7 @@
+{
+  "parent": "got:block/template_table_crossbar_e",
+  "textures": {
+    "wood": "got:block/stripped_nutmeg_log_side",
+    "particle": "got:block/stripped_nutmeg_log_side"
+  }
+}

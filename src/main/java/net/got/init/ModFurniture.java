@@ -21,7 +21,9 @@ import java.util.Map;
  *
  * Block/item/model/recipe/loot/lang JSON for these is produced by
  * {@code tools/generate_furniture_assets.py}. Re-run it after adding a new wood to
- * ModBlocks.STRIPPED_LOGS so the assets stay in step with the registry.
+ * ModBlocks.STRIPPED_LOGS so the assets stay in step with the registry, then run
+ * {@code tools/generate_furniture_connections.py} to (re)build the multipart blockstates and
+ * piece models that make tables and benches connect.
  */
 public final class ModFurniture {
 
