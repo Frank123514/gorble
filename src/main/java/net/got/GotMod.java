@@ -59,6 +59,7 @@ public final class GotMod {
         ModRecipeSerializers.REGISTRY.register(modBus);
         ModBlocks.REGISTRY.register(modBus);
         ModItems.REGISTRY.register(modBus);
+        ModFurniture.init();
         ModBlockEntities.REGISTRY.register(modBus);
         ModBoatEntities.REGISTRY.register(modBus);
         ModTabs.register(modBus);

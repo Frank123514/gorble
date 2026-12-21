@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "got:block/elm_bench"
+    },
+    "facing=east": {
+      "model": "got:block/elm_bench",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "got:block/elm_bench",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "got:block/elm_bench",
+      "y": 270
+    }
+  }
+}
