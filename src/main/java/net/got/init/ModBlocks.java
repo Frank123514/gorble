@@ -1654,7 +1654,6 @@ public class ModBlocks {
     public static final DeferredBlock<Block> BRIAR             = flowerBlock("briar");
     public static final DeferredBlock<Block> BROOM             = flowerBlock("broom");
 
-    public static final DeferredBlock<Block> WILD_CARDAMOM     = flowerBlock("wild_cardamom");
     public static final DeferredBlock<Block> WILD_CHICKPEA     = flowerBlock("wild_chickpea");
 
     public static final DeferredBlock<Block> WILD_CUCUMBER     = flowerBlock("wild_cucumber");
@@ -1668,12 +1667,10 @@ public class ModBlocks {
             BlockBehaviour.Properties.ofFullCopy(Blocks.PALE_HANGING_MOSS));
     public static final DeferredBlock<Block> HARPYS_GOLD       = flowerBlock("harpys_gold");
     public static final DeferredBlock<Block> HEATHER           = flowerBlock("heather");
-    public static final DeferredBlock<Block> WILD_HEMP         = tallFlowerBlock("wild_hemp");
     public static final DeferredBlock<Block> HORNWORT          = flowerBlock("hornwort");
     public static final DeferredBlock<Block> IVY               =
             REGISTRY.registerBlock("ivy", VineBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.VINE));
     public static final DeferredBlock<Block> KINGSCOPPER       = flowerBlock("kingscopper");
-    public static final DeferredBlock<Block> WILD_LICORICE     = flowerBlock("wild_licorice");
     public static final DeferredBlock<Block> MISTLETOE         = flowerBlock("mistletoe");
     public static final DeferredBlock<Block> WILD_MUSTARD_PLANT = flowerBlock("wild_mustard_plant");
     public static final DeferredBlock<Block> NETTLE            = flowerBlock("nettle");
@@ -1688,7 +1685,6 @@ public class ModBlocks {
     public static final DeferredBlock<Block> POTTED_BRIAR          = pottedBlock("potted_briar",          () -> BRIAR);
     public static final DeferredBlock<Block> POTTED_BROOM          = pottedBlock("potted_broom",          () -> BROOM);
 
-    public static final DeferredBlock<Block> POTTED_WILD_CARDAMOM       = pottedBlock("potted_wild_cardamom",  () -> WILD_CARDAMOM);
     public static final DeferredBlock<Block> POTTED_WILD_CHICKPEA       = pottedBlock("potted_wild_chickpea",  () -> WILD_CHICKPEA);
 
     public static final DeferredBlock<Block> POTTED_WILD_CUCUMBER       = pottedBlock("potted_wild_cucumber",  () -> WILD_CUCUMBER);
@@ -1701,7 +1697,6 @@ public class ModBlocks {
     public static final DeferredBlock<Block> POTTED_HORNWORT       = pottedBlock("potted_hornwort",       () -> HORNWORT);
     public static final DeferredBlock<Block> POTTED_IVY            = pottedBlock("potted_ivy",            () -> IVY);
     public static final DeferredBlock<Block> POTTED_KINGSCOPPER    = pottedBlock("potted_kingscopper",    () -> KINGSCOPPER);
-    public static final DeferredBlock<Block> POTTED_WILD_LICORICE       = pottedBlock("potted_wild_licorice",  () -> WILD_LICORICE);
     public static final DeferredBlock<Block> POTTED_MISTLETOE      = pottedBlock("potted_mistletoe",      () -> MISTLETOE);
     public static final DeferredBlock<Block> POTTED_WILD_MUSTARD_PLANT  = pottedBlock("potted_wild_mustard_plant",  () -> WILD_MUSTARD_PLANT);
     public static final DeferredBlock<Block> POTTED_NETTLE         = pottedBlock("potted_nettle",         () -> NETTLE);
@@ -1793,12 +1788,9 @@ public class ModBlocks {
     public static final DeferredBlock<Block> PEPPERCORN_CROP  = seedCropBlock("peppercorn_crop",  () -> ModItems.PEPPERCORN_SEEDS.get());
     public static final DeferredBlock<Block> BEAN_CROP          = shortProduceCropBlock("bean_crop",     () -> ModItems.BEAN.get());
 
-    public static final DeferredBlock<Block> CARDAMOM_CROP      = seedCropBlock("cardamom_crop",      () -> ModItems.CARDAMOM_SEEDS.get());
     public static final DeferredBlock<Block> CHICKPEA_CROP      = seedCropBlock("chickpea_crop",      () -> ModItems.CHICKPEA_SEEDS.get());
     public static final DeferredBlock<Block> CORN_CROP          = shortSeedCropBlock("corn_crop",     () -> ModItems.CORN_SEEDS.get());
     public static final DeferredBlock<Block> CUCUMBER_CROP      = shortSeedCropBlock("cucumber_crop",     () -> ModItems.CUCUMBER_SEEDS.get());
-    public static final DeferredBlock<Block> HEMP_CROP          = seedCropBlock("hemp_crop",          () -> ModItems.HEMP_SEEDS.get());
-    public static final DeferredBlock<Block> LICORICE_CROP      = seedCropBlock("licorice_crop",      () -> ModItems.LICORICE_SEEDS.get());
     public static final DeferredBlock<Block> MUSTARD_PLANT_CROP = seedCropBlock("mustard_plant_crop", () -> ModItems.MUSTARD_PLANT_SEEDS.get());
     public static final DeferredBlock<Block> PEPPER_PLANT_CROP  = seedCropBlock("pepper_plant_crop",  () -> ModItems.PEPPER_PLANT_SEEDS.get());
 

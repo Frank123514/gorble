@@ -209,7 +209,6 @@ public final class GotMod {
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(Identifier.fromNamespaceAndPath("got", "bracken"),        ModBlocks.POTTED_BRACKEN);
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(Identifier.fromNamespaceAndPath("got", "briar"),          ModBlocks.POTTED_BRIAR);
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(Identifier.fromNamespaceAndPath("got", "broom"),          ModBlocks.POTTED_BROOM);
-            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(Identifier.fromNamespaceAndPath("got", "wild_cardamom"),       ModBlocks.POTTED_WILD_CARDAMOM);
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(Identifier.fromNamespaceAndPath("got", "wild_chickpea"),       ModBlocks.POTTED_WILD_CHICKPEA);
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(Identifier.fromNamespaceAndPath("got", "wild_cucumber"),       ModBlocks.POTTED_WILD_CUCUMBER);
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(Identifier.fromNamespaceAndPath("got", "daggerleaf"),     ModBlocks.POTTED_DAGGERLEAF);
@@ -221,7 +220,6 @@ public final class GotMod {
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(Identifier.fromNamespaceAndPath("got", "hornwort"),       ModBlocks.POTTED_HORNWORT);
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(Identifier.fromNamespaceAndPath("got", "ivy"),            ModBlocks.POTTED_IVY);
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(Identifier.fromNamespaceAndPath("got", "kingscopper"),    ModBlocks.POTTED_KINGSCOPPER);
-            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(Identifier.fromNamespaceAndPath("got", "wild_licorice"),       ModBlocks.POTTED_WILD_LICORICE);
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(Identifier.fromNamespaceAndPath("got", "mistletoe"),      ModBlocks.POTTED_MISTLETOE);
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(Identifier.fromNamespaceAndPath("got", "wild_mustard_plant"),  ModBlocks.POTTED_WILD_MUSTARD_PLANT);
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(Identifier.fromNamespaceAndPath("got", "nettle"),         ModBlocks.POTTED_NETTLE);

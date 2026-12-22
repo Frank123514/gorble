@@ -1959,12 +1959,9 @@ public class ModItems {
     public static final DeferredItem<Item> COTTON_SEEDS      = REGISTRY.registerItem("cotton_seeds",      p -> new BlockItem(ModBlocks.COTTON_CROP.get(),     p));
     public static final DeferredItem<Item> PEPPERCORN_SEEDS  = REGISTRY.registerItem("peppercorn_seeds",  p -> new BlockItem(ModBlocks.PEPPERCORN_CROP.get(), p));
 
-    public static final DeferredItem<Item> CARDAMOM_SEEDS      = REGISTRY.registerItem("cardamom_seeds",      p -> new BlockItem(ModBlocks.CARDAMOM_CROP.get(),      p));
     public static final DeferredItem<Item> CHICKPEA_SEEDS      = REGISTRY.registerItem("chickpea_seeds",      p -> new BlockItem(ModBlocks.CHICKPEA_CROP.get(),      p));
     public static final DeferredItem<Item> CORN_SEEDS          = REGISTRY.registerItem("corn_seeds",          p -> new BlockItem(ModBlocks.CORN_CROP.get(),          p));
     public static final DeferredItem<Item> CUCUMBER_SEEDS      = REGISTRY.registerItem("cucumber_seeds",      p -> new BlockItem(ModBlocks.CUCUMBER_CROP.get(),      p));
-    public static final DeferredItem<Item> HEMP_SEEDS          = REGISTRY.registerItem("hemp_seeds",          p -> new BlockItem(ModBlocks.HEMP_CROP.get(),          p));
-    public static final DeferredItem<Item> LICORICE_SEEDS      = REGISTRY.registerItem("licorice_seeds",      p -> new BlockItem(ModBlocks.LICORICE_CROP.get(),      p));
     public static final DeferredItem<Item> MUSTARD_PLANT_SEEDS = REGISTRY.registerItem("mustard_plant_seeds", p -> new BlockItem(ModBlocks.MUSTARD_PLANT_CROP.get(), p));
     public static final DeferredItem<Item> PEPPER_PLANT_SEEDS  = REGISTRY.registerItem("pepper_plant_seeds",  p -> new BlockItem(ModBlocks.PEPPER_PLANT_CROP.get(),  p));
 
@@ -2004,8 +2001,6 @@ public class ModItems {
     public static final DeferredItem<Item> BRIAR              = block(ModBlocks.BRIAR);
     public static final DeferredItem<Item> BROOM              = block(ModBlocks.BROOM);
 
-    public static final DeferredItem<Item> WILD_CARDAMOM      = block(ModBlocks.WILD_CARDAMOM);
-    public static final DeferredItem<Item> CARDAMOM           = REGISTRY.registerItem("cardamom",      p -> new Item(p));
     public static final DeferredItem<Item> WILD_CHICKPEA      = block(ModBlocks.WILD_CHICKPEA);
     public static final DeferredItem<Item> CHICKPEA           = REGISTRY.registerItem("chickpea",      p -> new Item(p), new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.5f).build()));
     public static final DeferredItem<Item> CORN_ON_THE_COB    = REGISTRY.registerItem("corn_on_the_cob", p -> new Item(p), new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.6f).build()));
@@ -2017,13 +2012,9 @@ public class ModItems {
     public static final DeferredItem<Item> GRAPE_VINE         = block(ModBlocks.GRAPE_VINE);
     public static final DeferredItem<Item> HARPYS_GOLD        = block(ModBlocks.HARPYS_GOLD);
     public static final DeferredItem<Item> HEATHER            = block(ModBlocks.HEATHER);
-    public static final DeferredItem<Item> WILD_HEMP          = block(ModBlocks.WILD_HEMP);
-    public static final DeferredItem<Item> HEMP               = REGISTRY.registerItem("hemp",          p -> new Item(p));
     public static final DeferredItem<Item> HORNWORT           = block(ModBlocks.HORNWORT);
     public static final DeferredItem<Item> IVY                = block(ModBlocks.IVY);
     public static final DeferredItem<Item> KINGSCOPPER        = block(ModBlocks.KINGSCOPPER);
-    public static final DeferredItem<Item> WILD_LICORICE      = block(ModBlocks.WILD_LICORICE);
-    public static final DeferredItem<Item> LICORICE           = REGISTRY.registerItem("licorice",      p -> new Item(p));
     public static final DeferredItem<Item> MISTLETOE          = block(ModBlocks.MISTLETOE);
     public static final DeferredItem<Item> WILD_MUSTARD_PLANT = block(ModBlocks.WILD_MUSTARD_PLANT);
     public static final DeferredItem<Item> NETTLE             = block(ModBlocks.NETTLE);

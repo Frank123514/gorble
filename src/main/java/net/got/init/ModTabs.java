@@ -2980,12 +2980,9 @@ public class ModTabs {
                         output.accept(ModItems.COTTON_SEEDS.get());
                         output.accept(ModItems.PEPPERCORN_SEEDS.get());
                         output.accept(ModItems.CABBAGE_PLANT_SEEDS.get());
-                        output.accept(ModItems.CARDAMOM_SEEDS.get());
                         output.accept(ModItems.CHICKPEA_SEEDS.get());
                         output.accept(ModItems.CORN_SEEDS.get());
                         output.accept(ModItems.CUCUMBER_SEEDS.get());
-                        output.accept(ModItems.HEMP_SEEDS.get());
-                        output.accept(ModItems.LICORICE_SEEDS.get());
                         output.accept(ModItems.MUSTARD_PLANT_SEEDS.get());
                         output.accept(ModItems.PEPPER_PLANT_SEEDS.get());
 
@@ -3017,10 +3014,7 @@ public class ModTabs {
                         output.accept(ModItems.BOLTON_BANNER_PATTERN.get());
 
                         // plant ingredients (not edible)
-                        output.accept(ModItems.CARDAMOM.get());
-                        output.accept(ModItems.LICORICE.get());
                         output.accept(ModItems.PEPPER_PLANT.get());
-                        output.accept(ModItems.HEMP.get());
 
 
                         // components (weapon parts, armour plates, shield parts)
@@ -3648,7 +3642,6 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.BRACKEN.get());
                         safeAccept(output, ModBlocks.BRIAR.get());
                         safeAccept(output, ModBlocks.BROOM.get());
-                        safeAccept(output, ModBlocks.WILD_CARDAMOM.get());
                         safeAccept(output, ModBlocks.WILD_CHICKPEA.get());
 
                         safeAccept(output, ModBlocks.WILD_CUCUMBER.get());
@@ -3658,11 +3651,9 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.GRAPE_VINE.get());
                         safeAccept(output, ModBlocks.HARPYS_GOLD.get());
                         safeAccept(output, ModBlocks.HEATHER.get());
-                        safeAccept(output, ModBlocks.WILD_HEMP.get());
                         safeAccept(output, ModBlocks.HORNWORT.get());
                         safeAccept(output, ModBlocks.IVY.get());
                         safeAccept(output, ModBlocks.KINGSCOPPER.get());
-                        safeAccept(output, ModBlocks.WILD_LICORICE.get());
                         safeAccept(output, ModBlocks.MISTLETOE.get());
                         safeAccept(output, ModBlocks.WILD_MUSTARD_PLANT.get());
                         safeAccept(output, ModBlocks.NETTLE.get());

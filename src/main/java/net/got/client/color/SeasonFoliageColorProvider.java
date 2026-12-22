@@ -78,7 +78,7 @@ public final class SeasonFoliageColorProvider {
     private static final int[] PEACH              = { 0xF8C8A0, 0x78A830, 0xE08028, 0x706050 };
     private static final int[] PEAR               = { 0x90C048, 0x68902C, 0xC89018, 0x706050 };
     private static final int[] PERSIMMON          = { 0x90B848, 0x689028, 0xD07018, 0x706050 };
-    private static final int[] PINK_IVORY         = { 0xF0B0C8, 0xC888A0, 0xD07090, 0x806878 };
+    private static final int[] PINK_IVORY         = { 0x4CD81C, 0x38C414, 0x34B014, 0x2E9820 };
     private static final int[] PLUM               = { 0x88A848, 0x608030, 0xB85820, 0x686050 };
     private static final int[] POMEGRANATE        = { 0x98C048, 0x709030, 0xC85028, 0x706858 };
     private static final int[] PRUNE              = { 0x88A848, 0x608030, 0xA86828, 0x686050 };
