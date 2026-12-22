@@ -27,6 +27,12 @@ public class WeirwoodLeavesBlock extends LeavesBlock {
                 .isViewBlocking((bs, br, bp) -> false));
     }
 
+    // Weirwood leaves never decay, however far they are from a log.
+    @Override
+    protected boolean isRandomlyTicking(BlockState state) {
+        return false;
+    }
+
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
         super.animateTick(state, level, pos, random);

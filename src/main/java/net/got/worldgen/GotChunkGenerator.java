@@ -232,12 +232,51 @@ public final class GotChunkGenerator extends ChunkGenerator {
             StructureStart start = entry.getValue();
             if (start == null || !start.isValid()) continue;
 
+            if (crowdedByNeighbour(entry.getKey(), structureState, chunk.getPos())) {
+                chunk.setStartForStructure(entry.getKey(), StructureStart.INVALID_START);
+                continue;
+            }
+
             if (isNearWater(start.getBoundingBox())) {
                 LOGGER.info("[GoT] Cancelled structure {} at {} — too close to water",
                         entry.getKey(), start.getBoundingBox());
                 chunk.setStartForStructure(entry.getKey(), StructureStart.INVALID_START);
             }
         }
+    }
+
+    /** Earlier in this list wins when two structures would be close together. */
+    private static final List<String> STRUCTURE_PRIORITY =
+            List.of("wolfswood_village", "villages", "north_farmstead", "windmill", "watchtower");
+    private static final int STRUCTURE_GAP_CHUNKS = 8;
+
+    private boolean crowdedByNeighbour(Structure structure, ChunkGeneratorStructureState state, ChunkPos pos) {
+        int rank = -1;
+        for (var set : state.possibleStructureSets()) {
+            if (set.value().structures().stream().anyMatch(e -> e.structure().value() == structure)) {
+                rank = set.unwrapKey().map(k -> STRUCTURE_PRIORITY.indexOf(k.identifier().getPath())).orElse(-1);
+            }
+        }
+        if (rank <= 0) return false;
+
+        for (var set : state.possibleStructureSets()) {
+            int other = set.unwrapKey().map(k -> STRUCTURE_PRIORITY.indexOf(k.identifier().getPath())).orElse(-1);
+            if (other < 0 || other >= rank) continue;
+            for (int dx = -STRUCTURE_GAP_CHUNKS; dx <= STRUCTURE_GAP_CHUNKS; dx++) {
+                for (int dz = -STRUCTURE_GAP_CHUNKS; dz <= STRUCTURE_GAP_CHUNKS; dz++) {
+                    int cx = pos.x + dx;
+                    int cz = pos.z + dz;
+                    if (!set.value().placement().isStructureChunk(state, cx, cz)) continue;
+                    var biome = this.biomeSource.getNoiseBiome(cx * 4 + 2, 25, cz * 4 + 2,
+                            state.randomState().sampler());
+                    if (set.value().structures().stream()
+                            .anyMatch(e -> e.structure().value().biomes().contains(biome))) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
     }
 
     private boolean isNearWater(BoundingBox box) {
@@ -585,7 +624,8 @@ public final class GotChunkGenerator extends ChunkGenerator {
                 if (pep.getElement().getProjection() != StructureTemplatePool.Projection.RIGID) continue;
 
                 BoundingBox box = piece.getBoundingBox();
-                float floorY = box.minY() - STRUCTURE_ADAPT_DIRT_HEIGHT;
+                float floorY = box.minY() - STRUCTURE_ADAPT_DIRT_HEIGHT
+                        + (pep.getElement().toString().contains("wolfswood_center") ? 2 : 0);
 
                 int minX = box.minX(), maxX = box.maxX();
                 int minZ = box.minZ(), maxZ = box.maxZ();

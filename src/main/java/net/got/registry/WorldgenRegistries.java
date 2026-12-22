@@ -50,6 +50,9 @@ public final class WorldgenRegistries {
     public static final net.neoforged.neoforge.registries.DeferredHolder<PlacementModifierType<?>, PlacementModifierType<MountainBaseFilter>> MOUNTAIN_BASE_FILTER =
             PLACEMENT_MODIFIER_TYPES.register("mountain_base_filter", () -> () -> MountainBaseFilter.CODEC);
 
+    public static final net.neoforged.neoforge.registries.DeferredHolder<PlacementModifierType<?>, PlacementModifierType<net.got.worldgen.biome.placers.OutsideVillageFilter>> OUTSIDE_VILLAGE =
+            PLACEMENT_MODIFIER_TYPES.register("outside_village", () -> () -> net.got.worldgen.biome.placers.OutsideVillageFilter.CODEC);
+
     static {
         CHUNK_GENERATORS.register("chunk_generator", () -> GotChunkGenerator.CODEC);
         BIOME_SOURCES   .register("biome_source",    () -> GotBiomeSource.CODEC);

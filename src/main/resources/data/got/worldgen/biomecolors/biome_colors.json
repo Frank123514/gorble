@@ -51,8 +51,8 @@
   },
   "#047D17": {
     "biome": "got:wolfswood",
-    "base_height": 71,
-    "height_variation": 6
+    "base_height": 68,
+    "height_variation": 5
   },
   "#306D34": {
     "biome": "got:north_forest",

@@ -46,6 +46,9 @@
           }
         }
       }
+    },
+    {
+      "type": "got:outside_village"
     }
   ]
 }
