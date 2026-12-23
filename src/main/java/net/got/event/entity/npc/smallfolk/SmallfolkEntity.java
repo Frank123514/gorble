@@ -600,10 +600,13 @@ public abstract class SmallfolkEntity extends PathfinderMob {
         }
         net.got.event.entity.npc.data.NpcLoadout.apply(this, rank, getRegionId(), random);
         if (wearsBoots()) {
-            setBoots(new ItemStack(net.got.init.ModItems.LEATHER_BOOTS.get()));
+            setBoots(new ItemStack(bootsItem()));
         }
         applyOccupationGear();   // the occupation is rolled before the rank gear, which may have replaced the main hand
     }
+
+    /** The boots item this NPC puts on when it wears boots. */
+    protected Item bootsItem() { return net.got.init.ModItems.LEATHER_BOOTS.get(); }
 
     /** Every NPC wears the got leather boots, except beggars (barefoot). Subclasses may override this. */
     protected boolean wearsBoots() { return !isBeggar(); }

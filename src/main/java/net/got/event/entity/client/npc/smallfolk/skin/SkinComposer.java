@@ -199,7 +199,6 @@ public final class SkinComposer {
             List<String> mantles = names(g, "mantle");
             if (!coats.isEmpty()) c.shirt = coats.get(rng.nextInt(coats.size()));
             if (!pants.isEmpty()) c.pants = pants.get(rng.nextInt(pants.size()));
-            if (!beggar && !boots.isEmpty()) c.boots = boots.get(rng.nextInt(boots.size()));
             double outerRoll = rng.nextDouble();
             if (outerRoll < 0.45 && !hoods.isEmpty()) {
                 c.outer = hoods.get(rng.nextInt(hoods.size()));

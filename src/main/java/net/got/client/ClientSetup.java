@@ -107,6 +107,7 @@ public final class ClientSetup {
         event.registerLayerDefinition(BoiledLeatherJerkinModel.LAYER_LOCATION, BoiledLeatherJerkinModel::createBodyLayer);
         event.registerLayerDefinition(WoolBreechesModel.LAYER_LOCATION, WoolBreechesModel::createBodyLayer);
         event.registerLayerDefinition(LeatherBootsModel.LAYER_LOCATION, LeatherBootsModel::createBodyLayer);
+        event.registerLayerDefinition(net.got.client.armor.FurBootsModel.LAYER_LOCATION, net.got.client.armor.FurBootsModel::createBodyLayer);
         event.registerLayerDefinition(SmithingApronModel.LAYER_LOCATION, SmithingApronModel::createBodyLayer);
     }
 
@@ -134,6 +135,8 @@ public final class ClientSetup {
                 net.minecraft.client.resources.model.EquipmentClientInfo.LayerType.HUMANOID_LEGGINGS), ModItems.WOOL_BREECHES.get());
         event.registerItem(new GotLegwearClientExtensions(LeatherBootsModel.LAYER_LOCATION,
                 net.minecraft.client.resources.model.EquipmentClientInfo.LayerType.HUMANOID), ModItems.LEATHER_BOOTS.get());
+        event.registerItem(new GotLegwearClientExtensions(net.got.client.armor.FurBootsModel.LAYER_LOCATION,
+                net.minecraft.client.resources.model.EquipmentClientInfo.LayerType.HUMANOID), ModItems.FUR_BOOTS.get());
     }
 
     private static void registerHelm(RegisterClientExtensionsEvent event, net.minecraft.world.item.Item item,

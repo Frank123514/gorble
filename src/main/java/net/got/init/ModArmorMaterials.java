@@ -148,6 +148,10 @@ public class ModArmorMaterials {
     public static final Holder<ArmorMaterial> LEATHER_BOOTS =
             singlePiece("leather_boots", 8, ArmorType.BOOTS, 1, 12, 0.0f, SoundEvents.ARMOR_EQUIP_LEATHER);
 
+    /** Fur-trimmed boots. Worn in the boots slot; a little sturdier than plain leather boots. */
+    public static final Holder<ArmorMaterial> FUR_BOOTS =
+            singlePiece("fur_boots", 10, ArmorType.BOOTS, 1, 12, 0.0f, SoundEvents.ARMOR_EQUIP_LEATHER);
+
     /** Modular plate pieces (net.got.plate), each worn in its own slot. Durability is the base value x16. */
     public static final Holder<ArmorMaterial> GORGET =
             chestOnly("gorget", 14, 1, 9, 0.0f, SoundEvents.ARMOR_EQUIP_IRON);

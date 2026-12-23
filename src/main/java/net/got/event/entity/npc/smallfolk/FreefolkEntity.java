@@ -78,6 +78,9 @@ public class FreefolkEntity extends SmallfolkEntity {
     }
 
     @Override
+    protected net.minecraft.world.item.Item bootsItem() { return net.got.init.ModItems.FUR_BOOTS.get(); }
+
+    @Override
     protected GenderProvider getGenderProvider() { return GenderProvider.MALE_OR_FEMALE; }
 
     @Override
@@ -134,6 +137,11 @@ public class FreefolkEntity extends SmallfolkEntity {
         if (FreefolkSubculture.isValid(saved)) {
             subcultureFromData = true;
             setSubculture(FreefolkSubculture.fromId(saved));
+        }
+        // Free Folk saved before fur boots existed swap their leather pair for them
+        if (wearsBoots() && getItemBySlot(net.minecraft.world.entity.EquipmentSlot.FEET)
+                .is(net.got.init.ModItems.LEATHER_BOOTS.get())) {
+            setBoots(new net.minecraft.world.item.ItemStack(bootsItem()));
         }
     }
 

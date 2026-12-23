@@ -2735,6 +2735,7 @@ public class ModTabs {
                         output.accept(ModItems.BOILED_LEATHER_JERKIN.get());
                         output.accept(ModItems.WOOL_BREECHES.get());
                         output.accept(ModItems.LEATHER_BOOTS.get());
+                        output.accept(ModItems.FUR_BOOTS.get());
                         output.accept(ModItems.SMITHING_APRON.get());
                         output.accept(ModItems.CAPE.get());
                         output.accept(ModItems.FUR_CLOAK.get());
