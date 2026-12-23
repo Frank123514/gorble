@@ -22,6 +22,10 @@
     "CloudRendererMixin",
     "CreativeModeInventoryScreenMixin",
     "CreativeSlotWrapperAccessor",
+    "ItemInHandLayerMixin",
+    "ItemInHandRendererMixin",
+    "LevelRendererFirstPersonMixin",
+    "PlayerModelMixin",
     "WeatherEffectRendererMixin"
   ],
   "injectors": {

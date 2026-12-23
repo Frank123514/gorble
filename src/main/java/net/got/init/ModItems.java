@@ -2239,10 +2239,10 @@ public class ModItems {
     public static final DeferredItem<Item> STEEL_FALCHION_CROSSGUARD_POMMEL = REGISTRY.registerItem("steel_falchion_crossguard_pommel", p -> new Item(p.sword(ModTiers.STEEL, 2.5f, -2.3f)));
     public static final DeferredItem<Item> STEEL_CLAYMORE_SLOPED_CROSSGUARD_POMMEL = REGISTRY.registerItem("steel_claymore_sloped_crossguard_pommel", p -> new Item(p.sword(ModTiers.STEEL, 4.5f, -2.8f)));
 
-    // Spears: attack timings follow vanilla's iron spear; damage comes from the tool material.
-    public static final DeferredItem<Item> IRON_SPEAR   = REGISTRY.registerItem("iron_spear",   p -> new Item(p.spear(ToolMaterial.IRON,    0.95F, 0.95F, 0.6F, 2.5F, 8.0F, 6.75F, 5.1F, 11.0F, 4.6F)));
-    public static final DeferredItem<Item> BRONZE_SPEAR = REGISTRY.registerItem("bronze_spear", p -> new Item(p.spear(ModTiers.BRONZE, 0.95F, 0.95F, 0.6F, 2.5F, 8.0F, 6.75F, 5.1F, 11.0F, 4.6F)));
-    public static final DeferredItem<Item> STEEL_SPEAR  = REGISTRY.registerItem("steel_spear",  p -> new Item(p.spear(ModTiers.STEEL,  0.95F, 0.95F, 0.6F, 2.5F, 8.0F, 6.75F, 5.1F, 11.0F, 4.6F)));
+    // Spears: basic melee weapons (no vanilla kinetic lance charge / stab-hold gimmick).
+    public static final DeferredItem<Item> IRON_SPEAR   = REGISTRY.registerItem("iron_spear",   p -> new Item(p.sword(ToolMaterial.IRON, 3.0f, -2.6f)));
+    public static final DeferredItem<Item> BRONZE_SPEAR = REGISTRY.registerItem("bronze_spear", p -> new Item(p.sword(ModTiers.BRONZE,   3.0f, -2.6f)));
+    public static final DeferredItem<Item> STEEL_SPEAR  = REGISTRY.registerItem("steel_spear",  p -> new Item(p.sword(ModTiers.STEEL,    3.0f, -2.6f)));
 
     public static final DeferredItem<SpawnEggItem> NORTHMAN_SPAWN_EGG = REGISTRY.registerItem(
             "northman_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.NORTHMAN.get())));

@@ -1,0 +1,92 @@
+package net.got.event.entity.npc;
+
+import net.got.init.ModItems;
+import net.got.item.SmithingHammerItem;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.AxeItem;
+import net.minecraft.world.item.BowItem;
+import net.minecraft.world.item.CrossbowItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemUseAnimation;
+import net.minecraft.world.item.ShieldItem;
+import net.minecraft.world.item.SwingAnimationType;
+import net.minecraft.world.item.component.SwingAnimation;
+
+/**
+ * Classifies what combat animation set an NPC or player uses based on held items.
+ * Safe to load on both logical server and client.
+ */
+public enum NpcWeaponStyle {
+    /** Unarmed brawler combo (right cross / left jab). */
+    FIST(15, 2),
+    /** 4-move combo: right slash, left slash, stab, overhead swing. */
+    SWORD(20, 4),
+    /** 3-move combo: right slash, left slash, stab. */
+    SPEAR(18, 3),
+    /** 3-move combo: right slash, left slash, overhead swing (no stab). */
+    AXE(25, 3),
+    /** Sideways archer stance with draw, aim hold, loose & recoil. */
+    BOW(26, 1);
+
+    /** Total length of one full attack animation in ticks. */
+    public final int attackTicks;
+    /** Number of alternating combo moves in this weapon's set. */
+    public final int comboCount;
+
+    NpcWeaponStyle(int attackTicks, int comboCount) {
+        this.attackTicks = attackTicks;
+        this.comboCount = comboCount;
+    }
+
+    public static NpcWeaponStyle classify(ItemStack stack) {
+        if (stack == null || stack.isEmpty()) return FIST;
+
+        // GoT basic spears (no longer tagged as vanilla kinetic spears, so match directly).
+        if (stack.is(ModItems.IRON_SPEAR.get())
+                || stack.is(ModItems.BRONZE_SPEAR.get())
+                || stack.is(ModItems.STEEL_SPEAR.get())) {
+            return SPEAR;
+        }
+
+        // Also support vanilla 1.21.11 spears if held.
+        if (stack.is(ItemTags.SPEARS) || stack.has(DataComponents.KINETIC_WEAPON)) {
+            return SPEAR;
+        }
+        SwingAnimation swing = stack.get(DataComponents.SWING_ANIMATION);
+        if (swing != null && swing.type() == SwingAnimationType.STAB) {
+            return SPEAR;
+        }
+
+        // Bow / ranged.
+        if (stack.getItem() instanceof BowItem
+                || stack.getItem() instanceof CrossbowItem
+                || stack.getUseAnimation() == ItemUseAnimation.BOW) {
+            return BOW;
+        }
+
+        // Axe (and heavy smithing hammers get the same weighty cleave/overhead set).
+        if (stack.is(ItemTags.AXES)
+                || stack.getItem() instanceof AxeItem
+                || stack.getItem() instanceof SmithingHammerItem) {
+            return AXE;
+        }
+
+        // Sword.
+        if (stack.is(ItemTags.SWORDS)) {
+            return SWORD;
+        }
+
+        return FIST;
+    }
+
+    public static boolean isShield(ItemStack stack) {
+        if (stack == null || stack.isEmpty()) return false;
+        return stack.getItem() instanceof ShieldItem
+                || stack.has(DataComponents.BLOCKS_ATTACKS);
+    }
+
+    public boolean isMeleeWeapon() {
+        return this == SWORD || this == SPEAR || this == AXE;
+    }
+}

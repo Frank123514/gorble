@@ -230,12 +230,12 @@ public class SmallfolkModel extends HumanoidModel<SmallfolkRenderState>
 
     @Override
     public void setupAnim(SmallfolkRenderState state) {
-        super.setupAnim(state);
+        this.allParts().forEach(ModelPart::resetPose);
+        SmallfolkAnimator.apply(this, state);
 
         hairExtension.visible = state.isFemale;
 
         if (state.isFemale) {
-
             breasts.visible        = true;
             jacket.visible         = false;
             jacketFemale.visible   = true;
@@ -246,7 +246,9 @@ public class SmallfolkModel extends HumanoidModel<SmallfolkRenderState>
             leftArm.visible  = false;
 
             rightArmFemale.loadPose(rightArm.storePose());
+            rightArmFemale.y += 0.5F;
             leftArmFemale.loadPose(leftArm.storePose());
+            leftArmFemale.y += 0.5F;
 
             ModelPart rightSleeveFemale = rightArmFemale.getChild("right_sleeve_female");
             ModelPart leftSleeveFemale  = leftArmFemale.getChild("left_sleeve_female");
@@ -256,9 +258,7 @@ public class SmallfolkModel extends HumanoidModel<SmallfolkRenderState>
             if (leftSleeveFemale != null && leftArm.getChild("left_sleeve") != null) {
                 leftSleeveFemale.loadPose(leftArm.getChild("left_sleeve").storePose());
             }
-
         } else {
-
             breasts.visible        = false;
             jacket.visible         = true;
             jacketFemale.visible   = false;
@@ -268,23 +268,6 @@ public class SmallfolkModel extends HumanoidModel<SmallfolkRenderState>
             rightArm.visible = true;
             leftArm.visible  = true;
         }
-
-        applyTalkAnimation(state);
-    }
-
-    private void applyTalkAnimation(SmallfolkRenderState state) {
-        if (!state.isTalking && state.talkHeadYaw == 0f
-                && state.talkHeadPitch == 0f && state.talkGesture == 0f) return;
-
-        this.head.yRot += state.talkHeadYaw;
-        this.head.xRot += state.talkHeadPitch;
-
-        if (state.isFemale) {
-            this.rightArmFemale.xRot -= state.talkGesture;
-        } else {
-            this.rightArm.xRot -= state.talkGesture;
-        }
-        this.body.yRot += state.talkGesture * 0.1F;
     }
 
     @Override public ModelPart sfHead()            { return head; }

@@ -6,6 +6,7 @@ import net.got.event.entity.stag.StagEntity;
 import net.got.event.entity.heron.HeronEntity;
 import net.got.event.entity.gull.GullEntity;
 import net.got.event.entity.npc.smallfolk.NorthmanEntity;
+import net.got.event.entity.npc.smallfolk.SmallfolkEntity;
 
 import net.got.event.entity.direwolf.DirewolfEntity;
 import net.got.event.entity.crow.CrowEntity;
@@ -17,6 +18,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
+import net.neoforged.neoforge.event.entity.player.CanContinueSleepingEvent;
 
 @EventBusSubscriber(modid = "got")
 public class EntityEvents {
@@ -65,5 +67,12 @@ public class EntityEvents {
         event.register(ModEntities.GOT_BROWN_BEAR.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, BrownBearEntity::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
 
         event.register(ModEntities.GOT_GIANT.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, GiantEntity::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+    }
+
+    @SubscribeEvent
+    public static void onCanContinueSleeping(CanContinueSleepingEvent event) {
+        if (event.getEntity() instanceof SmallfolkEntity npc && npc.isBeggar() && SmallfolkEntity.isNight(npc.level())) {
+            event.setContinueSleeping(true);
+        }
     }
 }

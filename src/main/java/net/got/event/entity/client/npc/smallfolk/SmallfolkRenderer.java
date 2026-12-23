@@ -4,11 +4,16 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.got.event.entity.client.model.ModelLayers;
 import net.got.event.entity.client.npc.smallfolk.skin.GeneratedSkins;
 import net.got.event.entity.npc.NpcGender;
+import net.got.event.entity.npc.NpcTalkAnimations;
+import net.got.event.entity.npc.NpcWeaponStyle;
 import net.got.event.entity.npc.smallfolk.SmallfolkEntity;
 import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.animal.equine.AbstractHorse;
+import net.minecraft.world.item.ItemStack;
 
 public final class SmallfolkRenderer<T extends SmallfolkEntity>
         extends HumanoidMobRenderer<T, SmallfolkRenderState, HumanoidModel<SmallfolkRenderState>> {
@@ -33,7 +38,7 @@ public final class SmallfolkRenderer<T extends SmallfolkEntity>
                 // ArmorModelSet is a record of the four per-slot values, so .map() bakes each layer without
                 // having to name the class (its package differs between Minecraft versions).
                 net.minecraft.client.model.geom.ModelLayers.PLAYER_ARMOR.map(
-                        layer -> new HumanoidModel<SmallfolkRenderState>(ctx.bakeLayer(layer))),
+                        layer -> new SyncedArmorModel(ctx.bakeLayer(layer))),
                 ctx.getEquipmentRenderer()));
         addLayer(new net.got.client.armor.GambesonLayer<>(this,
                 new net.got.client.armor.GotBodyArmorModel(
@@ -69,6 +74,53 @@ public final class SmallfolkRenderer<T extends SmallfolkEntity>
         state.talkHeadYaw  = entity.getTalkHeadYaw();
         state.talkHeadPitch = entity.getTalkHeadPitch();
         state.talkGesture  = entity.getTalkGesture();
+
+        // Deterministic per-NPC personality & animation phase offset.
+        long uuidBits = entity.getUUID().getLeastSignificantBits();
+        state.entitySeed = ((uuidBits & 0xFFFFL) / 65535.0F) * 10.0F;
+        state.talkStyle  = Math.abs((int) ((uuidBits >>> 16) % NpcTalkAnimations.STYLE_COUNT));
+
+        // Smooth locomotion / airborne / climb / riding / talk states.
+        state.groundGaitPhase  = entity.getAnimGaitPhase(partialTick);
+        state.groundSpeed      = entity.getAnimGroundSpeed(partialTick);
+        state.runBlend         = entity.getAnimRunBlend(partialTick);
+        state.jumpBlend        = entity.getAnimJumpBlend(partialTick);
+        state.verticalVelocity = (float) entity.getDeltaMovement().y;
+        state.climbBlend       = entity.getAnimClimbBlend(partialTick);
+        state.climbPhase       = entity.getAnimClimbPhase(partialTick);
+        state.climbDirection   = entity.getAnimClimbDir(partialTick);
+        state.rideBlend        = entity.getAnimRideBlend(partialTick);
+        state.isRidingHorse    = entity.getVehicle() instanceof AbstractHorse;
+        state.mountSpeed       = entity.getAnimMountSpeed(partialTick);
+        state.talkBlend        = entity.getAnimTalkBlend(partialTick);
+        state.talkTime         = entity.getAnimTalkTime(partialTick);
+
+        // Weapon & shield classification + active attack clock.
+        ItemStack mainHand = entity.getMainHandItem();
+        ItemStack offHand  = entity.getOffhandItem();
+        state.weaponStyle      = NpcWeaponStyle.classify(mainHand);
+        state.hasOffhandShield = NpcWeaponStyle.isShield(offHand);
+        state.customAttackProgress = entity.getAnimAttackProgress(partialTick);
+        if (state.customAttackProgress >= 0.0F) {
+            // Use the weapon style captured when the swing started so swapping mid-swing won't snap.
+            state.weaponStyle = entity.getAnimAttackStyle();
+        }
+        state.attackVariant    = entity.getAnimAttackVariant();
+        state.bowDrawProgress  = entity.getAnimBowDraw(partialTick);
+        state.bowReleaseRecoil = entity.getAnimBowRecoil(partialTick);
+    }
+
+    /** Vanilla-slot armor wrapper synced to {@link SmallfolkAnimator} so armor never lags behind the NPC. */
+    private static final class SyncedArmorModel extends HumanoidModel<SmallfolkRenderState> {
+        SyncedArmorModel(ModelPart root) {
+            super(root);
+        }
+
+        @Override
+        public void setupAnim(SmallfolkRenderState state) {
+            this.allParts().forEach(ModelPart::resetPose);
+            SmallfolkAnimator.apply(this, state);
+        }
     }
 
     /**

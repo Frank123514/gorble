@@ -1,5 +1,6 @@
 package net.got.client.armor;
 
+import net.got.event.entity.client.npc.smallfolk.SmallfolkAnimator;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
@@ -25,6 +26,14 @@ public class GotHelmModel extends HumanoidModel<HumanoidRenderState> {
 
     @Override
     public void setupAnim(HumanoidRenderState state) {
+        if (SmallfolkAnimator.needsVanillaItemArmPose(state)) {
+            super.setupAnim(state);
+            SmallfolkAnimator.applyIfAnimated(this, state, true);
+            return;
+        }
+        if (SmallfolkAnimator.applyIfAnimated(this, state, false)) {
+            return;
+        }
         super.setupAnim(state);
         // No extra rotation here. This class is shared by every helm type
         // (see ClientSetup#registerHelm -- they all use GotHelmModel::new),

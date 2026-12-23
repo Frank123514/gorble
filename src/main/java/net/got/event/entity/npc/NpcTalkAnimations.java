@@ -2,37 +2,30 @@ package net.got.event.entity.npc;
 
 import net.got.event.entity.npc.smallfolk.SmallfolkEntity;
 
+/**
+ * Talking animation metadata and legacy compatibility stub.
+ * <p>
+ * Actual talking motion is now driven smoothly on the client inside
+ * {@code SmallfolkAnimator} (full frame-rate conversational cadence with phrase
+ * envelopes, pauses, nods, tilts, 4 per-NPC gesture styles, and weapon safety),
+ * so the server no longer spams head/gesture synched-data packets every tick.
+ */
 public final class NpcTalkAnimations {
 
+    /** Number of distinct conversational gesture personalities assigned deterministically per NPC UUID. */
+    public static final int STYLE_COUNT = 4;
+
     private final SmallfolkEntity entity;
-    private int talkTick;
 
     public NpcTalkAnimations(SmallfolkEntity entity) {
         this.entity = entity;
     }
 
     public void serverTick() {
-        if (!entity.isTalking()) {
-            
-            float yaw   = lerpToZero(entity.getTalkHeadYaw(), 0.15f);
-            float pitch = lerpToZero(entity.getTalkHeadPitch(), 0.15f);
-            float gest  = lerpToZero(entity.getTalkGesture(), 0.15f);
-            entity.setTalkData(yaw, pitch, gest);
-            talkTick = 0;
-            return;
-        }
-        talkTick++;
-        float yaw   = (float) Math.sin(talkTick * 0.12) * 0.3f;
-        float pitch = (float) Math.sin(talkTick * 0.09 + 1.0) * 0.15f;
-        float gest  = (talkTick % 40 < 20) ? (float) Math.sin(talkTick * 0.18) * 0.5f : 0f;
-        entity.setTalkData(yaw, pitch, gest);
+        // No-op: talking is animated smoothly on the client from SmallfolkEntity#isTalking().
     }
 
     public float getTalkHeadYaw()   { return entity.getTalkHeadYaw(); }
     public float getTalkHeadPitch() { return entity.getTalkHeadPitch(); }
     public float getTalkGesture()   { return entity.getTalkGesture(); }
-
-    private static float lerpToZero(float val, float speed) {
-        return Math.abs(val) < 0.01f ? 0f : val * (1f - speed);
-    }
 }

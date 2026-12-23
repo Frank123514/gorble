@@ -1,8 +1,10 @@
 package net.got.event.entity.npc.smallfolk;
 
+import net.got.block.VerticalSlabBlock;
 import net.got.event.entity.npc.NpcDialogue;
 import net.got.event.entity.npc.NpcSpeechBank;
 import net.got.event.entity.npc.NpcTalkAnimations;
+import net.got.event.entity.npc.NpcWeaponStyle;
 import net.got.event.entity.npc.NpcGender;
 import net.got.event.entity.npc.NpcInventory;
 import net.got.event.entity.npc.ShepherdAttachments;
@@ -40,6 +42,15 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.level.block.CandleBlock;
+import net.minecraft.world.level.block.LanternBlock;
+import net.minecraft.world.level.block.TrapDoorBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.pathfinder.PathFinder;
+import net.minecraft.world.level.pathfinder.PathType;
+import net.minecraft.world.level.pathfinder.PathfindingContext;
+import net.minecraft.world.level.pathfinder.WalkNodeEvaluator;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
@@ -114,11 +125,94 @@ public abstract class SmallfolkEntity extends PathfinderMob {
     private boolean rankFromData;
     /** The no-female-fighters rule is enforced once on the first server tick (covers saved NPCs). */
     private boolean femaleRuleChecked;
+    /** True only while an AI goal is deliberately climbing a ladder (prevents random/accidental climbing). */
+    private boolean climbingForGoal;
+
+    // ── Client-side procedural animation state (ticked on client, lerped via partialTick) ──
+    private static final float WALK_RAD_PER_BLOCK = 2.65F;
+    private static final float RUN_RAD_PER_BLOCK  = 2.05F;
+    private static final float CLIMB_RAD_PER_BLOCK = 3.8F;
+    private static final float RUN_SPEED_START    = 0.155F;
+    private static final float RUN_SPEED_FULL     = 0.215F;
+    private static final float WALK_SPEED_FULL    = 0.135F;
+    private static final float TWO_PI_X64         = (float) (Math.PI * 2.0 * 64.0);
+
+    private float animGaitPhase, animGaitPhaseO;
+    private float animGroundSpeed, animGroundSpeedO;
+    private float animRunBlend, animRunBlendO;
+    private float animJumpBlend, animJumpBlendO;
+    private float animClimbBlend, animClimbBlendO;
+    private float animClimbPhase, animClimbPhaseO;
+    private float animClimbDir, animClimbDirO;
+    private float animRideBlend, animRideBlendO;
+    private float animMountSpeed, animMountSpeedO;
+    private float animTalkBlend, animTalkBlendO;
+    private float animTalkTime, animTalkTimeO;
+    private float animBowDraw, animBowDrawO;
+    private float animBowRecoil, animBowRecoilO;
+    private boolean wasUsingBow;
+
+    private int animAttackTicks = -1;
+    private int animAttackTicksO = -1;
+    private int animAttackDuration = 12;
+    private int animAttackVariant;
+    private NpcWeaponStyle animAttackStyle = NpcWeaponStyle.FIST;
 
     protected SmallfolkEntity(EntityType<? extends SmallfolkEntity> type, Level level) {
         super(type, level);
-        if (getNavigation() instanceof GroundPathNavigation nav) nav.setCanOpenDoors(true);
+        if (getNavigation() instanceof GroundPathNavigation nav) {
+            nav.setCanOpenDoors(true);
+            nav.getNodeEvaluator().setCanPassDoors(true);
+            nav.setCanFloat(true);
+        }
     }
+
+    /**
+     * Custom ground navigation so Smallfolk NPCs cleanly route AROUND:
+     * <ul>
+     *   <li>{@link VerticalSlabBlock} half-block counters (e.g. alehouse bar desk)</li>
+     *   <li>Open {@link TrapDoorBlock} vertical side-panels (e.g. barn doorway flanks)</li>
+     *   <li>Floor-standing {@link CandleBlock} and {@link LanternBlock} (e.g. butcher shop counter)</li>
+     * </ul>
+     */
+    @Override
+    protected PathNavigation createNavigation(Level level) {
+        GroundPathNavigation nav = new GroundPathNavigation(this, level) {
+            @Override
+            protected PathFinder createPathFinder(int maxVisitedNodes) {
+                this.nodeEvaluator = new WalkNodeEvaluator() {
+                    @Override
+                    public PathType getPathType(PathfindingContext context, int x, int y, int z) {
+                        BlockPos p = new BlockPos(x, y, z);
+                        BlockState state = context.getBlockState(p);
+                        if (state.getBlock() instanceof VerticalSlabBlock) {
+                            return PathType.BLOCKED;
+                        }
+                        if (state.getBlock() instanceof TrapDoorBlock && state.getValue(TrapDoorBlock.OPEN)) {
+                            return PathType.BLOCKED;
+                        }
+                        if (state.getBlock() instanceof CandleBlock) {
+                            return PathType.BLOCKED;
+                        }
+                        if (state.getBlock() instanceof LanternBlock && !state.getValue(LanternBlock.HANGING)) {
+                            return PathType.BLOCKED;
+                        }
+                        return super.getPathType(context, x, y, z);
+                    }
+                };
+                this.nodeEvaluator.setCanPassDoors(true);
+                return new PathFinder(this.nodeEvaluator, maxVisitedNodes);
+            }
+        };
+        nav.setCanOpenDoors(true);
+        nav.setCanFloat(true);
+        return nav;
+    }
+
+    /** True only while a goal ({@code LadderClimb}) intentionally drives this NPC up or down a ladder. */
+    public boolean isClimbingForGoal() { return climbingForGoal; }
+
+    public void setClimbingForGoal(boolean climbing) { this.climbingForGoal = climbing; }
 
     // ── Age ───────────────────────────────────────────────────────────────────
 
@@ -161,6 +255,12 @@ public abstract class SmallfolkEntity extends PathfinderMob {
     public int getHomeRadius() {
         if (isBeggar()) return HOME_RADIUS_BEGGAR;
         return getOccupation().isBusiness() ? HOME_RADIUS_BUSINESS : HOME_RADIUS_DEFAULT;
+    }
+
+    public void startStreetSleep(BlockPos pos) {
+        startSleeping(pos);
+        // LivingEntity#setPosToBed raises entities to bed-top height (+0.6875); lower beggars onto the road.
+        setPos(pos.getX() + 0.5, pos.getY() + 0.125, pos.getZ() + 0.5);
     }
 
     /** Bedtime: from sunset (12000) until just before dawn (23500). */
@@ -692,14 +792,23 @@ public abstract class SmallfolkEntity extends PathfinderMob {
             talkAnimations.serverTick();
             if (speechCooldown < Integer.MAX_VALUE) speechCooldown++;
 
+            // Prevent aimless ladder climbing when no goal is deliberately using a ladder.
+            if (!climbingForGoal && onClimbable()) {
+                setJumping(false);
+                var vel = getDeltaMovement();
+                if (vel.y > 0.02) {
+                    setDeltaMovement(vel.x, 0.0, vel.z);
+                }
+            }
+
             if (isSleeping()) {
-                // asleep: stay put, and get up at dawn (also covers NPCs that were saved asleep)
+                // asleep: stay put, and get up at dawn (beggars sleep on the street even without a home bed)
                 getNavigation().stop();
                 zza = 0f;
                 xxa = 0f;
                 yya = 0f;
                 setJumping(false);
-                if (!isNight(level()) || home == null) stopSleeping();
+                if (!isNight(level()) || (!isBeggar() && home == null)) stopSleeping();
             }
 
             if (isTalking()) {
@@ -720,7 +829,171 @@ public abstract class SmallfolkEntity extends PathfinderMob {
                     }
                 }
             }
+        } else {
+            tickClientAnimation();
         }
+    }
+
+    // ── Client Animation Clock ────────────────────────────────────────────────
+
+    private void tickClientAnimation() {
+        double dx = this.getX() - this.xo;
+        double dy = this.getY() - this.yo;
+        double dz = this.getZ() - this.zo;
+        float horizDist = Math.min((float) Math.sqrt(dx * dx + dz * dz), 1.0F);
+        boolean passenger = this.isPassenger();
+        boolean climbing = !passenger && this.onClimbable();
+        boolean airborne = !passenger && !climbing && !this.onGround() && !this.isInWater() && !this.isInLava();
+
+        // Ground locomotion speed & walk/run blend
+        float speedTarget = (passenger || climbing) ? 0.0F : Mth.clamp(horizDist / WALK_SPEED_FULL, 0.0F, 1.0F);
+        if (speedTarget < 0.06F) speedTarget = 0.0F;
+        animGroundSpeedO = animGroundSpeed;
+        animGroundSpeed = Mth.approach(animGroundSpeed, speedTarget, speedTarget > animGroundSpeed ? 0.16F : 0.12F);
+
+        float runTarget = 0.0F;
+        if (!passenger && !climbing) {
+            if (this.isSprinting() || horizDist >= RUN_SPEED_FULL) {
+                runTarget = 1.0F;
+            } else if (horizDist > RUN_SPEED_START) {
+                runTarget = Mth.clamp((horizDist - RUN_SPEED_START) / (RUN_SPEED_FULL - RUN_SPEED_START), 0.0F, 1.0F);
+            }
+        }
+        animRunBlendO = animRunBlend;
+        animRunBlend = Mth.approach(animRunBlend, runTarget, 0.10F);
+
+        animGaitPhaseO = animGaitPhase;
+        if (!passenger && !climbing && horizDist > 0.002F) {
+            animGaitPhase += horizDist * Mth.lerp(animRunBlend, WALK_RAD_PER_BLOCK, RUN_RAD_PER_BLOCK);
+            if (animGaitPhase > TWO_PI_X64) {
+                animGaitPhase -= TWO_PI_X64;
+                animGaitPhaseO -= TWO_PI_X64;
+            }
+        }
+
+        // Jump / airborne blend (small vertical grace so stepping down slopes doesn't flicker)
+        boolean trueJump = airborne && (Math.abs(this.getDeltaMovement().y) > 0.085 || Math.abs(dy) > 0.085 || this.fallDistance > 0.35F);
+        animJumpBlendO = animJumpBlend;
+        animJumpBlend = Mth.approach(animJumpBlend, trueJump ? 1.0F : 0.0F, trueJump ? 0.22F : 0.18F);
+
+        // Ladder climbing blend & directional phase
+        animClimbBlendO = animClimbBlend;
+        animClimbBlend = Mth.approach(animClimbBlend, climbing ? 1.0F : 0.0F, climbing ? 0.20F : 0.18F);
+        animClimbPhaseO = animClimbPhase;
+        animClimbDirO = animClimbDir;
+        if (climbing) {
+            float dirTarget = Math.abs(dy) < 0.004 ? 0.0F : (dy > 0.0 ? 1.0F : -1.0F);
+            animClimbDir = Mth.approach(animClimbDir, dirTarget, 0.20F);
+            animClimbPhase += (float) (dy * CLIMB_RAD_PER_BLOCK);
+            if (animClimbPhase > TWO_PI_X64) {
+                animClimbPhase -= TWO_PI_X64;
+                animClimbPhaseO -= TWO_PI_X64;
+            } else if (animClimbPhase < -TWO_PI_X64) {
+                animClimbPhase += TWO_PI_X64;
+                animClimbPhaseO += TWO_PI_X64;
+            }
+        } else {
+            animClimbDir = Mth.approach(animClimbDir, 0.0F, 0.18F);
+        }
+
+        // Horse riding / generic seating blend + mount speed
+        animRideBlendO = animRideBlend;
+        animRideBlend = Mth.approach(animRideBlend, passenger ? 1.0F : 0.0F, passenger ? 0.20F : 0.18F);
+        float mountTarget = 0.0F;
+        if (passenger && this.getVehicle() != null) {
+            Entity v = this.getVehicle();
+            double vdx = v.getX() - v.xo;
+            double vdz = v.getZ() - v.zo;
+            float vDist = (float) Math.sqrt(vdx * vdx + vdz * vdz);
+            mountTarget = Mth.clamp(vDist / 0.42F, 0.0F, 1.0F);
+        }
+        animMountSpeedO = animMountSpeed;
+        animMountSpeed = Mth.approach(animMountSpeed, mountTarget, 0.10F);
+
+        // Redone talking blend & continuous client clock
+        boolean talking = this.isTalking();
+        animTalkBlendO = animTalkBlend;
+        animTalkBlend = Mth.approach(animTalkBlend, talking ? 1.0F : 0.0F, talking ? 0.10F : 0.09F);
+        animTalkTimeO = animTalkTime;
+        if (talking || animTalkBlend > 0.01F) {
+            animTalkTime += 1.0F;
+        } else {
+            animTalkTime = 0.0F;
+            animTalkTimeO = 0.0F;
+        }
+
+        // Bow draw & release recoil
+        NpcWeaponStyle style = NpcWeaponStyle.classify(this.getMainHandItem());
+        boolean usingBow = style == NpcWeaponStyle.BOW && this.isUsingItem();
+        animBowDrawO = animBowDraw;
+        animBowRecoilO = animBowRecoil;
+        if (usingBow) {
+            float target = Mth.clamp(this.getTicksUsingItem() / 16.0F, 0.0F, 1.0F);
+            animBowDraw = Mth.approach(animBowDraw, target, 0.18F);
+            animBowRecoil = Mth.approach(animBowRecoil, 0.0F, 0.24F);
+        } else {
+            if (wasUsingBow && animBowDraw > 0.35F) {
+                animBowRecoil = 1.0F;
+            }
+            animBowDraw = Mth.approach(animBowDraw, 0.0F, 0.20F);
+            animBowRecoil = Mth.approach(animBowRecoil, 0.0F, 0.12F);
+        }
+        wasUsingBow = usingBow;
+
+        // One-shot weapon attack clock
+        animAttackTicksO = animAttackTicks;
+        if (animAttackTicks >= 0) {
+            animAttackTicks++;
+            if (animAttackTicks > animAttackDuration) {
+                animAttackTicks = -1;
+                animAttackTicksO = -1;
+            }
+        }
+    }
+
+    private void startClientAttack() {
+        // Avoid restarting in the first few ticks (GotMeleeAttackGoal calls triggerAnim + super).
+        if (animAttackTicks >= 0 && animAttackTicks < 4) return;
+        NpcWeaponStyle style = NpcWeaponStyle.classify(this.getMainHandItem());
+        if (style != animAttackStyle) {
+            animAttackVariant = 0;
+        } else {
+            animAttackVariant = (animAttackVariant + 1) % Math.max(1, style.comboCount);
+        }
+        animAttackStyle = style;
+        animAttackDuration = style.attackTicks;
+        animAttackTicks = 0;
+        animAttackTicksO = 0;
+    }
+
+    @Override
+    public void swing(InteractionHand hand, boolean updateSelf) {
+        super.swing(hand, updateSelf);
+        if (this.level().isClientSide() && hand == InteractionHand.MAIN_HAND) {
+            startClientAttack();
+        }
+    }
+
+    public float getAnimGaitPhase(float pt)   { return Mth.lerp(pt, animGaitPhaseO, animGaitPhase); }
+    public float getAnimGroundSpeed(float pt) { return Mth.lerp(pt, animGroundSpeedO, animGroundSpeed); }
+    public float getAnimRunBlend(float pt)    { return Mth.lerp(pt, animRunBlendO, animRunBlend); }
+    public float getAnimJumpBlend(float pt)   { return Mth.lerp(pt, animJumpBlendO, animJumpBlend); }
+    public float getAnimClimbBlend(float pt)  { return Mth.lerp(pt, animClimbBlendO, animClimbBlend); }
+    public float getAnimClimbPhase(float pt)  { return Mth.lerp(pt, animClimbPhaseO, animClimbPhase); }
+    public float getAnimClimbDir(float pt)    { return Mth.lerp(pt, animClimbDirO, animClimbDir); }
+    public float getAnimRideBlend(float pt)   { return Mth.lerp(pt, animRideBlendO, animRideBlend); }
+    public float getAnimMountSpeed(float pt)  { return Mth.lerp(pt, animMountSpeedO, animMountSpeed); }
+    public float getAnimTalkBlend(float pt)   { return Mth.lerp(pt, animTalkBlendO, animTalkBlend); }
+    public float getAnimTalkTime(float pt)    { return Mth.lerp(pt, animTalkTimeO, animTalkTime); }
+    public float getAnimBowDraw(float pt)     { return Mth.lerp(pt, animBowDrawO, animBowDraw); }
+    public float getAnimBowRecoil(float pt)   { return Mth.lerp(pt, animBowRecoilO, animBowRecoil); }
+    public int getAnimAttackVariant()         { return animAttackVariant; }
+    public NpcWeaponStyle getAnimAttackStyle() { return animAttackStyle; }
+
+    /** 0..1 progress through the active weapon attack, or -1 when not attacking. */
+    public float getAnimAttackProgress(float pt) {
+        if (animAttackTicks < 0 || animAttackTicksO < 0) return -1.0F;
+        return Mth.clamp(Mth.lerp(pt, animAttackTicksO, animAttackTicks) / (float) Math.max(1, animAttackDuration), 0.0F, 1.0F);
     }
 
     protected boolean canSpeakToPlayer() {
