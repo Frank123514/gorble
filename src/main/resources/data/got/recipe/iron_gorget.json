@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": "got:iron_armor_plate",
+    "L": "minecraft:leather"
+  },
+  "pattern": [
+    "PLP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "got:iron_gorget"
+  }
+}

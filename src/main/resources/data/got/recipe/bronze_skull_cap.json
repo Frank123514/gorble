@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": "got:bronze_armor_plate"
+  },
+  "pattern": [
+    " P ",
+    "P P"
+  ],
+  "result": {
+    "count": 1,
+    "id": "got:bronze_skull_cap"
+  }
+}

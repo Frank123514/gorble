@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": "got:steel_armor_plate"
+  },
+  "pattern": [
+    " P ",
+    "PPP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "got:steel_kettle_helm"
+  }
+}
