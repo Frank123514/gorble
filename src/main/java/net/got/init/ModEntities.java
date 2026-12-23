@@ -6,6 +6,7 @@ import net.got.event.entity.brownbear.BrownBearEntity;
 import net.got.event.entity.stag.StagEntity;
 import net.got.event.entity.heron.HeronEntity;
 import net.got.event.entity.gull.GullEntity;
+import net.got.event.entity.npc.smallfolk.FreefolkEntity;
 import net.got.event.entity.npc.smallfolk.NorthmanEntity;
 // ── Free Folk tribe imports ────────────────────────────────────────────────────
 import net.got.event.entity.direwolf.DirewolfEntity;
@@ -46,6 +47,7 @@ public class ModEntities {
     // ── Tier-1 Smallfolk (civilians) ──────────────────────────────────────────
 
     public static final DeferredHolder<EntityType<?>, EntityType<NorthmanEntity>>    NORTHMAN    = smallfolk("northman",    NorthmanEntity::new);
+    public static final DeferredHolder<EntityType<?>, EntityType<FreefolkEntity>>    FREEFOLK    = smallfolk("freefolk",    FreefolkEntity::new);
 
 
     /** GOT Stag — a wild red deer stag found in the forests of Westeros. */

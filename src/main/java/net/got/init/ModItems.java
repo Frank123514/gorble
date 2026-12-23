@@ -2247,6 +2247,9 @@ public class ModItems {
     public static final DeferredItem<SpawnEggItem> NORTHMAN_SPAWN_EGG = REGISTRY.registerItem(
             "northman_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.NORTHMAN.get())));
 
+    public static final DeferredItem<SpawnEggItem> FREEFOLK_SPAWN_EGG = REGISTRY.registerItem(
+            "freefolk_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.FREEFOLK.get())));
+
 
     public static final DeferredItem<SpawnEggItem> GOT_STAG_SPAWN_EGG = REGISTRY.registerItem(
             "got_stag_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.GOT_STAG.get())));

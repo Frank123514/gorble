@@ -108,6 +108,8 @@ public final class SkinComposer {
         public String shirt /*null = none*/, shirtColor;
         public String pants, pantsColor;
         public String boots, bootsColor;
+        public String outer /*null = none; freefolk hood or mantle*/;
+        public boolean freefolk;
         /** age look: (grey step 0..8) << 3 | receding level 0..4, see {@link #ageStage}; 0 = young */
         public int stage;
         /** the skin seed, so greying is stable for one NPC */
@@ -121,12 +123,17 @@ public final class SkinComposer {
 
     /** Same, aged: {@code stage} comes from {@link #ageStage}. */
     public int[] generate(boolean female, boolean beggar, long seed, int stage) throws IOException {
-        return generate(female, beggar, false, seed, stage);
+        return generate(female, beggar, false, seed, stage, false);
     }
 
     /** Same, for a child ({@code child} = age < {@link #CHILD_AGE}): children ignore {@code stage} (no greying / receding). */
     public int[] generate(boolean female, boolean beggar, boolean child, long seed, int stage) throws IOException {
-        Choice c = roll(female, beggar, child, new Random(seed));
+        return generate(female, beggar, child, seed, stage, false);
+    }
+
+    /** Same, optionally using the Free Folk clothes parts from {@code parts/<gender>/freefolk/}. */
+    public int[] generate(boolean female, boolean beggar, boolean child, long seed, int stage, boolean freefolk) throws IOException {
+        Choice c = roll(female, beggar, child, freefolk, new Random(seed));
         if (child) stage = 0;
         c.stage = stage;
         c.seed = seed;
@@ -161,8 +168,14 @@ public final class SkinComposer {
 
     /** Same, for a child: hair is picked only from parts that are not already balding, no beard, always a shirt. */
     public Choice roll(boolean female, boolean beggar, boolean child, Random rng) {
+        return roll(female, beggar, child, false, rng);
+    }
+
+    /** Same, optionally using the Free Folk clothes parts from {@code parts/<gender>/freefolk/}. */
+    public Choice roll(boolean female, boolean beggar, boolean child, boolean freefolk, Random rng) {
         String g = female ? "female" : "male";
         Choice c = new Choice();
+        c.freefolk = freefolk;
         if (child) {
             List<String> hairs = new ArrayList<>(names(g, "hair"));
             hairs.removeAll(BALDING_HAIR);
@@ -178,6 +191,23 @@ public final class SkinComposer {
         if (rng.nextDouble() < RECOLOR_HAIR) c.hairColor = weighted(rng, HAIR);
         c.eyes = pickName(rng, g, "eyes");
         if (rng.nextDouble() < RECOLOR_EYES) c.iris = uniform(rng, IRIS);
+        if (freefolk) {
+            List<String> coats = names(g, "coat");
+            List<String> pants = names(g, "pants");
+            List<String> boots = names(g, "boots");
+            List<String> hoods = names(g, "hood");
+            List<String> mantles = names(g, "mantle");
+            if (!coats.isEmpty()) c.shirt = coats.get(rng.nextInt(coats.size()));
+            if (!pants.isEmpty()) c.pants = pants.get(rng.nextInt(pants.size()));
+            if (!beggar && !boots.isEmpty()) c.boots = boots.get(rng.nextInt(boots.size()));
+            double outerRoll = rng.nextDouble();
+            if (outerRoll < 0.45 && !hoods.isEmpty()) {
+                c.outer = hoods.get(rng.nextInt(hoods.size()));
+            } else if (outerRoll < 0.85 && !mantles.isEmpty()) {
+                c.outer = mantles.get(rng.nextInt(mantles.size()));
+            }
+            return c;
+        }
         double noShirt = (female || child) ? 0.0 : MALE_NO_SHIRT;
         if (!names(g, "shirt").isEmpty() && !(rng.nextDouble() < noShirt)) {
             c.shirt = pickName(rng, g, "shirt");
@@ -225,13 +255,24 @@ public final class SkinComposer {
             layers.put("mouth", mouth);
         }
 
-        if (c.shirt != null) layers.put("shirt", dyed(part(g, "shirt", c.shirt), c.shirtColor, SHIRT));
-        if (c.pants != null) layers.put("pants", dyed(part(g, "pants", c.pants), c.pantsColor, PANTS));
-        if (c.boots != null) layers.put("boots", dyed(part(g, "boots", c.boots), c.bootsColor, LEATHER));
+        if (c.freefolk) {
+            if (c.shirt != null) layers.put("shirt", part(g, "coat", c.shirt));
+            if (c.pants != null) layers.put("pants", part(g, "pants", c.pants));
+            if (c.boots != null) layers.put("boots", part(g, "boots", c.boots));
+            if (c.outer != null) {
+                String outerKind = c.outer.startsWith("hood_") ? "hood" : "mantle";
+                layers.put("outer", part(g, outerKind, c.outer));
+            }
+        } else {
+            if (c.shirt != null) layers.put("shirt", dyed(part(g, "shirt", c.shirt), c.shirtColor, SHIRT));
+            if (c.pants != null) layers.put("pants", dyed(part(g, "pants", c.pants), c.pantsColor, PANTS));
+            if (c.boots != null) layers.put("boots", dyed(part(g, "boots", c.boots), c.bootsColor, LEATHER));
+        }
 
         int[] out = bodies.get(g).clone();
         for (String k : DRAW_ORDER) overlay(out, layers.get(k));
         overlay(out, layers.get("mouth"));
+        overlay(out, layers.get("outer"));
         return out;
     }
 

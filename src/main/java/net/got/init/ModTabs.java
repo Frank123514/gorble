@@ -3166,6 +3166,7 @@ public class ModTabs {
                     .displayItems((params, output) -> {
 
                         output.accept(ModItems.NORTHMAN_SPAWN_EGG.get());
+                        output.accept(ModItems.FREEFOLK_SPAWN_EGG.get());
 
                         output.accept(ModItems.GOT_STAG_SPAWN_EGG.get());
                         output.accept(ModItems.GOT_HERON_SPAWN_EGG.get());

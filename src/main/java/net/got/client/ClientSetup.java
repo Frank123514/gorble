@@ -23,6 +23,7 @@ import net.got.event.entity.client.mammoth.MammothModel;
 import net.got.event.entity.client.mammoth.MammothRenderer;
 import net.got.event.entity.client.npc.smallfolk.SmallfolkRenderer;
 
+import net.got.event.entity.npc.smallfolk.FreefolkEntity;
 import net.got.event.entity.npc.smallfolk.NorthmanEntity;
 
 import net.got.event.entity.client.stag.StagRenderer;
@@ -289,6 +290,7 @@ public final class ClientSetup {
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
 
         event.registerEntityRenderer(ModEntities.NORTHMAN.get(),    ctx -> new SmallfolkRenderer<>(ctx, NorthmanEntity.MALE_TEXTURES,    NorthmanEntity.FEMALE_TEXTURES));
+        event.registerEntityRenderer(ModEntities.FREEFOLK.get(),    ctx -> new SmallfolkRenderer<>(ctx, FreefolkEntity.MALE_TEXTURES,    FreefolkEntity.FEMALE_TEXTURES));
 
 
         event.registerEntityRenderer(ModEntities.SEAT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);

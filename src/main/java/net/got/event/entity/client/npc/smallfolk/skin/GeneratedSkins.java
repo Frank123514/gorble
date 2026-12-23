@@ -36,11 +36,12 @@ public final class GeneratedSkins {
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final String NS = "got";
     private static final String PARTS_DIR = "textures/parts";
+    private static final String DEFAULT_CULTURE = "north";
     /** how many generated skins stay in memory / on the GPU (evicted oldest-unused first and released) */
     private static final int MAX_CACHED = 512;
 
-    private static SkinComposer composer;
-    private static boolean failed;
+    private static final Map<String, SkinComposer> COMPOSERS = new java.util.HashMap<>();
+    private static final java.util.Set<String> FAILED = new java.util.HashSet<>();
 
     private static final Map<Long, Identifier> CACHE = new LinkedHashMap<>(128, 0.75F, true) {
         @Override
@@ -55,18 +56,30 @@ public final class GeneratedSkins {
 
     /** The combined skin for this NPC, or {@code null} if the parts could not be loaded (caller falls back). */
     public static Identifier get(UUID npc, boolean female, boolean beggar, int age) {
+        return get(npc, female, beggar, age, false);
+    }
+
+    /** The combined skin for this NPC; loads parts from {@code textures/parts/<culture>/<gender>/<kind>/}. */
+    public static Identifier get(UUID npc, boolean female, boolean beggar, int age, boolean freefolk) {
+        String culture = freefolk ? "freefolk" : DEFAULT_CULTURE;
         long seed = npc.getMostSignificantBits() ^ Long.rotateLeft(npc.getLeastSignificantBits(), 32);
-        seed = mix(seed ^ (female ? 0x9E3779B97F4A7C15L : 0L) ^ (beggar ? 0x632BE59BD9B4E019L : 0L));
+        seed = mix(seed ^ (female ? 0x9E3779B97F4A7C15L : 0L)
+                        ^ (beggar ? 0x632BE59BD9B4E019L : 0L)
+                        ^ (freefolk ? 0xD6E8FEB86659FD93L : 0L));
         // how aged the hair looks (grey step + receding level); a new skin is only built when that changes
         boolean child = age < SkinComposer.CHILD_AGE;
         int stage = child ? 0 : SkinComposer.ageStage(age, female, seed);
         long key = mix(seed ^ (stage * 0x9E3779B97F4A7C15L) ^ (child ? 0x5851F42D4C957F2DL : 0L));
         Identifier cached = CACHE.get(key);
         if (cached != null) return cached;
-        if (failed) return null;
+        if (FAILED.contains(culture)) return null;
         try {
-            if (composer == null) composer = new SkinComposer(new ResourceSource(Minecraft.getInstance().getResourceManager()));
-            BufferedImage img = SkinComposer.toImage(composer.generate(female, beggar, child, seed, stage));
+            SkinComposer composer = COMPOSERS.get(culture);
+            if (composer == null) {
+                composer = new SkinComposer(new ResourceSource(Minecraft.getInstance().getResourceManager(), culture));
+                COMPOSERS.put(culture, composer);
+            }
+            BufferedImage img = SkinComposer.toImage(composer.generate(female, beggar, child, seed, stage, freefolk));
             ByteArrayOutputStream png = new ByteArrayOutputStream();
             ImageIO.write(img, "png", png);
             NativeImage ni = NativeImage.read(new ByteArrayInputStream(png.toByteArray()));
@@ -75,8 +88,8 @@ public final class GeneratedSkins {
             CACHE.put(key, id);
             return id;
         } catch (Exception e) {
-            failed = true;
-            LOGGER.error("Could not combine an NPC skin from {}/{}; NPCs fall back to the plain body texture", NS, PARTS_DIR, e);
+            FAILED.add(culture);
+            LOGGER.error("Could not combine an NPC skin from {}/{}/{}; NPCs fall back to the plain body texture", NS, PARTS_DIR, culture, e);
             return null;
         }
     }
@@ -86,8 +99,8 @@ public final class GeneratedSkins {
         Minecraft mc = Minecraft.getInstance();
         for (Identifier id : CACHE.values()) mc.getTextureManager().release(id);
         CACHE.clear();
-        composer = null;
-        failed = false;
+        COMPOSERS.clear();
+        FAILED.clear();
     }
 
     /** splitmix64 finaliser: UUIDs of nearby entities are similar, this spreads them */
@@ -97,15 +110,32 @@ public final class GeneratedSkins {
         return z ^ (z >>> 31);
     }
 
-    /** Reads parts from assets/got/textures/parts/<gender>/<kind>/<name>.png and the bodies from assets/got/textures/parts/<gender>/body.png. */
+    /**
+     * Reads parts from {@code assets/got/textures/parts/<culture>/<gender>/<kind>/<name>.png} and bodies from
+     * {@code assets/got/textures/parts/<culture>/<gender>/body.png}. If a culture has no files for a given
+     * kind or body, falls back to {@link #DEFAULT_CULTURE} so cultures can share base heads, bodies, and hair.
+     */
     private static final class ResourceSource implements SkinPartSource {
         private final ResourceManager rm;
-        ResourceSource(ResourceManager rm) { this.rm = rm; }
+        private final String culture;
+
+        ResourceSource(ResourceManager rm, String culture) {
+            this.rm = rm;
+            this.culture = culture;
+        }
 
         @Override
         public List<String> list(String gender, String kind) {
+            List<String> names = listIn(culture, gender, kind);
+            if (names.isEmpty() && !culture.equals(DEFAULT_CULTURE)) {
+                names = listIn(DEFAULT_CULTURE, gender, kind);
+            }
+            return names;
+        }
+
+        private List<String> listIn(String dir, String gender, String kind) {
             List<String> names = new ArrayList<>();
-            for (Identifier id : rm.listResources(PARTS_DIR + "/" + gender + "/" + kind,
+            for (Identifier id : rm.listResources(PARTS_DIR + "/" + dir + "/" + gender + "/" + kind,
                     p -> p.getNamespace().equals(NS) && p.getPath().endsWith(".png")).keySet()) {
                 String path = id.getPath();
                 names.add(path.substring(path.lastIndexOf('/') + 1, path.length() - 4));
@@ -116,18 +146,25 @@ public final class GeneratedSkins {
 
         @Override
         public BufferedImage loadPart(String gender, String kind, String name) throws IOException {
-            return read(PARTS_DIR + "/" + gender + "/" + kind + "/" + name + ".png");
+            String rel = gender + "/" + kind + "/" + name + ".png";
+            return readWithFallback(rel);
         }
 
         @Override
         public BufferedImage loadBody(String gender) throws IOException {
-            return read(PARTS_DIR + "/" + gender + "/body.png");
+            String rel = gender + "/body.png";
+            return readWithFallback(rel);
         }
 
-        private BufferedImage read(String path) throws IOException {
-            Identifier id = Identifier.fromNamespaceAndPath(NS, path);
-            Resource res = rm.getResource(id).orElseThrow(() -> new FileNotFoundException(id.toString()));
-            try (InputStream in = res.open()) {
+        private BufferedImage readWithFallback(String rel) throws IOException {
+            Identifier primary = Identifier.fromNamespaceAndPath(NS, PARTS_DIR + "/" + culture + "/" + rel);
+            var res = rm.getResource(primary);
+            if (res.isEmpty() && !culture.equals(DEFAULT_CULTURE)) {
+                Identifier fallback = Identifier.fromNamespaceAndPath(NS, PARTS_DIR + "/" + DEFAULT_CULTURE + "/" + rel);
+                res = rm.getResource(fallback);
+            }
+            Resource found = res.orElseThrow(() -> new FileNotFoundException(primary.toString()));
+            try (InputStream in = found.open()) {
                 return ImageIO.read(in);
             }
         }

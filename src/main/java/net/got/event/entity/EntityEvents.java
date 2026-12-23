@@ -5,6 +5,7 @@ import net.got.event.entity.giant.GiantEntity;
 import net.got.event.entity.stag.StagEntity;
 import net.got.event.entity.heron.HeronEntity;
 import net.got.event.entity.gull.GullEntity;
+import net.got.event.entity.npc.smallfolk.FreefolkEntity;
 import net.got.event.entity.npc.smallfolk.NorthmanEntity;
 import net.got.event.entity.npc.smallfolk.SmallfolkEntity;
 
@@ -27,6 +28,7 @@ public class EntityEvents {
     public static void onAttributeCreate(EntityAttributeCreationEvent event) {
 
         event.put(ModEntities.NORTHMAN.get(),    NorthmanEntity.createAttributes().build());
+        event.put(ModEntities.FREEFOLK.get(),    FreefolkEntity.createAttributes().build());
 
 
         event.put(ModEntities.GOT_STAG.get(), StagEntity.createAttributes().build());
@@ -50,6 +52,7 @@ public class EntityEvents {
     public static void onSpawnPlacements(RegisterSpawnPlacementsEvent event) {
 
         event.register(ModEntities.NORTHMAN.get(),    SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, NorthmanEntity::checkSpawnRules,    RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(ModEntities.FREEFOLK.get(),    SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, FreefolkEntity::checkSpawnRules,    RegisterSpawnPlacementsEvent.Operation.REPLACE);
 
 
         event.register(ModEntities.GOT_STAG.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, StagEntity::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);

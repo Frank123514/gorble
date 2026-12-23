@@ -17,6 +17,7 @@ public final class NpcNames {
     }
 
     public static final NameGenerator NORTHMAN    = gendered("northman");
+    public static final NameGenerator FREEFOLK    = gendered("freefolk");
 
     // Crownlands
 

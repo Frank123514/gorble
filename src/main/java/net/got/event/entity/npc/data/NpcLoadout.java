@@ -45,9 +45,9 @@ public final class NpcLoadout {
     /** Chance a freefolk wears the fur cloak. Rolled separately from the helmet / spaulders; 1.0 = every one of them. */
     private static final float FREEFOLK_FUR_CLOAK      = 1.0F;
 
-    /** Every freefolk clan: the generic freefolk region plus the clans that use their own region id. */
+    /** Every freefolk clan: the generic freefolk region plus all subculture region ids. */
     private static boolean isFreefolk(String region) {
-        return "freefolk".equals(region) || "thenn".equals(region) || "skagos".equals(region);
+        return net.got.event.entity.npc.smallfolk.FreefolkSubculture.isFreefolkRegion(region);
     }
 
     public static void apply(LivingEntity e, NpcRank rank, String region, RandomSource rand) {

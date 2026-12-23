@@ -522,6 +522,12 @@ public abstract class SmallfolkEntity extends PathfinderMob {
      */
     public boolean usesGeneratedSkin() { return false; }
 
+    /** True if this NPC builds its clothes layers from {@code textures/parts/<gender>/freefolk/} instead of normal smallfolk clothes. */
+    public boolean usesFreefolkClothes() { return false; }
+
+    /** True if this NPC should be rendered barefoot (no boots layer in the generated skin). */
+    public boolean isBarefootSkin() { return isBeggar(); }
+
     // ── Beggar ────────────────────────────────────────────────────────────────
 
     /** Chance that a freshly spawned male civilian is a beggar. */
