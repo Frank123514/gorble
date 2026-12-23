@@ -1,6 +1,7 @@
 package net.got.event.entity.npc.smallfolk;
 
 import net.got.event.entity.npc.data.GenderProvider;
+import net.got.event.entity.npc.data.NpcOccupation;
 import net.got.event.entity.npc.data.NpcRank;
 import net.got.event.entity.npc.data.name.NameGenerator;
 import net.got.event.entity.npc.data.name.NpcNames;
@@ -9,6 +10,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
@@ -95,8 +97,34 @@ public class FreefolkEntity extends SmallfolkEntity {
     @Override
     public String getRegionId() { return getSubculture().id; }
 
+    /**
+     * Thenns: warrior, lawkeeper, magnar, or a villager with a trade.
+     * Everyone else: raider, spearwife, or a villager.
+     */
     @Override
-    protected NpcRank skilledRank() { return NpcRank.REAVER; }
+    protected NpcRank rollRank(RandomSource rand) {
+        float r = rand.nextFloat();
+        if (getSubculture() == FreefolkSubculture.THENN) {
+            if (r < 0.02F) return NpcRank.MAGNAR;
+            if (r < 0.09F) return NpcRank.LAWKEEPER;
+            if (r < 0.30F) return NpcRank.WARRIOR;
+            return NpcRank.PEASANT;
+        }
+        if (r < 0.25F) return NpcRank.RAIDER;
+        if (r < 0.40F) return NpcRank.SPEARWIFE;
+        return NpcRank.PEASANT;
+    }
+
+    /** Thenn men are miners, smiths or farmers. Other villagers have no role, bar the odd bard. */
+    @Override
+    protected NpcOccupation rollOccupation(RandomSource rand, boolean male) {
+        if (getSubculture() == FreefolkSubculture.THENN) {
+            if (!male) return NpcOccupation.NONE;
+            NpcOccupation[] pool = { NpcOccupation.MINER, NpcOccupation.SMITH, NpcOccupation.FARMER };
+            return pool[rand.nextInt(pool.length)];
+        }
+        return rand.nextFloat() < 0.08F ? NpcOccupation.BARD : NpcOccupation.NONE;
+    }
 
     @Override
     public @Nullable Component getCustomName() {
@@ -110,9 +138,10 @@ public class FreefolkEntity extends SmallfolkEntity {
                     Component.literal(personal),
                     Component.literal(label + " " + rank.title));
         }
+        NpcOccupation occ = getOccupation();
         return Component.translatable("entity.got.npc.named",
                 Component.literal(personal),
-                Component.literal(label));
+                Component.literal(occ.isEmployed() ? label + " " + occ.label : label));
     }
 
     @Override

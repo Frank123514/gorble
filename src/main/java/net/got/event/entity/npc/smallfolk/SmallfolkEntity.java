@@ -611,9 +611,9 @@ public abstract class SmallfolkEntity extends PathfinderMob {
     /** Every NPC wears the got leather boots, except beggars (barefoot). Subclasses may override this. */
     protected boolean wearsBoots() { return !isBeggar(); }
 
-    /** A woman is always a civilian: never a levy, man-at-arms or skilled fighter of any kind. */
+    /** A woman is a civilian, except for the Free Folk spearwife. */
     private boolean femaleMayHoldRank(NpcRank rank) {
-        return rank.civilian;
+        return rank.civilian || rank == NpcRank.SPEARWIFE;
     }
 
     /** Safety net for saved / hand-edited NPCs: a woman with a fighting rank goes back to being smallfolk. */
@@ -633,8 +633,7 @@ public abstract class SmallfolkEntity extends PathfinderMob {
             net.got.plate.PlateSlotData.set(this, piece, ItemStack.EMPTY);
         }
         if (shouldHaveOccupation()) {
-            NpcOccupation[] pool = NpcOccupation.HIREABLE_FEMALE;
-            setOccupation(pool[random.nextInt(pool.length)]);
+            setOccupation(rollOccupation(random, false));
         }
     }
 
@@ -679,12 +678,15 @@ public abstract class SmallfolkEntity extends PathfinderMob {
         boolean beggar = male && hasBeggarSkin() && rank.civilian && rand.nextFloat() < BEGGAR_CHANCE;
         NpcOccupation occ = NpcOccupation.NONE;
         if (shouldHaveOccupation() && !beggar) {
-            NpcOccupation[] pool = male
-                    ? NpcOccupation.HIREABLE
-                    : NpcOccupation.HIREABLE_FEMALE;
-            occ = pool[rand.nextInt(pool.length)];
+            occ = rollOccupation(rand, male);
         }
         applyIdentity(rand, male, beggar, occ);
+    }
+
+    /** Job for a new civilian. Regions may override. */
+    protected NpcOccupation rollOccupation(RandomSource rand, boolean male) {
+        NpcOccupation[] pool = male ? NpcOccupation.HIREABLE : NpcOccupation.HIREABLE_FEMALE;
+        return pool[rand.nextInt(pool.length)];
     }
 
     private void applyIdentity(RandomSource rand, boolean male, boolean beggar, NpcOccupation occ) {

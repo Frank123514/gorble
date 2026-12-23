@@ -8,10 +8,10 @@ import net.minecraft.util.RandomSource;
  */
 public enum FreefolkSubculture {
 
-    WILDLING_RAIDER("freefolk",       "Wildling Raider"),
+    WILDLING_RAIDER("freefolk",       "Wildling"),
     THENN          ("thenn",          "Thenn"),
     HORNFOOT       ("hornfoot",       "Hornfoot"),
-    FROZEN_SHORE   ("frozen_shore",   "Frozen Shore Raider"),
+    FROZEN_SHORE   ("frozen_shore",   "Frozen Shore"),
     ICE_RIVER_CLAN ("ice_river_clan", "Ice-River Clansman"),
     NIGHTRUNNER    ("nightrunners",   "Nightrunner"),
     CAVE_DWELLER   ("cave_dwellers",  "Cave Dweller"),

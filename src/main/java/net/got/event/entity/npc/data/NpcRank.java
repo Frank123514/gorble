@@ -27,6 +27,14 @@ public enum NpcRank {
     LEVY      ("levy",         "Levy",             Tier.LEVY,        false,  24.0, 3.0, 0.0, 0.15, 0.0F,       0.0F),
     MAN_AT_ARMS("man_at_arms", "Man-at-Arms",      Tier.MAN_AT_ARMS, false,  30.0, 5.0, 0.0, 0.15,  0.0F,      0.0F),
 
+    // ---- Free Folk (see FreefolkEntity#rollRank) ----
+    RAIDER     ("raider",     "Raider",     Tier.MAN_AT_ARMS, false, 30.0, 5.0, 0.0, 0.16, 0.0F, 0.0F),
+    SPEARWIFE  ("spearwife",  "Spearwife",  Tier.MAN_AT_ARMS, false, 28.0, 5.0, 0.0, 0.16, 1.0F, 0.0F),
+    // ---- Thenns ----
+    WARRIOR    ("warrior",    "Warrior",    Tier.MAN_AT_ARMS, false, 32.0, 6.0, 0.0, 0.15, 0.0F, 0.0F),
+    LAWKEEPER  ("lawkeeper",  "Lawkeeper",  Tier.MAN_AT_ARMS, false, 34.0, 6.0, 0.0, 0.15, 0.0F, 0.0F),
+    MAGNAR     ("magnar",     "Magnar",     Tier.SKILLED,     false, 44.0, 8.0, 0.0, 0.15, 0.0F, 0.0F),
+
     // ---- skilled tier: regional flavours (add more as regions get theirs) ----
     KNIGHT       ("knight",        "Ser",               Tier.SKILLED, true,  40.0, 7.0, 0.0, 0.15,  0.0F, 0.25F),
     HEAVY_CAVALRY("heavy_cavalry", "Heavy Cavalryman",  Tier.SKILLED, false, 40.0, 7.0, 0.0, 0.15,  0.0F, 0.40F),
@@ -78,6 +86,10 @@ public enum NpcRank {
     public Item[] weapons() {
         return switch (this) {
             case PEASANT      -> new Item[0];
+            case RAIDER       -> new Item[] { Items.IRON_AXE, ModItems.IRON_SPEAR.get(),
+                                              ModItems.IRON_SHORTSWORD_CROSSGUARD_POMMEL.get() };
+            case SPEARWIFE    -> new Item[] { ModItems.IRON_SPEAR.get() };
+            case WARRIOR, LAWKEEPER, MAGNAR -> new Item[] { ModItems.BRONZE_AXE.get() };
             case LEVY         -> new Item[] { ModItems.IRON_SPEAR.get(), ModItems.STEEL_SPEAR.get() };   // 50/50 iron / steel
             case MAN_AT_ARMS  -> new Item[] { ModItems.IRON_SHORTSWORD_CROSSGUARD_POMMEL.get(),
                                               ModItems.IRON_LONGSWORD_CROSSGUARD_POMMEL.get() };

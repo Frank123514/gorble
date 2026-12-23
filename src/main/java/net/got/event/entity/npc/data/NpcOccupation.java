@@ -18,7 +18,9 @@ public enum NpcOccupation implements StringRepresentable {
     BAKER     ("baker",      "Baker",     false),
     FISHERMAN ("fisherman",  "Fisherman", false),
     CROFTER   ("crofter",    "Crofter",   false),
-    SHEPHERD  ("shepherd",   "Shepherd",  false);
+    SHEPHERD  ("shepherd",   "Shepherd",  false),
+    /** Free Folk only: not in HIREABLE, so other regions never roll it. */
+    BARD      ("bard",       "Bard",      false);
 
     public final String  id;
     public final String  label;

@@ -26,8 +26,8 @@ import net.minecraft.world.item.ItemStack;
  *       North heavy cavalry also gets spaulders, vambraces and a gorget on top of that.</li>
  *   <li>Man-at-arms and skilled in any other region: placeholder (gambeson only) until that region's
  *       loadout is written.</li>
- *   <li>Free Folk (every clan): NO gambeson and no body armour at all, their fur and hides are in the skin.
- *       They wear the fur cloak (cloak slot). On top of that, only the odd conical cap / skull cap / half helm,
+ *   <li>Free Folk fighters (every clan; villagers get nothing): NO gambeson and no body armour at all, their fur and hides are in the skin.
+ *       Some wear the fur cloak (cloak slot). On top of that, only the odd conical cap / skull cap / half helm,
  *       or the odd pair of spaulders; both together is rare.</li>
  * </ul>
  */
@@ -43,7 +43,7 @@ public final class NpcLoadout {
     private static final float FREEFOLK_SPAULDERS_ONLY = 0.12F;   // spaulders
     private static final float FREEFOLK_BOTH           = 0.03F;   // rare: helmet AND spaulders
     /** Chance a freefolk wears the fur cloak. Rolled separately from the helmet / spaulders; 1.0 = every one of them. */
-    private static final float FREEFOLK_FUR_CLOAK      = 1.0F;
+    private static final float FREEFOLK_FUR_CLOAK      = 0.35F;
 
     /** Every freefolk clan: the generic freefolk region plus all subculture region ids. */
     private static boolean isFreefolk(String region) {
@@ -61,7 +61,7 @@ public final class NpcLoadout {
 
     private static void applyBody(LivingEntity e, NpcRank rank, String region, RandomSource rand) {
         if (isFreefolk(region)) {          // before the tier switch so they never get the gambeson placeholder
-            freefolk(e, rand);
+            if (rank.tier != NpcRank.Tier.CIVILIAN) freefolk(e, rand);   // villagers wear no gear
             return;
         }
         switch (rank.tier) {
@@ -109,7 +109,7 @@ public final class NpcLoadout {
         }
     }
 
-    /** No gambeson, no body armour. The fur cloak, and occasionally a light helmet and/or spaulders, both together only rarely. */
+    /** No gambeson, no body armour. Sometimes the fur cloak, and occasionally a light helmet and/or spaulders, both together only rarely. */
     private static void freefolk(LivingEntity e, RandomSource rand) {
         if (rand.nextFloat() < FREEFOLK_FUR_CLOAK) {
             CloakSlotData.set(e, new ItemStack(ModItems.FUR_CLOAK.get()));
