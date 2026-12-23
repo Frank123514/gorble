@@ -1,5 +1,6 @@
 package net.got.plate;
 
+import net.got.init.ArmorMetal;
 import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -21,19 +22,23 @@ import net.minecraft.world.level.Level;
 public class PlateItem extends Item {
 
     private final PlatePiece piece;
+    private final ArmorMetal metal;
     private final Holder<SoundEvent> equipSound;
 
-    public PlateItem(Properties properties, PlatePiece piece) {
-        this(properties, piece, SoundEvents.ARMOR_EQUIP_IRON);
+    public PlateItem(Properties properties, PlatePiece piece, ArmorMetal metal) {
+        this(properties, piece, metal, SoundEvents.ARMOR_EQUIP_IRON);
     }
 
-    public PlateItem(Properties properties, PlatePiece piece, Holder<SoundEvent> equipSound) {
+    public PlateItem(Properties properties, PlatePiece piece, ArmorMetal metal, Holder<SoundEvent> equipSound) {
         super(properties);
         this.piece = piece;
+        this.metal = metal;
         this.equipSound = equipSound;
     }
 
     public PlatePiece getPiece() { return piece; }
+
+    public ArmorMetal getMetal() { return metal; }
 
     /** Keeps it out of the vanilla armor slots; the plate slots have their own rules. */
     @Override

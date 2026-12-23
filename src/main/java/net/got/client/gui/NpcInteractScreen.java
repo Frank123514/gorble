@@ -144,8 +144,7 @@ public class NpcInteractScreen extends Screen {
     }
 
     private String headerLabel() {
-        String role = roleLabel();
-        return npcName.isEmpty() ? role : npcName + " - " + role;
+        return npcName.isEmpty() ? roleLabel() : npcName;
     }
 
     @Override

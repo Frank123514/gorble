@@ -336,37 +336,10 @@ public abstract class SmallfolkEntity extends PathfinderMob {
 
     @Override
     public @Nullable Component getCustomName() {
+        // Name tag shows the personal name only; rank and occupation are not part of it.
         String personal = getNpcName();
         if (personal == null || personal.isEmpty()) return null;
-
-        if (!isCivilian()) {
-            NpcRank rank = getRank();
-            if (rank.isPrefixTitle()) {
-                return Component.translatable("entity.got.npc.named_knight",
-                        Component.literal(rank.title),
-                        Component.literal(personal));
-            }
-            return Component.translatable("entity.got.npc.named_military",
-                    Component.literal(personal),
-                    Component.literal(rank.title));
-        }
-
-        if (isBeggar()) {
-            return Component.translatable("entity.got.npc.named_military",
-                    Component.literal(personal),
-                    Component.literal("Beggar"));
-        }
-
-        NpcOccupation occ = getOccupation();
-        if (occ.isEmployed()) {
-            return Component.translatable("entity.got.npc.named_with_occupation",
-                    Component.literal(occ.label),
-                    Component.literal(personal),
-                    Component.translatable(getType().getDescriptionId()));
-        }
-        return Component.translatable("entity.got.npc.named",
-                Component.literal(personal),
-                Component.translatable(getType().getDescriptionId()));
+        return Component.literal(personal);
     }
 
     public @Nullable String getMilitaryTitle() { return isCivilian() ? null : getRank().title; }

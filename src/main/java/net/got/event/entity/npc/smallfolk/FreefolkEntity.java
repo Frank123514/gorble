@@ -5,7 +5,6 @@ import net.got.event.entity.npc.data.NpcOccupation;
 import net.got.event.entity.npc.data.NpcRank;
 import net.got.event.entity.npc.data.name.NameGenerator;
 import net.got.event.entity.npc.data.name.NpcNames;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -124,24 +123,6 @@ public class FreefolkEntity extends SmallfolkEntity {
             return pool[rand.nextInt(pool.length)];
         }
         return rand.nextFloat() < 0.08F ? NpcOccupation.BARD : NpcOccupation.NONE;
-    }
-
-    @Override
-    public @Nullable Component getCustomName() {
-        String personal = getNpcName();
-        if (personal == null || personal.isEmpty()) return null;
-
-        String label = getSubculture().label;
-        if (!isCivilian()) {
-            NpcRank rank = getRank();
-            return Component.translatable("entity.got.npc.named_military",
-                    Component.literal(personal),
-                    Component.literal(label + " " + rank.title));
-        }
-        NpcOccupation occ = getOccupation();
-        return Component.translatable("entity.got.npc.named",
-                Component.literal(personal),
-                Component.literal(occ.isEmployed() ? label + " " + occ.label : label));
     }
 
     @Override

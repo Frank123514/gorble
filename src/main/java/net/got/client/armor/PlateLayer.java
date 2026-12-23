@@ -1,5 +1,6 @@
 package net.got.client.armor;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.EnumMap;
 import java.util.Map;
@@ -59,8 +60,14 @@ public class PlateLayer<S extends HumanoidRenderState, M extends HumanoidModel<S
 
             GotBodyArmorModel model = models.get(piece);
             // 7th argument is the entity OUTLINE colour (not a tint); non-zero draws a solid silhouette. 0 = none.
-            collector.order(2).submitModel(model, state, poseStack, model.renderType(piece.texture()),
+            collector.order(2).submitModel(model, state, poseStack, model.renderType(textureOf(stack)),
                     light, OverlayTexture.NO_OVERLAY, 0, null);
         }
+    }
+
+    /** textures/entity/equipment/humanoid/<item id>.png */
+    private static Identifier textureOf(ItemStack stack) {
+        String id = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
+        return Identifier.fromNamespaceAndPath(GotMod.MODID, "textures/entity/equipment/humanoid/" + id + ".png");
     }
 }

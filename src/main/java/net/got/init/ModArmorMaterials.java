@@ -58,24 +58,8 @@ public class ModArmorMaterials {
         );
     }
 
-    public static final Holder<ArmorMaterial> SKULL_CAP =
-            helmetOnly("skull_cap", 130, 1, 9, 0.0f);
-    public static final Holder<ArmorMaterial> CONICAL_CAP =
-            helmetOnly("conical_cap", 145, 2, 9, 0.0f);
-    public static final Holder<ArmorMaterial> KETTLE_HELM =
-            helmetOnly("kettle_helm", 160, 2, 9, 0.0f);
     public static final Holder<ArmorMaterial> PADDED_COIF =
             helmetOnly("padded_coif", 70, 1, 9, 0.0f);
-    public static final Holder<ArmorMaterial> MAIL_COIF =
-            helmetOnly("mail_coif", 120, 2, 10, 0.5f);
-    public static final Holder<ArmorMaterial> HALFHELM =
-            helmetOnly("halfhelm", 170, 2, 10, 0.5f);
-    public static final Holder<ArmorMaterial> BASCINET =
-            helmetOnly("bascinet", 200, 3, 10, 1.0f);
-    public static final Holder<ArmorMaterial> GREATHELM_FLAT =
-            helmetOnly("greathelm_flat", 230, 3, 10, 1.0f);
-    public static final Holder<ArmorMaterial> GREATHELM_ROUNDED =
-            helmetOnly("greathelm_rounded", 250, 4, 10, 1.5f);
 
     /**
      * Chest-slot-only materials for the gambeson, brigandine and hauberk from the
@@ -108,8 +92,6 @@ public class ModArmorMaterials {
     public static final Holder<ArmorMaterial> GAMBESON =
             chestOnly("gambeson", 8, 3, 12, 0.0f, SoundEvents.ARMOR_EQUIP_LEATHER);
     /** Mail shirt: between gambeson and brigandine. */
-    public static final Holder<ArmorMaterial> HAUBERK =
-            chestOnly("hauberk", 18, 5, 10, 0.5f, SoundEvents.ARMOR_EQUIP_CHAIN);
     /** Plates riveted between cloth/leather layers: best of the three. */
     public static final Holder<ArmorMaterial> BRIGANDINE =
             chestOnly("brigandine", 22, 6, 9, 0.5f, SoundEvents.ARMOR_EQUIP_IRON);
@@ -153,14 +135,84 @@ public class ModArmorMaterials {
             singlePiece("fur_boots", 10, ArmorType.BOOTS, 1, 12, 0.0f, SoundEvents.ARMOR_EQUIP_LEATHER);
 
     /** Modular plate pieces (net.got.plate), each worn in its own slot. Durability is the base value x16. */
-    public static final Holder<ArmorMaterial> GORGET =
-            chestOnly("gorget", 14, 1, 9, 0.0f, SoundEvents.ARMOR_EQUIP_IRON);
-    public static final Holder<ArmorMaterial> SPAULDERS =
-            chestOnly("spaulders", 18, 2, 9, 0.0f, SoundEvents.ARMOR_EQUIP_IRON);
-    public static final Holder<ArmorMaterial> VAMBRACES =
-            chestOnly("vambraces", 16, 1, 9, 0.0f, SoundEvents.ARMOR_EQUIP_IRON);
-    public static final Holder<ArmorMaterial> BREASTPLATE =
-            chestOnly("breastplate", 30, 5, 9, 0.5f, SoundEvents.ARMOR_EQUIP_IRON);
-    public static final Holder<ArmorMaterial> CUISSES =
-            chestOnly("cuisses", 22, 3, 9, 0.0f, SoundEvents.ARMOR_EQUIP_IRON);
+
+    /** Iron, bronze and steel pieces: one equipment asset each, repaired with their own ingot. */
+    private static Holder<ArmorMaterial> metalPiece(ArmorMetal metal, String piece, ArmorType type, int durability,
+                                                    int defense, int enchantability, float toughness,
+                                                    Holder<SoundEvent> equipSound) {
+        return Holder.direct(new ArmorMaterial(
+                metal.durability(durability), Map.of(type, defense), enchantability, equipSound,
+                toughness + (float) metal.toughnessBonus, 0.0f,
+                gotRepairTag("repairs_" + metal.id + "_armor"), equipmentKey(metal.id + "_" + piece)));
+    }
+
+    public static Holder<ArmorMaterial> skull_cap(ArmorMetal metal) {
+        return metalPiece(metal, "skull_cap", ArmorType.HELMET, 130, metal.helmetDefense(1), 9, 0.0f,
+                SoundEvents.ARMOR_EQUIP_IRON);
+    }
+
+    public static Holder<ArmorMaterial> conical_cap(ArmorMetal metal) {
+        return metalPiece(metal, "conical_cap", ArmorType.HELMET, 145, metal.helmetDefense(2), 9, 0.0f,
+                SoundEvents.ARMOR_EQUIP_IRON);
+    }
+
+    public static Holder<ArmorMaterial> kettle_helm(ArmorMetal metal) {
+        return metalPiece(metal, "kettle_helm", ArmorType.HELMET, 160, metal.helmetDefense(2), 9, 0.0f,
+                SoundEvents.ARMOR_EQUIP_IRON);
+    }
+
+    public static Holder<ArmorMaterial> mail_coif(ArmorMetal metal) {
+        return metalPiece(metal, "mail_coif", ArmorType.HELMET, 120, metal.helmetDefense(2), 10, 0.5f,
+                SoundEvents.ARMOR_EQUIP_IRON);
+    }
+
+    public static Holder<ArmorMaterial> halfhelm(ArmorMetal metal) {
+        return metalPiece(metal, "halfhelm", ArmorType.HELMET, 170, metal.helmetDefense(2), 10, 0.5f,
+                SoundEvents.ARMOR_EQUIP_IRON);
+    }
+
+    public static Holder<ArmorMaterial> bascinet(ArmorMetal metal) {
+        return metalPiece(metal, "bascinet", ArmorType.HELMET, 200, metal.helmetDefense(3), 10, 1.0f,
+                SoundEvents.ARMOR_EQUIP_IRON);
+    }
+
+    public static Holder<ArmorMaterial> greathelm_flat(ArmorMetal metal) {
+        return metalPiece(metal, "greathelm_flat", ArmorType.HELMET, 230, metal.helmetDefense(3), 10, 1.0f,
+                SoundEvents.ARMOR_EQUIP_IRON);
+    }
+
+    public static Holder<ArmorMaterial> greathelm_rounded(ArmorMetal metal) {
+        return metalPiece(metal, "greathelm_rounded", ArmorType.HELMET, 250, metal.helmetDefense(4), 10, 1.5f,
+                SoundEvents.ARMOR_EQUIP_IRON);
+    }
+
+    public static Holder<ArmorMaterial> hauberk(ArmorMetal metal) {
+        return metalPiece(metal, "hauberk", ArmorType.CHESTPLATE, 18, 5, 10, 0.5f,
+                SoundEvents.ARMOR_EQUIP_CHAIN);
+    }
+
+    public static Holder<ArmorMaterial> gorget(ArmorMetal metal) {
+        return metalPiece(metal, "gorget", ArmorType.CHESTPLATE, 14, 1, 9, 0.0f,
+                SoundEvents.ARMOR_EQUIP_IRON);
+    }
+
+    public static Holder<ArmorMaterial> spaulders(ArmorMetal metal) {
+        return metalPiece(metal, "spaulders", ArmorType.CHESTPLATE, 18, 2, 9, 0.0f,
+                SoundEvents.ARMOR_EQUIP_IRON);
+    }
+
+    public static Holder<ArmorMaterial> vambraces(ArmorMetal metal) {
+        return metalPiece(metal, "vambraces", ArmorType.CHESTPLATE, 16, 1, 9, 0.0f,
+                SoundEvents.ARMOR_EQUIP_IRON);
+    }
+
+    public static Holder<ArmorMaterial> breastplate(ArmorMetal metal) {
+        return metalPiece(metal, "breastplate", ArmorType.CHESTPLATE, 30, 5, 9, 0.5f,
+                SoundEvents.ARMOR_EQUIP_IRON);
+    }
+
+    public static Holder<ArmorMaterial> cuisses(ArmorMetal metal) {
+        return metalPiece(metal, "cuisses", ArmorType.CHESTPLATE, 22, 3, 9, 0.0f,
+                SoundEvents.ARMOR_EQUIP_IRON);
+    }
 }

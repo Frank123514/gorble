@@ -259,7 +259,7 @@ public final class SkinComposer {
             if (c.pants != null) layers.put("pants", part(g, "pants", c.pants));
             if (c.boots != null) layers.put("boots", part(g, "boots", c.boots));
             if (c.outer != null) {
-                String outerKind = c.outer.startsWith("hood_") ? "hood" : "mantle";
+                String outerKind = c.outer.startsWith("hood") ? "hood" : "mantle";
                 layers.put("outer", part(g, outerKind, c.outer));
             }
         } else {

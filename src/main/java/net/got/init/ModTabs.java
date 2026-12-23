@@ -2714,23 +2714,41 @@ public class ModTabs {
             REGISTRY.register("got_armory", () -> CreativeModeTab.builder()
                     .withTabsBefore(GOT_CARPENTRY.getId())
                     .title(Component.translatable("itemGroup.got.got_armory"))
-                    .icon(() -> new ItemStack(ModItems.BASCINET.get()))
+                    .icon(() -> new ItemStack(ModItems.IRON_BASCINET.get()))
                     .displayItems((params, output) -> {
 
                         output.accept(ModItems.HEATER_SHIELD.get());
                         output.accept(ModItems.KITE_SHIELD.get());
                         output.accept(ModItems.ROUND_SHIELD.get());
-                        output.accept(ModItems.SKULL_CAP.get());
-                        output.accept(ModItems.CONICAL_CAP.get());
-                        output.accept(ModItems.KETTLE_HELM.get());
+                        output.accept(ModItems.IRON_SKULL_CAP.get());
+                        output.accept(ModItems.BRONZE_SKULL_CAP.get());
+                        output.accept(ModItems.STEEL_SKULL_CAP.get());
+                        output.accept(ModItems.IRON_CONICAL_CAP.get());
+                        output.accept(ModItems.BRONZE_CONICAL_CAP.get());
+                        output.accept(ModItems.STEEL_CONICAL_CAP.get());
+                        output.accept(ModItems.IRON_KETTLE_HELM.get());
+                        output.accept(ModItems.BRONZE_KETTLE_HELM.get());
+                        output.accept(ModItems.STEEL_KETTLE_HELM.get());
                         output.accept(ModItems.PADDED_COIF.get());
-                        output.accept(ModItems.MAIL_COIF.get());
-                        output.accept(ModItems.HALFHELM.get());
-                        output.accept(ModItems.BASCINET.get());
-                        output.accept(ModItems.GREATHELM_FLAT.get());
-                        output.accept(ModItems.GREATHELM_ROUNDED.get());
+                        output.accept(ModItems.IRON_MAIL_COIF.get());
+                        output.accept(ModItems.BRONZE_MAIL_COIF.get());
+                        output.accept(ModItems.STEEL_MAIL_COIF.get());
+                        output.accept(ModItems.IRON_HALFHELM.get());
+                        output.accept(ModItems.BRONZE_HALFHELM.get());
+                        output.accept(ModItems.STEEL_HALFHELM.get());
+                        output.accept(ModItems.IRON_BASCINET.get());
+                        output.accept(ModItems.BRONZE_BASCINET.get());
+                        output.accept(ModItems.STEEL_BASCINET.get());
+                        output.accept(ModItems.IRON_GREATHELM_FLAT.get());
+                        output.accept(ModItems.BRONZE_GREATHELM_FLAT.get());
+                        output.accept(ModItems.STEEL_GREATHELM_FLAT.get());
+                        output.accept(ModItems.IRON_GREATHELM_ROUNDED.get());
+                        output.accept(ModItems.BRONZE_GREATHELM_ROUNDED.get());
+                        output.accept(ModItems.STEEL_GREATHELM_ROUNDED.get());
                         output.accept(ModItems.GAMBESON.get());
-                        output.accept(ModItems.HAUBERK.get());
+                        output.accept(ModItems.IRON_HAUBERK.get());
+                        output.accept(ModItems.BRONZE_HAUBERK.get());
+                        output.accept(ModItems.STEEL_HAUBERK.get());
                         output.accept(ModItems.BRIGANDINE.get());
                         output.accept(ModItems.BOILED_LEATHER_JERKIN.get());
                         output.accept(ModItems.WOOL_BREECHES.get());
@@ -2739,11 +2757,21 @@ public class ModTabs {
                         output.accept(ModItems.SMITHING_APRON.get());
                         output.accept(ModItems.CAPE.get());
                         output.accept(ModItems.FUR_CLOAK.get());
-                        output.accept(ModItems.GORGET.get());
-                        output.accept(ModItems.SPAULDERS.get());
-                        output.accept(ModItems.VAMBRACES.get());
-                        output.accept(ModItems.BREASTPLATE.get());
-                        output.accept(ModItems.CUISSES.get());
+                        output.accept(ModItems.IRON_GORGET.get());
+                        output.accept(ModItems.BRONZE_GORGET.get());
+                        output.accept(ModItems.STEEL_GORGET.get());
+                        output.accept(ModItems.IRON_SPAULDERS.get());
+                        output.accept(ModItems.BRONZE_SPAULDERS.get());
+                        output.accept(ModItems.STEEL_SPAULDERS.get());
+                        output.accept(ModItems.IRON_VAMBRACES.get());
+                        output.accept(ModItems.BRONZE_VAMBRACES.get());
+                        output.accept(ModItems.STEEL_VAMBRACES.get());
+                        output.accept(ModItems.IRON_BREASTPLATE.get());
+                        output.accept(ModItems.BRONZE_BREASTPLATE.get());
+                        output.accept(ModItems.STEEL_BREASTPLATE.get());
+                        output.accept(ModItems.IRON_CUISSES.get());
+                        output.accept(ModItems.BRONZE_CUISSES.get());
+                        output.accept(ModItems.STEEL_CUISSES.get());
 
                     })
                     .build());

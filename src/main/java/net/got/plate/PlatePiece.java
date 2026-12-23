@@ -34,8 +34,4 @@ public enum PlatePiece {
         return Identifier.fromNamespaceAndPath(GotMod.MODID, "container/slot/plate_" + id);
     }
 
-    /** Armor texture: textures/entity/equipment/humanoid/<id>.png */
-    public Identifier texture() {
-        return Identifier.fromNamespaceAndPath(GotMod.MODID, "textures/entity/equipment/humanoid/" + id + ".png");
-    }
 }

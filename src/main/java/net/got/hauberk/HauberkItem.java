@@ -1,5 +1,6 @@
 package net.got.hauberk;
 
+import net.got.init.ArmorMetal;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -22,9 +23,16 @@ public class HauberkItem extends Item {
     /** Armor toughness granted while worn in the hauberk slot (matches the old chest-slot value). */
     public static final double ARMOR_TOUGHNESS = 0.5;
 
-    public HauberkItem(Properties properties) {
+    private final ArmorMetal metal;
+
+    public HauberkItem(Properties properties, ArmorMetal metal) {
         super(properties);
+        this.metal = metal;
     }
+
+    public double getArmorPoints() { return metal.armor(ARMOR_POINTS); }
+
+    public double getArmorToughness() { return ARMOR_TOUGHNESS + metal.toughnessBonus; }
 
     /** Keeps it out of the chestplate slot; the hauberk slot has its own rules. */
     @Override

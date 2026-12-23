@@ -113,15 +113,31 @@ public final class ClientSetup {
 
     @SubscribeEvent
     public static void registerClientExtensions(RegisterClientExtensionsEvent event) {
-        registerHelm(event, ModItems.SKULL_CAP.get(), SkullCapModel.LAYER_LOCATION);
-        registerHelm(event, ModItems.CONICAL_CAP.get(), ConicalCapModel.LAYER_LOCATION);
-        registerHelm(event, ModItems.KETTLE_HELM.get(), KettleHelmModel.LAYER_LOCATION);
+        registerHelm(event, ModItems.IRON_SKULL_CAP.get(), SkullCapModel.LAYER_LOCATION);
+        registerHelm(event, ModItems.BRONZE_SKULL_CAP.get(), SkullCapModel.LAYER_LOCATION);
+        registerHelm(event, ModItems.STEEL_SKULL_CAP.get(), SkullCapModel.LAYER_LOCATION);
+        registerHelm(event, ModItems.IRON_CONICAL_CAP.get(), ConicalCapModel.LAYER_LOCATION);
+        registerHelm(event, ModItems.BRONZE_CONICAL_CAP.get(), ConicalCapModel.LAYER_LOCATION);
+        registerHelm(event, ModItems.STEEL_CONICAL_CAP.get(), ConicalCapModel.LAYER_LOCATION);
+        registerHelm(event, ModItems.IRON_KETTLE_HELM.get(), KettleHelmModel.LAYER_LOCATION);
+        registerHelm(event, ModItems.BRONZE_KETTLE_HELM.get(), KettleHelmModel.LAYER_LOCATION);
+        registerHelm(event, ModItems.STEEL_KETTLE_HELM.get(), KettleHelmModel.LAYER_LOCATION);
         registerHelm(event, ModItems.PADDED_COIF.get(), PaddedCoifModel.LAYER_LOCATION);
-        registerHelm(event, ModItems.MAIL_COIF.get(), MailCoifModel.LAYER_LOCATION, GotHelmBodyModel::new);
-        registerHelm(event, ModItems.HALFHELM.get(), HalfhelmModel.LAYER_LOCATION);
-        registerHelm(event, ModItems.BASCINET.get(), BascinetModel.LAYER_LOCATION);
-        registerHelm(event, ModItems.GREATHELM_FLAT.get(), GreathelmFlatModel.LAYER_LOCATION);
-        registerHelm(event, ModItems.GREATHELM_ROUNDED.get(), GreathelmRoundedModel.LAYER_LOCATION);
+        registerHelm(event, ModItems.IRON_MAIL_COIF.get(), MailCoifModel.LAYER_LOCATION, GotHelmBodyModel::new);
+        registerHelm(event, ModItems.BRONZE_MAIL_COIF.get(), MailCoifModel.LAYER_LOCATION, GotHelmBodyModel::new);
+        registerHelm(event, ModItems.STEEL_MAIL_COIF.get(), MailCoifModel.LAYER_LOCATION, GotHelmBodyModel::new);
+        registerHelm(event, ModItems.IRON_HALFHELM.get(), HalfhelmModel.LAYER_LOCATION);
+        registerHelm(event, ModItems.BRONZE_HALFHELM.get(), HalfhelmModel.LAYER_LOCATION);
+        registerHelm(event, ModItems.STEEL_HALFHELM.get(), HalfhelmModel.LAYER_LOCATION);
+        registerHelm(event, ModItems.IRON_BASCINET.get(), BascinetModel.LAYER_LOCATION);
+        registerHelm(event, ModItems.BRONZE_BASCINET.get(), BascinetModel.LAYER_LOCATION);
+        registerHelm(event, ModItems.STEEL_BASCINET.get(), BascinetModel.LAYER_LOCATION);
+        registerHelm(event, ModItems.IRON_GREATHELM_FLAT.get(), GreathelmFlatModel.LAYER_LOCATION);
+        registerHelm(event, ModItems.BRONZE_GREATHELM_FLAT.get(), GreathelmFlatModel.LAYER_LOCATION);
+        registerHelm(event, ModItems.STEEL_GREATHELM_FLAT.get(), GreathelmFlatModel.LAYER_LOCATION);
+        registerHelm(event, ModItems.IRON_GREATHELM_ROUNDED.get(), GreathelmRoundedModel.LAYER_LOCATION);
+        registerHelm(event, ModItems.BRONZE_GREATHELM_ROUNDED.get(), GreathelmRoundedModel.LAYER_LOCATION);
+        registerHelm(event, ModItems.STEEL_GREATHELM_ROUNDED.get(), GreathelmRoundedModel.LAYER_LOCATION);
 
         // Chest-slot body armor (torso + arms + the pants cubes on the legs).
         registerHelm(event, ModItems.GAMBESON.get(),   GambesonModel.LAYER_LOCATION,   root -> new GotBodyArmorModel(root, true));

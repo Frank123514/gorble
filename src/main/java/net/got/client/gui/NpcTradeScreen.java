@@ -226,7 +226,7 @@ public class NpcTradeScreen extends Screen {
         g.fill(px - 1, py - 1, px + PANEL_W + 1, py + ph + 1, C_BORDER);
         g.fill(px, py, px + PANEL_W, py + ph, C_BG);
 
-        String title = (npcName.isEmpty() ? occupation.label : npcName) + " (" + occupation.label + ")";
+        String title = npcName.isEmpty() ? occupation.label : npcName;
         g.drawString(font, title, px + 10, py + 8, C_GOLD, true);
 
         int quoteY = py + 21;

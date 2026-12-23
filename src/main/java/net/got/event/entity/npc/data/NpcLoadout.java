@@ -87,25 +87,25 @@ public final class NpcLoadout {
 
     private static void northFighter(LivingEntity e, NpcRank rank, RandomSource rand) {
         gambeson(e);
-        HauberkSlotData.set(e, new ItemStack(ModItems.HAUBERK.get()));
+        HauberkSlotData.set(e, new ItemStack(ModItems.IRON_HAUBERK.get()));
         BrigandineSlotData.set(e, new ItemStack(ModItems.BOILED_LEATHER_JERKIN.get()));   // jerkin lives in the outer-layer slot
         e.setItemSlot(EquipmentSlot.LEGS, new ItemStack(ModItems.WOOL_BREECHES.get()));
 
         // Head variation: bascinet alone, mail coif under a bascinet, or just a mail coif.
         float r = rand.nextFloat();
         if (r < 0.40F) {
-            e.setItemSlot(EquipmentSlot.HEAD, new ItemStack(ModItems.BASCINET.get()));
+            e.setItemSlot(EquipmentSlot.HEAD, new ItemStack(ModItems.IRON_BASCINET.get()));
         } else if (r < 0.75F) {
-            CoifSlotData.set(e, new ItemStack(ModItems.MAIL_COIF.get()));
-            e.setItemSlot(EquipmentSlot.HEAD, new ItemStack(ModItems.BASCINET.get()));
+            CoifSlotData.set(e, new ItemStack(ModItems.IRON_MAIL_COIF.get()));
+            e.setItemSlot(EquipmentSlot.HEAD, new ItemStack(ModItems.IRON_BASCINET.get()));
         } else {
-            CoifSlotData.set(e, new ItemStack(ModItems.MAIL_COIF.get()));
+            CoifSlotData.set(e, new ItemStack(ModItems.IRON_MAIL_COIF.get()));
         }
 
         if (rank == NpcRank.HEAVY_CAVALRY) {
-            PlateSlotData.set(e, PlatePiece.SPAULDERS, new ItemStack(ModItems.SPAULDERS.get()));
-            PlateSlotData.set(e, PlatePiece.VAMBRACES, new ItemStack(ModItems.VAMBRACES.get()));
-            PlateSlotData.set(e, PlatePiece.GORGET,    new ItemStack(ModItems.GORGET.get()));
+            PlateSlotData.set(e, PlatePiece.SPAULDERS, new ItemStack(ModItems.IRON_SPAULDERS.get()));
+            PlateSlotData.set(e, PlatePiece.VAMBRACES, new ItemStack(ModItems.IRON_VAMBRACES.get()));
+            PlateSlotData.set(e, PlatePiece.GORGET,    new ItemStack(ModItems.IRON_GORGET.get()));
         }
     }
 
@@ -122,13 +122,13 @@ public final class NpcLoadout {
 
         if (helm) {
             float h = rand.nextFloat();
-            var item = h < 0.40F ? ModItems.CONICAL_CAP.get()
-                     : h < 0.75F ? ModItems.SKULL_CAP.get()
-                     :             ModItems.HALFHELM.get();
+            var item = h < 0.40F ? ModItems.IRON_CONICAL_CAP.get()
+                     : h < 0.75F ? ModItems.IRON_SKULL_CAP.get()
+                     :             ModItems.IRON_HALFHELM.get();
             e.setItemSlot(EquipmentSlot.HEAD, new ItemStack(item));
         }
         if (spaulders) {
-            PlateSlotData.set(e, PlatePiece.SPAULDERS, new ItemStack(ModItems.SPAULDERS.get()));
+            PlateSlotData.set(e, PlatePiece.SPAULDERS, new ItemStack(ModItems.IRON_SPAULDERS.get()));
         }
     }
 

@@ -41,9 +41,10 @@ public final class PlateSlotData {
         if (toughness != null) toughness.removeModifier(toughnessId(piece));
         if (!stack.isEmpty() && stack.getItem() instanceof PlateItem worn && worn.getPiece() == piece) {
             armor.addTransientModifier(new AttributeModifier(
-                    armorId(piece), piece.armor, AttributeModifier.Operation.ADD_VALUE));
-            if (toughness != null && piece.toughness != 0.0) toughness.addTransientModifier(new AttributeModifier(
-                    toughnessId(piece), piece.toughness, AttributeModifier.Operation.ADD_VALUE));
+                    armorId(piece), worn.getMetal().armor(piece.armor), AttributeModifier.Operation.ADD_VALUE));
+            double extra = piece.toughness + worn.getMetal().toughnessBonus;
+            if (toughness != null && extra != 0.0) toughness.addTransientModifier(new AttributeModifier(
+                    toughnessId(piece), extra, AttributeModifier.Operation.ADD_VALUE));
         }
     }
 

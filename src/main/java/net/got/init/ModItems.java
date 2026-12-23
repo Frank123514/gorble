@@ -25,6 +25,28 @@ import java.util.function.Function;
 
 public class ModItems {
     public static final DeferredRegister.Items REGISTRY = DeferredRegister.createItems(GotMod.MODID);
+
+    static {
+        alias("skull_cap");
+        alias("conical_cap");
+        alias("kettle_helm");
+        alias("mail_coif");
+        alias("halfhelm");
+        alias("bascinet");
+        alias("greathelm_flat");
+        alias("greathelm_rounded");
+        alias("hauberk");
+        alias("gorget");
+        alias("spaulders");
+        alias("vambraces");
+        alias("breastplate");
+        alias("cuisses");
+    }
+
+    private static void alias(String old) {
+        REGISTRY.addAlias(net.minecraft.resources.Identifier.fromNamespaceAndPath(GotMod.MODID, old),
+                net.minecraft.resources.Identifier.fromNamespaceAndPath(GotMod.MODID, "iron_" + old));
+    }
     public static final DeferredItem<Item> WEIRWOOD_LOG = block(ModBlocks.WEIRWOOD_LOG);
     public static final DeferredItem<Item> WEIRWOOD_WOOD = block(ModBlocks.WEIRWOOD_WOOD);
     public static final DeferredItem<Item> WEIRWOOD_PLANKS = block(ModBlocks.WEIRWOOD_PLANKS);
@@ -2058,41 +2080,103 @@ public class ModItems {
 
     // Custom headwear from the AWOIAF Armament#Headwear page -- each renders
     // with its own custom model via GotHelmItem instead of vanilla's flat head box.
-    public static final DeferredItem<Item> SKULL_CAP = REGISTRY.registerItem("skull_cap",
+    public static final DeferredItem<Item> IRON_SKULL_CAP = REGISTRY.registerItem("iron_skull_cap",
             p -> new GotHelmItem(
-                    p.humanoidArmor(ModArmorMaterials.SKULL_CAP.value(), ArmorType.HELMET),
+                    p.humanoidArmor(ModArmorMaterials.skull_cap(ArmorMetal.IRON).value(), ArmorType.HELMET),
                     SkullCapModel.LAYER_LOCATION));
-    public static final DeferredItem<Item> CONICAL_CAP = REGISTRY.registerItem("conical_cap",
+    public static final DeferredItem<Item> BRONZE_SKULL_CAP = REGISTRY.registerItem("bronze_skull_cap",
             p -> new GotHelmItem(
-                    p.humanoidArmor(ModArmorMaterials.CONICAL_CAP.value(), ArmorType.HELMET),
+                    p.humanoidArmor(ModArmorMaterials.skull_cap(ArmorMetal.BRONZE).value(), ArmorType.HELMET),
+                    SkullCapModel.LAYER_LOCATION));
+    public static final DeferredItem<Item> STEEL_SKULL_CAP = REGISTRY.registerItem("steel_skull_cap",
+            p -> new GotHelmItem(
+                    p.humanoidArmor(ModArmorMaterials.skull_cap(ArmorMetal.STEEL).value(), ArmorType.HELMET),
+                    SkullCapModel.LAYER_LOCATION));
+    public static final DeferredItem<Item> IRON_CONICAL_CAP = REGISTRY.registerItem("iron_conical_cap",
+            p -> new GotHelmItem(
+                    p.humanoidArmor(ModArmorMaterials.conical_cap(ArmorMetal.IRON).value(), ArmorType.HELMET),
                     ConicalCapModel.LAYER_LOCATION));
-    public static final DeferredItem<Item> KETTLE_HELM = REGISTRY.registerItem("kettle_helm",
+    public static final DeferredItem<Item> BRONZE_CONICAL_CAP = REGISTRY.registerItem("bronze_conical_cap",
             p -> new GotHelmItem(
-                    p.humanoidArmor(ModArmorMaterials.KETTLE_HELM.value(), ArmorType.HELMET),
+                    p.humanoidArmor(ModArmorMaterials.conical_cap(ArmorMetal.BRONZE).value(), ArmorType.HELMET),
+                    ConicalCapModel.LAYER_LOCATION));
+    public static final DeferredItem<Item> STEEL_CONICAL_CAP = REGISTRY.registerItem("steel_conical_cap",
+            p -> new GotHelmItem(
+                    p.humanoidArmor(ModArmorMaterials.conical_cap(ArmorMetal.STEEL).value(), ArmorType.HELMET),
+                    ConicalCapModel.LAYER_LOCATION));
+    public static final DeferredItem<Item> IRON_KETTLE_HELM = REGISTRY.registerItem("iron_kettle_helm",
+            p -> new GotHelmItem(
+                    p.humanoidArmor(ModArmorMaterials.kettle_helm(ArmorMetal.IRON).value(), ArmorType.HELMET),
+                    KettleHelmModel.LAYER_LOCATION));
+    public static final DeferredItem<Item> BRONZE_KETTLE_HELM = REGISTRY.registerItem("bronze_kettle_helm",
+            p -> new GotHelmItem(
+                    p.humanoidArmor(ModArmorMaterials.kettle_helm(ArmorMetal.BRONZE).value(), ArmorType.HELMET),
+                    KettleHelmModel.LAYER_LOCATION));
+    public static final DeferredItem<Item> STEEL_KETTLE_HELM = REGISTRY.registerItem("steel_kettle_helm",
+            p -> new GotHelmItem(
+                    p.humanoidArmor(ModArmorMaterials.kettle_helm(ArmorMetal.STEEL).value(), ArmorType.HELMET),
                     KettleHelmModel.LAYER_LOCATION));
     public static final DeferredItem<Item> PADDED_COIF = REGISTRY.registerItem("padded_coif",
             p -> new GotHelmItem(
                     p.humanoidArmor(ModArmorMaterials.PADDED_COIF.value(), ArmorType.HELMET),
                     PaddedCoifModel.LAYER_LOCATION));
     // The mail coif is worn in its own slot (under the helmet slot), see net.got.coif.
-    public static final DeferredItem<Item> MAIL_COIF = REGISTRY.registerItem("mail_coif",
-            p -> new net.got.coif.CoifItem(p.humanoidArmor(ModArmorMaterials.MAIL_COIF.value(), ArmorType.HELMET),
-                    2.0, 0.5, net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_CHAIN));
-    public static final DeferredItem<Item> HALFHELM = REGISTRY.registerItem("halfhelm",
+    public static final DeferredItem<Item> IRON_MAIL_COIF = REGISTRY.registerItem("iron_mail_coif",
+            p -> new net.got.coif.CoifItem(p.humanoidArmor(ModArmorMaterials.mail_coif(ArmorMetal.IRON).value(), ArmorType.HELMET),
+                    ArmorMetal.IRON.armor(2.0), 0.5 + ArmorMetal.IRON.toughnessBonus, net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_CHAIN));
+    public static final DeferredItem<Item> BRONZE_MAIL_COIF = REGISTRY.registerItem("bronze_mail_coif",
+            p -> new net.got.coif.CoifItem(p.humanoidArmor(ModArmorMaterials.mail_coif(ArmorMetal.BRONZE).value(), ArmorType.HELMET),
+                    ArmorMetal.BRONZE.armor(2.0), 0.5 + ArmorMetal.BRONZE.toughnessBonus, net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_CHAIN));
+    public static final DeferredItem<Item> STEEL_MAIL_COIF = REGISTRY.registerItem("steel_mail_coif",
+            p -> new net.got.coif.CoifItem(p.humanoidArmor(ModArmorMaterials.mail_coif(ArmorMetal.STEEL).value(), ArmorType.HELMET),
+                    ArmorMetal.STEEL.armor(2.0), 0.5 + ArmorMetal.STEEL.toughnessBonus, net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_CHAIN));
+    public static final DeferredItem<Item> IRON_HALFHELM = REGISTRY.registerItem("iron_halfhelm",
             p -> new GotHelmItem(
-                    p.humanoidArmor(ModArmorMaterials.HALFHELM.value(), ArmorType.HELMET),
+                    p.humanoidArmor(ModArmorMaterials.halfhelm(ArmorMetal.IRON).value(), ArmorType.HELMET),
                     HalfhelmModel.LAYER_LOCATION));
-    public static final DeferredItem<Item> BASCINET = REGISTRY.registerItem("bascinet",
+    public static final DeferredItem<Item> BRONZE_HALFHELM = REGISTRY.registerItem("bronze_halfhelm",
             p -> new GotHelmItem(
-                    p.humanoidArmor(ModArmorMaterials.BASCINET.value(), ArmorType.HELMET),
+                    p.humanoidArmor(ModArmorMaterials.halfhelm(ArmorMetal.BRONZE).value(), ArmorType.HELMET),
+                    HalfhelmModel.LAYER_LOCATION));
+    public static final DeferredItem<Item> STEEL_HALFHELM = REGISTRY.registerItem("steel_halfhelm",
+            p -> new GotHelmItem(
+                    p.humanoidArmor(ModArmorMaterials.halfhelm(ArmorMetal.STEEL).value(), ArmorType.HELMET),
+                    HalfhelmModel.LAYER_LOCATION));
+    public static final DeferredItem<Item> IRON_BASCINET = REGISTRY.registerItem("iron_bascinet",
+            p -> new GotHelmItem(
+                    p.humanoidArmor(ModArmorMaterials.bascinet(ArmorMetal.IRON).value(), ArmorType.HELMET),
                     BascinetModel.LAYER_LOCATION));
-    public static final DeferredItem<Item> GREATHELM_FLAT = REGISTRY.registerItem("greathelm_flat",
+    public static final DeferredItem<Item> BRONZE_BASCINET = REGISTRY.registerItem("bronze_bascinet",
             p -> new GotHelmItem(
-                    p.humanoidArmor(ModArmorMaterials.GREATHELM_FLAT.value(), ArmorType.HELMET),
+                    p.humanoidArmor(ModArmorMaterials.bascinet(ArmorMetal.BRONZE).value(), ArmorType.HELMET),
+                    BascinetModel.LAYER_LOCATION));
+    public static final DeferredItem<Item> STEEL_BASCINET = REGISTRY.registerItem("steel_bascinet",
+            p -> new GotHelmItem(
+                    p.humanoidArmor(ModArmorMaterials.bascinet(ArmorMetal.STEEL).value(), ArmorType.HELMET),
+                    BascinetModel.LAYER_LOCATION));
+    public static final DeferredItem<Item> IRON_GREATHELM_FLAT = REGISTRY.registerItem("iron_greathelm_flat",
+            p -> new GotHelmItem(
+                    p.humanoidArmor(ModArmorMaterials.greathelm_flat(ArmorMetal.IRON).value(), ArmorType.HELMET),
                     GreathelmFlatModel.LAYER_LOCATION));
-    public static final DeferredItem<Item> GREATHELM_ROUNDED = REGISTRY.registerItem("greathelm_rounded",
+    public static final DeferredItem<Item> BRONZE_GREATHELM_FLAT = REGISTRY.registerItem("bronze_greathelm_flat",
             p -> new GotHelmItem(
-                    p.humanoidArmor(ModArmorMaterials.GREATHELM_ROUNDED.value(), ArmorType.HELMET),
+                    p.humanoidArmor(ModArmorMaterials.greathelm_flat(ArmorMetal.BRONZE).value(), ArmorType.HELMET),
+                    GreathelmFlatModel.LAYER_LOCATION));
+    public static final DeferredItem<Item> STEEL_GREATHELM_FLAT = REGISTRY.registerItem("steel_greathelm_flat",
+            p -> new GotHelmItem(
+                    p.humanoidArmor(ModArmorMaterials.greathelm_flat(ArmorMetal.STEEL).value(), ArmorType.HELMET),
+                    GreathelmFlatModel.LAYER_LOCATION));
+    public static final DeferredItem<Item> IRON_GREATHELM_ROUNDED = REGISTRY.registerItem("iron_greathelm_rounded",
+            p -> new GotHelmItem(
+                    p.humanoidArmor(ModArmorMaterials.greathelm_rounded(ArmorMetal.IRON).value(), ArmorType.HELMET),
+                    GreathelmRoundedModel.LAYER_LOCATION));
+    public static final DeferredItem<Item> BRONZE_GREATHELM_ROUNDED = REGISTRY.registerItem("bronze_greathelm_rounded",
+            p -> new GotHelmItem(
+                    p.humanoidArmor(ModArmorMaterials.greathelm_rounded(ArmorMetal.BRONZE).value(), ArmorType.HELMET),
+                    GreathelmRoundedModel.LAYER_LOCATION));
+    public static final DeferredItem<Item> STEEL_GREATHELM_ROUNDED = REGISTRY.registerItem("steel_greathelm_rounded",
+            p -> new GotHelmItem(
+                    p.humanoidArmor(ModArmorMaterials.greathelm_rounded(ArmorMetal.STEEL).value(), ArmorType.HELMET),
                     GreathelmRoundedModel.LAYER_LOCATION));
 
     // Body armor from the AWOIAF Armament page. All three occupy the chest slot and render with
@@ -2125,8 +2209,12 @@ public class ModItems {
     public static final DeferredItem<Item> SMITHING_APRON = REGISTRY.registerItem("smithing_apron",
             p -> new Item(p.humanoidArmor(ModArmorMaterials.SMITHING_APRON.value(), ArmorType.CHESTPLATE)));
     // The hauberk is worn in its own slot too (net.got.hauberk), between the gambeson slot and the brigandine slot.
-    public static final DeferredItem<Item> HAUBERK = REGISTRY.registerItem("hauberk",
-            p -> new net.got.hauberk.HauberkItem(p.humanoidArmor(ModArmorMaterials.HAUBERK.value(), ArmorType.CHESTPLATE)));
+    public static final DeferredItem<Item> IRON_HAUBERK = REGISTRY.registerItem("iron_hauberk",
+            p -> new net.got.hauberk.HauberkItem(p.humanoidArmor(ModArmorMaterials.hauberk(ArmorMetal.IRON).value(), ArmorType.CHESTPLATE), ArmorMetal.IRON));
+    public static final DeferredItem<Item> BRONZE_HAUBERK = REGISTRY.registerItem("bronze_hauberk",
+            p -> new net.got.hauberk.HauberkItem(p.humanoidArmor(ModArmorMaterials.hauberk(ArmorMetal.BRONZE).value(), ArmorType.CHESTPLATE), ArmorMetal.BRONZE));
+    public static final DeferredItem<Item> STEEL_HAUBERK = REGISTRY.registerItem("steel_hauberk",
+            p -> new net.got.hauberk.HauberkItem(p.humanoidArmor(ModArmorMaterials.hauberk(ArmorMetal.STEEL).value(), ArmorType.CHESTPLATE), ArmorMetal.STEEL));
 
     // Cloaks: cosmetic outer garments worn in their own slot (net.got.cloak), over every armor layer.
     // Each has its own model + texture (CapeModel / FurCloakModel), drawn by CloakLayer.
@@ -2137,21 +2225,51 @@ public class ModItems {
 
     // Modular plate armor: each piece has its own extra slot (net.got.plate) and a texture-based model
     // (PlateModel), so all five can be worn together over the gambeson / hauberk / brigandine layers.
-    public static final DeferredItem<Item> GORGET = REGISTRY.registerItem("gorget",
-            p -> new net.got.plate.PlateItem(p.humanoidArmor(ModArmorMaterials.GORGET.value(), ArmorType.CHESTPLATE),
-                    net.got.plate.PlatePiece.GORGET));
-    public static final DeferredItem<Item> SPAULDERS = REGISTRY.registerItem("spaulders",
-            p -> new net.got.plate.PlateItem(p.humanoidArmor(ModArmorMaterials.SPAULDERS.value(), ArmorType.CHESTPLATE),
-                    net.got.plate.PlatePiece.SPAULDERS));
-    public static final DeferredItem<Item> VAMBRACES = REGISTRY.registerItem("vambraces",
-            p -> new net.got.plate.PlateItem(p.humanoidArmor(ModArmorMaterials.VAMBRACES.value(), ArmorType.CHESTPLATE),
-                    net.got.plate.PlatePiece.VAMBRACES));
-    public static final DeferredItem<Item> BREASTPLATE = REGISTRY.registerItem("breastplate",
-            p -> new net.got.plate.PlateItem(p.humanoidArmor(ModArmorMaterials.BREASTPLATE.value(), ArmorType.CHESTPLATE),
-                    net.got.plate.PlatePiece.BREASTPLATE));
-    public static final DeferredItem<Item> CUISSES = REGISTRY.registerItem("cuisses",
-            p -> new net.got.plate.PlateItem(p.humanoidArmor(ModArmorMaterials.CUISSES.value(), ArmorType.CHESTPLATE),
-                    net.got.plate.PlatePiece.CUISSES));
+    public static final DeferredItem<Item> IRON_GORGET = REGISTRY.registerItem("iron_gorget",
+            p -> new net.got.plate.PlateItem(p.humanoidArmor(ModArmorMaterials.gorget(ArmorMetal.IRON).value(), ArmorType.CHESTPLATE),
+                    net.got.plate.PlatePiece.GORGET, ArmorMetal.IRON));
+    public static final DeferredItem<Item> BRONZE_GORGET = REGISTRY.registerItem("bronze_gorget",
+            p -> new net.got.plate.PlateItem(p.humanoidArmor(ModArmorMaterials.gorget(ArmorMetal.BRONZE).value(), ArmorType.CHESTPLATE),
+                    net.got.plate.PlatePiece.GORGET, ArmorMetal.BRONZE));
+    public static final DeferredItem<Item> STEEL_GORGET = REGISTRY.registerItem("steel_gorget",
+            p -> new net.got.plate.PlateItem(p.humanoidArmor(ModArmorMaterials.gorget(ArmorMetal.STEEL).value(), ArmorType.CHESTPLATE),
+                    net.got.plate.PlatePiece.GORGET, ArmorMetal.STEEL));
+    public static final DeferredItem<Item> IRON_SPAULDERS = REGISTRY.registerItem("iron_spaulders",
+            p -> new net.got.plate.PlateItem(p.humanoidArmor(ModArmorMaterials.spaulders(ArmorMetal.IRON).value(), ArmorType.CHESTPLATE),
+                    net.got.plate.PlatePiece.SPAULDERS, ArmorMetal.IRON));
+    public static final DeferredItem<Item> BRONZE_SPAULDERS = REGISTRY.registerItem("bronze_spaulders",
+            p -> new net.got.plate.PlateItem(p.humanoidArmor(ModArmorMaterials.spaulders(ArmorMetal.BRONZE).value(), ArmorType.CHESTPLATE),
+                    net.got.plate.PlatePiece.SPAULDERS, ArmorMetal.BRONZE));
+    public static final DeferredItem<Item> STEEL_SPAULDERS = REGISTRY.registerItem("steel_spaulders",
+            p -> new net.got.plate.PlateItem(p.humanoidArmor(ModArmorMaterials.spaulders(ArmorMetal.STEEL).value(), ArmorType.CHESTPLATE),
+                    net.got.plate.PlatePiece.SPAULDERS, ArmorMetal.STEEL));
+    public static final DeferredItem<Item> IRON_VAMBRACES = REGISTRY.registerItem("iron_vambraces",
+            p -> new net.got.plate.PlateItem(p.humanoidArmor(ModArmorMaterials.vambraces(ArmorMetal.IRON).value(), ArmorType.CHESTPLATE),
+                    net.got.plate.PlatePiece.VAMBRACES, ArmorMetal.IRON));
+    public static final DeferredItem<Item> BRONZE_VAMBRACES = REGISTRY.registerItem("bronze_vambraces",
+            p -> new net.got.plate.PlateItem(p.humanoidArmor(ModArmorMaterials.vambraces(ArmorMetal.BRONZE).value(), ArmorType.CHESTPLATE),
+                    net.got.plate.PlatePiece.VAMBRACES, ArmorMetal.BRONZE));
+    public static final DeferredItem<Item> STEEL_VAMBRACES = REGISTRY.registerItem("steel_vambraces",
+            p -> new net.got.plate.PlateItem(p.humanoidArmor(ModArmorMaterials.vambraces(ArmorMetal.STEEL).value(), ArmorType.CHESTPLATE),
+                    net.got.plate.PlatePiece.VAMBRACES, ArmorMetal.STEEL));
+    public static final DeferredItem<Item> IRON_BREASTPLATE = REGISTRY.registerItem("iron_breastplate",
+            p -> new net.got.plate.PlateItem(p.humanoidArmor(ModArmorMaterials.breastplate(ArmorMetal.IRON).value(), ArmorType.CHESTPLATE),
+                    net.got.plate.PlatePiece.BREASTPLATE, ArmorMetal.IRON));
+    public static final DeferredItem<Item> BRONZE_BREASTPLATE = REGISTRY.registerItem("bronze_breastplate",
+            p -> new net.got.plate.PlateItem(p.humanoidArmor(ModArmorMaterials.breastplate(ArmorMetal.BRONZE).value(), ArmorType.CHESTPLATE),
+                    net.got.plate.PlatePiece.BREASTPLATE, ArmorMetal.BRONZE));
+    public static final DeferredItem<Item> STEEL_BREASTPLATE = REGISTRY.registerItem("steel_breastplate",
+            p -> new net.got.plate.PlateItem(p.humanoidArmor(ModArmorMaterials.breastplate(ArmorMetal.STEEL).value(), ArmorType.CHESTPLATE),
+                    net.got.plate.PlatePiece.BREASTPLATE, ArmorMetal.STEEL));
+    public static final DeferredItem<Item> IRON_CUISSES = REGISTRY.registerItem("iron_cuisses",
+            p -> new net.got.plate.PlateItem(p.humanoidArmor(ModArmorMaterials.cuisses(ArmorMetal.IRON).value(), ArmorType.CHESTPLATE),
+                    net.got.plate.PlatePiece.CUISSES, ArmorMetal.IRON));
+    public static final DeferredItem<Item> BRONZE_CUISSES = REGISTRY.registerItem("bronze_cuisses",
+            p -> new net.got.plate.PlateItem(p.humanoidArmor(ModArmorMaterials.cuisses(ArmorMetal.BRONZE).value(), ArmorType.CHESTPLATE),
+                    net.got.plate.PlatePiece.CUISSES, ArmorMetal.BRONZE));
+    public static final DeferredItem<Item> STEEL_CUISSES = REGISTRY.registerItem("steel_cuisses",
+            p -> new net.got.plate.PlateItem(p.humanoidArmor(ModArmorMaterials.cuisses(ArmorMetal.STEEL).value(), ArmorType.CHESTPLATE),
+                    net.got.plate.PlatePiece.CUISSES, ArmorMetal.STEEL));
 
     public static final DeferredItem<Item> IRON_SPEAR_HEAD          = simple("iron_spear_head");
     public static final DeferredItem<Item> IRON_ARROWHEAD           = simple("iron_arrowhead");

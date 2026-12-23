@@ -36,11 +36,11 @@ public final class HauberkSlotData {
         armor.removeModifier(ARMOR_MODIFIER);
         AttributeInstance toughness = entity.getAttribute(Attributes.ARMOR_TOUGHNESS);
         if (toughness != null) toughness.removeModifier(TOUGHNESS_MODIFIER);
-        if (!stack.isEmpty() && stack.getItem() instanceof HauberkItem) {
+        if (!stack.isEmpty() && stack.getItem() instanceof HauberkItem worn) {
             armor.addTransientModifier(new AttributeModifier(
-                    ARMOR_MODIFIER, HauberkItem.ARMOR_POINTS, AttributeModifier.Operation.ADD_VALUE));
+                    ARMOR_MODIFIER, worn.getArmorPoints(), AttributeModifier.Operation.ADD_VALUE));
             if (toughness != null) toughness.addTransientModifier(new AttributeModifier(
-                    TOUGHNESS_MODIFIER, HauberkItem.ARMOR_TOUGHNESS, AttributeModifier.Operation.ADD_VALUE));
+                    TOUGHNESS_MODIFIER, worn.getArmorToughness(), AttributeModifier.Operation.ADD_VALUE));
         }
     }
 

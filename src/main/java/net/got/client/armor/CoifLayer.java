@@ -1,5 +1,6 @@
 package net.got.client.armor;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.got.GotMod;
 import net.minecraft.client.model.HumanoidModel;
@@ -21,9 +22,6 @@ public class CoifLayer<S extends HumanoidRenderState, M extends HumanoidModel<S>
     public static final ContextKey<ItemStack> WORN_KEY =
             new ContextKey<>(Identifier.fromNamespaceAndPath(GotMod.MODID, "worn_coif"));
 
-    private static final Identifier TEXTURE =
-            Identifier.fromNamespaceAndPath(GotMod.MODID, "textures/entity/equipment/humanoid/mail_coif.png");
-
     private final GotHelmBodyModel model;
 
     public CoifLayer(RenderLayerParent<S, M> parent, GotHelmBodyModel model) {
@@ -38,7 +36,13 @@ public class CoifLayer<S extends HumanoidRenderState, M extends HumanoidModel<S>
         if (worn == null || worn.isEmpty() || state.isInvisible) return;
 
         // 7th argument is the entity OUTLINE colour (not a tint); non-zero draws a solid silhouette. 0 = none.
-        collector.order(1).submitModel(model, state, poseStack, model.renderType(TEXTURE),
+        collector.order(1).submitModel(model, state, poseStack, model.renderType(textureOf(worn)),
                 light, OverlayTexture.NO_OVERLAY, 0, null);
+    }
+
+    /** textures/entity/equipment/humanoid/<item id>.png */
+    private static Identifier textureOf(ItemStack stack) {
+        String id = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
+        return Identifier.fromNamespaceAndPath(GotMod.MODID, "textures/entity/equipment/humanoid/" + id + ".png");
     }
 }
