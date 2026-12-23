@@ -95,6 +95,14 @@ public abstract class SmallfolkEntity extends PathfinderMob {
     protected static final EntityDataAccessor<String>  DATA_RANK            =
             SynchedEntityData.defineId(SmallfolkEntity.class, EntityDataSerializers.STRING);
 
+    /** A weapon carried on the leg besides whatever is in hand (the Thenn sidearm); synced for rendering. */
+    protected static final EntityDataAccessor<ItemStack> DATA_HIP_WEAPON =
+            SynchedEntityData.defineId(SmallfolkEntity.class, EntityDataSerializers.ITEM_STACK);
+
+    /** Counts attacks; a change starts the swing on clients, and its value picks the combo move. */
+    private static final EntityDataAccessor<Integer> DATA_ATTACK_SEQ =
+            SynchedEntityData.defineId(SmallfolkEntity.class, EntityDataSerializers.INT);
+
     private NpcPersonality personality = NpcPersonality.FRIENDLY;
     private final NpcTalkAnimations talkAnimations = new NpcTalkAnimations(this);
     
@@ -309,6 +317,8 @@ public abstract class SmallfolkEntity extends PathfinderMob {
         builder.define(DATA_OCCUPATION,      NpcOccupation.NONE.id);
         builder.define(DATA_RANK,            NpcRank.PEASANT.id);
         builder.define(DATA_AGE,             30);
+        builder.define(DATA_HIP_WEAPON,      ItemStack.EMPTY);
+        builder.define(DATA_ATTACK_SEQ,      0);
     }
 
     protected GenderProvider getGenderProvider() {
@@ -950,6 +960,27 @@ public abstract class SmallfolkEntity extends PathfinderMob {
         animAttackTicksO = 0;
     }
 
+    /** Server side: starts the next attack animation and returns the tick on which it makes contact. */
+    public int startAttackAnimation() {
+        int seq = entityData.get(DATA_ATTACK_SEQ) + 1;
+        entityData.set(DATA_ATTACK_SEQ, seq);
+        NpcWeaponStyle style = NpcWeaponStyle.classify(getMainHandItem());
+        return style.hitTick(Math.floorMod(seq, style.comboCount));
+    }
+
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
+        super.onSyncedDataUpdated(key);
+        if (DATA_ATTACK_SEQ.equals(key) && level().isClientSide() && tickCount > 1) {
+            NpcWeaponStyle style = NpcWeaponStyle.classify(getMainHandItem());
+            animAttackStyle = style;
+            animAttackVariant = Math.floorMod(entityData.get(DATA_ATTACK_SEQ), style.comboCount);
+            animAttackDuration = style.attackTicks;
+            animAttackTicks = 0;
+            animAttackTicksO = 0;
+        }
+    }
+
     @Override
     public void swing(InteractionHand hand, boolean updateSelf) {
         super.swing(hand, updateSelf);
@@ -1082,6 +1113,10 @@ public abstract class SmallfolkEntity extends PathfinderMob {
         }
         return InteractionResult.SUCCESS;
     }
+
+    public ItemStack getHipWeapon() { return entityData.get(DATA_HIP_WEAPON); }
+
+    protected void setHipWeapon(ItemStack stack) { entityData.set(DATA_HIP_WEAPON, stack); }
 
     protected void setMainhandItem(ItemStack stack) {
         setItemSlot(EquipmentSlot.MAINHAND, stack);

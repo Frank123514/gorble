@@ -39,11 +39,24 @@ public enum NpcWeaponStyle {
         this.comboCount = comboCount;
     }
 
+    /** Tick of the attack animation on which the hand or weapon reaches the target (see SmallfolkAnimator). */
+    public int hitTick(int variant) {
+        return switch (this) {
+            case FIST  -> 6;
+            case SWORD -> variant == 2 ? 9 : 8;    // 2 = stab
+            case SPEAR -> variant == 2 ? 8 : 7;    // 2 = stab
+            case AXE   -> variant == 2 ? 12 : 11;  // 2 = overhead chop
+            case BOW   -> 1;                       // no melee animation
+        };
+    }
+
     public static NpcWeaponStyle classify(ItemStack stack) {
         if (stack == null || stack.isEmpty()) return FIST;
 
         // GoT basic spears (no longer tagged as vanilla kinetic spears, so match directly).
-        if (stack.is(ModItems.IRON_SPEAR.get())
+        if (stack.is(ModItems.WOODEN_SPEAR.get())
+                || stack.is(ModItems.STONE_SPEAR.get())
+                || stack.is(ModItems.IRON_SPEAR.get())
                 || stack.is(ModItems.BRONZE_SPEAR.get())
                 || stack.is(ModItems.STEEL_SPEAR.get())) {
             return SPEAR;

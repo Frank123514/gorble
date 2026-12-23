@@ -27,8 +27,10 @@ import net.minecraft.world.item.ItemStack;
  *   <li>Man-at-arms and skilled in any other region: placeholder (gambeson only) until that region's
  *       loadout is written.</li>
  *   <li>Free Folk fighters (every clan; villagers get nothing): NO gambeson and no body armour at all, their fur and hides are in the skin.
- *       Some wear the fur cloak (cloak slot). On top of that, only the odd conical cap / skull cap / half helm,
- *       or the odd pair of spaulders; both together is rare.</li>
+ *       Some wear the fur cloak (cloak slot). On top of that, only rarely an iron skull cap,
+ *       or the odd pair of spaulders.</li>
+ *   <li>Thenn fighters (the exception among the Free Folk): bronze hauberk, sometimes a bronze skull cap,
+ *       the usual fur cloak odds, and bronze (never iron) spaulders.</li>
  * </ul>
  */
 public final class NpcLoadout {
@@ -38,12 +40,17 @@ public final class NpcLoadout {
     /** Chance that a civilian (non-freefolk) wears a padded coif. */
     private static final float CIVILIAN_PADDED_COIF = 0.40F;
 
-    // ---- Free Folk gear odds (one roll per NPC; each slice is exclusive, the rest wear nothing) ----
-    private static final float FREEFOLK_HELM_ONLY      = 0.17F;   // cap / skull cap / half helm
-    private static final float FREEFOLK_SPAULDERS_ONLY = 0.12F;   // spaulders
-    private static final float FREEFOLK_BOTH           = 0.03F;   // rare: helmet AND spaulders
+    // ---- Free Folk gear odds (each rolled on its own) ----
+    private static final float FREEFOLK_SKULL_CAP = 0.05F;   // rare looted iron skull cap (not Thenns)
+    private static final float FREEFOLK_SPAULDERS = 0.15F;
     /** Chance a freefolk wears the fur cloak. Rolled separately from the helmet / spaulders; 1.0 = every one of them. */
     private static final float FREEFOLK_FUR_CLOAK      = 0.35F;
+
+    /** Chance that a Free Folk fighter (not a Thenn) wears a leather hauberk. */
+    private static final float FREEFOLK_LEATHER_HAUBERK = 0.30F;
+
+    /** Chance that a Thenn fighter wears a bronze skull cap. */
+    private static final float THENN_SKULL_CAP = 0.35F;
 
     /** Every freefolk clan: the generic freefolk region plus all subculture region ids. */
     private static boolean isFreefolk(String region) {
@@ -54,14 +61,18 @@ public final class NpcLoadout {
         applyBody(e, rank, region, rand);
         // Shields: every fighter carries a kite shield, heavy cavalry a round one. Civilians carry none.
         if (rank.tier != NpcRank.Tier.CIVILIAN) {
+            boolean round = rank == NpcRank.HEAVY_CAVALRY || isFreefolk(region);
             e.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(
-                    rank == NpcRank.HEAVY_CAVALRY ? ModItems.ROUND_SHIELD.get() : ModItems.KITE_SHIELD.get()));
+                    round ? ModItems.ROUND_SHIELD.get() : ModItems.KITE_SHIELD.get()));
         }
     }
 
     private static void applyBody(LivingEntity e, NpcRank rank, String region, RandomSource rand) {
         if (isFreefolk(region)) {          // before the tier switch so they never get the gambeson placeholder
-            if (rank.tier != NpcRank.Tier.CIVILIAN) freefolk(e, rand);   // villagers wear no gear
+            if (rank.tier != NpcRank.Tier.CIVILIAN) {                    // villagers wear no gear
+                if (net.got.event.entity.npc.smallfolk.FreefolkSubculture.THENN.id.equals(region)) thenn(e, rand);
+                else freefolk(e, rand);
+            }
             return;
         }
         switch (rank.tier) {
@@ -109,26 +120,33 @@ public final class NpcLoadout {
         }
     }
 
-    /** No gambeson, no body armour. Sometimes the fur cloak, and occasionally a light helmet and/or spaulders, both together only rarely. */
+    /** No gambeson. Sometimes a leather hauberk or the fur cloak, rarely an iron skull cap, sometimes spaulders. */
     private static void freefolk(LivingEntity e, RandomSource rand) {
+        if (rand.nextFloat() < FREEFOLK_LEATHER_HAUBERK) {
+            HauberkSlotData.set(e, new ItemStack(ModItems.LEATHER_HAUBERK.get()));
+        }
         if (rand.nextFloat() < FREEFOLK_FUR_CLOAK) {
             CloakSlotData.set(e, new ItemStack(ModItems.FUR_CLOAK.get()));
         }
-        float r = rand.nextFloat();
-        boolean helm      = r < FREEFOLK_HELM_ONLY
-                         || (r >= FREEFOLK_HELM_ONLY + FREEFOLK_SPAULDERS_ONLY
-                             && r < FREEFOLK_HELM_ONLY + FREEFOLK_SPAULDERS_ONLY + FREEFOLK_BOTH);
-        boolean spaulders = (r >= FREEFOLK_HELM_ONLY && r < FREEFOLK_HELM_ONLY + FREEFOLK_SPAULDERS_ONLY + FREEFOLK_BOTH);
-
-        if (helm) {
-            float h = rand.nextFloat();
-            var item = h < 0.40F ? ModItems.IRON_CONICAL_CAP.get()
-                     : h < 0.75F ? ModItems.IRON_SKULL_CAP.get()
-                     :             ModItems.IRON_HALFHELM.get();
-            e.setItemSlot(EquipmentSlot.HEAD, new ItemStack(item));
+        if (rand.nextFloat() < FREEFOLK_SKULL_CAP) {
+            e.setItemSlot(EquipmentSlot.HEAD, new ItemStack(ModItems.IRON_SKULL_CAP.get()));
         }
-        if (spaulders) {
+        if (rand.nextFloat() < FREEFOLK_SPAULDERS) {
             PlateSlotData.set(e, PlatePiece.SPAULDERS, new ItemStack(ModItems.IRON_SPAULDERS.get()));
+        }
+    }
+
+    /** Bronze mail for every Thenn fighter, a skull cap for some. */
+    private static void thenn(LivingEntity e, RandomSource rand) {
+        HauberkSlotData.set(e, new ItemStack(ModItems.BRONZE_HAUBERK.get()));
+        if (rand.nextFloat() < THENN_SKULL_CAP) {
+            e.setItemSlot(EquipmentSlot.HEAD, new ItemStack(ModItems.BRONZE_SKULL_CAP.get()));
+        }
+        if (rand.nextFloat() < FREEFOLK_FUR_CLOAK) {
+            CloakSlotData.set(e, new ItemStack(ModItems.FUR_CLOAK.get()));
+        }
+        if (rand.nextFloat() < FREEFOLK_SPAULDERS) {
+            PlateSlotData.set(e, PlatePiece.SPAULDERS, new ItemStack(ModItems.BRONZE_SPAULDERS.get()));
         }
     }
 

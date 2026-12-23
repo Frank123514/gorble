@@ -1,5 +1,6 @@
 package net.got.event.entity.giant;
 
+import net.got.combat.DelayedStrike;
 import net.got.event.entity.mammoth.MammothEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -46,6 +47,8 @@ public class GiantEntity extends PathfinderMob {
 
     /** Ticks to hold the attack animation after a successful hit. */
     private int attackAnimTicks = 0;
+    private static final int ATTACK_HIT_TICK = 12;
+    private final DelayedStrike strike = new DelayedStrike();
     /** Ticks to hold the roar animation at the start of combat. */
     private int roarAnimTicks   = 0;
     /** Ticks to hold the mount animation after climbing aboard. */
@@ -155,6 +158,7 @@ public class GiantEntity extends PathfinderMob {
         roarClock  = isRoaring()  ? roarClock  + 1 : 0;
         mountClock = isMounting() ? mountClock + 1 : 0;
         if (!this.level().isClientSide()) {
+            strike.tick(this);
             // Count down attack animation hold
             if (attackAnimTicks > 0 && --attackAnimTicks == 0) setAttacking(false);
             // Count down roar hold
@@ -175,21 +179,25 @@ public class GiantEntity extends PathfinderMob {
 
     // ── Combat ────────────────────────────────────────────────────────────────
 
+    /** An attack starts the animation; the damage is dealt on the frame that makes contact. */
     @Override
     public boolean doHurtTarget(ServerLevel level, Entity target) {
-        boolean hit = super.doHurtTarget(level, target);
-        if (hit) {
-            attackAnimTicks = ATTACK_HOLD_TICKS;
-            setAttacking(true);
-            // Restart the smash animation on every landed hit (client handles event 4).
-            attackClock = 0;
-            level.broadcastEntityEvent(this, (byte) 4);
+        if (strike.isLanding()) {
+            boolean hit = super.doHurtTarget(level, target);
             // Huge knockback on hit
-            if (target instanceof LivingEntity living) {
+            if (hit && target instanceof LivingEntity living) {
                 living.knockback(3.0, this.getX() - target.getX(), this.getZ() - target.getZ());
             }
+            return hit;
         }
-        return hit;
+        if (!strike.isPending() && target instanceof LivingEntity victim) {
+            strike.begin(victim, ATTACK_HIT_TICK);
+            attackAnimTicks = ATTACK_HOLD_TICKS;
+            setAttacking(true);
+            attackClock = 0;
+            level.broadcastEntityEvent(this, (byte) 4);
+        }
+        return false;
     }
 
     @Override

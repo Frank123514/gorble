@@ -11,18 +11,22 @@ import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.equine.AbstractHorse;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
 
 /**
@@ -62,6 +66,38 @@ public final class PlayerAnimationClientEvents {
 
     @EventBusSubscriber(modid = GotMod.MODID, value = Dist.CLIENT)
     public static final class GameBus {
+        /**
+         * A click at an entity or at thin air starts the swing only; the attack itself happens on the contact
+         * frame, against whatever is under the crosshair then. Clicks on blocks (mining) are left alone.
+         */
+        @SubscribeEvent
+        public static void onAttackKey(InputEvent.InteractionKeyMappingTriggered event) {
+            if (!event.isAttack()) return;
+            Minecraft mc = Minecraft.getInstance();
+            if (mc.player == null || mc.gameMode == null || mc.player.isSpectator()) return;
+            if (mc.hitResult == null || mc.hitResult.getType() == HitResult.Type.BLOCK) return;
+
+            ItemStack stack = mc.player.getMainHandItem();
+            NpcWeaponStyle style = NpcWeaponStyle.classify(stack);
+            // bows have no melee animation; vanilla spears run their own attack timing
+            if (style == NpcWeaponStyle.BOW || stack.is(ItemTags.SPEARS)) return;
+
+            Tracker tracker = TRACKERS.get(mc.player.getId());
+            if (tracker == null) {
+                tracker = new Tracker(mc.player);
+                TRACKERS.put(mc.player.getId(), tracker);
+            }
+            event.setCanceled(true);
+            if (tracker.pendingHitTick >= 0) {     // still winding up: no restarting, no double hit
+                event.setSwingHand(false);
+                return;
+            }
+            tracker.startAttack(style);
+            tracker.pendingHitTick = style.hitTick(tracker.attackVariant);
+            tracker.pendingItem = stack.getItem();
+            event.setSwingHand(true);
+        }
+
         @SubscribeEvent
         public static void onClientTick(ClientTickEvent.Post event) {
             Minecraft mc = Minecraft.getInstance();
@@ -155,6 +191,33 @@ public final class PlayerAnimationClientEvents {
         int attackDuration = 12;
         int attackVariant;
         NpcWeaponStyle attackStyle = NpcWeaponStyle.FIST;
+        /** Local player only: tick of the current swing on which to attack, or -1. */
+        int pendingHitTick = -1;
+        Item pendingItem;
+
+        void startAttack(NpcWeaponStyle style) {
+            if (style != attackStyle) {
+                attackVariant = 0;
+            } else {
+                attackVariant = (attackVariant + 1) % Math.max(1, style.comboCount);
+            }
+            attackStyle = style;
+            attackDuration = style.attackTicks;
+            attackTicks = 0;
+            attackTicksO = 0;
+        }
+
+        private void landHit(AbstractClientPlayer p) {
+            pendingHitTick = -1;
+            Minecraft mc = Minecraft.getInstance();
+            if (p != mc.player || mc.gameMode == null || mc.screen != null || !p.isAlive()
+                    || p.getMainHandItem().getItem() != pendingItem) return;
+            if (mc.hitResult instanceof EntityHitResult hit) {
+                mc.gameMode.attack(mc.player, hit.getEntity());
+            } else {
+                mc.player.resetAttackStrengthTicker();   // a miss
+            }
+        }
 
         Tracker(AbstractClientPlayer player) {
             long bits = player.getUUID().getLeastSignificantBits();
@@ -282,15 +345,7 @@ public final class PlayerAnimationClientEvents {
             boolean isSwingingMain = p.swinging && p.swingingArm == InteractionHand.MAIN_HAND;
             if (!choppingWood && isSwingingMain && (!prevSwinging || p.swingTime < prevSwingTime)) {
                 if (attackTicks < 0 || attackTicks >= 4) {
-                    if (mainStyle != attackStyle) {
-                        attackVariant = 0;
-                    } else {
-                        attackVariant = (attackVariant + 1) % Math.max(1, mainStyle.comboCount);
-                    }
-                    attackStyle = mainStyle;
-                    attackDuration = mainStyle.attackTicks;
-                    attackTicks = 0;
-                    attackTicksO = 0;
+                    startAttack(mainStyle);
                 }
             }
             prevSwinging = isSwingingMain;
@@ -300,6 +355,7 @@ public final class PlayerAnimationClientEvents {
             attackTicksO = attackTicks;
             if (attackTicks >= 0) {
                 attackTicks++;
+                if (pendingHitTick >= 0 && attackTicks >= pendingHitTick) landHit(p);
                 if (attackTicks > attackDuration) {
                     attackTicks = -1;
                     attackTicksO = -1;

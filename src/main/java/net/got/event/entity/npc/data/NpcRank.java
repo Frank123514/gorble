@@ -86,10 +86,10 @@ public enum NpcRank {
     public Item[] weapons() {
         return switch (this) {
             case PEASANT      -> new Item[0];
-            case RAIDER       -> new Item[] { Items.IRON_AXE, ModItems.IRON_SPEAR.get(),
-                                              ModItems.IRON_SHORTSWORD_CROSSGUARD_POMMEL.get() };
-            case SPEARWIFE    -> new Item[] { ModItems.IRON_SPEAR.get() };
-            case WARRIOR, LAWKEEPER, MAGNAR -> new Item[] { ModItems.BRONZE_AXE.get() };
+            // Free Folk (Wildling raiders may also get a sword: see FreefolkEntity)
+            case RAIDER       -> new Item[] { Items.STONE_AXE, ModItems.WOODEN_SPEAR.get(), ModItems.STONE_SPEAR.get() };
+            case SPEARWIFE    -> new Item[] { ModItems.WOODEN_SPEAR.get(), ModItems.STONE_SPEAR.get() };
+            case WARRIOR, LAWKEEPER, MAGNAR -> new Item[] { ModItems.BRONZE_SPEAR.get() };   // sidearm: see FreefolkEntity
             case LEVY         -> new Item[] { ModItems.IRON_SPEAR.get(), ModItems.STEEL_SPEAR.get() };   // 50/50 iron / steel
             case MAN_AT_ARMS  -> new Item[] { ModItems.IRON_SHORTSWORD_CROSSGUARD_POMMEL.get(),
                                               ModItems.IRON_LONGSWORD_CROSSGUARD_POMMEL.get() };

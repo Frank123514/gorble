@@ -13,6 +13,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.animal.equine.AbstractHorse;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
 public final class SmallfolkRenderer<T extends SmallfolkEntity>
@@ -52,6 +53,7 @@ public final class SmallfolkRenderer<T extends SmallfolkEntity>
         addLayer(new net.got.client.armor.CoifLayer<>(this,
                 new net.got.client.armor.GotHelmBodyModel(
                         ctx.bakeLayer(net.got.client.armor.MailCoifModel.LAYER_LOCATION))));
+        addLayer(new HipWeaponLayer(this));
     }
 
     @Override
@@ -105,9 +107,26 @@ public final class SmallfolkRenderer<T extends SmallfolkEntity>
             // Use the weapon style captured when the swing started so swapping mid-swing won't snap.
             state.weaponStyle = entity.getAnimAttackStyle();
         }
+        // A sword or axe rests on the leg until the NPC is fighting (isAggressive is synced by the melee goal).
+        ItemStack hip = entity.getHipWeapon();
+        if (!entity.isAggressive() && state.customAttackProgress < 0.0F && isSheathable(mainHand)) {
+            hip = mainHand;
+            state.rightHandItemState.clear();
+            state.rightArmPose = HumanoidModel.ArmPose.EMPTY;
+            state.weaponStyle = NpcWeaponStyle.FIST;
+        }
+        state.hipWeaponIsAxe = NpcWeaponStyle.classify(hip) == NpcWeaponStyle.AXE;
+        this.itemModelResolver.updateForLiving(state.hipWeapon, hip, ItemDisplayContext.NONE, entity);
         state.attackVariant    = entity.getAnimAttackVariant();
         state.bowDrawProgress  = entity.getAnimBowDraw(partialTick);
         state.bowReleaseRecoil = entity.getAnimBowRecoil(partialTick);
+    }
+
+    /** Swords and axes can be worn on the leg. Spears, bows and the smithing hammer stay in hand. */
+    private static boolean isSheathable(ItemStack stack) {
+        NpcWeaponStyle style = NpcWeaponStyle.classify(stack);
+        return (style == NpcWeaponStyle.SWORD || style == NpcWeaponStyle.AXE)
+                && !(stack.getItem() instanceof net.got.item.SmithingHammerItem);
     }
 
     /** Vanilla-slot armor wrapper synced to {@link SmallfolkAnimator} so armor never lags behind the NPC. */

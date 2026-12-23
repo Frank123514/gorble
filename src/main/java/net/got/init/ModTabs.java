@@ -2746,6 +2746,7 @@ public class ModTabs {
                         output.accept(ModItems.BRONZE_GREATHELM_ROUNDED.get());
                         output.accept(ModItems.STEEL_GREATHELM_ROUNDED.get());
                         output.accept(ModItems.GAMBESON.get());
+                        output.accept(ModItems.LEATHER_HAUBERK.get());
                         output.accept(ModItems.IRON_HAUBERK.get());
                         output.accept(ModItems.BRONZE_HAUBERK.get());
                         output.accept(ModItems.STEEL_HAUBERK.get());
@@ -2784,6 +2785,8 @@ public class ModTabs {
                     .displayItems((params, output) -> {
 
                         output.accept(ModItems.LONGBOW.get());
+                        output.accept(ModItems.WOODEN_SPEAR.get());
+                        output.accept(ModItems.STONE_SPEAR.get());
                         output.accept(ModItems.IRON_SHORTSWORD_CROSSGUARD_POMMEL.get());
                         output.accept(ModItems.IRON_FALCHION_CROSSGUARD_POMMEL.get());
                         output.accept(ModItems.IRON_LONGSWORD_CROSSGUARD_POMMEL.get());

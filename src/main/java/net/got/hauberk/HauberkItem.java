@@ -1,6 +1,8 @@
 package net.got.hauberk;
 
 import net.got.init.ArmorMetal;
+import net.minecraft.core.Holder;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -23,16 +25,26 @@ public class HauberkItem extends Item {
     /** Armor toughness granted while worn in the hauberk slot (matches the old chest-slot value). */
     public static final double ARMOR_TOUGHNESS = 0.5;
 
-    private final ArmorMetal metal;
+    private final double armorPoints;
+    private final double armorToughness;
+    private final Holder<SoundEvent> equipSound;
 
     public HauberkItem(Properties properties, ArmorMetal metal) {
-        super(properties);
-        this.metal = metal;
+        this(properties, metal.armor(ARMOR_POINTS), ARMOR_TOUGHNESS + metal.toughnessBonus,
+                SoundEvents.ARMOR_EQUIP_CHAIN);
     }
 
-    public double getArmorPoints() { return metal.armor(ARMOR_POINTS); }
+    /** For hauberks that are not made of metal, such as the leather one. */
+    public HauberkItem(Properties properties, double armorPoints, double armorToughness, Holder<SoundEvent> equipSound) {
+        super(properties);
+        this.armorPoints = armorPoints;
+        this.armorToughness = armorToughness;
+        this.equipSound = equipSound;
+    }
 
-    public double getArmorToughness() { return ARMOR_TOUGHNESS + metal.toughnessBonus; }
+    public double getArmorPoints() { return armorPoints; }
+
+    public double getArmorToughness() { return armorToughness; }
 
     /** Keeps it out of the chestplate slot; the hauberk slot has its own rules. */
     @Override
@@ -55,7 +67,7 @@ public class HauberkItem extends Item {
         } else {
             player.setItemInHand(hand, worn.isEmpty() ? ItemStack.EMPTY : worn);
         }
-        level.playSound(null, player, SoundEvents.ARMOR_EQUIP_CHAIN.value(), SoundSource.PLAYERS, 1.0F, 1.0F);
+        level.playSound(null, player, equipSound.value(), SoundSource.PLAYERS, 1.0F, 1.0F);
         return InteractionResult.SUCCESS;
     }
 }

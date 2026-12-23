@@ -1,5 +1,6 @@
 package net.got.event.entity.mammoth;
 
+import net.got.combat.DelayedStrike;
 import net.got.event.entity.giant.GiantEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -37,6 +38,8 @@ public class MammothEntity extends Animal {
             SynchedEntityData.defineId(MammothEntity.class, EntityDataSerializers.BOOLEAN);
 
     private int attackAnimTicks = 0;
+    private static final int ATTACK_HIT_TICK = 10;
+    private final DelayedStrike strike = new DelayedStrike();
     public static final int ATTACK_ANIM_TICKS = 20;
 
     // ---- client-only animation state (ticked in tick(), interpolated with partialTick) ----
@@ -118,6 +121,7 @@ public class MammothEntity extends Animal {
             tickClientAnimation();
         }
         if (!this.level().isClientSide()) {
+            strike.tick(this);
             if (attackAnimTicks > 0) {
                 attackAnimTicks--;
                 if (attackAnimTicks == 0) {
@@ -158,14 +162,29 @@ public class MammothEntity extends Animal {
         return Mth.clamp(Mth.lerp(pt, attackTicksO, attackTicks) / (float) ATTACK_ANIM_TICKS, 0.0F, 1.0F);
     }
 
+    /** An attack starts the animation; the damage is dealt on the frame that makes contact. */
     @Override
     public boolean doHurtTarget(ServerLevel level, Entity target) {
-        boolean result = super.doHurtTarget(level, target);
-        if (result) {
+        if (strike.isLanding()) {
+            return super.doHurtTarget(level, target);
+        }
+        if (!strike.isPending() && target instanceof LivingEntity victim) {
+            strike.begin(victim, ATTACK_HIT_TICK);
             attackAnimTicks = ATTACK_ANIM_TICKS;
             setAttacking(true);
+            level.broadcastEntityEvent(this, (byte) 4);   // restart the animation on clients
         }
-        return result;
+        return false;
+    }
+
+    @Override
+    public void handleEntityEvent(byte id) {
+        if (id == 4) {
+            attackTicks = 0;
+            attackTicksO = 0;
+        } else {
+            super.handleEntityEvent(id);
+        }
     }
 
     @Override

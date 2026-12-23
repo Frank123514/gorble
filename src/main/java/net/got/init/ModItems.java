@@ -2209,6 +2209,9 @@ public class ModItems {
     public static final DeferredItem<Item> SMITHING_APRON = REGISTRY.registerItem("smithing_apron",
             p -> new Item(p.humanoidArmor(ModArmorMaterials.SMITHING_APRON.value(), ArmorType.CHESTPLATE)));
     // The hauberk is worn in its own slot too (net.got.hauberk), between the gambeson slot and the brigandine slot.
+    public static final DeferredItem<Item> LEATHER_HAUBERK = REGISTRY.registerItem("leather_hauberk",
+            p -> new net.got.hauberk.HauberkItem(p.humanoidArmor(ModArmorMaterials.LEATHER_HAUBERK.value(), ArmorType.CHESTPLATE),
+                    3.0, 0.0, net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_LEATHER));
     public static final DeferredItem<Item> IRON_HAUBERK = REGISTRY.registerItem("iron_hauberk",
             p -> new net.got.hauberk.HauberkItem(p.humanoidArmor(ModArmorMaterials.hauberk(ArmorMetal.IRON).value(), ArmorType.CHESTPLATE), ArmorMetal.IRON));
     public static final DeferredItem<Item> BRONZE_HAUBERK = REGISTRY.registerItem("bronze_hauberk",
@@ -2360,6 +2363,8 @@ public class ModItems {
     public static final DeferredItem<Item> STEEL_CLAYMORE_SLOPED_CROSSGUARD_POMMEL = REGISTRY.registerItem("steel_claymore_sloped_crossguard_pommel", p -> new Item(p.sword(ModTiers.STEEL, 4.5f, -2.8f)));
 
     // Spears: basic melee weapons (no vanilla kinetic lance charge / stab-hold gimmick).
+    public static final DeferredItem<Item> WOODEN_SPEAR = REGISTRY.registerItem("wooden_spear", p -> new Item(p.sword(ToolMaterial.WOOD,  3.0f, -2.6f)));
+    public static final DeferredItem<Item> STONE_SPEAR  = REGISTRY.registerItem("stone_spear",  p -> new Item(p.sword(ToolMaterial.STONE, 3.0f, -2.6f)));
     public static final DeferredItem<Item> IRON_SPEAR   = REGISTRY.registerItem("iron_spear",   p -> new Item(p.sword(ToolMaterial.IRON, 3.0f, -2.6f)));
     public static final DeferredItem<Item> BRONZE_SPEAR = REGISTRY.registerItem("bronze_spear", p -> new Item(p.sword(ModTiers.BRONZE,   3.0f, -2.6f)));
     public static final DeferredItem<Item> STEEL_SPEAR  = REGISTRY.registerItem("steel_spear",  p -> new Item(p.sword(ModTiers.STEEL,    3.0f, -2.6f)));

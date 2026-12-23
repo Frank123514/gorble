@@ -1,5 +1,6 @@
 package net.got.event.entity.direwolf;
 
+import net.got.combat.DelayedStrike;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -36,6 +37,8 @@ public class DirewolfEntity extends TamableAnimal {
     private int howlCooldown = 0;
     
     private int attackAnimTicks = 0;
+    private static final int ATTACK_HIT_TICK = 7;
+    private final DelayedStrike strike = new DelayedStrike();
 
     /** Length of the leap animation in ticks (server keeps the ATTACKING flag up this long after a hit). */
     public static final int ATTACK_ANIM_TICKS = 15;
@@ -194,6 +197,7 @@ public class DirewolfEntity extends TamableAnimal {
             tickClientAnimation();
         }
         if (!this.level().isClientSide()) {
+            strike.tick(this);
             if (attackAnimTicks > 0) {
                 attackAnimTicks--;
                 if (attackAnimTicks == 0) setAttacking(false);
@@ -214,14 +218,29 @@ public class DirewolfEntity extends TamableAnimal {
         }
     }
 
+    /** An attack starts the animation; the damage is dealt on the frame that makes contact. */
     @Override
     public boolean doHurtTarget(ServerLevel level, Entity target) {
-        boolean result = super.doHurtTarget(level, target);
-        if (result) {
+        if (strike.isLanding()) {
+            return super.doHurtTarget(level, target);
+        }
+        if (!strike.isPending() && target instanceof LivingEntity victim) {
+            strike.begin(victim, ATTACK_HIT_TICK);
             attackAnimTicks = ATTACK_ANIM_TICKS;
             setAttacking(true);
+            level.broadcastEntityEvent(this, (byte) 4);   // restart the animation on clients
         }
-        return result;
+        return false;
+    }
+
+    @Override
+    public void handleEntityEvent(byte id) {
+        if (id == 4) {
+            attackTicks = 0;
+            attackTicksO = 0;
+        } else {
+            super.handleEntityEvent(id);
+        }
     }
 
     // ---------------------------------------------------------------------------------------------

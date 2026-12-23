@@ -2,6 +2,7 @@ package net.got.event.entity.client.npc.smallfolk;
 
 import net.got.event.entity.npc.NpcWeaponStyle;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
+import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.resources.Identifier;
 
 public class SmallfolkRenderState extends HumanoidRenderState {
@@ -42,6 +43,9 @@ public class SmallfolkRenderState extends HumanoidRenderState {
     // ── Combat / weapons ─────────────────────────────────────────────────────
     public NpcWeaponStyle weaponStyle = NpcWeaponStyle.FIST;
     public boolean hasOffhandShield;
+    /** Sword or axe resting on the leg; empty when there is none. */
+    public final ItemStackRenderState hipWeapon = new ItemStackRenderState();
+    public boolean hipWeaponIsAxe;
     /** 0..1 progress through the active weapon attack, or -1 when idle. */
     public float customAttackProgress = -1.0F;
     /** Alternates 0 / 1 per attack for crisp combos. */

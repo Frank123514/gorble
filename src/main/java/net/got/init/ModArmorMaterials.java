@@ -126,6 +126,10 @@ public class ModArmorMaterials {
     /** Leather smithing apron (clothing, not armor): worn in the chestplate slot, protects almost nothing. */
     public static final Holder<ArmorMaterial> SMITHING_APRON =
             chestOnly("smithing_apron", 6, 1, 12, 0.0f, SoundEvents.ARMOR_EQUIP_LEATHER);
+    /** Leather shirt worn in the hauberk slot: the poor man's mail. */
+    public static final Holder<ArmorMaterial> LEATHER_HAUBERK =
+            chestOnly("leather_hauberk", 10, 3, 12, 0.0f, SoundEvents.ARMOR_EQUIP_LEATHER);
+
     /** Plain leather boots. Worn in the boots slot. */
     public static final Holder<ArmorMaterial> LEATHER_BOOTS =
             singlePiece("leather_boots", 8, ArmorType.BOOTS, 1, 12, 0.0f, SoundEvents.ARMOR_EQUIP_LEATHER);
