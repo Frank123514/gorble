@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "got:item/leather_hauberk"
+    "layer0": "got:item/boiled_leather_greaves"
   }
 }

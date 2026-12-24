@@ -14,7 +14,7 @@ import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import org.slf4j.Logger;
 
 /**
- * Supplies the custom baked model for a leg-slot or feet-slot armor item (wool breeches, leather boots).
+ * Supplies the custom baked model for a leg-slot or feet-slot armor item (leather breeches, leather boots).
  * Same idea as {@link GotHelmClientExtensions}, but it answers for one chosen equipment layer type:
  * HUMANOID_LEGGINGS for the leggings slot, HUMANOID for the boots slot. Any other layer type falls
  * through to vanilla's model. The cached model is re-baked whenever Minecraft swaps its EntityModelSet

@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_wool": {
+    "has_leather": {
       "conditions": {
         "items": [
           {
-            "items": "#minecraft:wool"
+            "items": "minecraft:leather"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "got:wool_breeches"
+        "recipe": "got:leather_breeches"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_wool"
+      "has_leather"
     ]
   ],
   "rewards": {
     "recipes": [
-      "got:wool_breeches"
+      "got:leather_breeches"
     ]
   }
 }

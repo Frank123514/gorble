@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "got:leather_boots",
+    "minecraft:leather"
+  ],
+  "result": {
+    "count": 1,
+    "id": "got:boiled_leather_boots"
+  }
+}

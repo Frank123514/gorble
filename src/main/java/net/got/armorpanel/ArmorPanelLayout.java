@@ -15,7 +15,7 @@ public final class ArmorPanelLayout {
     public static final int PANEL_LEFT = -54;
     public static final int PANEL_RIGHT = -4;
     public static final int PANEL_TOP = 6;
-    public static final int PANEL_BOTTOM = 124;
+    public static final int PANEL_BOTTOM = 144;
 
     // Slot columns (x of the 16x16 item; the 18x18 frame starts 1px left of this).
     public static final int COL_UNDER = -47;
@@ -27,6 +27,7 @@ public final class ArmorPanelLayout {
     public static final int ROW_2 = 61;
     public static final int ROW_3 = 81;
     public static final int ROW_4 = 101;
+    public static final int ROW_5 = 121;
 
     // Under column, head to torso (inner layer to outer layer).
     public static final int COIF_X = COL_UNDER,       COIF_Y = ROW_0;
@@ -53,6 +54,7 @@ public final class ArmorPanelLayout {
             case VAMBRACES -> ROW_2;
             case BREASTPLATE -> ROW_3;
             case CUISSES -> ROW_4;
+            case GREAVES -> ROW_5;
         };
     }
 

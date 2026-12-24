@@ -2,16 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "W": "#minecraft:wool",
+    "L": "minecraft:leather",
     "S": "minecraft:string"
   },
   "pattern": [
-    "WWW",
-    "WSW",
-    "W W"
+    "S S",
+    "L L",
+    "L L"
   ],
   "result": {
     "count": 1,
-    "id": "got:wool_breeches"
+    "id": "got:boiled_leather_greaves"
   }
 }

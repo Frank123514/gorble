@@ -32,7 +32,7 @@ public final class SmallfolkRenderer<T extends SmallfolkEntity>
                 PLAYER_SCALE);
         this.maleTextures   = maleTextures;
         this.femaleTextures = femaleTextures;
-        // Vanilla armor slots (helmet/bascinet, padded coif, wool breeches, boots, bronze/steel pieces).
+        // Vanilla armor slots (helmet/bascinet, padded coif, leather breeches, boots, bronze/steel pieces).
         // HumanoidMobRenderer doesn't add this layer itself, so without it nothing in the HEAD/CHEST/LEGS/FEET
         // slots is drawn. Fully qualified because net.got.event.entity.client.model.ModelLayers is imported here.
         addLayer(new net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer<>(this,

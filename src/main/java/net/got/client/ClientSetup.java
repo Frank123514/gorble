@@ -105,7 +105,7 @@ public final class ClientSetup {
         event.registerLayerDefinition(CapeModel.LAYER_LOCATION,       CapeModel::createBodyLayer);
         event.registerLayerDefinition(FurCloakModel.LAYER_LOCATION,   FurCloakModel::createBodyLayer);
         event.registerLayerDefinition(BoiledLeatherJerkinModel.LAYER_LOCATION, BoiledLeatherJerkinModel::createBodyLayer);
-        event.registerLayerDefinition(WoolBreechesModel.LAYER_LOCATION, WoolBreechesModel::createBodyLayer);
+        event.registerLayerDefinition(LeatherBreechesModel.LAYER_LOCATION, LeatherBreechesModel::createBodyLayer);
         event.registerLayerDefinition(LeatherBootsModel.LAYER_LOCATION, LeatherBootsModel::createBodyLayer);
         event.registerLayerDefinition(net.got.client.armor.FurBootsModel.LAYER_LOCATION, net.got.client.armor.FurBootsModel::createBodyLayer);
         event.registerLayerDefinition(SmithingApronModel.LAYER_LOCATION, SmithingApronModel::createBodyLayer);
@@ -147,10 +147,12 @@ public final class ClientSetup {
         registerHelm(event, ModItems.SMITHING_APRON.get(), SmithingApronModel.LAYER_LOCATION, root -> new GotBodyArmorModel(root, true));
 
         // Leg-slot and feet-slot armor with custom models (vanilla leggings / boots slots).
-        event.registerItem(new GotLegwearClientExtensions(WoolBreechesModel.LAYER_LOCATION,
-                net.minecraft.client.resources.model.EquipmentClientInfo.LayerType.HUMANOID_LEGGINGS), ModItems.WOOL_BREECHES.get());
+        event.registerItem(new GotLegwearClientExtensions(LeatherBreechesModel.LAYER_LOCATION,
+                net.minecraft.client.resources.model.EquipmentClientInfo.LayerType.HUMANOID_LEGGINGS), ModItems.LEATHER_BREECHES.get());
         event.registerItem(new GotLegwearClientExtensions(LeatherBootsModel.LAYER_LOCATION,
                 net.minecraft.client.resources.model.EquipmentClientInfo.LayerType.HUMANOID), ModItems.LEATHER_BOOTS.get());
+        event.registerItem(new GotLegwearClientExtensions(LeatherBootsModel.LAYER_LOCATION,
+                net.minecraft.client.resources.model.EquipmentClientInfo.LayerType.HUMANOID), ModItems.BOILED_LEATHER_BOOTS.get());
         event.registerItem(new GotLegwearClientExtensions(net.got.client.armor.FurBootsModel.LAYER_LOCATION,
                 net.minecraft.client.resources.model.EquipmentClientInfo.LayerType.HUMANOID), ModItems.FUR_BOOTS.get());
     }

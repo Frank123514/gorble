@@ -92,6 +92,17 @@ public final class PlateModel {
                                 .texOffs(16, 0).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, outer),
                         PartPose.ZERO);
             }
+            // Greaves: single layer, outside the boot cuffs.
+            case GREAVES -> {
+                rightLeg.addOrReplaceChild("right_plate",
+                        CubeListBuilder.create()
+                                .texOffs(0, 0).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, outer),
+                        PartPose.ZERO);
+                leftLeg.addOrReplaceChild("left_plate",
+                        CubeListBuilder.create()
+                                .texOffs(16, 0).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F, outer),
+                        PartPose.ZERO);
+            }
         }
 
         return LayerDefinition.create(meshdefinition, 32, 32);

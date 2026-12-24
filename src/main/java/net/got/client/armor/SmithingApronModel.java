@@ -22,7 +22,7 @@ public class SmithingApronModel {
 	private static final float JACKET_DEFORM = 0.30F;
 
 	/**
-	 * Skirt flaps: bigger than the wool breeches (0.45) and the hauberk (0.5) so the flaps are not buried
+	 * Skirt flaps: bigger than the leather breeches (0.45) and the hauberk (0.5) so the flaps are not buried
 	 * inside the legwear, but smaller than the jerkin (0.8).
 	 */
 	private static final float SKIRT_DEFORM = 0.55F;

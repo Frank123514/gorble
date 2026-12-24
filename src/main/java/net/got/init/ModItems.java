@@ -41,6 +41,13 @@ public class ModItems {
         alias("vambraces");
         alias("breastplate");
         alias("cuisses");
+        renamed("leather_hauberk", "boiled_leather_hauberk");
+        renamed("wool_breeches", "leather_breeches");
+    }
+
+    private static void renamed(String old, String now) {
+        REGISTRY.addAlias(net.minecraft.resources.Identifier.fromNamespaceAndPath(GotMod.MODID, old),
+                net.minecraft.resources.Identifier.fromNamespaceAndPath(GotMod.MODID, now));
     }
 
     private static void alias(String old) {
@@ -2196,12 +2203,18 @@ public class ModItems {
     public static final DeferredItem<Item> BOILED_LEATHER_JERKIN = REGISTRY.registerItem("boiled_leather_jerkin",
             p -> new net.got.brigandine.BrigandineItem(p.humanoidArmor(ModArmorMaterials.BOILED_LEATHER_JERKIN.value(), ArmorType.CHESTPLATE),
                     4.0, 0.0, net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_LEATHER));
-    // Wool breeches and leather boots: plain peasant legwear. They use the vanilla leggings / boots slots
-    // but render with their own custom models (WoolBreechesModel / LeatherBootsModel), hooked up in ClientSetup.
-    public static final DeferredItem<Item> WOOL_BREECHES = REGISTRY.registerItem("wool_breeches",
-            p -> new Item(p.humanoidArmor(ModArmorMaterials.WOOL_BREECHES.value(), ArmorType.LEGGINGS)));
+    // Leather breeches and leather boots: plain peasant legwear. They use the vanilla leggings / boots slots
+    // but render with their own custom models (LeatherBreechesModel / LeatherBootsModel), hooked up in ClientSetup.
+    public static final DeferredItem<Item> LEATHER_BREECHES = REGISTRY.registerItem("leather_breeches",
+            p -> new Item(p.humanoidArmor(ModArmorMaterials.LEATHER_BREECHES.value(), ArmorType.LEGGINGS)));
     public static final DeferredItem<Item> LEATHER_BOOTS = REGISTRY.registerItem("leather_boots",
             p -> new Item(p.humanoidArmor(ModArmorMaterials.LEATHER_BOOTS.value(), ArmorType.BOOTS)));
+    public static final DeferredItem<Item> BOILED_LEATHER_BOOTS = REGISTRY.registerItem("boiled_leather_boots",
+            p -> new Item(p.humanoidArmor(ModArmorMaterials.BOILED_LEATHER_BOOTS.value(), ArmorType.BOOTS)));
+    // Boiled leather greaves are worn in the greaves slot of the armor panel, over breeches and boots.
+    public static final DeferredItem<Item> BOILED_LEATHER_GREAVES = REGISTRY.registerItem("boiled_leather_greaves",
+            p -> new net.got.plate.PlateItem(p.humanoidArmor(ModArmorMaterials.BOILED_LEATHER_GREAVES.value(), ArmorType.CHESTPLATE),
+                    net.got.plate.PlatePiece.GREAVES, null, net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_LEATHER));
     public static final DeferredItem<Item> FUR_BOOTS = REGISTRY.registerItem("fur_boots",
             p -> new Item(p.humanoidArmor(ModArmorMaterials.FUR_BOOTS.value(), ArmorType.BOOTS)));
     // Smith's leather apron: plain clothing in the vanilla chestplate slot, drawn with its own model
@@ -2209,8 +2222,8 @@ public class ModItems {
     public static final DeferredItem<Item> SMITHING_APRON = REGISTRY.registerItem("smithing_apron",
             p -> new Item(p.humanoidArmor(ModArmorMaterials.SMITHING_APRON.value(), ArmorType.CHESTPLATE)));
     // The hauberk is worn in its own slot too (net.got.hauberk), between the gambeson slot and the brigandine slot.
-    public static final DeferredItem<Item> LEATHER_HAUBERK = REGISTRY.registerItem("leather_hauberk",
-            p -> new net.got.hauberk.HauberkItem(p.humanoidArmor(ModArmorMaterials.LEATHER_HAUBERK.value(), ArmorType.CHESTPLATE),
+    public static final DeferredItem<Item> BOILED_LEATHER_HAUBERK = REGISTRY.registerItem("boiled_leather_hauberk",
+            p -> new net.got.hauberk.HauberkItem(p.humanoidArmor(ModArmorMaterials.BOILED_LEATHER_HAUBERK.value(), ArmorType.CHESTPLATE),
                     3.0, 0.0, net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_LEATHER));
     public static final DeferredItem<Item> IRON_HAUBERK = REGISTRY.registerItem("iron_hauberk",
             p -> new net.got.hauberk.HauberkItem(p.humanoidArmor(ModArmorMaterials.hauberk(ArmorMetal.IRON).value(), ArmorType.CHESTPLATE), ArmorMetal.IRON));

@@ -2746,14 +2746,16 @@ public class ModTabs {
                         output.accept(ModItems.BRONZE_GREATHELM_ROUNDED.get());
                         output.accept(ModItems.STEEL_GREATHELM_ROUNDED.get());
                         output.accept(ModItems.GAMBESON.get());
-                        output.accept(ModItems.LEATHER_HAUBERK.get());
+                        output.accept(ModItems.BOILED_LEATHER_HAUBERK.get());
                         output.accept(ModItems.IRON_HAUBERK.get());
                         output.accept(ModItems.BRONZE_HAUBERK.get());
                         output.accept(ModItems.STEEL_HAUBERK.get());
                         output.accept(ModItems.BRIGANDINE.get());
                         output.accept(ModItems.BOILED_LEATHER_JERKIN.get());
-                        output.accept(ModItems.WOOL_BREECHES.get());
+                        output.accept(ModItems.LEATHER_BREECHES.get());
                         output.accept(ModItems.LEATHER_BOOTS.get());
+                        output.accept(ModItems.BOILED_LEATHER_BOOTS.get());
+                        output.accept(ModItems.BOILED_LEATHER_GREAVES.get());
                         output.accept(ModItems.FUR_BOOTS.get());
                         output.accept(ModItems.SMITHING_APRON.get());
                         output.accept(ModItems.CAPE.get());

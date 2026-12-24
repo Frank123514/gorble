@@ -21,7 +21,7 @@ import net.minecraft.world.item.ItemStack;
  *   <li>Peasant: nothing, except a {@link #CIVILIAN_PADDED_COIF} chance of a padded coif.</li>
  *   <li>Every fighter (levy and up): a kite shield in the off hand; heavy cavalry a round shield.</li>
  *   <li>Levy (every region): gambeson + padded coif.</li>
- *   <li>Man-at-arms and skilled, NORTH ONLY for now: gambeson, hauberk, boiled leather jerkin, wool breeches,
+ *   <li>Man-at-arms and skilled, NORTH ONLY for now: gambeson, hauberk, boiled leather jerkin, leather breeches,
  *       leather boots, and a head variation (bascinet / mail coif + bascinet / mail coif alone).
  *       North heavy cavalry also gets spaulders, vambraces and a gorget on top of that.</li>
  *   <li>Man-at-arms and skilled in any other region: placeholder (gambeson only) until that region's
@@ -46,8 +46,8 @@ public final class NpcLoadout {
     /** Chance a freefolk wears the fur cloak. Rolled separately from the helmet / spaulders; 1.0 = every one of them. */
     private static final float FREEFOLK_FUR_CLOAK      = 0.35F;
 
-    /** Chance that a Free Folk fighter (not a Thenn) wears a leather hauberk. */
-    private static final float FREEFOLK_LEATHER_HAUBERK = 0.30F;
+    /** Chance that a Free Folk fighter (not a Thenn) wears a boiled leather hauberk. */
+    private static final float FREEFOLK_BOILED_LEATHER_HAUBERK = 0.30F;
 
     /** Chance that a Thenn fighter wears a bronze skull cap. */
     private static final float THENN_SKULL_CAP = 0.35F;
@@ -100,7 +100,7 @@ public final class NpcLoadout {
         gambeson(e);
         HauberkSlotData.set(e, new ItemStack(ModItems.IRON_HAUBERK.get()));
         BrigandineSlotData.set(e, new ItemStack(ModItems.BOILED_LEATHER_JERKIN.get()));   // jerkin lives in the outer-layer slot
-        e.setItemSlot(EquipmentSlot.LEGS, new ItemStack(ModItems.WOOL_BREECHES.get()));
+        e.setItemSlot(EquipmentSlot.LEGS, new ItemStack(ModItems.LEATHER_BREECHES.get()));
 
         // Head variation: bascinet alone, mail coif under a bascinet, or just a mail coif.
         float r = rand.nextFloat();
@@ -120,10 +120,10 @@ public final class NpcLoadout {
         }
     }
 
-    /** No gambeson. Sometimes a leather hauberk or the fur cloak, rarely an iron skull cap, sometimes spaulders. */
+    /** No gambeson. Sometimes a boiled leather hauberk or the fur cloak, rarely an iron skull cap, sometimes spaulders. */
     private static void freefolk(LivingEntity e, RandomSource rand) {
-        if (rand.nextFloat() < FREEFOLK_LEATHER_HAUBERK) {
-            HauberkSlotData.set(e, new ItemStack(ModItems.LEATHER_HAUBERK.get()));
+        if (rand.nextFloat() < FREEFOLK_BOILED_LEATHER_HAUBERK) {
+            HauberkSlotData.set(e, new ItemStack(ModItems.BOILED_LEATHER_HAUBERK.get()));
         }
         if (rand.nextFloat() < FREEFOLK_FUR_CLOAK) {
             CloakSlotData.set(e, new ItemStack(ModItems.FUR_CLOAK.get()));

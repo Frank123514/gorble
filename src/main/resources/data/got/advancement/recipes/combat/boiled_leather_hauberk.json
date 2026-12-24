@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "got:leather_hauberk"
+        "recipe": "got:boiled_leather_hauberk"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "got:leather_hauberk"
+      "got:boiled_leather_hauberk"
     ]
   }
 }

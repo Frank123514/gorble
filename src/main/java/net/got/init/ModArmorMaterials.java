@@ -100,7 +100,7 @@ public class ModArmorMaterials {
             chestOnly("boiled_leather_jerkin", 14, 4, 12, 0.0f, SoundEvents.ARMOR_EQUIP_LEATHER);
 
     /**
-     * Single-piece materials for the leggings / boots slots (wool breeches, leather boots). Durability is the
+     * Single-piece materials for the leggings / boots slots (leather breeches, leather boots). Durability is the
      * base value multiplied by the slot's vanilla factor (leggings x15, boots x13).
      */
     private static Holder<ArmorMaterial> singlePiece(String name, int durability, ArmorType type, int defense,
@@ -120,19 +120,25 @@ public class ModArmorMaterials {
         );
     }
 
-    /** Plain woven wool legwear: very light protection, cheap. Worn in the leggings slot. */
-    public static final Holder<ArmorMaterial> WOOL_BREECHES =
-            singlePiece("wool_breeches", 10, ArmorType.LEGGINGS, 1, 12, 0.0f, SoundEvents.ARMOR_EQUIP_LEATHER);
+    /** Plain leather legwear: very light protection, cheap. Worn in the leggings slot. */
+    public static final Holder<ArmorMaterial> LEATHER_BREECHES =
+            singlePiece("leather_breeches", 10, ArmorType.LEGGINGS, 1, 12, 0.0f, SoundEvents.ARMOR_EQUIP_LEATHER);
     /** Leather smithing apron (clothing, not armor): worn in the chestplate slot, protects almost nothing. */
     public static final Holder<ArmorMaterial> SMITHING_APRON =
             chestOnly("smithing_apron", 6, 1, 12, 0.0f, SoundEvents.ARMOR_EQUIP_LEATHER);
-    /** Leather shirt worn in the hauberk slot: the poor man's mail. */
-    public static final Holder<ArmorMaterial> LEATHER_HAUBERK =
-            chestOnly("leather_hauberk", 10, 3, 12, 0.0f, SoundEvents.ARMOR_EQUIP_LEATHER);
+    /** Boiled leather shirt worn in the hauberk slot: the poor man's mail. */
+    public static final Holder<ArmorMaterial> BOILED_LEATHER_HAUBERK =
+            chestOnly("boiled_leather_hauberk", 10, 3, 12, 0.0f, SoundEvents.ARMOR_EQUIP_LEATHER);
 
     /** Plain leather boots. Worn in the boots slot. */
     public static final Holder<ArmorMaterial> LEATHER_BOOTS =
             singlePiece("leather_boots", 8, ArmorType.BOOTS, 1, 12, 0.0f, SoundEvents.ARMOR_EQUIP_LEATHER);
+
+    /** Boiled leather boots and greaves: hardened, so a little longer-lasting than plain leather. */
+    public static final Holder<ArmorMaterial> BOILED_LEATHER_BOOTS =
+            singlePiece("boiled_leather_boots", 11, ArmorType.BOOTS, 1, 12, 0.0f, SoundEvents.ARMOR_EQUIP_LEATHER);
+    public static final Holder<ArmorMaterial> BOILED_LEATHER_GREAVES =
+            chestOnly("boiled_leather_greaves", 10, 1, 12, 0.0f, SoundEvents.ARMOR_EQUIP_LEATHER);
 
     /** Fur-trimmed boots. Worn in the boots slot; a little sturdier than plain leather boots. */
     public static final Holder<ArmorMaterial> FUR_BOOTS =

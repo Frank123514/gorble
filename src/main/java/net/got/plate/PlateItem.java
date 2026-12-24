@@ -38,6 +38,7 @@ public class PlateItem extends Item {
 
     public PlatePiece getPiece() { return piece; }
 
+    /** Null for pieces that are not metal (boiled leather). */
     public ArmorMetal getMetal() { return metal; }
 
     /** Keeps it out of the vanilla armor slots; the plate slots have their own rules. */

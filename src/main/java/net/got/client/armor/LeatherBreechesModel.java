@@ -11,8 +11,8 @@ import net.minecraft.resources.Identifier;
 // here the vanilla player layout is used directly: in-game right leg = UV (0,16), left leg = UV (16,48).
 // The painted area covers the upper 8px of each leg (thigh to just above the boot), so only the single
 // leg layer is needed -- there is no outer "pants" layer.
-// Texture sheet is 64x64 (textures/entity/equipment/humanoid_leggings/wool_breeches.png).
-public class WoolBreechesModel {
+// Texture sheet is 64x64 (textures/entity/equipment/humanoid_leggings/leather_breeches.png).
+public class LeatherBreechesModel {
 
 	/**
 	 * Slimmer than the boiled leather jerkin (0.75) and the hauberk (0.5): it sits between the gambeson
@@ -21,7 +21,7 @@ public class WoolBreechesModel {
 	private static final float DEFORM = 0.45F;
 
 	public static final ModelLayerLocation LAYER_LOCATION =
-			new ModelLayerLocation(Identifier.fromNamespaceAndPath("got", "wool_breeches"), "main");
+			new ModelLayerLocation(Identifier.fromNamespaceAndPath("got", "leather_breeches"), "main");
 
 	public static LayerDefinition createBodyLayer() {
 		MeshDefinition meshdefinition = new MeshDefinition();
