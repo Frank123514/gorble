@@ -138,7 +138,7 @@ public class ModArmorMaterials {
     public static final Holder<ArmorMaterial> BOILED_LEATHER_BOOTS =
             singlePiece("boiled_leather_boots", 11, ArmorType.BOOTS, 1, 12, 0.0f, SoundEvents.ARMOR_EQUIP_LEATHER);
     public static final Holder<ArmorMaterial> BOILED_LEATHER_GREAVES =
-            chestOnly("boiled_leather_greaves", 10, 1, 12, 0.0f, SoundEvents.ARMOR_EQUIP_LEATHER);
+            singlePiece("boiled_leather_greaves", 10, ArmorType.LEGGINGS, 2, 12, 0.0f, SoundEvents.ARMOR_EQUIP_LEATHER);
 
     /** Fur-trimmed boots. Worn in the boots slot; a little sturdier than plain leather boots. */
     public static final Holder<ArmorMaterial> FUR_BOOTS =

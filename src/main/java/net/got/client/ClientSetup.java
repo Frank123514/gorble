@@ -149,6 +149,8 @@ public final class ClientSetup {
         // Leg-slot and feet-slot armor with custom models (vanilla leggings / boots slots).
         event.registerItem(new GotLegwearClientExtensions(LeatherBreechesModel.LAYER_LOCATION,
                 net.minecraft.client.resources.model.EquipmentClientInfo.LayerType.HUMANOID_LEGGINGS), ModItems.LEATHER_BREECHES.get());
+        event.registerItem(new GotLegwearClientExtensions(LeatherBreechesModel.LAYER_LOCATION,
+                net.minecraft.client.resources.model.EquipmentClientInfo.LayerType.HUMANOID_LEGGINGS), ModItems.BOILED_LEATHER_GREAVES.get());
         event.registerItem(new GotLegwearClientExtensions(LeatherBootsModel.LAYER_LOCATION,
                 net.minecraft.client.resources.model.EquipmentClientInfo.LayerType.HUMANOID), ModItems.LEATHER_BOOTS.get());
         event.registerItem(new GotLegwearClientExtensions(LeatherBootsModel.LAYER_LOCATION,

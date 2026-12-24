@@ -2957,6 +2957,7 @@ public class ModTabs {
                         output.accept(ModItems.COIN_STAG.get());
                         output.accept(ModItems.COIN_MOON.get());
                         output.accept(ModItems.COIN_DRAGON.get());
+                        output.accept(ModItems.BOILED_LEATHER.get());
 
                         output.accept(ModItems.AMBER.get());
                         output.accept(ModItems.AMETHYST.get());

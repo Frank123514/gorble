@@ -41,6 +41,12 @@ public final class UpperCloudLayer
         return renderer == upper;
     }
 
+    /** Rotates the upper renderer's GPU buffers, as vanilla does for its own renderer every frame. */
+    public static void endFrame()
+    {
+        if (upper != null) upper.endFrame();
+    }
+
     public static void render(int color, CloudStatus status, float height,
                               Vec3 cameraPos, long gameTime, float partialTicks)
     {

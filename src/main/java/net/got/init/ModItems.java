@@ -2199,6 +2199,7 @@ public class ModItems {
     public static final DeferredItem<Item> BRIGANDINE = REGISTRY.registerItem("brigandine",
             p -> new net.got.brigandine.BrigandineItem(p.humanoidArmor(ModArmorMaterials.BRIGANDINE.value(), ArmorType.CHESTPLATE),
                     6.0, 0.5, net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_IRON));
+    public static final DeferredItem<Item> BOILED_LEATHER = simple("boiled_leather");
     // Northern-style quilted boiled leather. Worn in the same outer-layer slot as the brigandine.
     public static final DeferredItem<Item> BOILED_LEATHER_JERKIN = REGISTRY.registerItem("boiled_leather_jerkin",
             p -> new net.got.brigandine.BrigandineItem(p.humanoidArmor(ModArmorMaterials.BOILED_LEATHER_JERKIN.value(), ArmorType.CHESTPLATE),
@@ -2211,10 +2212,9 @@ public class ModItems {
             p -> new Item(p.humanoidArmor(ModArmorMaterials.LEATHER_BOOTS.value(), ArmorType.BOOTS)));
     public static final DeferredItem<Item> BOILED_LEATHER_BOOTS = REGISTRY.registerItem("boiled_leather_boots",
             p -> new Item(p.humanoidArmor(ModArmorMaterials.BOILED_LEATHER_BOOTS.value(), ArmorType.BOOTS)));
-    // Boiled leather greaves are worn in the greaves slot of the armor panel, over breeches and boots.
+    // Boiled leather greaves: pants armor in the vanilla leggings slot.
     public static final DeferredItem<Item> BOILED_LEATHER_GREAVES = REGISTRY.registerItem("boiled_leather_greaves",
-            p -> new net.got.plate.PlateItem(p.humanoidArmor(ModArmorMaterials.BOILED_LEATHER_GREAVES.value(), ArmorType.CHESTPLATE),
-                    net.got.plate.PlatePiece.GREAVES, null, net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_LEATHER));
+            p -> new Item(p.humanoidArmor(ModArmorMaterials.BOILED_LEATHER_GREAVES.value(), ArmorType.LEGGINGS)));
     public static final DeferredItem<Item> FUR_BOOTS = REGISTRY.registerItem("fur_boots",
             p -> new Item(p.humanoidArmor(ModArmorMaterials.FUR_BOOTS.value(), ArmorType.BOOTS)));
     // Smith's leather apron: plain clothing in the vanilla chestplate slot, drawn with its own model

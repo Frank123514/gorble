@@ -4,7 +4,7 @@ import net.got.GotMod;
 import net.minecraft.resources.Identifier;
 
 /**
- * The modular outer pieces (five plate pieces and the greaves). Each one lives in its own extra slot (a synced data attachment, like the
+ * The modular outer pieces (five plate pieces). Each one lives in its own extra slot (a synced data attachment, like the
  * brigandine slot), so they can all be worn together and layer over the gambeson / chestplate / brigandine slots.
  * Slot positions live in {@link net.got.armorpanel.ArmorPanelLayout}.
  */
@@ -14,9 +14,7 @@ public enum PlatePiece {
     SPAULDERS  ("spaulders",    2.0,   0.0,   0.63F),
     VAMBRACES  ("vambraces",    1.0,   0.0,   0.57F),
     BREASTPLATE("breastplate",  5.0,   0.5,   0.57F),
-    CUISSES    ("cuisses",      3.0,   0.0,   0.57F),
-    // Over the breeches (0.45) and the boot cuffs (0.60).
-    GREAVES    ("greaves",      1.0,   0.0,   0.45F);
+    CUISSES    ("cuisses",      3.0,   0.0,   0.57F);
 
     public final String id;
     public final double armor;
