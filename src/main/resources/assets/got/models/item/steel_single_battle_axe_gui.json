@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "got:item/bronze_battle_axe_head"
+    "layer0": "got:item/steel_single_battle_axe_gui"
   }
 }

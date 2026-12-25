@@ -18,6 +18,7 @@ public final class WeaponReach {
 
     private static final Map<String, Double> REACH = Map.of(
             "longaxe", 0.5,
+            "double_longaxe", 0.5,
             "poleaxe", 0.5,
             "halberd", 1.0,
             "pike", 2.0);

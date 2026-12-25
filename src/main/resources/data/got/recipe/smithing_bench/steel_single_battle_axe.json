@@ -1,0 +1,17 @@
+{
+  "type": "got:smithing_bench",
+  "pattern": [
+    "H",
+    "L",
+    "I"
+  ],
+  "key": {
+    "H": "got:steel_long_axe_head",
+    "L": "got:long_hilt",
+    "I": "got:hilt"
+  },
+  "result": {
+    "id": "got:steel_single_battle_axe",
+    "count": 1
+  }
+}
