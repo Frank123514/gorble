@@ -18,7 +18,7 @@
       "scale": [
         2.0,
         2.0,
-        2.0
+        1.0
       ]
     },
     "thirdperson_lefthand": {
@@ -35,7 +35,7 @@
       "scale": [
         2.0,
         2.0,
-        2.0
+        1.0
       ]
     },
     "firstperson_righthand": {
@@ -52,7 +52,7 @@
       "scale": [
         1.5,
         1.5,
-        1.5
+        0.75
       ]
     },
     "firstperson_lefthand": {
@@ -69,7 +69,7 @@
       "scale": [
         1.5,
         1.5,
-        1.5
+        0.75
       ]
     }
   }

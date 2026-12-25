@@ -45,6 +45,8 @@ public final class HumanoidAnimState {
     // Combat / weapons
     public NpcWeaponStyle weaponStyle = NpcWeaponStyle.FIST;
     public boolean hasOffhandShield;
+    /** 0 = one-handed, otherwise where the rear hand sits on the haft. */
+    public float grip;
     /** 0..1 progress through the active weapon attack, or -1 when idle. */
     public float customAttackProgress = -1.0F;
     /** Alternates 0 / 1 per attack for combos. */
@@ -81,6 +83,7 @@ public final class HumanoidAnimState {
         a.talkTime             = s.talkTime;
         a.weaponStyle          = s.weaponStyle != null ? s.weaponStyle : NpcWeaponStyle.FIST;
         a.hasOffhandShield     = s.hasOffhandShield;
+        a.grip                 = s.grip;
         a.customAttackProgress = s.customAttackProgress;
         a.attackVariant        = s.attackVariant;
         a.bowDrawProgress      = s.bowDrawProgress;

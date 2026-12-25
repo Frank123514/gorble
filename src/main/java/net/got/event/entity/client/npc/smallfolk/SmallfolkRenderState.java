@@ -43,6 +43,8 @@ public class SmallfolkRenderState extends HumanoidRenderState {
     // ── Combat / weapons ─────────────────────────────────────────────────────
     public NpcWeaponStyle weaponStyle = NpcWeaponStyle.FIST;
     public boolean hasOffhandShield;
+    /** 0 = one-handed, otherwise where the rear hand sits on the haft. */
+    public float grip;
     /** Sword or axe resting on the leg; empty when there is none. */
     public final ItemStackRenderState hipWeapon = new ItemStackRenderState();
     public boolean hipWeaponIsAxe;

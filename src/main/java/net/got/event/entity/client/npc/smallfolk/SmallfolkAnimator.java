@@ -128,7 +128,8 @@ public final class SmallfolkAnimator {
             if (state.useItemHand == armHand) {
                 ItemStack stack = state.getUseItemStackForArm(arm);
                 NpcWeaponStyle style = NpcWeaponStyle.classify(stack);
-                return style != NpcWeaponStyle.BOW && style != NpcWeaponStyle.SPEAR;
+                return style != NpcWeaponStyle.BOW && style != NpcWeaponStyle.SPEAR
+                        && style != NpcWeaponStyle.PIKE;
             }
         }
         return false;
@@ -198,6 +199,8 @@ public final class SmallfolkAnimator {
             applyTalking(rig, a, weapon, talk * (1.0F - clmb * 0.8F) * (1.0F - attackActive));
         }
 
+        final boolean twoHanded = isTwoHanded(a, weapon);
+
         // 6. Combat attacks & wood chopping (silky C2-continuous arcs)
         float headLock = 0.0F;
         if (a.chopBlend > 0.001F && weapon == NpcWeaponStyle.AXE) {
@@ -243,6 +246,11 @@ public final class SmallfolkAnimator {
 
         // 10. Commit rig to ModelParts using exact hip-pivot attachment math!
         commitToModel(rig, head, body, rightArm, leftArm, rightLeg, leftLeg);
+
+        // 11. Two-handed stances and grip
+        if (twoHanded && clmb < 0.99F) {
+            poseTwoHanded(model, s, a, weapon, 1.0F - clmb);
+        }
     }
 
     // ── Base Locomotion ───────────────────────────────────────────────────────
@@ -321,7 +329,7 @@ public final class SmallfolkAnimator {
                 r.armRY = Mth.lerp(w, r.armRY, targetY);
                 r.armRZ = Mth.lerp(w, r.armRZ, targetZ);
             }
-            case SPEAR -> {
+            case SPEAR, PIKE -> {
                 // Clean upright-forward sentinel carry (no vanilla lance tilt).
                 float targetX = Mth.lerp(run, -0.40F + strideCos * 0.16F * spd, -0.78F + strideCos * 0.20F);
                 float targetY = Mth.lerp(run, -0.06F, -0.10F);
@@ -456,7 +464,7 @@ public final class SmallfolkAnimator {
         r.armRZ =  0.10F;
         r.armLZ = -0.10F;
 
-        if (weapon == NpcWeaponStyle.SPEAR) {
+        if (weapon == NpcWeaponStyle.SPEAR || weapon == NpcWeaponStyle.PIKE) {
             r.armRX = -0.95F + reinBounce * 0.6F - 0.15F * gallop;
             r.armRY = -0.06F;
             r.armRZ =  0.12F;
@@ -598,6 +606,7 @@ public final class SmallfolkAnimator {
         final float groundOnly = 1.0F - ride;
 
         return switch (weapon) {
+            case PIKE  -> attackThrust(r, p, a.hasOffhandShield, groundOnly, 1.0F);
             case FIST  -> attackFist(r, p, variant, groundOnly);
             case SWORD -> attackSword(r, p, variant, a.hasOffhandShield, groundOnly);
             case SPEAR -> attackSpear(r, p, variant, a.hasOffhandShield, groundOnly);
@@ -936,21 +945,34 @@ public final class SmallfolkAnimator {
         final float side = (arm == HumanoidArm.LEFT) ? -1.0F : 1.0F;
         final float p = a.customAttackProgress;
 
+        // seat the haft in the fist and stand the butt on the ground (offsets in model pixels)
+        if (isPolearm(a)) {
+            float rest = (1.0F - engagement(a)) * (1.0F - smoother(a.climbBlend));
+            poseStack.translate(0.0F, -2.28F / 16.0F * rest, -0.16F / 16.0F * rest);
+        }
+
         // Smooth baseline carry angle for spear (no jump/click when entering or leaving an attack!).
         float baseSpearPitch = 0.0F;
-        if (weapon == NpcWeaponStyle.SPEAR) {
+        if (weapon == NpcWeaponStyle.SPEAR || weapon == NpcWeaponStyle.PIKE) {
             float run = smoother(a.runBlend);
             float climb = smoother(a.climbBlend);
-            baseSpearPitch = (-10.0F - 20.0F * run) * (1.0F - climb);
+            baseSpearPitch = weapon == NpcWeaponStyle.PIKE
+                    ? 0.0F
+                    : (-10.0F - 20.0F * run) * (1.0F - climb);
         }
 
         // Wood chopping uses the left slash arm roll directly — no extra PoseStack tilt!
         if (weapon == NpcWeaponStyle.AXE && a.chopBlend > 0.001F) {
+            if (isPolearm(a)) {
+                poseStack.mulPose(Axis.XP.rotationDegrees(restPitch(a) * (1.0F - engagement(a))));
+            }
             return;
         }
 
         if (p < 0.0F || p > 1.0F) {
-            if (Math.abs(baseSpearPitch) > 0.25F) {
+            if (isPolearm(a)) {
+                poseStack.mulPose(Axis.XP.rotationDegrees(restPitch(a)));
+            } else if (Math.abs(baseSpearPitch) > 0.25F) {
                 poseStack.mulPose(Axis.XP.rotationDegrees(baseSpearPitch));
             }
             return;
@@ -997,9 +1019,9 @@ public final class SmallfolkAnimator {
                     rollZ  = Mth.lerp(wind, 0.0F, Mth.lerp(sFlow, -8.0F,   8.0F)) * env;
                 }
             }
-            case SPEAR -> {
+            case SPEAR, PIKE -> {
                 float env = smoother(p / 0.22F) * (1.0F - smoother((p - 0.68F) / 0.32F));
-                if (variant == 2) {
+                if (variant == 2 || weapon == NpcWeaponStyle.PIKE) {
                     // Smoothly blend from carry pitch to -45° stab (zero click/snap!).
                     pitchX = Mth.lerp(env, baseSpearPitch, -45.0F);
                 } else {
@@ -1010,12 +1032,112 @@ public final class SmallfolkAnimator {
             default -> { return; }
         }
 
+        if (isPolearm(a)) {
+            pitchX = Mth.lerp(engagement(a), restPitch(a), pitchX);
+        }
         if (Math.abs(pitchX) > 0.1F) {
             poseStack.mulPose(Axis.XP.rotationDegrees(pitchX));
         }
         if (Math.abs(rollZ) > 0.1F) {
             poseStack.mulPose(Axis.ZP.rotationDegrees(rollZ * side));
         }
+    }
+
+    // ── Two-Handed Weapons ────────────────────────────────────────────────────
+
+    /** Arm angle of a polearm held upright. */
+    private static final float REST_ARM_X = -1.0F;
+    /** Weapon tilt (degrees) that stands the haft straight up at that arm angle. */
+    private static final float REST_PITCH = 100.0F + REST_ARM_X * Mth.RAD_TO_DEG;
+
+    private static float restPitch(HumanoidAnimState a) {
+        return REST_PITCH * (1.0F - smoother(a.climbBlend));
+    }
+
+    private static boolean isTwoHanded(HumanoidAnimState a, NpcWeaponStyle weapon) {
+        return a.grip > 0.0F && weapon != NpcWeaponStyle.FIST && weapon != NpcWeaponStyle.BOW;
+    }
+
+    /** Pike, halberd and poleaxe are the weapons with a grip of 4 or more in WeaponHands. */
+    private static boolean isPolearm(HumanoidAnimState a) {
+        return a.grip >= 4.0F;
+    }
+
+    /** 0 at rest, 1 in the middle of an attack or while chopping. */
+    private static float engagement(HumanoidAnimState a) {
+        float p = a.customAttackProgress;
+        float attack = (p < 0.0F || p > 1.0F) ? 0.0F
+                : smoother(p / 0.20F) * (1.0F - smoother((p - 0.72F) / 0.28F));
+        return Math.max(attack, smoother(a.chopBlend));
+    }
+
+    private static void poseTwoHanded(HumanoidModel<?> model, HumanoidRenderState s, HumanoidAnimState a,
+                                      NpcWeaponStyle weapon, float weight) {
+        boolean leftHanded = s.mainArm == HumanoidArm.LEFT;
+        ModelPart main = leftHanded ? model.leftArm : model.rightArm;
+        ModelPart off  = leftHanded ? model.rightArm : model.leftArm;
+        float side = leftHanded ? -1.0F : 1.0F;
+
+        float engaged = engagement(a);
+        float ready = (1.0F - engaged) * weight;    // how much of the resting stance to use
+        float bob = Mth.cos(a.groundGaitPhase * 2.0F) * 0.04F * a.groundSpeed;
+        boolean polearm = isPolearm(a);
+
+        if (polearm) {
+            // arm out to the side, haft standing upright, one hand
+            main.xRot = Mth.lerp(ready, main.xRot, REST_ARM_X);
+            main.yRot = Mth.lerp(ready, main.yRot, side * 0.35F);
+            main.zRot = Mth.lerp(ready, main.zRot, 0.0F);
+        } else {
+            // out in front, a little higher when moving
+            float forward = Mth.lerp(smoother(a.groundSpeed), -0.80F, -1.05F) + bob;
+            main.xRot = Mth.lerp(ready, main.xRot, forward);
+            main.yRot = Mth.lerp(ready, main.yRot, model.body.yRot - side * 0.55F);
+            main.zRot = Mth.lerp(ready, main.zRot, side * 0.05F);
+        }
+
+        // a resting polearm leaves the other arm free to swing normally
+        float hold = (polearm ? engaged : 1.0F) * weight;
+        if (hold > 0.001F) {
+            reachForWeapon(main, off, side, Math.min(a.grip, 3.0F), hold);
+        }
+    }
+
+    /** Turns the other arm toward a point on the grip, just behind the main hand. */
+    private static void reachForWeapon(ModelPart main, ModelPart off, float side, float back, float weight) {
+        float x = -side;
+        float y = 9.0F - back * 0.17F;
+        float z = back * 0.98F;
+
+        // main arm rotation: Rx, then Ry, then Rz
+        float y1 = y * Mth.cos(main.xRot) - z * Mth.sin(main.xRot);
+        float z1 = y * Mth.sin(main.xRot) + z * Mth.cos(main.xRot);
+        float x2 = x * Mth.cos(main.yRot) + z1 * Mth.sin(main.yRot);
+        float z2 = -x * Mth.sin(main.yRot) + z1 * Mth.cos(main.yRot);
+        float x3 = x2 * Mth.cos(main.zRot) - y1 * Mth.sin(main.zRot);
+        float y3 = x2 * Mth.sin(main.zRot) + y1 * Mth.cos(main.zRot);
+
+        float handX = main.x + x3, handY = main.y + y3, handZ = main.z + z2;
+
+        // The shoulder may move a little, but only in toward the chest and forward, so it never comes off.
+        off.x -= side * 2.0F * weight;
+        off.z += Mth.clamp(handZ - off.z, -2.5F, 0.0F) * weight;
+
+        float dx = handX - off.x, dy = handY - off.y, dz = handZ - off.z;
+        float length = Mth.sqrt(dx * dx + dy * dy + dz * dz);
+        if (length < 0.001F) return;
+        dx /= length;
+        dy /= length;
+        dz /= length;
+
+        float swing = (float) Math.acos(Mth.clamp(dy, -1.0F, 1.0F));
+        boolean overhead = dz > 0.0F && dy < 0.0F;
+        float xRot = overhead ? swing - Mth.TWO_PI : -swing;
+        float yRot = overhead ? (float) Math.atan2(dx, dz) : (float) Math.atan2(-dx, -dz);
+
+        off.xRot = Mth.rotLerpRad(weight, off.xRot, xRot);
+        off.yRot = Mth.rotLerpRad(weight, off.yRot, yRot);
+        off.zRot = Mth.rotLerpRad(weight, off.zRot, 0.0F);
     }
 
     // ── Bow Animation (Draw / Aim / Loose / Recoil) ───────────────────────────

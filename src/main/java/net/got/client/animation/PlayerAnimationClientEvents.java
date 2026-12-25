@@ -151,6 +151,7 @@ public final class PlayerAnimationClientEvents {
         ItemStack offHand  = player.getOffhandItem();
         anim.weaponStyle      = NpcWeaponStyle.classify(mainHand);
         anim.hasOffhandShield = NpcWeaponStyle.isShield(offHand);
+        anim.grip             = net.got.combat.WeaponHands.grip(mainHand);
         anim.customAttackProgress = tracker.getAttackProgress(pt);
         if (anim.customAttackProgress >= 0.0F) {
             anim.weaponStyle = tracker.attackStyle;

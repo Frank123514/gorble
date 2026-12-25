@@ -102,6 +102,7 @@ public final class SmallfolkRenderer<T extends SmallfolkEntity>
         ItemStack offHand  = entity.getOffhandItem();
         state.weaponStyle      = NpcWeaponStyle.classify(mainHand);
         state.hasOffhandShield = NpcWeaponStyle.isShield(offHand);
+        state.grip             = net.got.combat.WeaponHands.grip(mainHand);
         state.customAttackProgress = entity.getAnimAttackProgress(partialTick);
         if (state.customAttackProgress >= 0.0F) {
             // Use the weapon style captured when the swing started so swapping mid-swing won't snap.

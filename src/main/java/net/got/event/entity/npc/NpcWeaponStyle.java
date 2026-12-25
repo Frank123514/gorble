@@ -24,6 +24,8 @@ public enum NpcWeaponStyle {
     SWORD(20, 4),
     /** 3-move combo: right slash, left slash, stab. */
     SPEAR(18, 3),
+    /** Pike: stab only. */
+    PIKE(18, 1),
     /** 3-move combo: right slash, left slash, overhead swing (no stab). */
     AXE(25, 3),
     /** Sideways archer stance with draw, aim hold, loose & recoil. */
@@ -46,6 +48,7 @@ public enum NpcWeaponStyle {
             case SWORD -> variant == 2 ? 9 : 8;    // 2 = stab
             case SPEAR -> variant == 2 ? 8 : 7;    // 2 = stab
             case AXE   -> variant == 2 ? 12 : 11;  // 2 = overhead chop
+            case PIKE  -> 8;
             case BOW   -> 1;                       // no melee animation
         };
     }
@@ -53,12 +56,15 @@ public enum NpcWeaponStyle {
     public static NpcWeaponStyle classify(ItemStack stack) {
         if (stack == null || stack.isEmpty()) return FIST;
 
+        if (stack.is(ModItems.IRON_PIKE.get())
+                || stack.is(ModItems.BRONZE_PIKE.get())
+                || stack.is(ModItems.STEEL_PIKE.get())) {
+            return PIKE;
+        }
+
         // GoT basic spears (no longer tagged as vanilla kinetic spears, so match directly).
         if (stack.is(ModItems.WOODEN_SPEAR.get())
                 || stack.is(ModItems.STONE_SPEAR.get())
-                || stack.is(ModItems.IRON_PIKE.get())
-                || stack.is(ModItems.BRONZE_PIKE.get())
-                || stack.is(ModItems.STEEL_PIKE.get())
                 || stack.is(ModItems.IRON_SPEAR.get())
                 || stack.is(ModItems.BRONZE_SPEAR.get())
                 || stack.is(ModItems.STEEL_SPEAR.get())
@@ -105,6 +111,6 @@ public enum NpcWeaponStyle {
     }
 
     public boolean isMeleeWeapon() {
-        return this == SWORD || this == SPEAR || this == AXE;
+        return this == SWORD || this == SPEAR || this == PIKE || this == AXE;
     }
 }
