@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "got:stripped_sandbeggar_wood"
+  },
+  "result": {
+    "id": "got:stripped_sandbeggar_twig",
+    "count": 6
+  }
+}

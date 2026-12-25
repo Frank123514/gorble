@@ -1,6 +1,8 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/cube_bottom_top",
   "textures": {
-    "all": "minecraft:block/basalt_side"
+    "top": "got:block/basalt_cobblestone",
+    "side": "minecraft:block/basalt_side",
+    "bottom": "minecraft:block/basalt_side"
   }
 }

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "got:apricot_wood"
+  },
+  "result": {
+    "id": "got:apricot_twig",
+    "count": 6
+  }
+}

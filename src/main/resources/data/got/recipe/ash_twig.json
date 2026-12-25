@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "got:ash_wood"
+  },
+  "result": {
+    "id": "got:ash_twig",
+    "count": 6
+  }
+}

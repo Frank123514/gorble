@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "got:stripped_pink_ivory_wood"
+  },
+  "result": {
+    "id": "got:stripped_pink_ivory_twig",
+    "count": 6
+  }
+}

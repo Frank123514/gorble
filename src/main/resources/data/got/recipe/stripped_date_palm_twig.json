@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "got:stripped_date_palm_wood"
+  },
+  "result": {
+    "id": "got:stripped_date_palm_twig",
+    "count": 6
+  }
+}

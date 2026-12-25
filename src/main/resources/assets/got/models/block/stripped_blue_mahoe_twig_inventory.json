@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/fence_inventory",
+  "textures": {
+    "texture": "got:block/stripped_blue_mahoe_log_side",
+    "particle": "got:block/stripped_blue_mahoe_log_side"
+  }
+}

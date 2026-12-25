@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "got:stripped_sentinal_wood"
+  },
+  "result": {
+    "id": "got:stripped_sentinal_twig",
+    "count": 6
+  }
+}

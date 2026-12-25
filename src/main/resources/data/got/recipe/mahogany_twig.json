@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "got:mahogany_wood"
+  },
+  "result": {
+    "id": "got:mahogany_twig",
+    "count": 6
+  }
+}

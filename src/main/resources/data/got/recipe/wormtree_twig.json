@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "got:wormtree_wood"
+  },
+  "result": {
+    "id": "got:wormtree_twig",
+    "count": 6
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "got:goldenheart_wood"
+  },
+  "result": {
+    "id": "got:goldenheart_twig",
+    "count": 6
+  }
+}

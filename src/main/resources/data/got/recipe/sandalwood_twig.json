@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "got:sandalwood_wood"
+  },
+  "result": {
+    "id": "got:sandalwood_twig",
+    "count": 6
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "got:lemon_wood"
+  },
+  "result": {
+    "id": "got:lemon_twig",
+    "count": 6
+  }
+}

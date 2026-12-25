@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "minecraft:stripped_acacia_wood"
+  },
+  "result": {
+    "id": "got:stripped_acacia_twig",
+    "count": 6
+  }
+}

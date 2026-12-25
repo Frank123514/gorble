@@ -82,13 +82,9 @@ public final class GotChunkGenerator extends ChunkGenerator {
     private static final double  COAST_FINE_WEIGHT     = 0.30;
     /** Terrain height variation at the full rocky coast (never lower than the biome's own). */
     private static final float   COAST_VARIATION       = 4f;
-    /** How far the cliff edge wanders in and out (headlands, coves), as a share of the sea-to-clifftop ramp. */
-    private static final float   COAST_EDGE_WOBBLE     = 0.2f;
-    /** How sharply the ramp turns into a face; higher = closer to vertical. */
-    private static final float   COAST_STEEPNESS       = 28f;
     private static final int     COAST_BAND_HEIGHT     = 3;
-    /** Width of the flat sand shelf, as a share of the sea-to-clifftop ramp (about 8 blocks). */
-    private static final float   BEACH_WIDTH          = 0.07f;
+    /** Width of the flat sand shelf, in water-share units (about 7 blocks). */
+    private static final float   BEACH_WIDTH          = 0.10f;
 
     // Three independent perm tables so each layer doesn't echo the others' pattern
     private static volatile short[] noisePerm           = buildPerm(0L);
@@ -463,6 +459,42 @@ public final class GotChunkGenerator extends ChunkGenerator {
         chunk.setBlockState(pos, state, 3);
     }
 
+    /** Share of water a column needs to be water. Below 0.5 so one-pixel rivers never pinch off. */
+    private static final float WATER_THRESHOLD = 0.45f;
+
+    /**
+     * How "watery" the biome map is at this position (0..1). The terrain and the biome source both use it,
+     * so the shoreline of the water blocks and of the water biomes is the same line.
+     */
+    static float waterness(int worldX, int worldZ) {
+        float cx = worldX / (float) BiomemapLoader.MAP_SCALE + BiomemapLoader.getWidth()  * 0.5f;
+        float cz = worldZ / (float) BiomemapLoader.MAP_SCALE + BiomemapLoader.getHeight() * 0.5f;
+        int ipx = (int) Math.floor(cx);
+        int ipz = (int) Math.floor(cz);
+
+        float[] w = new float[16];
+        for (int i = 0; i < 16; i++) {
+            w[i] = paramsAt(ipx + i % 4 - 1, ipz + i / 4 - 1).isWater() ? 1f : 0f;
+        }
+        float water = bicubicBspline(w, cx - ipx, cz - ipz);
+
+        // rocky coasts get headlands and coves
+        float rocky = coastZone(worldX, worldZ);
+        if (rocky > 0.001f) {
+            water += (float) computeCoastNoise(noiseOffX + worldX, noiseOffZ + worldZ) * 0.08f * rocky;
+        }
+        return water;
+    }
+
+    static boolean isWaterColumn(int worldX, int worldZ) {
+        return waterness(worldX, worldZ) > WATER_THRESHOLD;
+    }
+
+    private static float smooth(float t) {
+        t = Mth.clamp(t, 0f, 1f);
+        return t * t * (3f - 2f * t);
+    }
+
     private static float computeNaturalSurfaceY(int worldX, int worldZ) {
         float cx = worldX / (float) BiomemapLoader.MAP_SCALE
                 + BiomemapLoader.getWidth()  * 0.5f;
@@ -474,36 +506,37 @@ public final class GotChunkGenerator extends ChunkGenerator {
         float fx  = cx - ipx;
         float fz  = cz - ipz;
 
-        float[] h = new float[16];
-        float[] v = new float[16];
+        // Land and water cells are blended separately, so high ground can't drag a river bed up
+        // and a river bed can't drag the land down.
+        float[] landH = new float[16], landV = new float[16], landShare = new float[16];
+        float[] bedH  = new float[16], bedV  = new float[16], bedShare  = new float[16];
         float[] d = new float[16]; // per-cell desert-noise weight (0 = normal terrain noise, 1 = desert noise)
-        float lowestWater = Float.MAX_VALUE;   // deepest water cell nearby (the sea floor)
-        float highestCliff = -Float.MAX_VALUE; // highest land cell of a sea-cliff biome nearby (the clifftop)
 
         for (int row = 0; row < 4; row++) {
             for (int col = 0; col < 4; col++) {
                 int px = ipx + col - 1;
                 int pz = ipz + row - 1;
+                int i = row * 4 + col;
                 BiomeTerrainParams.Params p = paramsAt(px, pz);
 
                 float cellH = p.baseHeight();
                 float cellV = p.heightVariation();
-                float cellD = p.isWater() ? 0f : p.dunes();
 
-                if (!p.isWater()) {
-                    float[] noiseOut = { -1f };
-                    SubbiomeDef sub = SubbiomeResolver.resolveTerrain(
-                            p.biomeId(), worldX, worldZ, noiseOut);
+                if (p.isWater()) {
+                    bedH[i] = cellH;
+                    bedV[i] = cellV;
+                    bedShare[i] = 1f;
+                    continue;
+                }
 
-                    if (sub != null && noiseOut[0] >= 0f) {
-                        float weight = (float) Math.pow(Mth.clamp(noiseOut[0], 0f, 1f), HEIGHT_BLEND_CURVE);
-
-                        float subH = sub.baseHeight()      >= 0 ? sub.baseHeight()      : cellH;
-                        float subV = sub.heightVariation() >= 0 ? sub.heightVariation() : cellV;
-
-                        cellH = Mth.lerp(weight, cellH, subH);
-                        cellV = Mth.lerp(weight, cellV, subV);
-                    }
+                float[] noiseOut = { -1f };
+                SubbiomeDef sub = SubbiomeResolver.resolveTerrain(p.biomeId(), worldX, worldZ, noiseOut);
+                if (sub != null && noiseOut[0] >= 0f) {
+                    float weight = (float) Math.pow(Mth.clamp(noiseOut[0], 0f, 1f), HEIGHT_BLEND_CURVE);
+                    float subH = sub.baseHeight()      >= 0 ? sub.baseHeight()      : cellH;
+                    float subV = sub.heightVariation() >= 0 ? sub.heightVariation() : cellV;
+                    cellH = Mth.lerp(weight, cellH, subH);
+                    cellV = Mth.lerp(weight, cellV, subV);
                 }
 
                 if (MountainSlopemapResolver.isLoaded()) {
@@ -531,71 +564,79 @@ public final class GotChunkGenerator extends ChunkGenerator {
                     }
                 }
 
-                h[row * 4 + col] = cellH;
-                v[row * 4 + col] = cellV;
-                d[row * 4 + col] = cellD;
-
-                if (p.isWater()) lowestWater = Math.min(lowestWater, cellH);
-                else if (BiomeTerrainParams.cliffs(p.biomeId()) != null) highestCliff = Math.max(highestCliff, cellH);
+                landH[i] = cellH;
+                landV[i] = cellV;
+                landShare[i] = 1f;
+                d[i] = p.dunes();
             }
         }
-
-        float rawHeight       = bicubicBspline(h, fx, fz);
-        float heightVariation = bicubicBspline(v, fx, fz);
 
         double ox = noiseOffX + worldX;
         double oz = noiseOffZ + worldZ;
+        float water = waterness(worldX, worldZ);
 
-        // Rocky coasts: turn the gentle sea-to-clifftop ramp into a steep face. The roughness comes from pushing
-        // the position of the face in and out with the coast noise (headlands and coves) rather than from jittering
-        // the height, so the face itself stays steep and clean.
-        float rocky = coastZone(worldX, worldZ);
-        float beach = 0f;
-        if (rocky > 0.001f && highestCliff > lowestWater + 4f) {
-            float range = highestCliff - lowestWater;
-            float t = Mth.clamp((rawHeight - lowestWater) / range, 0f, 1f);
-            float tw = Mth.clamp(t + (float) computeCoastNoise(ox, oz) * COAST_EDGE_WOBBLE, 0f, 1f);
-
-            float centre = Mth.clamp((SEA_LEVEL + 1.5f - lowestWater) / range, 0.2f, 0.8f);
-            float cliffHeight = lowestWater + sharpen(tw, centre, COAST_STEEPNESS) * range;
-
-            // Beach stretches: the same cliff, but with a flat sand shelf at the waterline in front of it. Only the
-            // foot changes (gentle slope into the water, then sand), the cliff above still rises to the same top.
-            beach = rocky * beachMask(worldX, worldZ);
-            float sandY = SEA_LEVEL + 1.5f;
-            float sandT = (sandY - lowestWater) / range;
-            if (beach > 0.001f && sandT > 0.05f && sandT < 0.8f) {
-                float beachHeight;
-                if (tw <= sandT) {
-                    beachHeight = lowestWater + tw * range;
-                } else if (tw <= sandT + BEACH_WIDTH) {
-                    beachHeight = sandY;
-                } else {
-                    float u = Mth.clamp((tw - sandT - BEACH_WIDTH) / (1f - sandT - BEACH_WIDTH), 0f, 1f);
-                    beachHeight = sandY + sharpen(u, 0.3f, COAST_STEEPNESS * 0.6f) * (highestCliff - sandY);
-                }
-                cliffHeight = Mth.lerp(beach, cliffHeight, beachHeight);
-            }
-            rawHeight = Mth.lerp(rocky, rawHeight, cliffHeight);
+        if (water > WATER_THRESHOLD) {
+            // ---- river, lake or sea bed: drops to full depth within a few blocks of the shore
+            float share = bicubicBspline(bedShare, fx, fz);
+            float bed = share > 0.001f ? bicubicBspline(bedH, fx, fz) / share : 50f;
+            float bedVar = share > 0.001f ? bicubicBspline(bedV, fx, fz) / share : 1f;
+            bed += (float) computeTerrainNoise(ox, oz) * bedVar;
+            // shallow shelf first, full depth well out from the bank
+        float off = water - WATER_THRESHOLD;
+        float depth = 0.6f * smooth(off / 0.20f) + 0.4f * smooth(off / 0.50f);
+            return Math.min(SEA_LEVEL - 0.1f, Mth.lerp(depth, SEA_LEVEL - 0.6f, bed));
         }
 
-        // Desert biomes use the same simplex noise, retuned; faded in/out across biome borders by the
-        // same bicubic blend as the heights.
-        float desertWeight = Mth.clamp(bicubicBspline(d, fx, fz), 0f, 1f);
+        // ---- land
+        float share = bicubicBspline(landShare, fx, fz);
+        float rawHeight       = share > 0.001f ? bicubicBspline(landH, fx, fz) / share : SEA_LEVEL + 3f;
+        float heightVariation = share > 0.001f ? bicubicBspline(landV, fx, fz) / share : 1f;
+
+        // Desert biomes use the same simplex noise, retuned.
+        float desertWeight = share > 0.001f ? Mth.clamp(bicubicBspline(d, fx, fz) / share, 0f, 1f) : 0f;
         double noiseVal = computeTerrainNoise(ox, oz);
         if (desertWeight > 0.001f) {
             noiseVal = Mth.lerp(desertWeight, noiseVal, computeDesertNoise(ox, oz));
         }
 
-        // ...and the same noise again, rougher and taller, fading in toward the water
+        float rocky = coastZone(worldX, worldZ);
+        float beach = rocky > 0.001f ? rocky * beachMask(worldX, worldZ) : 0f;
         if (rocky > 0.001f) {
             noiseVal = Mth.lerp(rocky, noiseVal, computeCoastNoise(ox, oz));
             heightVariation = Mth.lerp(rocky, heightVariation, Math.max(heightVariation, COAST_VARIATION));
         }
+        float ground = rawHeight + (float) noiseVal * heightVariation;
 
-        // keep the sand shelf smooth
-        float calm = beach * Mth.clamp((SEA_LEVEL + 5f - rawHeight) / 3f, 0f, 1f);
-        return rawHeight + (float) noiseVal * heightVariation * (1f - 0.9f * calm);
+        // Ease up from the water: a short bank, then a long climb that carries on well inland.
+        float inland = WATER_THRESHOLD - water;
+        float shelf = beach * BEACH_WIDTH;           // flat sand in front of the cliff
+        float footY = Mth.lerp(beach, SEA_LEVEL + 0.2f, SEA_LEVEL + 1.5f);
+        float shore = smooth((inland - shelf) / Mth.lerp(rocky, 0.40f, 0.05f));
+        float far = 0.35f + 0.65f * smooth((pixelsToWater(cx, cz) - 0.5f) / 2.5f);
+        float rise = shore * Mth.lerp(rocky, far, 1f);   // sea cliffs stay sheer
+        float y = Mth.lerp(rise, footY, ground);
+
+        // uneven hummocks so the ground beside the water isn't a smooth lip
+        y += (float) Math.abs(computeCoastNoise(ox, oz)) * 4f * (1f - rise) * (1f - rocky)
+                * smooth(inland / 0.06f);
+
+        // Near water, land never dips under sea level (away from it, ponds and swamp pools still form).
+        if (inland < 0.25f) y = Math.max(y, SEA_LEVEL + 0.05f);
+        return y;
+    }
+
+    /** Distance to the nearest water pixel of the biome map, in pixels, capped at 3. */
+    private static float pixelsToWater(float cx, float cz) {
+        int ipx = (int) Math.floor(cx);
+        int ipz = (int) Math.floor(cz);
+        float best = 9f;
+        for (int px = ipx - 2; px <= ipx + 3; px++) {
+            for (int pz = ipz - 2; pz <= ipz + 3; pz++) {
+                float dist = (px - cx) * (px - cx) + (pz - cz) * (pz - cz);
+                if (dist < best && paramsAt(px, pz).isWater()) best = dist;
+            }
+        }
+        return (float) Math.sqrt(best);
     }
 
     // Ported from Middle Earth mod's MiddleEarthChunkGenerator#buildSurface structure-adaptation logic.
@@ -842,14 +883,6 @@ public final class GotChunkGenerator extends ChunkGenerator {
 
         double sum = base + detail * DESERT_DETAIL_WEIGHT + fineDetail * DESERT_FINE_WEIGHT;
         return sum / (1.0 + DESERT_DETAIL_WEIGHT + DESERT_FINE_WEIGHT);
-    }
-
-    /** Logistic S-curve from 0 to 1 over x in 0..1, steepest at {@code centre}; larger k = closer to a step. */
-    private static float sharpen(float x, float centre, float k) {
-        double lo = 1.0 / (1.0 + Math.exp(k * centre));
-        double hi = 1.0 / (1.0 + Math.exp(-k * (1.0 - centre)));
-        double v  = 1.0 / (1.0 + Math.exp(-k * (x - centre)));
-        return (float) ((v - lo) / (hi - lo));
     }
 
     public static double computeCoastNoise(double x, double z) {

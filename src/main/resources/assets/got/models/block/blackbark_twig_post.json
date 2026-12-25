@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/fence_post",
+  "textures": {
+    "texture": "got:block/blackbark_log_side",
+    "particle": "got:block/blackbark_log_side"
+  }
+}

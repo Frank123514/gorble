@@ -1795,6 +1795,12 @@ public class ModBlocks {
     public static final DeferredBlock<Block> POTTED_WILD_HORSERADISH   = pottedBlock("potted_wild_horseradish",   () -> WILD_HORSERADISH);
     public static final DeferredBlock<Block> POTTED_WILD_LEEK          = pottedBlock("potted_wild_leek",          () -> WILD_LEEK);
 
+    /** A retextured magma block: hurts to stand on, glows, and burns forever when lit. */
+    public static final DeferredBlock<Block> HOT_COALS = REGISTRY.registerBlock("hot_coals",
+            MagmaBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.MAGMA_BLOCK)
+                    .lightLevel(state -> 10));
+
     public static final DeferredBlock<Block> QUAGMIRE = REGISTRY.registerBlock("quagmire",
             properties -> new QuagmireBlock(properties),
             BlockBehaviour.Properties.ofFullCopy(Blocks.SNOW_BLOCK)
@@ -1813,10 +1819,6 @@ public class ModBlocks {
 
     public static final DeferredBlock<Block> SHORT_REEDS = REGISTRY.registerBlock("short_reeds",
             ShortReedsBlock::new,
-            BlockBehaviour.Properties.ofFullCopy(Blocks.TALL_GRASS).noOcclusion());
-
-    public static final DeferredBlock<Block> RUSHES = REGISTRY.registerBlock("rushes",
-            RushesBlock::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.TALL_GRASS).noOcclusion());
 
     public static final DeferredBlock<Block> OAT_CROP      = seedCropBlock("oat_crop",      () -> ModItems.OAT_SEEDS.get());
@@ -4325,6 +4327,31 @@ public class ModBlocks {
         STRIPPED_BRANCHES.put("mangrove", STRIPPED_MANGROVE_BRANCH);
         STRIPPED_BRANCHES.put("cherry", STRIPPED_CHERRY_BRANCH);
         STRIPPED_BRANCHES.put("pale_oak", STRIPPED_PALE_OAK_BRANCH);
+    }
+
+
+    /** Twig and stripped twig fences for every overworld wood, keyed by block id. */
+    public static final Map<String, DeferredBlock<Block>> TWIGS = new LinkedHashMap<>();
+
+    static {
+        for (String wood : new String[]{
+            "weirwood", "aspen", "alder", "black_oak", "pine", "fir",
+            "sentinal", "ironwood", "beech", "soldier_pine", "ash", "hawthorn",
+            "blackbark", "bloodwood", "blue_mahoe", "cottonwood", "black_cottonwood", "cinnamon",
+            "clove", "ebony", "elm", "cedar", "yew", "apple",
+            "goldenheart", "linden", "mahogany", "maple", "myrrh", "redwood",
+            "chestnut", "willow", "wormtree", "nightwood", "purpleheart", "tigerwood",
+            "sandalwood", "sandbeggar", "apricot", "blackthorn", "red_cherry", "black_cherry",
+            "white_cherry", "crabapple", "date_palm", "fig", "lemon", "lime",
+            "olive", "orange", "peach", "pear", "persimmon", "pink_ivory",
+            "plum", "pomegranate", "prune", "almond", "nutmeg", "hemlock",
+            "oak", "spruce", "birch", "jungle", "acacia", "dark_oak",
+            "mangrove", "cherry", "pale_oak"}) {
+            for (String name : new String[]{wood + "_twig", "stripped_" + wood + "_twig"}) {
+                TWIGS.put(name, REGISTRY.registerBlock(name, net.got.block.TwigBlock::new,
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_FENCE)));
+            }
+        }
     }
 
 }

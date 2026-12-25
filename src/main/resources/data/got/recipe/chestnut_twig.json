@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "got:chestnut_wood"
+  },
+  "result": {
+    "id": "got:chestnut_twig",
+    "count": 6
+  }
+}

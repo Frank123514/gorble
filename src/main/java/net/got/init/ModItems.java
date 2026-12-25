@@ -2007,14 +2007,12 @@ public class ModItems {
     public static final DeferredItem<Item> WILD_LEEK = block(ModBlocks.WILD_LEEK);
 
     public static final DeferredItem<Item> QUAGMIRE = block(ModBlocks.QUAGMIRE);
+    public static final DeferredItem<Item> HOT_COALS = block(ModBlocks.HOT_COALS);
 
     public static final DeferredItem<Item> REEDS = block(ModBlocks.REEDS);
 
     public static final DeferredItem<BlockItem> SHORT_REEDS = REGISTRY.registerSimpleBlockItem(
             "short_reeds", ModBlocks.SHORT_REEDS);
-
-    public static final DeferredItem<BlockItem> RUSHES = REGISTRY.registerSimpleBlockItem(
-            "rushes", ModBlocks.RUSHES);
 
     public static final DeferredItem<Item> OAT_SEEDS     = REGISTRY.registerItem("oat_seeds",     p -> new BlockItem(ModBlocks.OAT_CROP.get(),      p));
     public static final DeferredItem<Item> RYE_SEEDS     = REGISTRY.registerItem("rye_seeds",     p -> new BlockItem(ModBlocks.RYE_CROP.get(),      p));
@@ -3790,4 +3788,9 @@ public class ModItems {
         return REGISTRY.registerItem(block.getId().getPath(),
                 prop -> new DoubleHighBlockItem(block.get(), prop), new Item.Properties());
     }
+
+    static {
+        ModBlocks.TWIGS.values().forEach(ModItems::block);
+    }
+
 }

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/fence_inventory",
+  "textures": {
+    "texture": "got:block/sandbeggar_log_side",
+    "particle": "got:block/sandbeggar_log_side"
+  }
+}

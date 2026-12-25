@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "got:stripped_peach_wood"
+  },
+  "result": {
+    "id": "got:stripped_peach_twig",
+    "count": 6
+  }
+}

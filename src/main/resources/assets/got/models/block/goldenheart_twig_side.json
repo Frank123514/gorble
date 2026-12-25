@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/fence_side",
+  "textures": {
+    "texture": "got:block/goldenheart_log_side",
+    "particle": "got:block/goldenheart_log_side"
+  }
+}

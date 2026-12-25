@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "got:block/stripped_sentinal_twig_inventory"
+  }
+}

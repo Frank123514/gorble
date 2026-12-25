@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "got:stripped_cinnamon_wood"
+  },
+  "result": {
+    "id": "got:stripped_cinnamon_twig",
+    "count": 6
+  }
+}

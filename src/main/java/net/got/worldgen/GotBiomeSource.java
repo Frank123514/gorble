@@ -19,10 +19,6 @@ import java.util.stream.Stream;
 
 public final class GotBiomeSource extends BiomeSource {
 
-    private static final int SHORE_RADIUS = 8;
-
-    private static final int SHORE_PROBE_COUNT = 4;
-
     private static final ThreadLocal<Map<String, Float>> VOTE_SCRATCH =
             ThreadLocal.withInitial(HashMap::new);
 
@@ -42,15 +38,6 @@ public final class GotBiomeSource extends BiomeSource {
             "got:frozen_river",
             "got:lake",
             "got:frozen_lake"
-    );
-
-    private static final Set<String> BIG_WATER_BIOME_IDS = Set.of(
-            "got:ocean",
-            "got:deep_ocean",
-            "got:river",
-            "got:neck_river",
-            "got:frozen_river",
-            "got:lake"
     );
 
     public static final MapCodec<GotBiomeSource> CODEC = RecordCodecBuilder.mapCodec(instance ->
@@ -124,46 +111,24 @@ public final class GotBiomeSource extends BiomeSource {
             for (int j = 0; j < 4; j++) {
                 String id = biomeIds[i][j];
                 if (id == null || id.isEmpty()) continue;
-                float wx     = cubicBsplineWeight(i - 1, fx);
-                float wz     = cubicBsplineWeight(j - 1, fz);
-                float weight = wx * wz;
-                if (isWater[i][j]) {
-                    weight *= 1.15f;
-                }
+                float weight = cubicBsplineWeight(i - 1, fx) * cubicBsplineWeight(j - 1, fz);
                 biomeVotes.merge(id, weight, Float::sum);
             }
         }
 
-        String winner    = null;
-        float  maxWeight = -1f;
-        for (Map.Entry<String, Float> entry : biomeVotes.entrySet()) {
-            if (entry.getValue() > maxWeight) {
-                maxWeight = entry.getValue();
-                winner    = entry.getKey();
-            }
-        }
+        // The terrain decides water or land (sampled at the middle of the 4x4 biome cell);
+        // the votes only choose which water biome or which land biome.
+        int midX = worldX + 2;
+        int midZ = worldZ + 2;
+        boolean submerged = GotChunkGenerator.computeRawSurfaceY(midX, midZ) < GotChunkGenerator.SEA_LEVEL;
+        boolean waterColumn = submerged && GotChunkGenerator.isWaterColumn(midX, midZ);
+
+        String winner = strongest(biomeVotes, waterColumn);
+        if (winner == null) winner = strongest(biomeVotes, !waterColumn);
         if (winner == null) return fallback;
 
-        // don't let a water biome win on dry land - fall back to the strongest land vote
-        float surfaceY = GotChunkGenerator.computeRawSurfaceY(worldX, worldZ);
-        if (surfaceY >= GotChunkGenerator.SEA_LEVEL && WATER_BIOME_IDS.contains(winner)) {
-            String landCandidate  = null;
-            float  landCandidateW = -1f;
-            for (Map.Entry<String, Float> entry : biomeVotes.entrySet()) {
-                if (!WATER_BIOME_IDS.contains(entry.getKey()) && entry.getValue() > landCandidateW) {
-                    landCandidateW = entry.getValue();
-                    landCandidate  = entry.getKey();
-                }
-            }
-            if (landCandidate != null) winner = landCandidate;
-        }
-
-        boolean ownTerrainSubmerged = surfaceY < GotChunkGenerator.SEA_LEVEL;
-        boolean isolatedShorePocket = !ownTerrainSubmerged
-                && isNearSubmergedGround(worldX, worldZ)
-                && !isNearBigWaterBiome(worldX, worldZ);
-        boolean nearWater = ownTerrainSubmerged || isolatedShorePocket;
-        if (!WATER_BIOME_IDS.contains(winner) && nearWater && COLD_BIOME_IDS.contains(winner)) {
+        // inland hollows that fill with water in cold biomes freeze over
+        if (!waterColumn && submerged && COLD_BIOME_IDS.contains(winner)) {
             winner = "got:frozen_lake";
         }
 
@@ -178,37 +143,17 @@ public final class GotBiomeSource extends BiomeSource {
         return h != null ? h : fallback;
     }
 
-    private static boolean isNearSubmergedGround(int worldX, int worldZ) {
-        for (int i = 0; i < SHORE_PROBE_COUNT; i++) {
-            double angle = (2 * Math.PI * i) / SHORE_PROBE_COUNT;
-            int px = worldX + Math.round((float) (Math.cos(angle) * SHORE_RADIUS));
-            int pz = worldZ + Math.round((float) (Math.sin(angle) * SHORE_RADIUS));
-            if (GotChunkGenerator.computeRawSurfaceY(px, pz) < GotChunkGenerator.SEA_LEVEL) {
-                return true;
+    /** The highest-voted water (or land) biome, or null if there is none nearby. */
+    private static String strongest(Map<String, Float> votes, boolean water) {
+        String best = null;
+        float bestWeight = 0f;
+        for (Map.Entry<String, Float> entry : votes.entrySet()) {
+            if (WATER_BIOME_IDS.contains(entry.getKey()) == water && entry.getValue() > bestWeight) {
+                bestWeight = entry.getValue();
+                best = entry.getKey();
             }
         }
-        return false;
-    }
-
-    private static boolean isNearBigWaterBiome(int worldX, int worldZ) {
-        if (!BiomemapLoader.isLoaded()) return false;
-
-        float cx = worldX / (float) BiomemapLoader.MAP_SCALE + BiomemapLoader.getWidth()  * 0.5f;
-        float cz = worldZ / (float) BiomemapLoader.MAP_SCALE + BiomemapLoader.getHeight() * 0.5f;
-        int centerPx = Math.round(cx);
-        int centerPz = Math.round(cz);
-
-        for (int dx = -1; dx <= 1; dx++) {
-            for (int dz = -1; dz <= 1; dz++) {
-                int px = centerPx + dx;
-                int pz = centerPz + dz;
-                if (px < 0 || pz < 0 || px >= BiomemapLoader.getWidth() || pz >= BiomemapLoader.getHeight())
-                    continue;
-                var params = BiomeTerrainParams.forColor(BiomemapLoader.getRawPixel(px, pz));
-                if (BIG_WATER_BIOME_IDS.contains(params.biomeId())) return true;
-            }
-        }
-        return false;
+        return best;
     }
 
     // standard cubic B-spline basis function, used to smoothly blend the 4 nearest pixels

@@ -519,6 +519,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.ACACIA_ROOFING_WALL.get());
                         safeAccept(output, ModBlocks.ACACIA_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_ACACIA_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("acacia_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_acacia_twig").get());
                         safeAccept(output, ModBlocks.ACACIA_WOOD_SLAB.get());
                         safeAccept(output, ModBlocks.ACACIA_WOOD_VERTICAL_SLAB.get());
                         safeAccept(output, ModBlocks.ACACIA_WOOD_STAIRS.get());
@@ -550,6 +552,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.ALDER_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.ALDER_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_ALDER_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("alder_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_alder_twig").get());
                         safeAccept(output, ModBlocks.ALDER_ROOFING.get());
                         safeAccept(output, ModBlocks.ALDER_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.ALDER_ROOFING_VERTICAL_SLAB.get());
@@ -583,6 +587,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.BLACK_OAK_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.BLACK_OAK_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_BLACK_OAK_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("black_oak_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_black_oak_twig").get());
                         safeAccept(output, ModBlocks.BLACK_OAK_ROOFING.get());
                         safeAccept(output, ModBlocks.BLACK_OAK_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.BLACK_OAK_ROOFING_VERTICAL_SLAB.get());
@@ -617,6 +623,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.APPLE_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.APPLE_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_APPLE_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("apple_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_apple_twig").get());
                         safeAccept(output, ModBlocks.APPLE_ROOFING.get());
                         safeAccept(output, ModBlocks.APPLE_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.APPLE_ROOFING_VERTICAL_SLAB.get());
@@ -651,6 +659,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.ASH_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.ASH_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_ASH_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("ash_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_ash_twig").get());
                         safeAccept(output, ModBlocks.ASH_ROOFING.get());
                         safeAccept(output, ModBlocks.ASH_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.ASH_ROOFING_VERTICAL_SLAB.get());
@@ -685,6 +695,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.ASPEN_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.ASPEN_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_ASPEN_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("aspen_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_aspen_twig").get());
                         safeAccept(output, ModBlocks.ASPEN_ROOFING.get());
                         safeAccept(output, ModBlocks.ASPEN_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.ASPEN_ROOFING_VERTICAL_SLAB.get());
@@ -739,6 +751,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.BEECH_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.BEECH_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_BEECH_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("beech_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_beech_twig").get());
                         safeAccept(output, ModBlocks.BEECH_ROOFING.get());
                         safeAccept(output, ModBlocks.BEECH_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.BEECH_ROOFING_VERTICAL_SLAB.get());
@@ -758,6 +772,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.BIRCH_ROOFING_WALL.get());
                         safeAccept(output, ModBlocks.BIRCH_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_BIRCH_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("birch_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_birch_twig").get());
                         safeAccept(output, ModBlocks.BIRCH_WOOD_SLAB.get());
                         safeAccept(output, ModBlocks.BIRCH_WOOD_VERTICAL_SLAB.get());
                         safeAccept(output, ModBlocks.BIRCH_WOOD_STAIRS.get());
@@ -789,6 +805,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.BLACKBARK_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.BLACKBARK_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_BLACKBARK_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("blackbark_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_blackbark_twig").get());
                         safeAccept(output, ModBlocks.BLACKBARK_ROOFING.get());
                         safeAccept(output, ModBlocks.BLACKBARK_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.BLACKBARK_ROOFING_VERTICAL_SLAB.get());
@@ -823,6 +841,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.BLACK_COTTONWOOD_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.BLACK_COTTONWOOD_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_BLACK_COTTONWOOD_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("black_cottonwood_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_black_cottonwood_twig").get());
                         safeAccept(output, ModBlocks.BLACK_COTTONWOOD_ROOFING.get());
                         safeAccept(output, ModBlocks.BLACK_COTTONWOOD_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.BLACK_COTTONWOOD_ROOFING_VERTICAL_SLAB.get());
@@ -857,6 +877,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.BLOODWOOD_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.BLOODWOOD_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_BLOODWOOD_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("bloodwood_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_bloodwood_twig").get());
                         safeAccept(output, ModBlocks.BLOODWOOD_ROOFING.get());
                         safeAccept(output, ModBlocks.BLOODWOOD_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.BLOODWOOD_ROOFING_VERTICAL_SLAB.get());
@@ -891,6 +913,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.BLUE_MAHOE_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.BLUE_MAHOE_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_BLUE_MAHOE_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("blue_mahoe_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_blue_mahoe_twig").get());
                         safeAccept(output, ModBlocks.BLUE_MAHOE_ROOFING.get());
                         safeAccept(output, ModBlocks.BLUE_MAHOE_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.BLUE_MAHOE_ROOFING_VERTICAL_SLAB.get());
@@ -946,7 +970,11 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.CEDAR_BRANCH.get());
                         safeAccept(output, ModBlocks.YEW_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_CEDAR_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("cedar_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_cedar_twig").get());
                         safeAccept(output, ModBlocks.STRIPPED_YEW_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("yew_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_yew_twig").get());
                         safeAccept(output, ModBlocks.CEDAR_ROOFING.get());
                         safeAccept(output, ModBlocks.YEW_ROOFING.get());
                         safeAccept(output, ModBlocks.CEDAR_ROOFING_SLAB.get());
@@ -977,6 +1005,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.CHERRY_ROOFING_WALL.get());
                         safeAccept(output, ModBlocks.CHERRY_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_CHERRY_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("cherry_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_cherry_twig").get());
                         safeAccept(output, ModBlocks.CHERRY_WOOD_SLAB.get());
                         safeAccept(output, ModBlocks.CHERRY_WOOD_VERTICAL_SLAB.get());
                         safeAccept(output, ModBlocks.CHERRY_WOOD_STAIRS.get());
@@ -1023,6 +1053,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.CHESTNUT_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.CHESTNUT_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_CHESTNUT_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("chestnut_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_chestnut_twig").get());
                         safeAccept(output, ModBlocks.CHESTNUT_ROOFING.get());
                         safeAccept(output, ModBlocks.CHESTNUT_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.CHESTNUT_ROOFING_VERTICAL_SLAB.get());
@@ -1057,6 +1089,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.CINNAMON_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.CINNAMON_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_CINNAMON_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("cinnamon_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_cinnamon_twig").get());
                         safeAccept(output, ModBlocks.CINNAMON_ROOFING.get());
                         safeAccept(output, ModBlocks.CINNAMON_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.CINNAMON_ROOFING_VERTICAL_SLAB.get());
@@ -1091,6 +1125,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.CLOVE_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.CLOVE_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_CLOVE_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("clove_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_clove_twig").get());
                         safeAccept(output, ModBlocks.CLOVE_ROOFING.get());
                         safeAccept(output, ModBlocks.CLOVE_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.CLOVE_ROOFING_VERTICAL_SLAB.get());
@@ -1125,6 +1161,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.COTTONWOOD_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.COTTONWOOD_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_COTTONWOOD_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("cottonwood_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_cottonwood_twig").get());
                         safeAccept(output, ModBlocks.COTTONWOOD_ROOFING.get());
                         safeAccept(output, ModBlocks.COTTONWOOD_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.COTTONWOOD_ROOFING_VERTICAL_SLAB.get());
@@ -1144,6 +1182,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.DARK_OAK_ROOFING_WALL.get());
                         safeAccept(output, ModBlocks.DARK_OAK_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_DARK_OAK_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("dark_oak_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_dark_oak_twig").get());
                         safeAccept(output, ModBlocks.DARK_OAK_WOOD_SLAB.get());
                         safeAccept(output, ModBlocks.DARK_OAK_WOOD_VERTICAL_SLAB.get());
                         safeAccept(output, ModBlocks.DARK_OAK_WOOD_STAIRS.get());
@@ -1175,6 +1215,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.EBONY_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.EBONY_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_EBONY_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("ebony_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_ebony_twig").get());
                         safeAccept(output, ModBlocks.EBONY_ROOFING.get());
                         safeAccept(output, ModBlocks.EBONY_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.EBONY_ROOFING_VERTICAL_SLAB.get());
@@ -1209,6 +1251,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.ELM_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.ELM_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_ELM_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("elm_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_elm_twig").get());
                         safeAccept(output, ModBlocks.ELM_ROOFING.get());
                         safeAccept(output, ModBlocks.ELM_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.ELM_ROOFING_VERTICAL_SLAB.get());
@@ -1243,6 +1287,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.FIR_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.FIR_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_FIR_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("fir_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_fir_twig").get());
                         safeAccept(output, ModBlocks.FIR_ROOFING.get());
                         safeAccept(output, ModBlocks.FIR_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.FIR_ROOFING_VERTICAL_SLAB.get());
@@ -1277,6 +1323,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.GOLDENHEART_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.GOLDENHEART_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_GOLDENHEART_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("goldenheart_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_goldenheart_twig").get());
                         safeAccept(output, ModBlocks.GOLDENHEART_ROOFING.get());
                         safeAccept(output, ModBlocks.GOLDENHEART_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.GOLDENHEART_ROOFING_VERTICAL_SLAB.get());
@@ -1311,6 +1359,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.HAWTHORN_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.HAWTHORN_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_HAWTHORN_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("hawthorn_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_hawthorn_twig").get());
                         safeAccept(output, ModBlocks.HAWTHORN_ROOFING.get());
                         safeAccept(output, ModBlocks.HAWTHORN_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.HAWTHORN_ROOFING_VERTICAL_SLAB.get());
@@ -1345,6 +1395,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.IRONWOOD_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.IRONWOOD_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_IRONWOOD_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("ironwood_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_ironwood_twig").get());
                         safeAccept(output, ModBlocks.IRONWOOD_ROOFING.get());
                         safeAccept(output, ModBlocks.IRONWOOD_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.IRONWOOD_ROOFING_VERTICAL_SLAB.get());
@@ -1364,6 +1416,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.JUNGLE_ROOFING_WALL.get());
                         safeAccept(output, ModBlocks.JUNGLE_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_JUNGLE_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("jungle_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_jungle_twig").get());
                         safeAccept(output, ModBlocks.JUNGLE_WOOD_SLAB.get());
                         safeAccept(output, ModBlocks.JUNGLE_WOOD_VERTICAL_SLAB.get());
                         safeAccept(output, ModBlocks.JUNGLE_WOOD_STAIRS.get());
@@ -1395,6 +1449,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.LINDEN_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.LINDEN_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_LINDEN_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("linden_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_linden_twig").get());
                         safeAccept(output, ModBlocks.LINDEN_ROOFING.get());
                         safeAccept(output, ModBlocks.LINDEN_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.LINDEN_ROOFING_VERTICAL_SLAB.get());
@@ -1429,6 +1485,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.MAHOGANY_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.MAHOGANY_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_MAHOGANY_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("mahogany_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_mahogany_twig").get());
                         safeAccept(output, ModBlocks.MAHOGANY_ROOFING.get());
                         safeAccept(output, ModBlocks.MAHOGANY_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.MAHOGANY_ROOFING_VERTICAL_SLAB.get());
@@ -1448,6 +1506,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.MANGROVE_ROOFING_WALL.get());
                         safeAccept(output, ModBlocks.MANGROVE_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_MANGROVE_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("mangrove_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_mangrove_twig").get());
                         safeAccept(output, ModBlocks.MANGROVE_WOOD_SLAB.get());
                         safeAccept(output, ModBlocks.MANGROVE_WOOD_VERTICAL_SLAB.get());
                         safeAccept(output, ModBlocks.MANGROVE_WOOD_STAIRS.get());
@@ -1479,6 +1539,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.MAPLE_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.MAPLE_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_MAPLE_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("maple_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_maple_twig").get());
                         safeAccept(output, ModBlocks.MAPLE_ROOFING.get());
                         safeAccept(output, ModBlocks.MAPLE_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.MAPLE_ROOFING_VERTICAL_SLAB.get());
@@ -1513,6 +1575,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.MYRRH_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.MYRRH_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_MYRRH_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("myrrh_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_myrrh_twig").get());
                         safeAccept(output, ModBlocks.MYRRH_ROOFING.get());
                         safeAccept(output, ModBlocks.MYRRH_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.MYRRH_ROOFING_VERTICAL_SLAB.get());
@@ -1532,6 +1596,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.OAK_ROOFING_WALL.get());
                         safeAccept(output, ModBlocks.OAK_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_OAK_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("oak_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_oak_twig").get());
                         safeAccept(output, ModBlocks.OAK_WOOD_SLAB.get());
                         safeAccept(output, ModBlocks.OAK_WOOD_VERTICAL_SLAB.get());
                         safeAccept(output, ModBlocks.OAK_WOOD_STAIRS.get());
@@ -1543,6 +1609,8 @@ public class ModTabs {
 
                         safeAccept(output, ModBlocks.PALE_OAK_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_PALE_OAK_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("pale_oak_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_pale_oak_twig").get());
                         safeAccept(output, ModBlocks.PALE_OAK_WOOD_SLAB.get());
                         safeAccept(output, ModBlocks.PALE_OAK_WOOD_VERTICAL_SLAB.get());
                         safeAccept(output, ModBlocks.PALE_OAK_WOOD_STAIRS.get());
@@ -1574,6 +1642,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.PINE_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.PINE_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_PINE_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("pine_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_pine_twig").get());
                         safeAccept(output, ModBlocks.PINE_ROOFING.get());
                         safeAccept(output, ModBlocks.PINE_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.PINE_ROOFING_VERTICAL_SLAB.get());
@@ -1608,6 +1678,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.REDWOOD_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.REDWOOD_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_REDWOOD_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("redwood_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_redwood_twig").get());
                         safeAccept(output, ModBlocks.REDWOOD_ROOFING.get());
                         safeAccept(output, ModBlocks.REDWOOD_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.REDWOOD_ROOFING_VERTICAL_SLAB.get());
@@ -1642,6 +1714,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.SENTINAL_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.SENTINAL_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_SENTINAL_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("sentinal_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_sentinal_twig").get());
                         safeAccept(output, ModBlocks.SENTINAL_ROOFING.get());
                         safeAccept(output, ModBlocks.SENTINAL_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.SENTINAL_ROOFING_VERTICAL_SLAB.get());
@@ -1676,6 +1750,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.SOLDIER_PINE_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.SOLDIER_PINE_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_SOLDIER_PINE_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("soldier_pine_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_soldier_pine_twig").get());
                         safeAccept(output, ModBlocks.SOLDIER_PINE_ROOFING.get());
                         safeAccept(output, ModBlocks.SOLDIER_PINE_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.SOLDIER_PINE_ROOFING_VERTICAL_SLAB.get());
@@ -1695,6 +1771,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.SPRUCE_ROOFING_WALL.get());
                         safeAccept(output, ModBlocks.SPRUCE_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_SPRUCE_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("spruce_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_spruce_twig").get());
                         safeAccept(output, ModBlocks.SPRUCE_WOOD_SLAB.get());
                         safeAccept(output, ModBlocks.SPRUCE_WOOD_VERTICAL_SLAB.get());
                         safeAccept(output, ModBlocks.SPRUCE_WOOD_STAIRS.get());
@@ -1726,6 +1804,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.WEIRWOOD_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.WEIRWOOD_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_WEIRWOOD_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("weirwood_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_weirwood_twig").get());
                         safeAccept(output, ModBlocks.WEIRWOOD_ROOFING.get());
                         safeAccept(output, ModBlocks.WEIRWOOD_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.WEIRWOOD_ROOFING_VERTICAL_SLAB.get());
@@ -1760,6 +1840,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.WILLOW_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.WILLOW_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_WILLOW_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("willow_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_willow_twig").get());
                         safeAccept(output, ModBlocks.WILLOW_ROOFING.get());
                         safeAccept(output, ModBlocks.WILLOW_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.WILLOW_ROOFING_VERTICAL_SLAB.get());
@@ -1794,6 +1876,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.WORMTREE_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.WORMTREE_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_WORMTREE_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("wormtree_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_wormtree_twig").get());
                         safeAccept(output, ModBlocks.WORMTREE_ROOFING.get());
                         safeAccept(output, ModBlocks.WORMTREE_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.WORMTREE_ROOFING_VERTICAL_SLAB.get());
@@ -1828,6 +1912,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.NIGHTWOOD_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.NIGHTWOOD_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_NIGHTWOOD_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("nightwood_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_nightwood_twig").get());
                         safeAccept(output, ModBlocks.NIGHTWOOD_ROOFING.get());
                         safeAccept(output, ModBlocks.NIGHTWOOD_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.NIGHTWOOD_ROOFING_VERTICAL_SLAB.get());
@@ -1862,6 +1948,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.PURPLEHEART_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.PURPLEHEART_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_PURPLEHEART_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("purpleheart_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_purpleheart_twig").get());
                         safeAccept(output, ModBlocks.PURPLEHEART_ROOFING.get());
                         safeAccept(output, ModBlocks.PURPLEHEART_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.PURPLEHEART_ROOFING_VERTICAL_SLAB.get());
@@ -1896,6 +1984,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.TIGERWOOD_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.TIGERWOOD_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_TIGERWOOD_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("tigerwood_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_tigerwood_twig").get());
                         safeAccept(output, ModBlocks.TIGERWOOD_ROOFING.get());
                         safeAccept(output, ModBlocks.TIGERWOOD_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.TIGERWOOD_ROOFING_VERTICAL_SLAB.get());
@@ -1930,6 +2020,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.SANDALWOOD_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.SANDALWOOD_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_SANDALWOOD_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("sandalwood_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_sandalwood_twig").get());
                         safeAccept(output, ModBlocks.SANDALWOOD_ROOFING.get());
                         safeAccept(output, ModBlocks.SANDALWOOD_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.SANDALWOOD_ROOFING_VERTICAL_SLAB.get());
@@ -1964,6 +2056,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.SANDBEGGAR_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.SANDBEGGAR_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_SANDBEGGAR_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("sandbeggar_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_sandbeggar_twig").get());
                         safeAccept(output, ModBlocks.SANDBEGGAR_ROOFING.get());
                         safeAccept(output, ModBlocks.SANDBEGGAR_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.SANDBEGGAR_ROOFING_VERTICAL_SLAB.get());
@@ -1998,6 +2092,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.APRICOT_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.APRICOT_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_APRICOT_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("apricot_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_apricot_twig").get());
                         safeAccept(output, ModBlocks.APRICOT_ROOFING.get());
                         safeAccept(output, ModBlocks.APRICOT_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.APRICOT_ROOFING_VERTICAL_SLAB.get());
@@ -2032,6 +2128,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.BLACKTHORN_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.BLACKTHORN_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_BLACKTHORN_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("blackthorn_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_blackthorn_twig").get());
                         safeAccept(output, ModBlocks.BLACKTHORN_ROOFING.get());
                         safeAccept(output, ModBlocks.BLACKTHORN_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.BLACKTHORN_ROOFING_VERTICAL_SLAB.get());
@@ -2066,6 +2164,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.RED_CHERRY_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.RED_CHERRY_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_RED_CHERRY_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("red_cherry_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_red_cherry_twig").get());
                         safeAccept(output, ModFurniture.TABLES.get("red_cherry").get());
                         safeAccept(output, ModFurniture.BENCHES.get("red_cherry").get());
                         safeAccept(output, ModBlocks.BLACK_CHERRY_LOG.get());
@@ -2090,6 +2190,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.BLACK_CHERRY_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.BLACK_CHERRY_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_BLACK_CHERRY_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("black_cherry_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_black_cherry_twig").get());
                         safeAccept(output, ModFurniture.TABLES.get("black_cherry").get());
                         safeAccept(output, ModFurniture.BENCHES.get("black_cherry").get());
                         safeAccept(output, ModBlocks.WHITE_CHERRY_LOG.get());
@@ -2114,6 +2216,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.WHITE_CHERRY_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.WHITE_CHERRY_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_WHITE_CHERRY_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("white_cherry_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_white_cherry_twig").get());
                         safeAccept(output, ModFurniture.TABLES.get("white_cherry").get());
                         safeAccept(output, ModFurniture.BENCHES.get("white_cherry").get());
                         safeAccept(output, ModBlocks.CHERRY_ROOFING.get());
@@ -2169,6 +2273,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.CRABAPPLE_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.CRABAPPLE_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_CRABAPPLE_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("crabapple_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_crabapple_twig").get());
                         safeAccept(output, ModBlocks.CRABAPPLE_ROOFING.get());
                         safeAccept(output, ModBlocks.CRABAPPLE_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.CRABAPPLE_ROOFING_VERTICAL_SLAB.get());
@@ -2203,6 +2309,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.DATE_PALM_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.DATE_PALM_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_DATE_PALM_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("date_palm_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_date_palm_twig").get());
                         safeAccept(output, ModBlocks.DATE_PALM_ROOFING.get());
                         safeAccept(output, ModBlocks.DATE_PALM_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.DATE_PALM_ROOFING_VERTICAL_SLAB.get());
@@ -2237,6 +2345,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.FIG_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.FIG_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_FIG_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("fig_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_fig_twig").get());
                         safeAccept(output, ModBlocks.FIG_ROOFING.get());
                         safeAccept(output, ModBlocks.FIG_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.FIG_ROOFING_VERTICAL_SLAB.get());
@@ -2271,6 +2381,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.LEMON_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.LEMON_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_LEMON_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("lemon_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_lemon_twig").get());
                         safeAccept(output, ModBlocks.LEMON_ROOFING.get());
                         safeAccept(output, ModBlocks.LEMON_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.LEMON_ROOFING_VERTICAL_SLAB.get());
@@ -2305,6 +2417,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.LIME_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.LIME_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_LIME_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("lime_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_lime_twig").get());
                         safeAccept(output, ModBlocks.LIME_ROOFING.get());
                         safeAccept(output, ModBlocks.LIME_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.LIME_ROOFING_VERTICAL_SLAB.get());
@@ -2339,6 +2453,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.OLIVE_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.OLIVE_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_OLIVE_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("olive_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_olive_twig").get());
                         safeAccept(output, ModBlocks.OLIVE_ROOFING.get());
                         safeAccept(output, ModBlocks.OLIVE_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.OLIVE_ROOFING_VERTICAL_SLAB.get());
@@ -2373,6 +2489,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.ORANGE_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.ORANGE_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_ORANGE_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("orange_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_orange_twig").get());
                         safeAccept(output, ModBlocks.ORANGE_ROOFING.get());
                         safeAccept(output, ModBlocks.ORANGE_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.ORANGE_ROOFING_VERTICAL_SLAB.get());
@@ -2407,6 +2525,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.PEACH_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.PEACH_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_PEACH_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("peach_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_peach_twig").get());
                         safeAccept(output, ModBlocks.PEACH_ROOFING.get());
                         safeAccept(output, ModBlocks.PEACH_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.PEACH_ROOFING_VERTICAL_SLAB.get());
@@ -2441,6 +2561,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.PEAR_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.PEAR_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_PEAR_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("pear_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_pear_twig").get());
                         safeAccept(output, ModBlocks.PEAR_ROOFING.get());
                         safeAccept(output, ModBlocks.PEAR_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.PEAR_ROOFING_VERTICAL_SLAB.get());
@@ -2475,6 +2597,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.PERSIMMON_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.PERSIMMON_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_PERSIMMON_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("persimmon_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_persimmon_twig").get());
                         safeAccept(output, ModBlocks.PERSIMMON_ROOFING.get());
                         safeAccept(output, ModBlocks.PERSIMMON_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.PERSIMMON_ROOFING_VERTICAL_SLAB.get());
@@ -2509,6 +2633,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.PINK_IVORY_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.PINK_IVORY_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_PINK_IVORY_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("pink_ivory_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_pink_ivory_twig").get());
                         safeAccept(output, ModBlocks.PINK_IVORY_ROOFING.get());
                         safeAccept(output, ModBlocks.PINK_IVORY_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.PINK_IVORY_ROOFING_VERTICAL_SLAB.get());
@@ -2543,6 +2669,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.PLUM_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.PLUM_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_PLUM_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("plum_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_plum_twig").get());
                         safeAccept(output, ModBlocks.PLUM_ROOFING.get());
                         safeAccept(output, ModBlocks.PLUM_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.PLUM_ROOFING_VERTICAL_SLAB.get());
@@ -2577,6 +2705,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.POMEGRANATE_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.POMEGRANATE_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_POMEGRANATE_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("pomegranate_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_pomegranate_twig").get());
                         safeAccept(output, ModBlocks.POMEGRANATE_ROOFING.get());
                         safeAccept(output, ModBlocks.POMEGRANATE_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.POMEGRANATE_ROOFING_VERTICAL_SLAB.get());
@@ -2611,6 +2741,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.PRUNE_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.PRUNE_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_PRUNE_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("prune_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_prune_twig").get());
                         safeAccept(output, ModBlocks.PRUNE_ROOFING.get());
                         safeAccept(output, ModBlocks.PRUNE_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.PRUNE_ROOFING_VERTICAL_SLAB.get());
@@ -2645,6 +2777,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.ALMOND_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.ALMOND_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_ALMOND_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("almond_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_almond_twig").get());
                         safeAccept(output, ModBlocks.ALMOND_ROOFING.get());
                         safeAccept(output, ModBlocks.ALMOND_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.ALMOND_ROOFING_VERTICAL_SLAB.get());
@@ -2679,6 +2813,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.NUTMEG_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.NUTMEG_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_NUTMEG_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("nutmeg_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_nutmeg_twig").get());
                         safeAccept(output, ModBlocks.NUTMEG_ROOFING.get());
                         safeAccept(output, ModBlocks.NUTMEG_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.NUTMEG_ROOFING_VERTICAL_SLAB.get());
@@ -2713,6 +2849,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.HEMLOCK_TRAPDOOR.get());
                         safeAccept(output, ModBlocks.HEMLOCK_BRANCH.get());
                         safeAccept(output, ModBlocks.STRIPPED_HEMLOCK_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("hemlock_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_hemlock_twig").get());
                         safeAccept(output, ModBlocks.HEMLOCK_ROOFING.get());
                         safeAccept(output, ModBlocks.HEMLOCK_ROOFING_SLAB.get());
                         safeAccept(output, ModBlocks.HEMLOCK_ROOFING_VERTICAL_SLAB.get());
@@ -3327,6 +3465,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_WEIRWOOD_WOOD.get());
                         safeAccept(output, ModBlocks.WEIRWOOD_LEAVES.get());
                         safeAccept(output, ModBlocks.WEIRWOOD_SAPLING.get());
+                        safeAccept(output, ModBlocks.WEIRWOOD_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_WEIRWOOD_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("weirwood_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_weirwood_twig").get());
 
                         safeAccept(output, ModBlocks.ASPEN_LOG.get());
                         safeAccept(output, ModBlocks.ASPEN_WOOD.get());
@@ -3334,6 +3476,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_ASPEN_WOOD.get());
                         safeAccept(output, ModBlocks.ASPEN_LEAVES.get());
                         safeAccept(output, ModBlocks.ASPEN_SAPLING.get());
+                        safeAccept(output, ModBlocks.ASPEN_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_ASPEN_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("aspen_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_aspen_twig").get());
 
                         safeAccept(output, ModBlocks.ALDER_LOG.get());
                         safeAccept(output, ModBlocks.ALDER_WOOD.get());
@@ -3341,6 +3487,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_ALDER_WOOD.get());
                         safeAccept(output, ModBlocks.ALDER_LEAVES.get());
                         safeAccept(output, ModBlocks.ALDER_SAPLING.get());
+                        safeAccept(output, ModBlocks.ALDER_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_ALDER_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("alder_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_alder_twig").get());
 
                         safeAccept(output, ModBlocks.BLACK_OAK_LOG.get());
                         safeAccept(output, ModBlocks.BLACK_OAK_WOOD.get());
@@ -3348,6 +3498,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_BLACK_OAK_WOOD.get());
                         safeAccept(output, ModBlocks.BLACK_OAK_LEAVES.get());
                         safeAccept(output, ModBlocks.BLACK_OAK_SAPLING.get());
+                        safeAccept(output, ModBlocks.BLACK_OAK_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_BLACK_OAK_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("black_oak_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_black_oak_twig").get());
 
                         safeAccept(output, ModBlocks.PINE_LOG.get());
                         safeAccept(output, ModBlocks.PINE_WOOD.get());
@@ -3355,6 +3509,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_PINE_WOOD.get());
                         safeAccept(output, ModBlocks.PINE_LEAVES.get());
                         safeAccept(output, ModBlocks.PINE_SAPLING.get());
+                        safeAccept(output, ModBlocks.PINE_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_PINE_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("pine_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_pine_twig").get());
 
                         safeAccept(output, ModBlocks.FIR_LOG.get());
                         safeAccept(output, ModBlocks.FIR_WOOD.get());
@@ -3362,6 +3520,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_FIR_WOOD.get());
                         safeAccept(output, ModBlocks.FIR_LEAVES.get());
                         safeAccept(output, ModBlocks.FIR_SAPLING.get());
+                        safeAccept(output, ModBlocks.FIR_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_FIR_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("fir_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_fir_twig").get());
 
                         safeAccept(output, ModBlocks.SENTINAL_LOG.get());
                         safeAccept(output, ModBlocks.SENTINAL_WOOD.get());
@@ -3369,6 +3531,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_SENTINAL_WOOD.get());
                         safeAccept(output, ModBlocks.SENTINAL_LEAVES.get());
                         safeAccept(output, ModBlocks.SENTINAL_SAPLING.get());
+                        safeAccept(output, ModBlocks.SENTINAL_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_SENTINAL_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("sentinal_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_sentinal_twig").get());
 
                         safeAccept(output, ModBlocks.IRONWOOD_LOG.get());
                         safeAccept(output, ModBlocks.IRONWOOD_WOOD.get());
@@ -3376,6 +3542,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_IRONWOOD_WOOD.get());
                         safeAccept(output, ModBlocks.IRONWOOD_LEAVES.get());
                         safeAccept(output, ModBlocks.IRONWOOD_SAPLING.get());
+                        safeAccept(output, ModBlocks.IRONWOOD_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_IRONWOOD_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("ironwood_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_ironwood_twig").get());
 
                         safeAccept(output, ModBlocks.BEECH_LOG.get());
                         safeAccept(output, ModBlocks.BEECH_WOOD.get());
@@ -3383,6 +3553,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_BEECH_WOOD.get());
                         safeAccept(output, ModBlocks.BEECH_LEAVES.get());
                         safeAccept(output, ModBlocks.BEECH_SAPLING.get());
+                        safeAccept(output, ModBlocks.BEECH_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_BEECH_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("beech_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_beech_twig").get());
 
                         safeAccept(output, ModBlocks.SOLDIER_PINE_LOG.get());
                         safeAccept(output, ModBlocks.SOLDIER_PINE_WOOD.get());
@@ -3390,6 +3564,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_SOLDIER_PINE_WOOD.get());
                         safeAccept(output, ModBlocks.SOLDIER_PINE_LEAVES.get());
                         safeAccept(output, ModBlocks.SOLDIER_PINE_SAPLING.get());
+                        safeAccept(output, ModBlocks.SOLDIER_PINE_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_SOLDIER_PINE_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("soldier_pine_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_soldier_pine_twig").get());
 
                         safeAccept(output, ModBlocks.ASH_LOG.get());
                         safeAccept(output, ModBlocks.ASH_WOOD.get());
@@ -3397,6 +3575,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_ASH_WOOD.get());
                         safeAccept(output, ModBlocks.ASH_LEAVES.get());
                         safeAccept(output, ModBlocks.ASH_SAPLING.get());
+                        safeAccept(output, ModBlocks.ASH_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_ASH_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("ash_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_ash_twig").get());
 
                         safeAccept(output, ModBlocks.HAWTHORN_LOG.get());
                         safeAccept(output, ModBlocks.HAWTHORN_WOOD.get());
@@ -3404,6 +3586,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_HAWTHORN_WOOD.get());
                         safeAccept(output, ModBlocks.HAWTHORN_LEAVES.get());
                         safeAccept(output, ModBlocks.HAWTHORN_SAPLING.get());
+                        safeAccept(output, ModBlocks.HAWTHORN_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_HAWTHORN_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("hawthorn_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_hawthorn_twig").get());
 
                         safeAccept(output, ModBlocks.BLACKBARK_LOG.get());
                         safeAccept(output, ModBlocks.BLACKBARK_WOOD.get());
@@ -3411,6 +3597,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_BLACKBARK_WOOD.get());
                         safeAccept(output, ModBlocks.BLACKBARK_LEAVES.get());
                         safeAccept(output, ModBlocks.BLACKBARK_SAPLING.get());
+                        safeAccept(output, ModBlocks.BLACKBARK_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_BLACKBARK_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("blackbark_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_blackbark_twig").get());
 
                         safeAccept(output, ModBlocks.BLOODWOOD_LOG.get());
                         safeAccept(output, ModBlocks.BLOODWOOD_WOOD.get());
@@ -3418,6 +3608,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_BLOODWOOD_WOOD.get());
                         safeAccept(output, ModBlocks.BLOODWOOD_LEAVES.get());
                         safeAccept(output, ModBlocks.BLOODWOOD_SAPLING.get());
+                        safeAccept(output, ModBlocks.BLOODWOOD_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_BLOODWOOD_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("bloodwood_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_bloodwood_twig").get());
 
                         safeAccept(output, ModBlocks.BLUE_MAHOE_LOG.get());
                         safeAccept(output, ModBlocks.BLUE_MAHOE_WOOD.get());
@@ -3425,6 +3619,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_BLUE_MAHOE_WOOD.get());
                         safeAccept(output, ModBlocks.BLUE_MAHOE_LEAVES.get());
                         safeAccept(output, ModBlocks.BLUE_MAHOE_SAPLING.get());
+                        safeAccept(output, ModBlocks.BLUE_MAHOE_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_BLUE_MAHOE_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("blue_mahoe_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_blue_mahoe_twig").get());
 
                         safeAccept(output, ModBlocks.COTTONWOOD_LOG.get());
                         safeAccept(output, ModBlocks.COTTONWOOD_WOOD.get());
@@ -3432,6 +3630,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_COTTONWOOD_WOOD.get());
                         safeAccept(output, ModBlocks.COTTONWOOD_LEAVES.get());
                         safeAccept(output, ModBlocks.COTTONWOOD_SAPLING.get());
+                        safeAccept(output, ModBlocks.COTTONWOOD_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_COTTONWOOD_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("cottonwood_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_cottonwood_twig").get());
 
                         safeAccept(output, ModBlocks.BLACK_COTTONWOOD_LOG.get());
                         safeAccept(output, ModBlocks.BLACK_COTTONWOOD_WOOD.get());
@@ -3439,6 +3641,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_BLACK_COTTONWOOD_WOOD.get());
                         safeAccept(output, ModBlocks.BLACK_COTTONWOOD_LEAVES.get());
                         safeAccept(output, ModBlocks.BLACK_COTTONWOOD_SAPLING.get());
+                        safeAccept(output, ModBlocks.BLACK_COTTONWOOD_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_BLACK_COTTONWOOD_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("black_cottonwood_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_black_cottonwood_twig").get());
 
                         safeAccept(output, ModBlocks.CINNAMON_LOG.get());
                         safeAccept(output, ModBlocks.CINNAMON_WOOD.get());
@@ -3446,6 +3652,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_CINNAMON_WOOD.get());
                         safeAccept(output, ModBlocks.CINNAMON_LEAVES.get());
                         safeAccept(output, ModBlocks.CINNAMON_SAPLING.get());
+                        safeAccept(output, ModBlocks.CINNAMON_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_CINNAMON_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("cinnamon_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_cinnamon_twig").get());
 
                         safeAccept(output, ModBlocks.CLOVE_LOG.get());
                         safeAccept(output, ModBlocks.CLOVE_WOOD.get());
@@ -3453,6 +3663,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_CLOVE_WOOD.get());
                         safeAccept(output, ModBlocks.CLOVE_LEAVES.get());
                         safeAccept(output, ModBlocks.CLOVE_SAPLING.get());
+                        safeAccept(output, ModBlocks.CLOVE_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_CLOVE_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("clove_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_clove_twig").get());
 
                         safeAccept(output, ModBlocks.EBONY_LOG.get());
                         safeAccept(output, ModBlocks.EBONY_WOOD.get());
@@ -3460,6 +3674,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_EBONY_WOOD.get());
                         safeAccept(output, ModBlocks.EBONY_LEAVES.get());
                         safeAccept(output, ModBlocks.EBONY_SAPLING.get());
+                        safeAccept(output, ModBlocks.EBONY_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_EBONY_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("ebony_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_ebony_twig").get());
 
                         safeAccept(output, ModBlocks.ELM_LOG.get());
                         safeAccept(output, ModBlocks.ELM_WOOD.get());
@@ -3467,6 +3685,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_ELM_WOOD.get());
                         safeAccept(output, ModBlocks.ELM_LEAVES.get());
                         safeAccept(output, ModBlocks.ELM_SAPLING.get());
+                        safeAccept(output, ModBlocks.ELM_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_ELM_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("elm_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_elm_twig").get());
 
                         safeAccept(output, ModBlocks.CEDAR_LOG.get());
                         safeAccept(output, ModBlocks.YEW_LOG.get());
@@ -3479,7 +3701,15 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.CEDAR_LEAVES.get());
                         safeAccept(output, ModBlocks.YEW_LEAVES.get());
                         safeAccept(output, ModBlocks.CEDAR_SAPLING.get());
+                        safeAccept(output, ModBlocks.CEDAR_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_CEDAR_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("cedar_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_cedar_twig").get());
                         safeAccept(output, ModBlocks.YEW_SAPLING.get());
+                        safeAccept(output, ModBlocks.YEW_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_YEW_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("yew_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_yew_twig").get());
 
                         safeAccept(output, ModBlocks.APPLE_LOG.get());
                         safeAccept(output, ModBlocks.APPLE_WOOD.get());
@@ -3487,6 +3717,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_APPLE_WOOD.get());
                         safeAccept(output, ModBlocks.APPLE_LEAVES.get());
                         safeAccept(output, ModBlocks.APPLE_SAPLING.get());
+                        safeAccept(output, ModBlocks.APPLE_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_APPLE_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("apple_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_apple_twig").get());
 
                         safeAccept(output, ModBlocks.GOLDENHEART_LOG.get());
                         safeAccept(output, ModBlocks.GOLDENHEART_WOOD.get());
@@ -3494,6 +3728,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_GOLDENHEART_WOOD.get());
                         safeAccept(output, ModBlocks.GOLDENHEART_LEAVES.get());
                         safeAccept(output, ModBlocks.GOLDENHEART_SAPLING.get());
+                        safeAccept(output, ModBlocks.GOLDENHEART_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_GOLDENHEART_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("goldenheart_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_goldenheart_twig").get());
 
                         safeAccept(output, ModBlocks.LINDEN_LOG.get());
                         safeAccept(output, ModBlocks.LINDEN_WOOD.get());
@@ -3501,6 +3739,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_LINDEN_WOOD.get());
                         safeAccept(output, ModBlocks.LINDEN_LEAVES.get());
                         safeAccept(output, ModBlocks.LINDEN_SAPLING.get());
+                        safeAccept(output, ModBlocks.LINDEN_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_LINDEN_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("linden_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_linden_twig").get());
 
                         safeAccept(output, ModBlocks.MAHOGANY_LOG.get());
                         safeAccept(output, ModBlocks.MAHOGANY_WOOD.get());
@@ -3508,6 +3750,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_MAHOGANY_WOOD.get());
                         safeAccept(output, ModBlocks.MAHOGANY_LEAVES.get());
                         safeAccept(output, ModBlocks.MAHOGANY_SAPLING.get());
+                        safeAccept(output, ModBlocks.MAHOGANY_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_MAHOGANY_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("mahogany_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_mahogany_twig").get());
 
                         safeAccept(output, ModBlocks.MAPLE_LOG.get());
                         safeAccept(output, ModBlocks.MAPLE_WOOD.get());
@@ -3515,6 +3761,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_MAPLE_WOOD.get());
                         safeAccept(output, ModBlocks.MAPLE_LEAVES.get());
                         safeAccept(output, ModBlocks.MAPLE_SAPLING.get());
+                        safeAccept(output, ModBlocks.MAPLE_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_MAPLE_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("maple_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_maple_twig").get());
 
                         safeAccept(output, ModBlocks.MYRRH_LOG.get());
                         safeAccept(output, ModBlocks.MYRRH_WOOD.get());
@@ -3522,6 +3772,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_MYRRH_WOOD.get());
                         safeAccept(output, ModBlocks.MYRRH_LEAVES.get());
                         safeAccept(output, ModBlocks.MYRRH_SAPLING.get());
+                        safeAccept(output, ModBlocks.MYRRH_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_MYRRH_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("myrrh_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_myrrh_twig").get());
 
                         safeAccept(output, ModBlocks.REDWOOD_LOG.get());
                         safeAccept(output, ModBlocks.REDWOOD_WOOD.get());
@@ -3529,6 +3783,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_REDWOOD_WOOD.get());
                         safeAccept(output, ModBlocks.REDWOOD_LEAVES.get());
                         safeAccept(output, ModBlocks.REDWOOD_SAPLING.get());
+                        safeAccept(output, ModBlocks.REDWOOD_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_REDWOOD_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("redwood_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_redwood_twig").get());
 
                         safeAccept(output, ModBlocks.CHESTNUT_LOG.get());
                         safeAccept(output, ModBlocks.CHESTNUT_WOOD.get());
@@ -3536,6 +3794,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_CHESTNUT_WOOD.get());
                         safeAccept(output, ModBlocks.CHESTNUT_LEAVES.get());
                         safeAccept(output, ModBlocks.CHESTNUT_SAPLING.get());
+                        safeAccept(output, ModBlocks.CHESTNUT_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_CHESTNUT_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("chestnut_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_chestnut_twig").get());
 
                         safeAccept(output, ModBlocks.WILLOW_LOG.get());
                         safeAccept(output, ModBlocks.WILLOW_WOOD.get());
@@ -3543,6 +3805,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_WILLOW_WOOD.get());
                         safeAccept(output, ModBlocks.WILLOW_LEAVES.get());
                         safeAccept(output, ModBlocks.WILLOW_SAPLING.get());
+                        safeAccept(output, ModBlocks.WILLOW_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_WILLOW_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("willow_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_willow_twig").get());
 
                         safeAccept(output, ModBlocks.WORMTREE_LOG.get());
                         safeAccept(output, ModBlocks.WORMTREE_WOOD.get());
@@ -3550,6 +3816,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_WORMTREE_WOOD.get());
                         safeAccept(output, ModBlocks.WORMTREE_LEAVES.get());
                         safeAccept(output, ModBlocks.WORMTREE_SAPLING.get());
+                        safeAccept(output, ModBlocks.WORMTREE_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_WORMTREE_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("wormtree_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_wormtree_twig").get());
 
                         safeAccept(output, ModBlocks.NIGHTWOOD_LOG.get());
                         safeAccept(output, ModBlocks.NIGHTWOOD_WOOD.get());
@@ -3557,6 +3827,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_NIGHTWOOD_WOOD.get());
                         safeAccept(output, ModBlocks.NIGHTWOOD_LEAVES.get());
                         safeAccept(output, ModBlocks.NIGHTWOOD_SAPLING.get());
+                        safeAccept(output, ModBlocks.NIGHTWOOD_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_NIGHTWOOD_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("nightwood_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_nightwood_twig").get());
 
                         safeAccept(output, ModBlocks.PURPLEHEART_LOG.get());
                         safeAccept(output, ModBlocks.PURPLEHEART_WOOD.get());
@@ -3564,6 +3838,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_PURPLEHEART_WOOD.get());
                         safeAccept(output, ModBlocks.PURPLEHEART_LEAVES.get());
                         safeAccept(output, ModBlocks.PURPLEHEART_SAPLING.get());
+                        safeAccept(output, ModBlocks.PURPLEHEART_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_PURPLEHEART_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("purpleheart_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_purpleheart_twig").get());
 
                         safeAccept(output, ModBlocks.TIGERWOOD_LOG.get());
                         safeAccept(output, ModBlocks.TIGERWOOD_WOOD.get());
@@ -3571,6 +3849,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_TIGERWOOD_WOOD.get());
                         safeAccept(output, ModBlocks.TIGERWOOD_LEAVES.get());
                         safeAccept(output, ModBlocks.TIGERWOOD_SAPLING.get());
+                        safeAccept(output, ModBlocks.TIGERWOOD_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_TIGERWOOD_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("tigerwood_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_tigerwood_twig").get());
 
                         safeAccept(output, ModBlocks.SANDALWOOD_LOG.get());
                         safeAccept(output, ModBlocks.SANDALWOOD_WOOD.get());
@@ -3578,6 +3860,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_SANDALWOOD_WOOD.get());
                         safeAccept(output, ModBlocks.SANDALWOOD_LEAVES.get());
                         safeAccept(output, ModBlocks.SANDALWOOD_SAPLING.get());
+                        safeAccept(output, ModBlocks.SANDALWOOD_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_SANDALWOOD_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("sandalwood_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_sandalwood_twig").get());
 
                         safeAccept(output, ModBlocks.SANDBEGGAR_LOG.get());
                         safeAccept(output, ModBlocks.SANDBEGGAR_WOOD.get());
@@ -3585,6 +3871,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_SANDBEGGAR_WOOD.get());
                         safeAccept(output, ModBlocks.SANDBEGGAR_LEAVES.get());
                         safeAccept(output, ModBlocks.SANDBEGGAR_SAPLING.get());
+                        safeAccept(output, ModBlocks.SANDBEGGAR_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_SANDBEGGAR_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("sandbeggar_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_sandbeggar_twig").get());
 
                         safeAccept(output, ModBlocks.APRICOT_LOG.get());
                         safeAccept(output, ModBlocks.APRICOT_WOOD.get());
@@ -3592,6 +3882,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_APRICOT_WOOD.get());
                         safeAccept(output, ModBlocks.APRICOT_LEAVES.get());
                         safeAccept(output, ModBlocks.APRICOT_SAPLING.get());
+                        safeAccept(output, ModBlocks.APRICOT_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_APRICOT_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("apricot_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_apricot_twig").get());
 
                         safeAccept(output, ModBlocks.BLACKTHORN_LOG.get());
                         safeAccept(output, ModBlocks.BLACKTHORN_WOOD.get());
@@ -3599,6 +3893,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_BLACKTHORN_WOOD.get());
                         safeAccept(output, ModBlocks.BLACKTHORN_LEAVES.get());
                         safeAccept(output, ModBlocks.BLACKTHORN_SAPLING.get());
+                        safeAccept(output, ModBlocks.BLACKTHORN_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_BLACKTHORN_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("blackthorn_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_blackthorn_twig").get());
 
                         safeAccept(output, ModBlocks.RED_CHERRY_LOG.get());
                         safeAccept(output, ModBlocks.RED_CHERRY_WOOD.get());
@@ -3606,6 +3904,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_RED_CHERRY_WOOD.get());
                         safeAccept(output, ModBlocks.RED_CHERRY_LEAVES.get());
                         safeAccept(output, ModBlocks.RED_CHERRY_SAPLING.get());
+                        safeAccept(output, ModBlocks.RED_CHERRY_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_RED_CHERRY_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("red_cherry_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_red_cherry_twig").get());
 
                         safeAccept(output, ModBlocks.BLACK_CHERRY_LOG.get());
                         safeAccept(output, ModBlocks.BLACK_CHERRY_WOOD.get());
@@ -3613,6 +3915,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_BLACK_CHERRY_WOOD.get());
                         safeAccept(output, ModBlocks.BLACK_CHERRY_LEAVES.get());
                         safeAccept(output, ModBlocks.BLACK_CHERRY_SAPLING.get());
+                        safeAccept(output, ModBlocks.BLACK_CHERRY_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_BLACK_CHERRY_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("black_cherry_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_black_cherry_twig").get());
 
                         safeAccept(output, ModBlocks.WHITE_CHERRY_LOG.get());
                         safeAccept(output, ModBlocks.WHITE_CHERRY_WOOD.get());
@@ -3620,6 +3926,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_WHITE_CHERRY_WOOD.get());
                         safeAccept(output, ModBlocks.WHITE_CHERRY_LEAVES.get());
                         safeAccept(output, ModBlocks.WHITE_CHERRY_SAPLING.get());
+                        safeAccept(output, ModBlocks.WHITE_CHERRY_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_WHITE_CHERRY_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("white_cherry_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_white_cherry_twig").get());
 
                         safeAccept(output, ModBlocks.CRABAPPLE_LOG.get());
                         safeAccept(output, ModBlocks.CRABAPPLE_WOOD.get());
@@ -3627,6 +3937,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_CRABAPPLE_WOOD.get());
                         safeAccept(output, ModBlocks.CRABAPPLE_LEAVES.get());
                         safeAccept(output, ModBlocks.CRABAPPLE_SAPLING.get());
+                        safeAccept(output, ModBlocks.CRABAPPLE_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_CRABAPPLE_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("crabapple_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_crabapple_twig").get());
 
                         safeAccept(output, ModBlocks.DATE_PALM_LOG.get());
                         safeAccept(output, ModBlocks.DATE_PALM_WOOD.get());
@@ -3634,6 +3948,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_DATE_PALM_WOOD.get());
                         safeAccept(output, ModBlocks.DATE_PALM_LEAVES.get());
                         safeAccept(output, ModBlocks.DATE_PALM_SAPLING.get());
+                        safeAccept(output, ModBlocks.DATE_PALM_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_DATE_PALM_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("date_palm_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_date_palm_twig").get());
 
                         safeAccept(output, ModBlocks.FIG_LOG.get());
                         safeAccept(output, ModBlocks.FIG_WOOD.get());
@@ -3641,6 +3959,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_FIG_WOOD.get());
                         safeAccept(output, ModBlocks.FIG_LEAVES.get());
                         safeAccept(output, ModBlocks.FIG_SAPLING.get());
+                        safeAccept(output, ModBlocks.FIG_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_FIG_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("fig_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_fig_twig").get());
 
                         safeAccept(output, ModBlocks.LEMON_LOG.get());
                         safeAccept(output, ModBlocks.LEMON_WOOD.get());
@@ -3648,6 +3970,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_LEMON_WOOD.get());
                         safeAccept(output, ModBlocks.LEMON_LEAVES.get());
                         safeAccept(output, ModBlocks.LEMON_SAPLING.get());
+                        safeAccept(output, ModBlocks.LEMON_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_LEMON_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("lemon_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_lemon_twig").get());
 
                         safeAccept(output, ModBlocks.LIME_LOG.get());
                         safeAccept(output, ModBlocks.LIME_WOOD.get());
@@ -3655,6 +3981,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_LIME_WOOD.get());
                         safeAccept(output, ModBlocks.LIME_LEAVES.get());
                         safeAccept(output, ModBlocks.LIME_SAPLING.get());
+                        safeAccept(output, ModBlocks.LIME_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_LIME_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("lime_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_lime_twig").get());
 
                         safeAccept(output, ModBlocks.OLIVE_LOG.get());
                         safeAccept(output, ModBlocks.OLIVE_WOOD.get());
@@ -3662,6 +3992,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_OLIVE_WOOD.get());
                         safeAccept(output, ModBlocks.OLIVE_LEAVES.get());
                         safeAccept(output, ModBlocks.OLIVE_SAPLING.get());
+                        safeAccept(output, ModBlocks.OLIVE_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_OLIVE_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("olive_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_olive_twig").get());
 
                         safeAccept(output, ModBlocks.ORANGE_LOG.get());
                         safeAccept(output, ModBlocks.ORANGE_WOOD.get());
@@ -3669,6 +4003,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_ORANGE_WOOD.get());
                         safeAccept(output, ModBlocks.ORANGE_LEAVES.get());
                         safeAccept(output, ModBlocks.ORANGE_SAPLING.get());
+                        safeAccept(output, ModBlocks.ORANGE_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_ORANGE_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("orange_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_orange_twig").get());
 
                         safeAccept(output, ModBlocks.PEACH_LOG.get());
                         safeAccept(output, ModBlocks.PEACH_WOOD.get());
@@ -3676,6 +4014,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_PEACH_WOOD.get());
                         safeAccept(output, ModBlocks.PEACH_LEAVES.get());
                         safeAccept(output, ModBlocks.PEACH_SAPLING.get());
+                        safeAccept(output, ModBlocks.PEACH_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_PEACH_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("peach_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_peach_twig").get());
 
                         safeAccept(output, ModBlocks.PEAR_LOG.get());
                         safeAccept(output, ModBlocks.PEAR_WOOD.get());
@@ -3683,6 +4025,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_PEAR_WOOD.get());
                         safeAccept(output, ModBlocks.PEAR_LEAVES.get());
                         safeAccept(output, ModBlocks.PEAR_SAPLING.get());
+                        safeAccept(output, ModBlocks.PEAR_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_PEAR_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("pear_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_pear_twig").get());
 
                         safeAccept(output, ModBlocks.PERSIMMON_LOG.get());
                         safeAccept(output, ModBlocks.PERSIMMON_WOOD.get());
@@ -3690,6 +4036,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_PERSIMMON_WOOD.get());
                         safeAccept(output, ModBlocks.PERSIMMON_LEAVES.get());
                         safeAccept(output, ModBlocks.PERSIMMON_SAPLING.get());
+                        safeAccept(output, ModBlocks.PERSIMMON_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_PERSIMMON_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("persimmon_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_persimmon_twig").get());
 
                         safeAccept(output, ModBlocks.PINK_IVORY_LOG.get());
                         safeAccept(output, ModBlocks.PINK_IVORY_WOOD.get());
@@ -3697,6 +4047,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_PINK_IVORY_WOOD.get());
                         safeAccept(output, ModBlocks.PINK_IVORY_LEAVES.get());
                         safeAccept(output, ModBlocks.PINK_IVORY_SAPLING.get());
+                        safeAccept(output, ModBlocks.PINK_IVORY_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_PINK_IVORY_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("pink_ivory_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_pink_ivory_twig").get());
 
                         safeAccept(output, ModBlocks.PLUM_LOG.get());
                         safeAccept(output, ModBlocks.PLUM_WOOD.get());
@@ -3704,6 +4058,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_PLUM_WOOD.get());
                         safeAccept(output, ModBlocks.PLUM_LEAVES.get());
                         safeAccept(output, ModBlocks.PLUM_SAPLING.get());
+                        safeAccept(output, ModBlocks.PLUM_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_PLUM_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("plum_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_plum_twig").get());
 
                         safeAccept(output, ModBlocks.POMEGRANATE_LOG.get());
                         safeAccept(output, ModBlocks.POMEGRANATE_WOOD.get());
@@ -3711,6 +4069,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_POMEGRANATE_WOOD.get());
                         safeAccept(output, ModBlocks.POMEGRANATE_LEAVES.get());
                         safeAccept(output, ModBlocks.POMEGRANATE_SAPLING.get());
+                        safeAccept(output, ModBlocks.POMEGRANATE_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_POMEGRANATE_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("pomegranate_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_pomegranate_twig").get());
 
                         safeAccept(output, ModBlocks.PRUNE_LOG.get());
                         safeAccept(output, ModBlocks.PRUNE_WOOD.get());
@@ -3718,6 +4080,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_PRUNE_WOOD.get());
                         safeAccept(output, ModBlocks.PRUNE_LEAVES.get());
                         safeAccept(output, ModBlocks.PRUNE_SAPLING.get());
+                        safeAccept(output, ModBlocks.PRUNE_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_PRUNE_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("prune_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_prune_twig").get());
 
                         safeAccept(output, ModBlocks.ALMOND_LOG.get());
                         safeAccept(output, ModBlocks.ALMOND_WOOD.get());
@@ -3725,6 +4091,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_ALMOND_WOOD.get());
                         safeAccept(output, ModBlocks.ALMOND_LEAVES.get());
                         safeAccept(output, ModBlocks.ALMOND_SAPLING.get());
+                        safeAccept(output, ModBlocks.ALMOND_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_ALMOND_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("almond_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_almond_twig").get());
 
                         safeAccept(output, ModBlocks.NUTMEG_LOG.get());
                         safeAccept(output, ModBlocks.NUTMEG_WOOD.get());
@@ -3732,6 +4102,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_NUTMEG_WOOD.get());
                         safeAccept(output, ModBlocks.NUTMEG_LEAVES.get());
                         safeAccept(output, ModBlocks.NUTMEG_SAPLING.get());
+                        safeAccept(output, ModBlocks.NUTMEG_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_NUTMEG_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("nutmeg_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_nutmeg_twig").get());
 
                         safeAccept(output, ModBlocks.HEMLOCK_LOG.get());
                         safeAccept(output, ModBlocks.HEMLOCK_WOOD.get());
@@ -3739,6 +4113,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.STRIPPED_HEMLOCK_WOOD.get());
                         safeAccept(output, ModBlocks.HEMLOCK_LEAVES.get());
                         safeAccept(output, ModBlocks.HEMLOCK_SAPLING.get());
+                        safeAccept(output, ModBlocks.HEMLOCK_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_HEMLOCK_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("hemlock_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_hemlock_twig").get());
 
                         safeAccept(output, ModBlocks.BELLFLOWER.get());
                         safeAccept(output, ModBlocks.BLACK_LOTUS.get());
@@ -3809,8 +4187,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.PIPERS_GRASS.get());
                         safeAccept(output, ModBlocks.REEDS.get());
                         safeAccept(output, ModBlocks.SHORT_REEDS.get());
-                        safeAccept(output, ModBlocks.RUSHES.get());
                         safeAccept(output, ModBlocks.QUAGMIRE.get());
+                        safeAccept(output, ModBlocks.HOT_COALS.get());
 
                         // wild crops
                         safeAccept(output, ModBlocks.WILD_WHEAT.get());
@@ -3887,6 +4265,42 @@ public class ModTabs {
                         output.accept(ModItems.DEEPSLATE_PLATINUM_ORE.get());
                         output.accept(ModItems.DEEPSLATE_ZINC_ORE.get());
 
+                        safeAccept(output, ModBlocks.OAK_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_OAK_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("oak_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_oak_twig").get());
+                        safeAccept(output, ModBlocks.SPRUCE_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_SPRUCE_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("spruce_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_spruce_twig").get());
+                        safeAccept(output, ModBlocks.BIRCH_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_BIRCH_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("birch_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_birch_twig").get());
+                        safeAccept(output, ModBlocks.JUNGLE_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_JUNGLE_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("jungle_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_jungle_twig").get());
+                        safeAccept(output, ModBlocks.ACACIA_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_ACACIA_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("acacia_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_acacia_twig").get());
+                        safeAccept(output, ModBlocks.DARK_OAK_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_DARK_OAK_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("dark_oak_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_dark_oak_twig").get());
+                        safeAccept(output, ModBlocks.MANGROVE_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_MANGROVE_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("mangrove_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_mangrove_twig").get());
+                        safeAccept(output, ModBlocks.CHERRY_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_CHERRY_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("cherry_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_cherry_twig").get());
+                        safeAccept(output, ModBlocks.PALE_OAK_BRANCH.get());
+                        safeAccept(output, ModBlocks.STRIPPED_PALE_OAK_BRANCH.get());
+                        safeAccept(output, ModBlocks.TWIGS.get("pale_oak_twig").get());
+                        safeAccept(output, ModBlocks.TWIGS.get("stripped_pale_oak_twig").get());
                     })
                     .build());
 
