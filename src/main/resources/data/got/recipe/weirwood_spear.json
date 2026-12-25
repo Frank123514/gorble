@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "W": "got:weirwood_planks",
+    "S": "got:spear_shaft"
+  },
+  "pattern": [
+    "  W",
+    " W ",
+    "S  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "got:weirwood_spear"
+  }
+}

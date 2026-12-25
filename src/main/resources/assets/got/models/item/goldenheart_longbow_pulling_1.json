@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "got:item/longbow_pulling_0"
+    "layer0": "got:item/goldenheart_longbow_pulling_1"
   },
   "display": {
     "thirdperson_righthand": {

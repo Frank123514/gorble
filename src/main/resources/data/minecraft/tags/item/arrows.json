@@ -2,6 +2,8 @@
   "replace": false,
   "values": [
     "got:bronze_arrow",
-    "got:steel_arrow"
+    "got:steel_arrow",
+    "got:weirwood_arrow",
+    "got:dragonglass_arrow"
   ]
 }

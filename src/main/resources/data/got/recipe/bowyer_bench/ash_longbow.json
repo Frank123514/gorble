@@ -6,11 +6,11 @@
     " #-"
   ],
   "key": {
-    "#": "minecraft:stick",
+    "#": "got:ash_planks",
     "-": "minecraft:string"
   },
   "result": {
-    "id": "got:longbow",
+    "id": "got:ash_longbow",
     "count": 1
   }
 }

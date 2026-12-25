@@ -30,6 +30,8 @@ public class MetalArrowEntity extends AbstractArrow {
     @Override
     protected ItemStack getDefaultPickupItem() {
         if (getType() == ModEntities.STEEL_ARROW.get()) return new ItemStack(ModItems.STEEL_ARROW.get());
+        if (getType() == ModEntities.WEIRWOOD_ARROW.get()) return new ItemStack(ModItems.WEIRWOOD_ARROW.get());
+        if (getType() == ModEntities.DRAGONGLASS_ARROW.get()) return new ItemStack(ModItems.DRAGONGLASS_ARROW.get());
         return new ItemStack(ModItems.BRONZE_ARROW.get());
     }
 }

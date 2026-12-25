@@ -2786,7 +2786,14 @@ public class ModTabs {
                     .icon(() -> new ItemStack(ModItems.BRONZE_LONGSWORD_CROSSGUARD_POMMEL.get()))
                     .displayItems((params, output) -> {
 
-                        output.accept(ModItems.LONGBOW.get());
+                        output.accept(ModItems.ELM_LONGBOW.get());
+                        output.accept(ModItems.YEW_LONGBOW.get());
+                        output.accept(ModItems.ASH_LONGBOW.get());
+                        output.accept(ModItems.GOLDENHEART_LONGBOW.get());
+                        output.accept(ModItems.DRAGONBONE_LONGBOW.get());
+                        output.accept(ModItems.WEIRWOOD_BOW.get());
+                        output.accept(ModItems.WEIRWOOD_SPEAR.get());
+                        output.accept(ModItems.DRAGONGLASS_SPEAR.get());
                         output.accept(ModItems.WOODEN_SPEAR.get());
                         output.accept(ModItems.STONE_SPEAR.get());
                         output.accept(ModItems.IRON_SHORTSWORD_CROSSGUARD_POMMEL.get());
@@ -3113,6 +3120,8 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.BOWYER_BENCH.get());
                         output.accept(ModItems.BRONZE_ARROW.get());
                         output.accept(ModItems.STEEL_ARROW.get());
+                        output.accept(ModItems.WEIRWOOD_ARROW.get());
+                        output.accept(ModItems.DRAGONGLASS_ARROW.get());
                         output.accept(ModItems.SPEAR_SHAFT.get());
                         safeAccept(output, ModBlocks.BELLOWS.get());
 

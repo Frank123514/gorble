@@ -48,6 +48,10 @@ public class ModEntities {
             BRONZE_ARROW = metalArrow("bronze_arrow");
     public static final DeferredHolder<EntityType<?>, EntityType<net.got.event.entity.projectile.MetalArrowEntity>>
             STEEL_ARROW = metalArrow("steel_arrow");
+    public static final DeferredHolder<EntityType<?>, EntityType<net.got.event.entity.projectile.MetalArrowEntity>>
+            WEIRWOOD_ARROW = metalArrow("weirwood_arrow");
+    public static final DeferredHolder<EntityType<?>, EntityType<net.got.event.entity.projectile.MetalArrowEntity>>
+            DRAGONGLASS_ARROW = metalArrow("dragonglass_arrow");
 
     private static DeferredHolder<EntityType<?>, EntityType<net.got.event.entity.projectile.MetalArrowEntity>>
     metalArrow(String id) {

@@ -317,6 +317,8 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModEntities.NORTHMAN.get(),    ctx -> new SmallfolkRenderer<>(ctx, NorthmanEntity.MALE_TEXTURES,    NorthmanEntity.FEMALE_TEXTURES));
         event.registerEntityRenderer(ModEntities.BRONZE_ARROW.get(), ctx -> new net.got.event.entity.client.projectile.MetalArrowRenderer(ctx, "bronze"));
         event.registerEntityRenderer(ModEntities.STEEL_ARROW.get(), ctx -> new net.got.event.entity.client.projectile.MetalArrowRenderer(ctx, "steel"));
+        event.registerEntityRenderer(ModEntities.WEIRWOOD_ARROW.get(), ctx -> new net.got.event.entity.client.projectile.MetalArrowRenderer(ctx, "weirwood"));
+        event.registerEntityRenderer(ModEntities.DRAGONGLASS_ARROW.get(), ctx -> new net.got.event.entity.client.projectile.MetalArrowRenderer(ctx, "dragonglass"));
         event.registerEntityRenderer(ModEntities.FREEFOLK.get(),    ctx -> new SmallfolkRenderer<>(ctx, FreefolkEntity.MALE_TEXTURES,    FreefolkEntity.FEMALE_TEXTURES));
 
 

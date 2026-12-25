@@ -43,6 +43,7 @@ public class ModItems {
         alias("cuisses");
         renamed("leather_hauberk", "boiled_leather_hauberk");
         renamed("wool_breeches", "leather_breeches");
+        renamed("longbow", "elm_longbow");
     }
 
     private static void renamed(String old, String now) {
@@ -2082,8 +2083,18 @@ public class ModItems {
     public static final DeferredItem<HoeItem>    STEEL_HOE       = REGISTRY.registerItem("steel_hoe",
             p -> new HoeItem(ModTiers.STEEL, 0.0f, -3.0f, p));
 
-    public static final DeferredItem<BowItem> LONGBOW = REGISTRY.registerItem("longbow",
+    public static final DeferredItem<BowItem> ELM_LONGBOW = REGISTRY.registerItem("elm_longbow",
             p -> new BowItem(p.durability(384).enchantable(1)));
+    public static final DeferredItem<BowItem> YEW_LONGBOW = REGISTRY.registerItem("yew_longbow",
+            p -> new BowItem(p.durability(480).enchantable(1)));
+    public static final DeferredItem<BowItem> ASH_LONGBOW = REGISTRY.registerItem("ash_longbow",
+            p -> new BowItem(p.durability(420).enchantable(1)));
+    public static final DeferredItem<BowItem> GOLDENHEART_LONGBOW = REGISTRY.registerItem("goldenheart_longbow",
+            p -> new BowItem(p.durability(768).enchantable(1)));
+    public static final DeferredItem<BowItem> DRAGONBONE_LONGBOW = REGISTRY.registerItem("dragonbone_longbow",
+            p -> new BowItem(p.durability(1200).enchantable(1)));
+    public static final DeferredItem<BowItem> WEIRWOOD_BOW = REGISTRY.registerItem("weirwood_bow",
+            p -> new BowItem(p.durability(900).enchantable(1)));
 
     // Custom headwear from the AWOIAF Armament#Headwear page -- each renders
     // with its own custom model via GotHelmItem instead of vanilla's flat head box.
@@ -2303,6 +2314,10 @@ public class ModItems {
             p -> new net.got.item.MetalArrowItem(p, () -> ModEntities.BRONZE_ARROW.get(), 2.25));
     public static final DeferredItem<Item> STEEL_ARROW = REGISTRY.registerItem("steel_arrow",
             p -> new net.got.item.MetalArrowItem(p, () -> ModEntities.STEEL_ARROW.get(), 3.0));
+    public static final DeferredItem<Item> WEIRWOOD_ARROW = REGISTRY.registerItem("weirwood_arrow",
+            p -> new net.got.item.MetalArrowItem(p, () -> ModEntities.WEIRWOOD_ARROW.get(), 2.5));
+    public static final DeferredItem<Item> DRAGONGLASS_ARROW = REGISTRY.registerItem("dragonglass_arrow",
+            p -> new net.got.item.MetalArrowItem(p, () -> ModEntities.DRAGONGLASS_ARROW.get(), 2.75));
     public static final DeferredItem<Item> BRONZE_SPEAR_HEAD          = simple("bronze_spear_head");
     public static final DeferredItem<Item> BRONZE_ARROWHEAD           = simple("bronze_arrowhead");
     public static final DeferredItem<Item> BRONZE_SHORT_AXE_HEAD      = simple("bronze_short_axe_head");
@@ -2386,6 +2401,8 @@ public class ModItems {
     public static final DeferredItem<Item> IRON_SPEAR   = REGISTRY.registerItem("iron_spear",   p -> new Item(p.sword(ToolMaterial.IRON, 3.0f, -2.6f)));
     public static final DeferredItem<Item> BRONZE_SPEAR = REGISTRY.registerItem("bronze_spear", p -> new Item(p.sword(ModTiers.BRONZE,   3.0f, -2.6f)));
     public static final DeferredItem<Item> STEEL_SPEAR  = REGISTRY.registerItem("steel_spear",  p -> new Item(p.sword(ModTiers.STEEL,    3.0f, -2.6f)));
+    public static final DeferredItem<Item> WEIRWOOD_SPEAR    = REGISTRY.registerItem("weirwood_spear",    p -> new Item(p.sword(ToolMaterial.IRON,  3.0f, -2.4f)));
+    public static final DeferredItem<Item> DRAGONGLASS_SPEAR = REGISTRY.registerItem("dragonglass_spear", p -> new Item(p.sword(ToolMaterial.STONE, 5.0f, -2.6f)));
 
     public static final DeferredItem<SpawnEggItem> NORTHMAN_SPAWN_EGG = REGISTRY.registerItem(
             "northman_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.NORTHMAN.get())));

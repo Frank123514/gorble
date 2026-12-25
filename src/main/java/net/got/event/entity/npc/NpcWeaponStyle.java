@@ -58,7 +58,9 @@ public enum NpcWeaponStyle {
                 || stack.is(ModItems.STONE_SPEAR.get())
                 || stack.is(ModItems.IRON_SPEAR.get())
                 || stack.is(ModItems.BRONZE_SPEAR.get())
-                || stack.is(ModItems.STEEL_SPEAR.get())) {
+                || stack.is(ModItems.STEEL_SPEAR.get())
+                || stack.is(ModItems.WEIRWOOD_SPEAR.get())
+                || stack.is(ModItems.DRAGONGLASS_SPEAR.get())) {
             return SPEAR;
         }
 

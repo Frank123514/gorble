@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "got:item/longbow"
+    "layer0": "got:item/elm_longbow"
   },
   "display": {
     "thirdperson_righthand": {
