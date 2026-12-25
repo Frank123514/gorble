@@ -1,0 +1,17 @@
+{
+  "type": "got:fletcher_bench",
+  "pattern": [
+    "H",
+    "S",
+    "F"
+  ],
+  "key": {
+    "H": "got:bronze_arrowhead",
+    "S": "got:shaft",
+    "F": "minecraft:feather"
+  },
+  "result": {
+    "id": "got:bronze_arrow",
+    "count": 1
+  }
+}

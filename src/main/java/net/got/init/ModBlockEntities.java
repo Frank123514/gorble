@@ -46,7 +46,9 @@ public class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SmithingBenchBlockEntity>> SMITHING_BENCH =
             REGISTRY.register("smithing_bench", () ->
                     new BlockEntityType<>(SmithingBenchBlockEntity::new,
-                            Set.of(ModBlocks.SMITHING_BENCH.get())));
+                            Set.of(ModBlocks.SMITHING_BENCH.get(),
+                                    ModBlocks.BOWYER_BENCH.get(),
+                                    net.minecraft.world.level.block.Blocks.FLETCHING_TABLE)));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BellowsBlockEntity>> BELLOWS =
             REGISTRY.register("bellows", () ->

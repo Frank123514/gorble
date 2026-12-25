@@ -1,0 +1,16 @@
+{
+  "type": "got:smithing_bench",
+  "pattern": [
+    "XX",
+    "XS",
+    " S"
+  ],
+  "key": {
+    "X": "minecraft:iron_ingot",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "minecraft:iron_axe",
+    "count": 1
+  }
+}

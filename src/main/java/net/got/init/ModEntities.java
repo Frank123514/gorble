@@ -44,6 +44,24 @@ public class ModEntities {
                                 Identifier.fromNamespaceAndPath(GotMod.MODID, id))));
     }
 
+    public static final DeferredHolder<EntityType<?>, EntityType<net.got.event.entity.projectile.MetalArrowEntity>>
+            BRONZE_ARROW = metalArrow("bronze_arrow");
+    public static final DeferredHolder<EntityType<?>, EntityType<net.got.event.entity.projectile.MetalArrowEntity>>
+            STEEL_ARROW = metalArrow("steel_arrow");
+
+    private static DeferredHolder<EntityType<?>, EntityType<net.got.event.entity.projectile.MetalArrowEntity>>
+    metalArrow(String id) {
+        return REGISTRY.register(id, () ->
+                EntityType.Builder.<net.got.event.entity.projectile.MetalArrowEntity>of(
+                                net.got.event.entity.projectile.MetalArrowEntity::new, MobCategory.MISC)
+                        .sized(0.5f, 0.5f)
+                        .eyeHeight(0.13f)
+                        .clientTrackingRange(4)
+                        .updateInterval(20)
+                        .build(ResourceKey.create(Registries.ENTITY_TYPE,
+                                Identifier.fromNamespaceAndPath(GotMod.MODID, id))));
+    }
+
     // ── Tier-1 Smallfolk (civilians) ──────────────────────────────────────────
 
     public static final DeferredHolder<EntityType<?>, EntityType<NorthmanEntity>>    NORTHMAN    = smallfolk("northman",    NorthmanEntity::new);

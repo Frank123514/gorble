@@ -4,8 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.got.init.ModRecipeSerializers;
-import net.got.init.ModRecipeTypes;
+import net.got.block.BenchKind;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -29,8 +28,8 @@ import java.util.Optional;
  * <pre>{ "type": "got:smithing_bench", "ingredients": ["got:a", "got:b"], "result": {...} }</pre>
  *
  * <p><b>Positional</b> ("pattern" + "key"): works like a vanilla shaped recipe, so the parts
- * must sit in the stated arrangement. The arrangement may be anywhere in the grid, but it
- * is not mirrored. A space in the pattern is an empty slot.
+ * must sit in the stated arrangement. The arrangement may be anywhere in the grid, and may
+ * be mirrored. A space in the pattern is an empty slot.
  *
  * <pre>{ "type": "got:smithing_bench", "pattern": [" H", "S "],
  *        "key": { "H": "got:iron_spear_head", "S": "got:shaft" }, "result": {...} }</pre>
@@ -41,6 +40,7 @@ public class SmithingBenchRecipe implements Recipe<SmithingBenchRecipeInput> {
 
     public static final int GRID = 3;
 
+    private final BenchKind               kind;
     private final List<Ingredient>        ingredients; // shapeless form; empty when positional
     private final List<String>            pattern;     // positional form; empty when shapeless
     private final Map<String, Ingredient> key;
@@ -52,8 +52,9 @@ public class SmithingBenchRecipe implements Recipe<SmithingBenchRecipeInput> {
     private final List<Optional<Ingredient>> cells;
     private final String                     error;    // non-null if the definition is invalid
 
-    public SmithingBenchRecipe(List<Ingredient> ingredients, List<String> pattern,
+    public SmithingBenchRecipe(BenchKind kind, List<Ingredient> ingredients, List<String> pattern,
                                Map<String, Ingredient> key, ItemStack result) {
+        this.kind        = kind;
         this.ingredients = ingredients;
         this.pattern     = pattern;
         this.key         = key;
@@ -112,6 +113,20 @@ public class SmithingBenchRecipe implements Recipe<SmithingBenchRecipeInput> {
 
     public ItemStack getResult() { return result; }
 
+    /** What goes in each of the 9 grid slots when the recipe book lays this recipe out. */
+    public List<Optional<Ingredient>> gridLayout() {
+        List<Optional<Ingredient>> grid = new ArrayList<>();
+        for (int i = 0; i < GRID * GRID; i++) grid.add(Optional.empty());
+        if (isPositional()) {
+            for (int y = 0; y < height; y++)
+                for (int x = 0; x < width; x++)
+                    grid.set(x + y * GRID, cells.get(x + y * width));
+        } else {
+            for (int i = 0; i < ingredients.size(); i++) grid.set(i, Optional.of(ingredients.get(i)));
+        }
+        return grid;
+    }
+
     @Override
     public boolean matches(SmithingBenchRecipeInput input, Level level) {
         return isPositional() ? matchesPositional(input) : matchesShapeless(input);
@@ -148,18 +163,18 @@ public class SmithingBenchRecipe implements Recipe<SmithingBenchRecipeInput> {
         if (input.size() != GRID * GRID) return false;
         for (int oy = 0; oy <= GRID - height; oy++)
             for (int ox = 0; ox <= GRID - width; ox++)
-                if (matchesAt(input, ox, oy)) return true;
+                if (matchesAt(input, ox, oy, false) || matchesAt(input, ox, oy, true)) return true;
         return false;
     }
 
     /** Does the pattern, placed with its top-left at (ox, oy), account for the whole grid? */
-    private boolean matchesAt(SmithingBenchRecipeInput input, int ox, int oy) {
+    private boolean matchesAt(SmithingBenchRecipeInput input, int ox, int oy, boolean mirrored) {
         for (int gy = 0; gy < GRID; gy++) {
             for (int gx = 0; gx < GRID; gx++) {
                 ItemStack stack = input.getItem(gx + gy * GRID);
                 int px = gx - ox, py = gy - oy;
                 Optional<Ingredient> need = (px >= 0 && px < width && py >= 0 && py < height)
-                        ? cells.get(px + py * width)
+                        ? cells.get((mirrored ? width - 1 - px : px) + py * width)
                         : Optional.empty();
                 if (need.isEmpty()) {
                     if (!stack.isEmpty()) return false;
@@ -191,12 +206,12 @@ public class SmithingBenchRecipe implements Recipe<SmithingBenchRecipeInput> {
 
     @Override
     public RecipeSerializer<SmithingBenchRecipe> getSerializer() {
-        return ModRecipeSerializers.SMITHING_BENCH_RECIPE.get();
+        return kind.serializer();
     }
 
     @Override
     public RecipeType<SmithingBenchRecipe> getType() {
-        return ModRecipeTypes.SMITHING_BENCH.get();
+        return kind.recipeType();
     }
 
     private static DataResult<SmithingBenchRecipe> validate(SmithingBenchRecipe r) {
@@ -205,7 +220,11 @@ public class SmithingBenchRecipe implements Recipe<SmithingBenchRecipeInput> {
 
     public static class Serializer implements RecipeSerializer<SmithingBenchRecipe> {
 
-        public static final MapCodec<SmithingBenchRecipe> CODEC =
+        private final MapCodec<SmithingBenchRecipe> codec;
+        private final StreamCodec<RegistryFriendlyByteBuf, SmithingBenchRecipe> streamCodec;
+
+        public Serializer(BenchKind kind) {
+        this.codec =
                 RecordCodecBuilder.<SmithingBenchRecipe>mapCodec(inst -> inst.group(
                         Ingredient.CODEC.listOf(1, 9)
                                 .optionalFieldOf("ingredients", List.of())
@@ -219,9 +238,10 @@ public class SmithingBenchRecipe implements Recipe<SmithingBenchRecipeInput> {
                         ItemStack.STRICT_CODEC
                                 .fieldOf("result")
                                 .forGetter(r -> r.result)
-                ).apply(inst, SmithingBenchRecipe::new)).validate(SmithingBenchRecipe::validate);
+                ).apply(inst, (i, p, k, r) -> new SmithingBenchRecipe(kind, i, p, k, r)))
+                        .validate(SmithingBenchRecipe::validate);
 
-        public static final StreamCodec<RegistryFriendlyByteBuf, SmithingBenchRecipe> STREAM_CODEC =
+        this.streamCodec =
                 StreamCodec.composite(
                         Ingredient.CONTENTS_STREAM_CODEC.apply(ByteBufCodecs.list()), r -> r.ingredients,
                         ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list()),         r -> r.pattern,
@@ -229,15 +249,16 @@ public class SmithingBenchRecipe implements Recipe<SmithingBenchRecipeInput> {
                                 HashMap::new, ByteBufCodecs.STRING_UTF8, Ingredient.CONTENTS_STREAM_CODEC),
                                                                                        r -> r.key,
                         ItemStack.STREAM_CODEC,                                        r -> r.result,
-                        SmithingBenchRecipe::new
+                        (i, p, k, r) -> new SmithingBenchRecipe(kind, i, p, k, r)
                 );
+        }
 
         @Override
-        public MapCodec<SmithingBenchRecipe> codec() { return CODEC; }
+        public MapCodec<SmithingBenchRecipe> codec() { return codec; }
 
         @Override
         public StreamCodec<RegistryFriendlyByteBuf, SmithingBenchRecipe> streamCodec() {
-            return STREAM_CODEC;
+            return streamCodec;
         }
     }
 }

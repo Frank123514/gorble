@@ -62,6 +62,8 @@ public final class ClientSetup {
         event.register(ModMenus.ALLOY.get(), AlloyScreen::new);
         event.register(ModMenus.SMITHING_ANVIL.get(), SmithingAnvilScreen::new);
         event.register(ModMenus.SMITHING_BENCH.get(), SmithingBenchScreen::new);
+        event.register(ModMenus.BOWYER_BENCH.get(), SmithingBenchScreen::new);
+        event.register(ModMenus.FLETCHER_BENCH.get(), SmithingBenchScreen::new);
         event.register(ModMenus.HEAT_TREATING.get(), HeatTreatingScreen::new);
     }
 
@@ -313,6 +315,8 @@ public final class ClientSetup {
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
 
         event.registerEntityRenderer(ModEntities.NORTHMAN.get(),    ctx -> new SmallfolkRenderer<>(ctx, NorthmanEntity.MALE_TEXTURES,    NorthmanEntity.FEMALE_TEXTURES));
+        event.registerEntityRenderer(ModEntities.BRONZE_ARROW.get(), ctx -> new net.got.event.entity.client.projectile.MetalArrowRenderer(ctx, "bronze"));
+        event.registerEntityRenderer(ModEntities.STEEL_ARROW.get(), ctx -> new net.got.event.entity.client.projectile.MetalArrowRenderer(ctx, "steel"));
         event.registerEntityRenderer(ModEntities.FREEFOLK.get(),    ctx -> new SmallfolkRenderer<>(ctx, FreefolkEntity.MALE_TEXTURES,    FreefolkEntity.FEMALE_TEXTURES));
 
 

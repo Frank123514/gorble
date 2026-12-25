@@ -1,8 +1,8 @@
 package net.got.menu;
 
 import net.got.block.SmithingBenchBlockEntity;
-import net.got.init.ModMenus;
-import net.got.init.ModRecipeTypes;
+import net.got.block.BenchKind;
+import net.got.recipe.BenchRecipeBook;
 import net.got.recipe.SmithingBenchRecipe;
 import net.got.recipe.SmithingBenchRecipeInput;
 import net.minecraft.server.level.ServerLevel;
@@ -38,15 +38,29 @@ public class SmithingBenchMenu extends AbstractContainerMenu {
     private final Container       parts;
     private final SimpleContainer resultContainer = new SimpleContainer(1);
     private final Level           level;
+    private final BenchKind       kind;
 
-    /** Client-side constructor. */
+    /** Client-side constructors, one per bench. */
     public SmithingBenchMenu(int windowId, Inventory playerInv) {
-        this(windowId, playerInv, new SimpleContainer(SmithingBenchBlockEntity.NUM_SLOTS));
+        this(windowId, playerInv, BenchKind.SMITHING);
+    }
+
+    public static SmithingBenchMenu bowyer(int windowId, Inventory playerInv) {
+        return new SmithingBenchMenu(windowId, playerInv, BenchKind.BOWYER);
+    }
+
+    public static SmithingBenchMenu fletcher(int windowId, Inventory playerInv) {
+        return new SmithingBenchMenu(windowId, playerInv, BenchKind.FLETCHER);
+    }
+
+    private SmithingBenchMenu(int windowId, Inventory playerInv, BenchKind kind) {
+        this(windowId, playerInv, new SimpleContainer(SmithingBenchBlockEntity.NUM_SLOTS), kind);
     }
 
     /** Server-side constructor, backed by the bench block entity. */
-    public SmithingBenchMenu(int windowId, Inventory playerInv, Container parts) {
-        super(ModMenus.SMITHING_BENCH.get(), windowId);
+    public SmithingBenchMenu(int windowId, Inventory playerInv, Container parts, BenchKind kind) {
+        super(kind.menuType(), windowId);
+        this.kind = kind;
         this.parts = parts;
         this.level = playerInv.player.level();
 
@@ -86,7 +100,7 @@ public class SmithingBenchMenu extends AbstractContainerMenu {
                 && serverLevel.recipeAccess() instanceof RecipeManager rm) {
             SmithingBenchRecipeInput input = currentInput();
             for (RecipeHolder<SmithingBenchRecipe> holder
-                    : rm.recipeMap().byType(ModRecipeTypes.SMITHING_BENCH.get())) {
+                    : rm.recipeMap().byType(kind.recipeType())) {
                 if (holder.value().matches(input, serverLevel)) {
                     newResult = holder.value().assemble(input, serverLevel.registryAccess());
                     break;
@@ -113,6 +127,56 @@ public class SmithingBenchMenu extends AbstractContainerMenu {
     }
 
     public Container getParts() { return parts; }
+
+    public BenchKind getKind() { return kind; }
+
+    /**
+     * Recipe book click. id = recipeIndex * 2, plus 1 for "as many as possible" (shift-click).
+     * Clears the grid back to the player, then lays out the recipe if they have the parts.
+     */
+    @Override
+    public boolean clickMenuButton(Player player, int id) {
+        if (!(level instanceof ServerLevel serverLevel)
+                || !(serverLevel.recipeAccess() instanceof RecipeManager rm) || id < 0) return false;
+        var recipes = BenchRecipeBook.sorted(rm.recipeMap().byType(kind.recipeType()));
+        if (id / 2 >= recipes.size()) return false;
+        SmithingBenchRecipe recipe = recipes.get(id / 2).value();
+
+        for (int i = 0; i < SmithingBenchBlockEntity.NUM_SLOTS; i++) {
+            ItemStack old = parts.removeItemNoUpdate(i);
+            if (!old.isEmpty()) player.getInventory().placeItemBackInInventory(old);
+        }
+
+        int rounds = (id & 1) == 1 ? 64 : 1;
+        for (int round = 0; round < rounds; round++) {
+            List<ItemStack> inventory = new ArrayList<>();
+            for (int i = PLAYER_INV_START; i < PLAYER_INV_END; i++) inventory.add(this.slots.get(i).getItem());
+            int[] plan = BenchRecipeBook.plan(recipe, inventory);
+            if (plan == null || !fits(plan, inventory)) break;
+            for (int cell = 0; cell < plan.length; cell++) {
+                if (plan[cell] < 0) continue;
+                ItemStack taken = this.slots.get(plan[cell]).remove(1);
+                ItemStack current = parts.getItem(cell);
+                if (current.isEmpty()) parts.setItem(cell, taken);
+                else current.grow(1);
+            }
+        }
+        parts.setChanged();
+        broadcastChanges();
+        return true;
+    }
+
+    /** True if every planned item can stack onto what is already in its grid slot. */
+    private boolean fits(int[] plan, List<ItemStack> inventory) {
+        for (int cell = 0; cell < plan.length; cell++) {
+            if (plan[cell] < 0) continue;
+            ItemStack current = parts.getItem(cell);
+            if (current.isEmpty()) continue;
+            if (!ItemStack.isSameItemSameComponents(current, inventory.get(plan[cell]))
+                    || current.getCount() >= current.getMaxStackSize()) return false;
+        }
+        return true;
+    }
 
     @Override
     public ItemStack quickMoveStack(Player player, int index) {

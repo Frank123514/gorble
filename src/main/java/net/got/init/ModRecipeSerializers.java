@@ -1,6 +1,7 @@
 package net.got.init;
 
 import net.got.GotMod;
+import net.got.block.BenchKind;
 import net.got.recipe.OvenRecipe;
 import net.got.recipe.SmithyRecipe;
 import net.got.recipe.AlloyRecipe;
@@ -25,5 +26,11 @@ public class ModRecipeSerializers {
             REGISTRY.register("alloy", AlloyRecipe.Serializer::new);
 
     public static final DeferredHolder<RecipeSerializer<?>, SmithingBenchRecipe.Serializer> SMITHING_BENCH_RECIPE =
-            REGISTRY.register("smithing_bench", SmithingBenchRecipe.Serializer::new);
+            REGISTRY.register("smithing_bench", () -> new SmithingBenchRecipe.Serializer(BenchKind.SMITHING));
+
+    public static final DeferredHolder<RecipeSerializer<?>, SmithingBenchRecipe.Serializer> BOWYER_BENCH_RECIPE =
+            REGISTRY.register("bowyer_bench", () -> new SmithingBenchRecipe.Serializer(BenchKind.BOWYER));
+
+    public static final DeferredHolder<RecipeSerializer<?>, SmithingBenchRecipe.Serializer> FLETCHER_BENCH_RECIPE =
+            REGISTRY.register("fletcher_bench", () -> new SmithingBenchRecipe.Serializer(BenchKind.FLETCHER));
 }

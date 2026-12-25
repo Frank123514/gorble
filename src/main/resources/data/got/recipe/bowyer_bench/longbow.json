@@ -1,0 +1,16 @@
+{
+  "type": "got:bowyer_bench",
+  "pattern": [
+    " #-",
+    "# -",
+    " #-"
+  ],
+  "key": {
+    "#": "minecraft:stick",
+    "-": "minecraft:string"
+  },
+  "result": {
+    "id": "got:longbow",
+    "count": 1
+  }
+}

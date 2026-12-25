@@ -16,6 +16,8 @@ public final class NpcTrades {
         if (!occ.canTrade()) return Collections.emptyList();
         return switch (occ) {
             case SMITH   -> SMITH_BUY;
+            case BOWYER  -> BOWYER_BUY;
+            case FLETCHER -> FLETCHER_BUY;
             case FARMER  -> FARMER_BUY;
             case BARKEEP -> BARKEEP_BUY;
             case BAKER   -> BAKER_BUY;
@@ -27,6 +29,8 @@ public final class NpcTrades {
         if (!occ.canTrade()) return Collections.emptyList();
         return switch (occ) {
             case SMITH   -> SMITH_SELL;
+            case BOWYER  -> BOWYER_SELL;
+            case FLETCHER -> FLETCHER_SELL;
             case FARMER  -> FARMER_SELL;
             case BARKEEP -> BARKEEP_SELL;
             case BAKER   -> BAKER_SELL;
@@ -44,6 +48,24 @@ public final class NpcTrades {
         new SellOffer(Items.IRON_INGOT,  3, Coin.GROAT,  2),
         new SellOffer(Items.GOLD_INGOT,  2, Coin.STAR,   3),
         new SellOffer(Items.COAL,       16, Coin.GROAT,  1)
+    );
+
+    private static final List<BuyOffer> BOWYER_BUY = List.of(
+        new BuyOffer(Coin.STAG,  1, Items.BOW,    1),
+        new BuyOffer(Coin.GROAT, 1, Items.STRING, 4)
+    );
+    private static final List<SellOffer> BOWYER_SELL = List.of(
+        new SellOffer(Items.STRING, 12, Coin.GROAT, 1),
+        new SellOffer(Items.STICK,  32, Coin.PENNY, 3)
+    );
+
+    private static final List<BuyOffer> FLETCHER_BUY = List.of(
+        new BuyOffer(Coin.GROAT, 1, Items.ARROW,   16),
+        new BuyOffer(Coin.PENNY, 3, Items.FEATHER,  8)
+    );
+    private static final List<SellOffer> FLETCHER_SELL = List.of(
+        new SellOffer(Items.FEATHER, 16, Coin.PENNY, 3),
+        new SellOffer(Items.FLINT,   16, Coin.PENNY, 3)
     );
 
     private static final List<BuyOffer> FARMER_BUY = List.of(

@@ -1,0 +1,46 @@
+{
+  "variants": {
+    "facing=north,part=single": {
+      "model": "minecraft:block/fletching_table"
+    },
+    "facing=north,part=left": {
+      "model": "minecraft:block/fletching_table"
+    },
+    "facing=north,part=right": {
+      "model": "minecraft:block/fletching_table"
+    },
+    "facing=east,part=single": {
+      "model": "minecraft:block/fletching_table"
+    },
+    "facing=east,part=left": {
+      "model": "minecraft:block/fletching_table",
+      "y": 90
+    },
+    "facing=east,part=right": {
+      "model": "minecraft:block/fletching_table",
+      "y": 90
+    },
+    "facing=south,part=single": {
+      "model": "minecraft:block/fletching_table"
+    },
+    "facing=south,part=left": {
+      "model": "minecraft:block/fletching_table",
+      "y": 180
+    },
+    "facing=south,part=right": {
+      "model": "minecraft:block/fletching_table",
+      "y": 180
+    },
+    "facing=west,part=single": {
+      "model": "minecraft:block/fletching_table"
+    },
+    "facing=west,part=left": {
+      "model": "minecraft:block/fletching_table",
+      "y": 270
+    },
+    "facing=west,part=right": {
+      "model": "minecraft:block/fletching_table",
+      "y": 270
+    }
+  }
+}

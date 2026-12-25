@@ -2299,6 +2299,10 @@ public class ModItems {
 
     public static final DeferredItem<Item> IRON_ARMOR_PLATE         = simple("iron_armor_plate");
 
+    public static final DeferredItem<Item> BRONZE_ARROW = REGISTRY.registerItem("bronze_arrow",
+            p -> new net.got.item.MetalArrowItem(p, () -> ModEntities.BRONZE_ARROW.get(), 2.25));
+    public static final DeferredItem<Item> STEEL_ARROW = REGISTRY.registerItem("steel_arrow",
+            p -> new net.got.item.MetalArrowItem(p, () -> ModEntities.STEEL_ARROW.get(), 3.0));
     public static final DeferredItem<Item> BRONZE_SPEAR_HEAD          = simple("bronze_spear_head");
     public static final DeferredItem<Item> BRONZE_ARROWHEAD           = simple("bronze_arrowhead");
     public static final DeferredItem<Item> BRONZE_SHORT_AXE_HEAD      = simple("bronze_short_axe_head");
@@ -2316,6 +2320,7 @@ public class ModItems {
     public static final DeferredItem<Item> CROSSGUARD = simple("crossguard");
     public static final DeferredItem<Item> SLOPED_CROSSGUARD   = simple("sloped_crossguard");
     public static final DeferredItem<Item> SHAFT         = simple("shaft");
+    public static final DeferredItem<Item> SPEAR_SHAFT   = simple("spear_shaft");
     public static final DeferredItem<Item> BRONZE_ARMOR_PLATE         = simple("bronze_armor_plate");
 
     // --- Shields ---
@@ -2458,6 +2463,7 @@ public class ModItems {
     public static final DeferredItem<Item> FORGE = block(ModBlocks.FORGE);
     public static final DeferredItem<Item> SMITHING_ANVIL = block(ModBlocks.SMITHING_ANVIL);
     public static final DeferredItem<Item> SMITHING_BENCH = block(ModBlocks.SMITHING_BENCH);
+    public static final DeferredItem<Item> BOWYER_BENCH = block(ModBlocks.BOWYER_BENCH);
     public static final DeferredItem<Item> SMITHING_HAMMER = REGISTRY.registerItem("smithing_hammer",
             p -> new net.got.item.SmithingHammerItem(p.durability(250)));
     public static final DeferredItem<Item> BELLOWS = block(ModBlocks.BELLOWS);

@@ -42,6 +42,14 @@ public class ModMenus {
             REGISTRY.register("smithing_bench", () ->
                     new MenuType<>(SmithingBenchMenu::new, FeatureFlags.DEFAULT_FLAGS));
 
+    public static final DeferredHolder<MenuType<?>, MenuType<SmithingBenchMenu>> BOWYER_BENCH =
+            REGISTRY.register("bowyer_bench", () ->
+                    new MenuType<>(SmithingBenchMenu::bowyer, FeatureFlags.DEFAULT_FLAGS));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<SmithingBenchMenu>> FLETCHER_BENCH =
+            REGISTRY.register("fletcher_bench", () ->
+                    new MenuType<>(SmithingBenchMenu::fletcher, FeatureFlags.DEFAULT_FLAGS));
+
     public static final DeferredHolder<MenuType<?>, MenuType<HeatTreatingMenu>> HEAT_TREATING =
             REGISTRY.register("heat_treating", () ->
                     new MenuType<>(HeatTreatingMenu::new, FeatureFlags.DEFAULT_FLAGS));

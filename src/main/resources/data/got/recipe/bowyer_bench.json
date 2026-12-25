@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XXX",
+    "PPP",
+    "P P"
+  ],
+  "key": {
+    "X": "minecraft:string",
+    "P": "#minecraft:planks"
+  },
+  "result": {
+    "id": "got:bowyer_bench",
+    "count": 1
+  }
+}

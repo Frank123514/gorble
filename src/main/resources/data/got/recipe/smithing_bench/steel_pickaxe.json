@@ -1,0 +1,16 @@
+{
+  "type": "got:smithing_bench",
+  "pattern": [
+    "XXX",
+    " S ",
+    " S "
+  ],
+  "key": {
+    "X": "got:steel_ingot",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "got:steel_pickaxe",
+    "count": 1
+  }
+}

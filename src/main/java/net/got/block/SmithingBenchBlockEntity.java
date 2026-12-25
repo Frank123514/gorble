@@ -65,12 +65,12 @@ public class SmithingBenchBlockEntity extends BaseContainerBlockEntity {
 
     @Override
     protected Component getDefaultName() {
-        return Component.translatable("container.got.smithing_bench");
+        return Component.translatable("container.got." + BenchKind.of(getBlockState()).id);
     }
 
     @Override
     protected AbstractContainerMenu createMenu(int id, Inventory inventory) {
-        return new SmithingBenchMenu(id, inventory, this);
+        return new SmithingBenchMenu(id, inventory, this, BenchKind.of(getBlockState()));
     }
 
     @Override

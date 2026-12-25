@@ -46,6 +46,8 @@ public final class StructureNpcSpawner {
             new Rule("alehouse",       List.of(RoleEntry.indoor(NpcOccupation.BARKEEP), RoleEntry.indoor(NpcOccupation.BREWER))),
             new Rule("tavern",         List.of(RoleEntry.indoor(NpcOccupation.BARKEEP), RoleEntry.indoor(NpcOccupation.BREWER))),
             new Rule("baker",          List.of(RoleEntry.indoor(NpcOccupation.BAKER))),
+            new Rule("bowyer",         List.of(RoleEntry.indoor(NpcOccupation.BOWYER))),
+            new Rule("fletcher",       List.of(RoleEntry.indoor(NpcOccupation.FLETCHER))),
             new Rule("butcher",        List.of(RoleEntry.indoor(NpcOccupation.BUTCHER))),
             new Rule("smithy",         List.of(RoleEntry.indoor(NpcOccupation.SMITH))),
             new Rule("blacksmith",     List.of(RoleEntry.indoor(NpcOccupation.SMITH))),

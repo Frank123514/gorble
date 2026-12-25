@@ -2109,6 +2109,10 @@ public class ModBlocks {
             SmithingBenchBlock::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.CRAFTING_TABLE).noOcclusion());
 
+    public static final DeferredBlock<Block> BOWYER_BENCH = REGISTRY.registerBlock("bowyer_bench",
+            SmithingBenchBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.CRAFTING_TABLE).noOcclusion());
+
     public static final DeferredBlock<Block> BELLOWS = REGISTRY.registerBlock("bellows",
             BellowsBlock::new,
             BlockBehaviour.Properties.of()

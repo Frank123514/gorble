@@ -3110,6 +3110,10 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.FORGE.get());
                         safeAccept(output, ModBlocks.SMITHING_ANVIL.get());
                         safeAccept(output, ModBlocks.SMITHING_BENCH.get());
+                        safeAccept(output, ModBlocks.BOWYER_BENCH.get());
+                        output.accept(ModItems.BRONZE_ARROW.get());
+                        output.accept(ModItems.STEEL_ARROW.get());
+                        output.accept(ModItems.SPEAR_SHAFT.get());
                         safeAccept(output, ModBlocks.BELLOWS.get());
 
                         // gemstone blocks

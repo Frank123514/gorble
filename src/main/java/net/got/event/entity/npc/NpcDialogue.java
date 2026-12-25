@@ -20,6 +20,16 @@ public final class NpcDialogue {
             "A good day to strike a deal at the anvil."
     );
 
+    private static final List<String> TRADER_BOWYER_GREETINGS = List.of(
+            "Good day. A bow is only as good as its stave.",
+            "Well met. Looking for something with a strong draw?"
+    );
+
+    private static final List<String> TRADER_FLETCHER_GREETINGS = List.of(
+            "Good day. Need arrows? Straight ones, mind.",
+            "Well met. Goose feathers and true shafts, that's my trade."
+    );
+
     private static final List<String> TRADER_BAKER_GREETINGS = List.of(
             "Good day to you! Fresh loaves straight from the hearth.",
             "Well met! Care to trade for bread, pies, or flour?",
@@ -109,6 +119,8 @@ public final class NpcDialogue {
         }
         return switch (occupation) {
             case SMITH -> pick(TRADER_SMITH_GREETINGS, rand);
+            case BOWYER -> pick(TRADER_BOWYER_GREETINGS, rand);
+            case FLETCHER -> pick(TRADER_FLETCHER_GREETINGS, rand);
             case BAKER -> pick(TRADER_BAKER_GREETINGS, rand);
             case BARKEEP -> pick(TRADER_BARKEEP_GREETINGS, rand);
             case FARMER -> pick(TRADER_FARMER_GREETINGS, rand);
