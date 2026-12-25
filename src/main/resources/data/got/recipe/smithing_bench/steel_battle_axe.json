@@ -1,13 +1,14 @@
 {
   "type": "got:smithing_bench",
   "pattern": [
-    "  H",
-    " S ",
-    "S  "
+    "H",
+    "L",
+    "I"
   ],
   "key": {
     "H": "got:steel_battle_axe_head",
-    "S": "got:shaft"
+    "L": "got:long_hilt",
+    "I": "got:hilt"
   },
   "result": {
     "id": "got:steel_battle_axe",

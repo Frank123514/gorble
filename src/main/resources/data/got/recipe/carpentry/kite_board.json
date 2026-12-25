@@ -1,0 +1,8 @@
+{
+  "type": "got:smithy",
+  "ingredient": "#minecraft:planks",
+  "result": {
+    "id": "got:kite_board",
+    "count": 1
+  }
+}

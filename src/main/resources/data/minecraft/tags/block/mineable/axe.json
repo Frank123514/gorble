@@ -1925,6 +1925,7 @@
     "got:nutmeg_table",
     "got:nutmeg_bench",
     "got:hemlock_table",
-    "got:hemlock_bench"
+    "got:hemlock_bench",
+    "got:carpentry_bench"
   ]
 }

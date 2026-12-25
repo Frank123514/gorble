@@ -1,12 +1,12 @@
 {
   "type": "got:smithing_bench",
   "pattern": [
-    " H",
-    "S "
+    "H",
+    "S"
   ],
   "key": {
     "H": "got:steel_halberd_head",
-    "S": "got:spear_shaft"
+    "S": "got:shaft"
   },
   "result": {
     "id": "got:steel_halberd",

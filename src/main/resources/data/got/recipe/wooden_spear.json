@@ -3,7 +3,7 @@
   "category": "equipment",
   "key": {
     "H": "#minecraft:planks",
-    "S": "got:spear_shaft"
+    "S": "got:shaft"
   },
   "pattern": [
     " H",

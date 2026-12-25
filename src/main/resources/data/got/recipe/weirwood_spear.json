@@ -3,7 +3,7 @@
   "category": "equipment",
   "key": {
     "W": "got:weirwood_planks",
-    "S": "got:spear_shaft"
+    "S": "got:shaft"
   },
   "pattern": [
     "  W",

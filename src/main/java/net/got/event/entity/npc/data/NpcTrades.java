@@ -17,6 +17,7 @@ public final class NpcTrades {
         return switch (occ) {
             case SMITH   -> SMITH_BUY;
             case BOWYER  -> BOWYER_BUY;
+            case CARPENTER -> CARPENTER_BUY;
             case FLETCHER -> FLETCHER_BUY;
             case FARMER  -> FARMER_BUY;
             case BARKEEP -> BARKEEP_BUY;
@@ -30,6 +31,7 @@ public final class NpcTrades {
         return switch (occ) {
             case SMITH   -> SMITH_SELL;
             case BOWYER  -> BOWYER_SELL;
+            case CARPENTER -> CARPENTER_SELL;
             case FLETCHER -> FLETCHER_SELL;
             case FARMER  -> FARMER_SELL;
             case BARKEEP -> BARKEEP_SELL;
@@ -48,6 +50,17 @@ public final class NpcTrades {
         new SellOffer(Items.IRON_INGOT,  3, Coin.GROAT,  2),
         new SellOffer(Items.GOLD_INGOT,  2, Coin.STAR,   3),
         new SellOffer(Items.COAL,       16, Coin.GROAT,  1)
+    );
+
+    private static final List<BuyOffer> CARPENTER_BUY = List.of(
+        new BuyOffer(Coin.PENNY, 3, net.got.init.ModItems.SHAFT.get(),       4),
+        new BuyOffer(Coin.GROAT, 1, net.got.init.ModItems.HILT.get(),        1),
+        new BuyOffer(Coin.GROAT, 2, net.got.init.ModItems.LONG_HILT.get(),   1),
+        new BuyOffer(Coin.STAG,  1, net.got.init.ModItems.ROUND_BOARD.get(), 1)
+    );
+    private static final List<SellOffer> CARPENTER_SELL = List.of(
+        new SellOffer(Items.OAK_LOG,    16, Coin.GROAT, 1),
+        new SellOffer(Items.SPRUCE_LOG, 16, Coin.GROAT, 1)
     );
 
     private static final List<BuyOffer> BOWYER_BUY = List.of(

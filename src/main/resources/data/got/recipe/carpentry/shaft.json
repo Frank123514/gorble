@@ -1,0 +1,8 @@
+{
+  "type": "got:smithy",
+  "ingredient": "#minecraft:planks",
+  "result": {
+    "id": "got:shaft",
+    "count": 4
+  }
+}

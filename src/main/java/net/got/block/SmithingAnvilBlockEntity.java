@@ -341,17 +341,24 @@ public class SmithingAnvilBlockEntity extends BaseContainerBlockEntity implement
         if (slot == SLOT_OUTPUT) return false;
         if (slot == SLOT_INPUT) {
             
-            return stack.has(ModDataComponents.HOT.get());
+            return isCarpentry()
+                    ? stack.is(net.minecraft.tags.ItemTags.PLANKS)
+                    : stack.has(ModDataComponents.HOT.get());
         }
         return true;
     }
 
     @Override
-    public int getMaxStackSize() { return 1; }
+    public int getMaxStackSize() { return isCarpentry() ? 64 : 1; }
+
+    private boolean isCarpentry() {
+        return getBlockState().getBlock() instanceof CarpentryBenchBlock;
+    }
 
     @Override
     protected Component getDefaultName() {
-        return Component.translatable("container.got.smithing_anvil");
+        return Component.translatable(isCarpentry()
+                ? "container.got.carpentry_bench" : "container.got.smithing_anvil");
     }
 
     @Override

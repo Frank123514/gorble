@@ -13,6 +13,7 @@ public final class BenchRecipeSync {
     public static void onDatapackSync(OnDatapackSyncEvent event) {
         event.sendRecipes(ModRecipeTypes.SMITHING_BENCH.get(),
                 ModRecipeTypes.BOWYER_BENCH.get(),
-                ModRecipeTypes.FLETCHER_BENCH.get());
+                ModRecipeTypes.FLETCHER_BENCH.get(),
+                ModRecipeTypes.OVEN.get());
     }
 }

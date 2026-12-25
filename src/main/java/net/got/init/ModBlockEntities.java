@@ -41,7 +41,7 @@ public class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SmithingAnvilBlockEntity>> SMITHING_ANVIL =
             REGISTRY.register("smithing_anvil", () ->
                     new BlockEntityType<>(SmithingAnvilBlockEntity::new,
-                            Set.of(ModBlocks.SMITHING_ANVIL.get())));
+                            Set.of(ModBlocks.SMITHING_ANVIL.get(), ModBlocks.CARPENTRY_BENCH.get())));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SmithingBenchBlockEntity>> SMITHING_BENCH =
             REGISTRY.register("smithing_bench", () ->

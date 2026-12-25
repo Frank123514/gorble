@@ -5295,7 +5295,6 @@
   "container.got.oven": "Oven",
   "container.got.smithing_anvil": "Smithing Anvil",
   "container.got.smithing_bench": "Smithing Bench",
-  "item.got.spear_shaft": "Spear Shaft",
   "item.got.bronze_arrow": "Bronze Arrow",
   "entity.got.bronze_arrow": "Bronze Arrow",
   "item.got.steel_arrow": "Steel Arrow",
@@ -6590,5 +6589,16 @@
   "item.got.steel_pike": "Steel Pike",
   "item.got.iron_pike_head": "Iron Pike Head",
   "item.got.bronze_pike_head": "Bronze Pike Head",
-  "item.got.steel_pike_head": "Steel Pike Head"
+  "item.got.steel_pike_head": "Steel Pike Head",
+  "block.got.carpentry_bench": "Carpentry Bench",
+  "item.got.carpentry_bench": "Carpentry Bench",
+  "container.got.carpentry_bench": "Carpentry Bench",
+  "got.occupation.carpenter": "Carpenter",
+  "jei.got.smithing_anvil": "Smithing Anvil (hot metal)",
+  "jei.got.carpentry_bench": "Carpentry Bench",
+  "jei.got.smithing_bench": "Smithing Bench",
+  "jei.got.bowyer_bench": "Bowyer's Bench",
+  "jei.got.fletcher_bench": "Fletching Table",
+  "jei.got.alloy": "Forge Alloying",
+  "jei.got.oven": "Oven"
 }

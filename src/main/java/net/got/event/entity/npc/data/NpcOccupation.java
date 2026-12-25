@@ -8,6 +8,7 @@ public enum NpcOccupation implements StringRepresentable {
     SMITH     ("smith",      "Smith",     true),
     BOWYER    ("bowyer",     "Bowyer",    true),
     FLETCHER  ("fletcher",   "Fletcher",  true),
+    CARPENTER ("carpenter",  "Carpenter", true),
     FARMER    ("farmer",     "Farmer",    true),
     FARMHAND  ("farmhand",   "Farmhand",  false),
     BARKEEP   ("barkeep",    "Barkeep",   false),
@@ -46,18 +47,18 @@ public enum NpcOccupation implements StringRepresentable {
 
     public boolean canTrade() {
         return this == SMITH || this == BAKER || this == BARKEEP || this == FARMER
-                || this == BOWYER || this == FLETCHER;
+                || this == BOWYER || this == FLETCHER || this == CARPENTER;
     }
 
     /** Trades with a shop, workshop or tavern of their own: they stay close to it. */
     public boolean isBusiness() {
         return this == SMITH || this == BAKER || this == BARKEEP || this == BREWER
                 || this == BUTCHER || this == FLORIST || this == FARMER
-                || this == BOWYER || this == FLETCHER;
+                || this == BOWYER || this == FLETCHER || this == CARPENTER;
     }
 
     public static final NpcOccupation[] HIREABLE = {
-        SMITH, BOWYER, FLETCHER, FARMER, FARMHAND, BARKEEP, MINER,
+        SMITH, BOWYER, FLETCHER, CARPENTER, FARMER, FARMHAND, BARKEEP, MINER,
         FORESTER, MASON, BREWER, FLORIST, BUTCHER, BAKER, FISHERMAN, CROFTER, SHEPHERD
     };
 

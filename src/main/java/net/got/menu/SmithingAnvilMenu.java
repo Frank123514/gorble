@@ -141,10 +141,13 @@ public class SmithingAnvilMenu extends AbstractContainerMenu {
     private static class HotIngotSlot extends Slot {
         HotIngotSlot(Container c, int slot, int x, int y) { super(c, slot, x, y); }
         @Override public boolean mayPlace(ItemStack stack) {
-            return stack.has(ModDataComponents.HOT.get());
+            return (stack.has(ModDataComponents.HOT.get()) || stack.is(net.minecraft.tags.ItemTags.PLANKS))
+                    && container.canPlaceItem(getContainerSlot(), stack);
         }
-        @Override public int getMaxStackSize() { return 1; }
-        @Override public int getMaxStackSize(ItemStack stack) { return 1; }
+        @Override public int getMaxStackSize() { return 64; }
+        @Override public int getMaxStackSize(ItemStack stack) {
+            return stack.is(net.minecraft.tags.ItemTags.PLANKS) ? 64 : 1;
+        }
     }
 
     private static class ResultSlot extends Slot {

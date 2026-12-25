@@ -1,0 +1,8 @@
+{
+  "type": "got:smithy",
+  "ingredient": "#minecraft:planks",
+  "result": {
+    "id": "got:round_board",
+    "count": 1
+  }
+}

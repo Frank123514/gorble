@@ -27,6 +27,8 @@ public class OvenRecipe implements Recipe<CraftingInput> {
         this.cookingTime = cookingTime;
     }
 
+    public ShapedRecipePattern getPattern() { return pattern; }
+
     public float getExperience()  { return experience; }
     public int   getCookingTime() { return cookingTime; }
     public ItemStack getResult()  { return result; }

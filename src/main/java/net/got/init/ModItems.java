@@ -2368,7 +2368,6 @@ public class ModItems {
     public static final DeferredItem<Item> CROSSGUARD = simple("crossguard");
     public static final DeferredItem<Item> SLOPED_CROSSGUARD   = simple("sloped_crossguard");
     public static final DeferredItem<Item> SHAFT         = simple("shaft");
-    public static final DeferredItem<Item> SPEAR_SHAFT   = simple("spear_shaft");
     public static final DeferredItem<Item> BRONZE_ARMOR_PLATE         = simple("bronze_armor_plate");
 
     // --- Shields ---
@@ -2563,6 +2562,7 @@ public class ModItems {
     public static final DeferredItem<Item> OVEN = block(ModBlocks.OVEN);
     public static final DeferredItem<Item> FORGE = block(ModBlocks.FORGE);
     public static final DeferredItem<Item> SMITHING_ANVIL = block(ModBlocks.SMITHING_ANVIL);
+    public static final DeferredItem<Item> CARPENTRY_BENCH = block(ModBlocks.CARPENTRY_BENCH);
     public static final DeferredItem<Item> SMITHING_BENCH = block(ModBlocks.SMITHING_BENCH);
     public static final DeferredItem<Item> BOWYER_BENCH = block(ModBlocks.BOWYER_BENCH);
     public static final DeferredItem<Item> SMITHING_HAMMER = REGISTRY.registerItem("smithing_hammer",

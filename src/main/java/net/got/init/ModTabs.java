@@ -3199,13 +3199,13 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.OVEN.get());
                         safeAccept(output, ModBlocks.FORGE.get());
                         safeAccept(output, ModBlocks.SMITHING_ANVIL.get());
+                        safeAccept(output, ModBlocks.CARPENTRY_BENCH.get());
                         safeAccept(output, ModBlocks.SMITHING_BENCH.get());
                         safeAccept(output, ModBlocks.BOWYER_BENCH.get());
                         output.accept(ModItems.BRONZE_ARROW.get());
                         output.accept(ModItems.STEEL_ARROW.get());
                         output.accept(ModItems.WEIRWOOD_ARROW.get());
                         output.accept(ModItems.DRAGONGLASS_ARROW.get());
-                        output.accept(ModItems.SPEAR_SHAFT.get());
                         safeAccept(output, ModBlocks.BELLOWS.get());
 
                         // gemstone blocks

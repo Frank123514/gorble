@@ -3,7 +3,7 @@
   "category": "equipment",
   "key": {
     "H": "#minecraft:stone_tool_materials",
-    "S": "got:shaft"
+    "S": "got:long_hilt"
   },
   "pattern": [
     "HH",

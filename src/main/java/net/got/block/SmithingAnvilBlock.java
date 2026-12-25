@@ -182,7 +182,8 @@ public class SmithingAnvilBlock extends BaseEntityBlock {
             }
             case MISS -> {
                 
-                level.playSound(null, pos, SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.5F, 0.8F);
+                level.playSound(null, pos, level.getBlockState(pos).getBlock() instanceof CarpentryBenchBlock
+                ? SoundEvents.WOOD_HIT : SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.5F, 0.8F);
             }
             case NOTHING_TO_WORK -> {  }
         }
@@ -199,11 +200,13 @@ public class SmithingAnvilBlock extends BaseEntityBlock {
     }
 
     private void playHitSound(Level level, BlockPos pos) {
-        level.playSound(null, pos, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
+        level.playSound(null, pos, level.getBlockState(pos).getBlock() instanceof CarpentryBenchBlock
+                ? SoundEvents.WOOD_PLACE : SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
     }
 
     private void playFinishSound(Level level, BlockPos pos) {
-        level.playSound(null, pos, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 1.0F, 1.4F);
+        level.playSound(null, pos, level.getBlockState(pos).getBlock() instanceof CarpentryBenchBlock
+                ? SoundEvents.WOOD_PLACE : SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 1.0F, 1.4F);
     }
 
     private void spawnHitParticles(Level level, BlockPos pos, Direction facing) {

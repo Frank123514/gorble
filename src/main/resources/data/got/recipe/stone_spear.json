@@ -3,7 +3,7 @@
   "category": "equipment",
   "key": {
     "H": "#minecraft:stone_tool_materials",
-    "S": "got:spear_shaft"
+    "S": "got:shaft"
   },
   "pattern": [
     " H",
