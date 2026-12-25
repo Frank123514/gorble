@@ -1,0 +1,16 @@
+{
+  "type": "got:smithing_bench",
+  "pattern": [
+    "  H",
+    " S ",
+    "S  "
+  ],
+  "key": {
+    "H": "got:iron_battle_axe_head",
+    "S": "got:shaft"
+  },
+  "result": {
+    "id": "got:iron_battle_axe",
+    "count": 1
+  }
+}

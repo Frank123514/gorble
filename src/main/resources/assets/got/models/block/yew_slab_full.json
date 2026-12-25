@@ -1,0 +1,10 @@
+{
+  "parent": "got:block/yew_planks",
+  "textures": {
+    "particle": "got:block/yew_planks",
+    "bottom": "got:block/yew_planks",
+    "top": "got:block/yew_planks",
+    "side": "got:block/yew_planks"
+  },
+  "render_type": "solid"
+}

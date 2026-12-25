@@ -54,7 +54,8 @@
       "got:coldsnaps",
       "got:spruce",
       "got:spruce_shrub",
-      "got:beech"
+      "got:beech",
+      "got:yew"
     ],
     [
       "minecraft:freeze_top_layer"

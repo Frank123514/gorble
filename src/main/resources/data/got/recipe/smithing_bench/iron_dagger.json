@@ -1,0 +1,18 @@
+{
+  "type": "got:smithing_bench",
+  "pattern": [
+    "  B",
+    "CH ",
+    "P  "
+  ],
+  "key": {
+    "B": "got:iron_dagger_blade",
+    "C": "got:crossguard",
+    "H": "got:hilt",
+    "P": "got:pommel"
+  },
+  "result": {
+    "id": "got:iron_dagger",
+    "count": 1
+  }
+}

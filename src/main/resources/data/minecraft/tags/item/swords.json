@@ -17,6 +17,19 @@
     "got:steel_longsword_crossguard_pommel",
     "got:steel_bastard_sword_crossguard_pommel",
     "got:steel_falchion_crossguard_pommel",
-    "got:steel_claymore_sloped_crossguard_pommel"
+    "got:steel_claymore_sloped_crossguard_pommel",
+    "got:stone_dagger",
+    "got:iron_dagger",
+    "got:bronze_dagger",
+    "got:steel_dagger",
+    "got:iron_scimitar",
+    "got:bronze_scimitar",
+    "got:steel_scimitar",
+    "got:iron_arakh",
+    "got:bronze_arakh",
+    "got:steel_arakh",
+    "got:iron_pike",
+    "got:bronze_pike",
+    "got:steel_pike"
   ]
 }

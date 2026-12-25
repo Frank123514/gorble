@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "got:yew_log",
+    "got:yew_wood",
+    "got:stripped_yew_log"
+  ]
+}

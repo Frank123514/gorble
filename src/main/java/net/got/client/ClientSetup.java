@@ -254,6 +254,7 @@ public final class ClientSetup {
             net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModBlocks.EBONY_DOOR.get(),              ChunkSectionLayer.CUTOUT);
             net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModBlocks.ELM_DOOR.get(),                ChunkSectionLayer.CUTOUT);
             net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModBlocks.CEDAR_DOOR.get(),              ChunkSectionLayer.CUTOUT);
+            net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModBlocks.YEW_DOOR.get(),              ChunkSectionLayer.CUTOUT);
             net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModBlocks.APPLE_DOOR.get(),              ChunkSectionLayer.CUTOUT);
             net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModBlocks.GOLDENHEART_DOOR.get(),        ChunkSectionLayer.CUTOUT);
             net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModBlocks.LINDEN_DOOR.get(),             ChunkSectionLayer.CUTOUT);
@@ -287,6 +288,7 @@ public final class ClientSetup {
             net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModBlocks.EBONY_TRAPDOOR.get(),              ChunkSectionLayer.CUTOUT);
             net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModBlocks.ELM_TRAPDOOR.get(),                ChunkSectionLayer.CUTOUT);
             net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModBlocks.CEDAR_TRAPDOOR.get(),              ChunkSectionLayer.CUTOUT);
+            net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModBlocks.YEW_TRAPDOOR.get(),              ChunkSectionLayer.CUTOUT);
             net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModBlocks.APPLE_TRAPDOOR.get(),              ChunkSectionLayer.CUTOUT);
             net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModBlocks.GOLDENHEART_TRAPDOOR.get(),        ChunkSectionLayer.CUTOUT);
             net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModBlocks.LINDEN_TRAPDOOR.get(),             ChunkSectionLayer.CUTOUT);
@@ -430,7 +432,9 @@ public final class ClientSetup {
         event.registerEntityRenderer(boat(ModBoatEntities.ELM_BOAT.get()),                   ctx -> new BoatRenderer(ctx, false, "elm"));
         event.registerEntityRenderer(boat(ModBoatEntities.ELM_CHEST_BOAT.get()),             ctx -> new BoatRenderer(ctx, true,  "elm"));
         event.registerEntityRenderer(boat(ModBoatEntities.CEDAR_BOAT.get()),                 ctx -> new BoatRenderer(ctx, false, "cedar"));
+        event.registerEntityRenderer(boat(ModBoatEntities.YEW_BOAT.get()),                 ctx -> new BoatRenderer(ctx, false, "yew"));
         event.registerEntityRenderer(boat(ModBoatEntities.CEDAR_CHEST_BOAT.get()),           ctx -> new BoatRenderer(ctx, true,  "cedar"));
+        event.registerEntityRenderer(boat(ModBoatEntities.YEW_CHEST_BOAT.get()),           ctx -> new BoatRenderer(ctx, true,  "yew"));
         event.registerEntityRenderer(boat(ModBoatEntities.APPLE_BOAT.get()),                 ctx -> new BoatRenderer(ctx, false, "apple"));
         event.registerEntityRenderer(boat(ModBoatEntities.APPLE_CHEST_BOAT.get()),           ctx -> new BoatRenderer(ctx, true,  "apple"));
         event.registerEntityRenderer(boat(ModBoatEntities.GOLDENHEART_BOAT.get()),           ctx -> new BoatRenderer(ctx, false, "goldenheart"));
@@ -509,6 +513,7 @@ public final class ClientSetup {
         event.registerBlockEntityRenderer(ModBlockEntities.EBONY_SIGN.get(),              SignRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.ELM_SIGN.get(),                SignRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.CEDAR_SIGN.get(),              SignRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.YEW_SIGN.get(),              SignRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.APPLE_SIGN.get(),              SignRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.GOLDENHEART_SIGN.get(),        SignRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.LINDEN_SIGN.get(),             SignRenderer::new);

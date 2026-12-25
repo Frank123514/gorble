@@ -56,6 +56,9 @@ public enum NpcWeaponStyle {
         // GoT basic spears (no longer tagged as vanilla kinetic spears, so match directly).
         if (stack.is(ModItems.WOODEN_SPEAR.get())
                 || stack.is(ModItems.STONE_SPEAR.get())
+                || stack.is(ModItems.IRON_PIKE.get())
+                || stack.is(ModItems.BRONZE_PIKE.get())
+                || stack.is(ModItems.STEEL_PIKE.get())
                 || stack.is(ModItems.IRON_SPEAR.get())
                 || stack.is(ModItems.BRONZE_SPEAR.get())
                 || stack.is(ModItems.STEEL_SPEAR.get())

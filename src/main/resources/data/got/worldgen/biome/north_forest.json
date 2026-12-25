@@ -50,7 +50,8 @@
       "got:pine",
       "got:birch",
       "got:spruce",
-      "got:spruce_shrub"
+      "got:spruce_shrub",
+      "got:yew"
     ],
     [
       "minecraft:freeze_top_layer"

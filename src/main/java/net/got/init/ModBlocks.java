@@ -266,15 +266,25 @@ public class ModBlocks {
     public static final DeferredBlock<Block> ELM_BUTTON         = woodBlock("elm_button",         p -> new ButtonBlock(BlockSetType.OAK, 10, p));
 
     public static final DeferredBlock<Block> CEDAR_LOG            = logBlock("cedar_log",            CedarLogBlock::new);
+    public static final DeferredBlock<Block> YEW_LOG            = logBlock("yew_log",            YewLogBlock::new);
     public static final DeferredBlock<Block> CEDAR_WOOD           = logBlock("cedar_wood",           CedarWoodBlock::new);
+    public static final DeferredBlock<Block> YEW_WOOD           = logBlock("yew_wood",           YewWoodBlock::new);
     public static final DeferredBlock<Block> CEDAR_PLANKS         = woodBlock("cedar_planks",         CedarPlanksBlock::new);
+    public static final DeferredBlock<Block> YEW_PLANKS         = woodBlock("yew_planks",         YewPlanksBlock::new);
     public static final DeferredBlock<Block> CEDAR_LEAVES         = woodBlock("cedar_leaves",         CedarLeavesBlock::new);
+    public static final DeferredBlock<Block> YEW_LEAVES         = woodBlock("yew_leaves",         YewLeavesBlock::new);
     public static final DeferredBlock<Block> CEDAR_STAIRS         = woodBlock("cedar_stairs",         CedarStairsBlock::new);
+    public static final DeferredBlock<Block> YEW_STAIRS         = woodBlock("yew_stairs",         YewStairsBlock::new);
     public static final DeferredBlock<Block> CEDAR_SLAB           = woodBlock("cedar_slab",           CedarSlabBlock::new);
+    public static final DeferredBlock<Block> YEW_SLAB           = woodBlock("yew_slab",           YewSlabBlock::new);
     public static final DeferredBlock<Block> CEDAR_FENCE          = woodBlock("cedar_fence",          CedarFenceBlock::new);
+    public static final DeferredBlock<Block> YEW_FENCE          = woodBlock("yew_fence",          YewFenceBlock::new);
     public static final DeferredBlock<Block> CEDAR_FENCE_GATE     = woodBlock("cedar_fence_gate",     p -> new GotFenceGateBlock(WoodTypes.CEDAR, p));
+    public static final DeferredBlock<Block> YEW_FENCE_GATE     = woodBlock("yew_fence_gate",     p -> new GotFenceGateBlock(WoodTypes.YEW, p));
     public static final DeferredBlock<Block> CEDAR_PRESSURE_PLATE = woodBlock("cedar_pressure_plate", p -> new PressurePlateBlock(BlockSetType.OAK, p));
+    public static final DeferredBlock<Block> YEW_PRESSURE_PLATE = woodBlock("yew_pressure_plate", p -> new PressurePlateBlock(BlockSetType.OAK, p));
     public static final DeferredBlock<Block> CEDAR_BUTTON         = woodBlock("cedar_button",         p -> new ButtonBlock(BlockSetType.OAK, 10, p));
+    public static final DeferredBlock<Block> YEW_BUTTON         = woodBlock("yew_button",         p -> new ButtonBlock(BlockSetType.OAK, 10, p));
 
     public static final DeferredBlock<Block> WEIRWOOD_BRANCH         = woodBlock("weirwood_branch",         WoodBranchBlock::new);
     public static final DeferredBlock<Block> STRIPPED_WEIRWOOD_BRANCH = woodBlock("stripped_weirwood_branch", WoodStrippedBranchBlock::new);
@@ -319,7 +329,9 @@ public class ModBlocks {
     public static final DeferredBlock<Block> ELM_BRANCH              = woodBlock("elm_branch",              WoodBranchBlock::new);
     public static final DeferredBlock<Block> STRIPPED_ELM_BRANCH = woodBlock("stripped_elm_branch", WoodStrippedBranchBlock::new);
     public static final DeferredBlock<Block> CEDAR_BRANCH            = woodBlock("cedar_branch",            WoodBranchBlock::new);
+    public static final DeferredBlock<Block> YEW_BRANCH            = woodBlock("yew_branch",            WoodBranchBlock::new);
     public static final DeferredBlock<Block> STRIPPED_CEDAR_BRANCH = woodBlock("stripped_cedar_branch", WoodStrippedBranchBlock::new);
+    public static final DeferredBlock<Block> STRIPPED_YEW_BRANCH = woodBlock("stripped_yew_branch", WoodStrippedBranchBlock::new);
     public static final DeferredBlock<Block> APPLE_BRANCH            = woodBlock("apple_branch",            WoodBranchBlock::new);
     public static final DeferredBlock<Block> STRIPPED_APPLE_BRANCH = woodBlock("stripped_apple_branch", WoodStrippedBranchBlock::new);
     public static final DeferredBlock<Block> GOLDENHEART_BRANCH      = woodBlock("goldenheart_branch",      WoodBranchBlock::new);
@@ -403,7 +415,9 @@ public class ModBlocks {
     public static final DeferredBlock<Block> ELM_SIGN              = woodBlock("elm_sign",      p -> new GotStandingSignBlock(WoodTypes.ELM, p, () -> ModBlockEntities.ELM_SIGN.get()));
     public static final DeferredBlock<Block> ELM_WALL_SIGN         = woodBlock("elm_wall_sign", p -> new GotWallSignBlock(WoodTypes.ELM, p, () -> ModBlockEntities.ELM_SIGN.get()));
     public static final DeferredBlock<Block> CEDAR_SIGN              = woodBlock("cedar_sign",      p -> new GotStandingSignBlock(WoodTypes.CEDAR, p, () -> ModBlockEntities.CEDAR_SIGN.get()));
+    public static final DeferredBlock<Block> YEW_SIGN              = woodBlock("yew_sign",      p -> new GotStandingSignBlock(WoodTypes.YEW, p, () -> ModBlockEntities.YEW_SIGN.get()));
     public static final DeferredBlock<Block> CEDAR_WALL_SIGN         = woodBlock("cedar_wall_sign", p -> new GotWallSignBlock(WoodTypes.CEDAR, p, () -> ModBlockEntities.CEDAR_SIGN.get()));
+    public static final DeferredBlock<Block> YEW_WALL_SIGN         = woodBlock("yew_wall_sign", p -> new GotWallSignBlock(WoodTypes.YEW, p, () -> ModBlockEntities.YEW_SIGN.get()));
     public static final DeferredBlock<Block> APPLE_SIGN              = woodBlock("apple_sign",      p -> new GotStandingSignBlock(WoodTypes.APPLE, p, () -> ModBlockEntities.APPLE_SIGN.get()));
     public static final DeferredBlock<Block> APPLE_WALL_SIGN         = woodBlock("apple_wall_sign", p -> new GotWallSignBlock(WoodTypes.APPLE, p, () -> ModBlockEntities.APPLE_SIGN.get()));
     public static final DeferredBlock<Block> GOLDENHEART_SIGN              = woodBlock("goldenheart_sign",      p -> new GotStandingSignBlock(WoodTypes.GOLDENHEART, p, () -> ModBlockEntities.GOLDENHEART_SIGN.get()));
@@ -468,7 +482,9 @@ public class ModBlocks {
     public static final DeferredBlock<Block> ELM_HANGING_SIGN      = woodBlock("elm_hanging_sign",      p -> new CeilingHangingSignBlock(WoodTypes.ELM, p));
     public static final DeferredBlock<Block> ELM_WALL_HANGING_SIGN = woodBlock("elm_wall_hanging_sign", p -> new WallHangingSignBlock(WoodTypes.ELM, p));
     public static final DeferredBlock<Block> CEDAR_HANGING_SIGN      = woodBlock("cedar_hanging_sign",      p -> new CeilingHangingSignBlock(WoodTypes.CEDAR, p));
+    public static final DeferredBlock<Block> YEW_HANGING_SIGN      = woodBlock("yew_hanging_sign",      p -> new CeilingHangingSignBlock(WoodTypes.YEW, p));
     public static final DeferredBlock<Block> CEDAR_WALL_HANGING_SIGN = woodBlock("cedar_wall_hanging_sign", p -> new WallHangingSignBlock(WoodTypes.CEDAR, p));
+    public static final DeferredBlock<Block> YEW_WALL_HANGING_SIGN = woodBlock("yew_wall_hanging_sign", p -> new WallHangingSignBlock(WoodTypes.YEW, p));
     public static final DeferredBlock<Block> APPLE_HANGING_SIGN      = woodBlock("apple_hanging_sign",      p -> new CeilingHangingSignBlock(WoodTypes.APPLE, p));
     public static final DeferredBlock<Block> APPLE_WALL_HANGING_SIGN = woodBlock("apple_wall_hanging_sign", p -> new WallHangingSignBlock(WoodTypes.APPLE, p));
     public static final DeferredBlock<Block> GOLDENHEART_HANGING_SIGN      = woodBlock("goldenheart_hanging_sign",      p -> new CeilingHangingSignBlock(WoodTypes.GOLDENHEART, p));
@@ -512,6 +528,7 @@ public class ModBlocks {
     public static final DeferredBlock<Block> EBONY_DOOR                = doorBlock("ebony_door", p -> new DoorBlock(BlockSetType.OAK, p));
     public static final DeferredBlock<Block> ELM_DOOR                  = doorBlock("elm_door", p -> new DoorBlock(BlockSetType.OAK, p));
     public static final DeferredBlock<Block> CEDAR_DOOR                = doorBlock("cedar_door", p -> new DoorBlock(BlockSetType.OAK, p));
+    public static final DeferredBlock<Block> YEW_DOOR                = doorBlock("yew_door", p -> new DoorBlock(BlockSetType.OAK, p));
     public static final DeferredBlock<Block> APPLE_DOOR                = doorBlock("apple_door", p -> new DoorBlock(BlockSetType.OAK, p));
     public static final DeferredBlock<Block> GOLDENHEART_DOOR          = doorBlock("goldenheart_door", p -> new DoorBlock(BlockSetType.OAK, p));
     public static final DeferredBlock<Block> LINDEN_DOOR               = doorBlock("linden_door", p -> new DoorBlock(BlockSetType.OAK, p));
@@ -545,6 +562,7 @@ public class ModBlocks {
     public static final DeferredBlock<Block> EBONY_TRAPDOOR            = trapdoorBlock("ebony_trapdoor", p -> new TrapDoorBlock(BlockSetType.OAK, p));
     public static final DeferredBlock<Block> ELM_TRAPDOOR              = trapdoorBlock("elm_trapdoor", p -> new TrapDoorBlock(BlockSetType.OAK, p));
     public static final DeferredBlock<Block> CEDAR_TRAPDOOR            = trapdoorBlock("cedar_trapdoor", p -> new TrapDoorBlock(BlockSetType.OAK, p));
+    public static final DeferredBlock<Block> YEW_TRAPDOOR            = trapdoorBlock("yew_trapdoor", p -> new TrapDoorBlock(BlockSetType.OAK, p));
     public static final DeferredBlock<Block> APPLE_TRAPDOOR            = trapdoorBlock("apple_trapdoor", p -> new TrapDoorBlock(BlockSetType.OAK, p));
     public static final DeferredBlock<Block> GOLDENHEART_TRAPDOOR      = trapdoorBlock("goldenheart_trapdoor", p -> new TrapDoorBlock(BlockSetType.OAK, p));
     public static final DeferredBlock<Block> LINDEN_TRAPDOOR           = trapdoorBlock("linden_trapdoor", p -> new TrapDoorBlock(BlockSetType.OAK, p));
@@ -578,6 +596,7 @@ public class ModBlocks {
     public static final DeferredBlock<Block> STRIPPED_EBONY_LOG = logBlock("stripped_ebony_log", StrippedLogBlock::new);
     public static final DeferredBlock<Block> STRIPPED_ELM_LOG = logBlock("stripped_elm_log", StrippedLogBlock::new);
     public static final DeferredBlock<Block> STRIPPED_CEDAR_LOG = logBlock("stripped_cedar_log", StrippedLogBlock::new);
+    public static final DeferredBlock<Block> STRIPPED_YEW_LOG = logBlock("stripped_yew_log", StrippedLogBlock::new);
     public static final DeferredBlock<Block> STRIPPED_APPLE_LOG = logBlock("stripped_apple_log", StrippedLogBlock::new);
     public static final DeferredBlock<Block> STRIPPED_GOLDENHEART_LOG = logBlock("stripped_goldenheart_log", StrippedLogBlock::new);
     public static final DeferredBlock<Block> STRIPPED_LINDEN_LOG = logBlock("stripped_linden_log", StrippedLogBlock::new);
@@ -611,6 +630,7 @@ public class ModBlocks {
     public static final DeferredBlock<Block> STRIPPED_EBONY_WOOD            = logBlock("stripped_ebony_wood",            StrippedLogBlock::new);
     public static final DeferredBlock<Block> STRIPPED_ELM_WOOD              = logBlock("stripped_elm_wood",              StrippedLogBlock::new);
     public static final DeferredBlock<Block> STRIPPED_CEDAR_WOOD            = logBlock("stripped_cedar_wood",            StrippedLogBlock::new);
+    public static final DeferredBlock<Block> STRIPPED_YEW_WOOD            = logBlock("stripped_yew_wood",            StrippedLogBlock::new);
     public static final DeferredBlock<Block> STRIPPED_APPLE_WOOD            = logBlock("stripped_apple_wood",            StrippedLogBlock::new);
     public static final DeferredBlock<Block> STRIPPED_GOLDENHEART_WOOD      = logBlock("stripped_goldenheart_wood",      StrippedLogBlock::new);
     public static final DeferredBlock<Block> STRIPPED_LINDEN_WOOD           = logBlock("stripped_linden_wood",           StrippedLogBlock::new);
@@ -707,9 +727,13 @@ public class ModBlocks {
     public static final DeferredBlock<Block> STRIPPED_ELM_WOOD_SLAB   = woodBlock("stripped_elm_wood_slab",   p -> new SlabBlock(p));
     public static final DeferredBlock<Block> STRIPPED_ELM_WOOD_STAIRS = woodBlock("stripped_elm_wood_stairs", p -> new StairBlock(STRIPPED_ELM_WOOD.get().defaultBlockState(), p));
     public static final DeferredBlock<Block> CEDAR_WOOD_SLAB            = woodBlock("cedar_wood_slab",            p -> new SlabBlock(p));
+    public static final DeferredBlock<Block> YEW_WOOD_SLAB            = woodBlock("yew_wood_slab",            p -> new SlabBlock(p));
     public static final DeferredBlock<Block> CEDAR_WOOD_STAIRS          = woodBlock("cedar_wood_stairs",          p -> new StairBlock(CEDAR_WOOD.get().defaultBlockState(), p));
+    public static final DeferredBlock<Block> YEW_WOOD_STAIRS          = woodBlock("yew_wood_stairs",          p -> new StairBlock(YEW_WOOD.get().defaultBlockState(), p));
     public static final DeferredBlock<Block> STRIPPED_CEDAR_WOOD_SLAB   = woodBlock("stripped_cedar_wood_slab",   p -> new SlabBlock(p));
+    public static final DeferredBlock<Block> STRIPPED_YEW_WOOD_SLAB   = woodBlock("stripped_yew_wood_slab",   p -> new SlabBlock(p));
     public static final DeferredBlock<Block> STRIPPED_CEDAR_WOOD_STAIRS = woodBlock("stripped_cedar_wood_stairs", p -> new StairBlock(STRIPPED_CEDAR_WOOD.get().defaultBlockState(), p));
+    public static final DeferredBlock<Block> STRIPPED_YEW_WOOD_STAIRS = woodBlock("stripped_yew_wood_stairs", p -> new StairBlock(STRIPPED_YEW_WOOD.get().defaultBlockState(), p));
     public static final DeferredBlock<Block> APPLE_WOOD_SLAB            = woodBlock("apple_wood_slab",            p -> new SlabBlock(p));
     public static final DeferredBlock<Block> STRIPPED_APPLE_WOOD_SLAB   = woodBlock("stripped_apple_wood_slab",   p -> new SlabBlock(p));
     public static final DeferredBlock<Block> STRIPPED_APPLE_WOOD_STAIRS = woodBlock("stripped_apple_wood_stairs", p -> new StairBlock(STRIPPED_APPLE_WOOD.get().defaultBlockState(), p));
@@ -854,6 +878,7 @@ public class ModBlocks {
     public static final DeferredBlock<Block> EBONY_SAPLING = woodBlock("ebony_sapling", p -> new GotSaplingBlock(TreeGrowers.EBONY, p));
     public static final DeferredBlock<Block> ELM_SAPLING = woodBlock("elm_sapling", p -> new GotSaplingBlock(TreeGrowers.ELM, p));
     public static final DeferredBlock<Block> CEDAR_SAPLING = woodBlock("cedar_sapling", p -> new GotSaplingBlock(TreeGrowers.CEDAR, p));
+    public static final DeferredBlock<Block> YEW_SAPLING = woodBlock("yew_sapling", p -> new GotSaplingBlock(TreeGrowers.YEW, p));
     public static final DeferredBlock<Block> APPLE_SAPLING = woodBlock("apple_sapling", p -> new GotSaplingBlock(TreeGrowers.APPLE, p));
     public static final DeferredBlock<Block> GOLDENHEART_SAPLING = woodBlock("goldenheart_sapling", p -> new GotSaplingBlock(TreeGrowers.GOLDENHEART, p));
     public static final DeferredBlock<Block> LINDEN_SAPLING = woodBlock("linden_sapling", p -> new GotSaplingBlock(TreeGrowers.LINDEN, p));
@@ -1007,15 +1032,28 @@ public class ModBlocks {
     public static final DeferredBlock<Block> CEDAR_ROOFING =
             REGISTRY.registerBlock("cedar_roofing", p -> new Block(p),
                     BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS));
+    public static final DeferredBlock<Block> YEW_ROOFING =
+            REGISTRY.registerBlock("yew_roofing", p -> new Block(p),
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS));
     public static final DeferredBlock<Block> CEDAR_ROOFING_SLAB =
             REGISTRY.registerBlock("cedar_roofing_slab", p -> new SlabBlock(p),
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SLAB));
+    public static final DeferredBlock<Block> YEW_ROOFING_SLAB =
+            REGISTRY.registerBlock("yew_roofing_slab", p -> new SlabBlock(p),
                     BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SLAB));
     public static final DeferredBlock<Block> CEDAR_ROOFING_STAIRS =
             REGISTRY.registerBlock("cedar_roofing_stairs",
                     p -> new StairBlock(CEDAR_ROOFING.get().defaultBlockState(), p),
                     BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_STAIRS));
+    public static final DeferredBlock<Block> YEW_ROOFING_STAIRS =
+            REGISTRY.registerBlock("yew_roofing_stairs",
+                    p -> new StairBlock(YEW_ROOFING.get().defaultBlockState(), p),
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_STAIRS));
     public static final DeferredBlock<Block> CEDAR_ROOFING_WALL =
             REGISTRY.registerBlock("cedar_roofing_wall", p -> new WallBlock(p),
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.COBBLESTONE_WALL));
+    public static final DeferredBlock<Block> YEW_ROOFING_WALL =
+            REGISTRY.registerBlock("yew_roofing_wall", p -> new WallBlock(p),
                     BlockBehaviour.Properties.ofFullCopy(Blocks.COBBLESTONE_WALL));
 
     public static final DeferredBlock<Block> CHESTNUT_ROOFING =
@@ -3407,6 +3445,7 @@ public class ModBlocks {
     public static final DeferredBlock<Block> POTTED_EBONY_SAPLING           = pottedBlock("potted_ebony_sapling",           () -> EBONY_SAPLING);
     public static final DeferredBlock<Block> POTTED_ELM_SAPLING             = pottedBlock("potted_elm_sapling",             () -> ELM_SAPLING);
     public static final DeferredBlock<Block> POTTED_CEDAR_SAPLING           = pottedBlock("potted_cedar_sapling",           () -> CEDAR_SAPLING);
+    public static final DeferredBlock<Block> POTTED_YEW_SAPLING           = pottedBlock("potted_yew_sapling",           () -> YEW_SAPLING);
     public static final DeferredBlock<Block> POTTED_APPLE_SAPLING           = pottedBlock("potted_apple_sapling",           () -> APPLE_SAPLING);
     public static final DeferredBlock<Block> POTTED_GOLDENHEART_SAPLING     = pottedBlock("potted_goldenheart_sapling",     () -> GOLDENHEART_SAPLING);
     public static final DeferredBlock<Block> POTTED_LINDEN_SAPLING          = pottedBlock("potted_linden_sapling",          () -> LINDEN_SAPLING);
@@ -3532,8 +3571,11 @@ public class ModBlocks {
     public static final DeferredBlock<Block> BLUE_WOOL_VERTICAL_SLAB = verticalSlab("blue_wool_vertical_slab", ModBlocks.BLUE_WOOL_SLAB);
     public static final DeferredBlock<Block> BROWN_WOOL_VERTICAL_SLAB = verticalSlab("brown_wool_vertical_slab", ModBlocks.BROWN_WOOL_SLAB);
     public static final DeferredBlock<Block> CEDAR_ROOFING_VERTICAL_SLAB = verticalSlab("cedar_roofing_vertical_slab", ModBlocks.CEDAR_ROOFING_SLAB);
+    public static final DeferredBlock<Block> YEW_ROOFING_VERTICAL_SLAB = verticalSlab("yew_roofing_vertical_slab", ModBlocks.YEW_ROOFING_SLAB);
     public static final DeferredBlock<Block> CEDAR_VERTICAL_SLAB = verticalSlab("cedar_vertical_slab", ModBlocks.CEDAR_SLAB);
+    public static final DeferredBlock<Block> YEW_VERTICAL_SLAB = verticalSlab("yew_vertical_slab", ModBlocks.YEW_SLAB);
     public static final DeferredBlock<Block> CEDAR_WOOD_VERTICAL_SLAB = verticalSlab("cedar_wood_vertical_slab", ModBlocks.CEDAR_WOOD_SLAB);
+    public static final DeferredBlock<Block> YEW_WOOD_VERTICAL_SLAB = verticalSlab("yew_wood_vertical_slab", ModBlocks.YEW_WOOD_SLAB);
     public static final DeferredBlock<Block> CHERRY_ROOFING_VERTICAL_SLAB = verticalSlab("cherry_roofing_vertical_slab", ModBlocks.CHERRY_ROOFING_SLAB);
     public static final DeferredBlock<Block> CHERRY_WOOD_VERTICAL_SLAB = verticalSlab("cherry_wood_vertical_slab", ModBlocks.CHERRY_WOOD_SLAB);
     public static final DeferredBlock<Block> CHESTNUT_ROOFING_VERTICAL_SLAB = verticalSlab("chestnut_roofing_vertical_slab", ModBlocks.CHESTNUT_ROOFING_SLAB);
@@ -3764,6 +3806,7 @@ public class ModBlocks {
     public static final DeferredBlock<Block> STRIPPED_BLOODWOOD_WOOD_VERTICAL_SLAB = verticalSlab("stripped_bloodwood_wood_vertical_slab", ModBlocks.STRIPPED_BLOODWOOD_WOOD_SLAB);
     public static final DeferredBlock<Block> STRIPPED_BLUE_MAHOE_WOOD_VERTICAL_SLAB = verticalSlab("stripped_blue_mahoe_wood_vertical_slab", ModBlocks.STRIPPED_BLUE_MAHOE_WOOD_SLAB);
     public static final DeferredBlock<Block> STRIPPED_CEDAR_WOOD_VERTICAL_SLAB = verticalSlab("stripped_cedar_wood_vertical_slab", ModBlocks.STRIPPED_CEDAR_WOOD_SLAB);
+    public static final DeferredBlock<Block> STRIPPED_YEW_WOOD_VERTICAL_SLAB = verticalSlab("stripped_yew_wood_vertical_slab", ModBlocks.STRIPPED_YEW_WOOD_SLAB);
     public static final DeferredBlock<Block> STRIPPED_CHERRY_WOOD_VERTICAL_SLAB = verticalSlab("stripped_cherry_wood_vertical_slab", ModBlocks.STRIPPED_CHERRY_WOOD_SLAB);
     public static final DeferredBlock<Block> STRIPPED_CHESTNUT_WOOD_VERTICAL_SLAB = verticalSlab("stripped_chestnut_wood_vertical_slab", ModBlocks.STRIPPED_CHESTNUT_WOOD_SLAB);
     public static final DeferredBlock<Block> STRIPPED_CINNAMON_WOOD_VERTICAL_SLAB = verticalSlab("stripped_cinnamon_wood_vertical_slab", ModBlocks.STRIPPED_CINNAMON_WOOD_SLAB);
@@ -3913,6 +3956,7 @@ public class ModBlocks {
         LOGS.put("ebony",            EBONY_LOG);
         LOGS.put("elm",              ELM_LOG);
         LOGS.put("cedar",            CEDAR_LOG);
+        LOGS.put("yew",            YEW_LOG);
         LOGS.put("apple",            APPLE_LOG);
         LOGS.put("goldenheart",      GOLDENHEART_LOG);
         LOGS.put("linden",           LINDEN_LOG);
@@ -3946,6 +3990,7 @@ public class ModBlocks {
         STRIPPED_LOGS.put("ebony",            STRIPPED_EBONY_LOG);
         STRIPPED_LOGS.put("elm",              STRIPPED_ELM_LOG);
         STRIPPED_LOGS.put("cedar",            STRIPPED_CEDAR_LOG);
+        STRIPPED_LOGS.put("yew",            STRIPPED_YEW_LOG);
         STRIPPED_LOGS.put("apple",            STRIPPED_APPLE_LOG);
         STRIPPED_LOGS.put("goldenheart",      STRIPPED_GOLDENHEART_LOG);
         STRIPPED_LOGS.put("linden",           STRIPPED_LINDEN_LOG);
@@ -3979,6 +4024,7 @@ public class ModBlocks {
         WOODS.put("ebony",            EBONY_WOOD);
         WOODS.put("elm",              ELM_WOOD);
         WOODS.put("cedar",            CEDAR_WOOD);
+        WOODS.put("yew",            YEW_WOOD);
         WOODS.put("apple",            APPLE_WOOD);
         WOODS.put("goldenheart",      GOLDENHEART_WOOD);
         WOODS.put("linden",           LINDEN_WOOD);
@@ -4012,6 +4058,7 @@ public class ModBlocks {
         STRIPPED_WOODS.put("ebony",            STRIPPED_EBONY_WOOD);
         STRIPPED_WOODS.put("elm",              STRIPPED_ELM_WOOD);
         STRIPPED_WOODS.put("cedar",            STRIPPED_CEDAR_WOOD);
+        STRIPPED_WOODS.put("yew",            STRIPPED_YEW_WOOD);
         STRIPPED_WOODS.put("apple",            STRIPPED_APPLE_WOOD);
         STRIPPED_WOODS.put("goldenheart",      STRIPPED_GOLDENHEART_WOOD);
         STRIPPED_WOODS.put("linden",           STRIPPED_LINDEN_WOOD);
@@ -4157,6 +4204,7 @@ public class ModBlocks {
         BRANCHES.put("ebony", EBONY_BRANCH);
         BRANCHES.put("elm", ELM_BRANCH);
         BRANCHES.put("cedar", CEDAR_BRANCH);
+        BRANCHES.put("yew", YEW_BRANCH);
         BRANCHES.put("apple", APPLE_BRANCH);
         BRANCHES.put("goldenheart", GOLDENHEART_BRANCH);
         BRANCHES.put("linden", LINDEN_BRANCH);
@@ -4226,6 +4274,7 @@ public class ModBlocks {
         STRIPPED_BRANCHES.put("ebony", STRIPPED_EBONY_BRANCH);
         STRIPPED_BRANCHES.put("elm", STRIPPED_ELM_BRANCH);
         STRIPPED_BRANCHES.put("cedar", STRIPPED_CEDAR_BRANCH);
+        STRIPPED_BRANCHES.put("yew", STRIPPED_YEW_BRANCH);
         STRIPPED_BRANCHES.put("apple", STRIPPED_APPLE_BRANCH);
         STRIPPED_BRANCHES.put("goldenheart", STRIPPED_GOLDENHEART_BRANCH);
         STRIPPED_BRANCHES.put("linden", STRIPPED_LINDEN_BRANCH);

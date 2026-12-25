@@ -58,6 +58,7 @@ public final class ConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> WILLOW           = key("willow");
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> CEDAR            = key("cedar");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> YEW            = key("yew");
     public static final ResourceKey<ConfiguredFeature<?, ?>> FIR              = key("fir");
     public static final ResourceKey<ConfiguredFeature<?, ?>> PINE             = key("pine");
     public static final ResourceKey<ConfiguredFeature<?, ?>> REDWOOD          = key("redwood");
@@ -296,6 +297,15 @@ public final class ConfiguredFeatures {
                 BlockStateProvider.simple(ModBlocks.CEDAR_LOG.get()),
                 new StraightTrunkPlacer(10, 3, 2),
                 BlockStateProvider.simple(ModBlocks.CEDAR_LEAVES.get().defaultBlockState()
+                        .setValue(LeavesBlock.PERSISTENT, true)),
+                new SpruceFoliagePlacer(UniformInt.of(2, 3), UniformInt.of(0, 2), UniformInt.of(4, 5)),
+                new TwoLayersFeatureSize(2, 0, 2))
+                .ignoreVines()
+                .build());
+        register(ctx, YEW, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(ModBlocks.YEW_LOG.get()),
+                new StraightTrunkPlacer(10, 3, 2),
+                BlockStateProvider.simple(ModBlocks.YEW_LEAVES.get().defaultBlockState()
                         .setValue(LeavesBlock.PERSISTENT, true)),
                 new SpruceFoliagePlacer(UniformInt.of(2, 3), UniformInt.of(0, 2), UniformInt.of(4, 5)),
                 new TwoLayersFeatureSize(2, 0, 2))

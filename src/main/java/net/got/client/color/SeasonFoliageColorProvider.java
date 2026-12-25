@@ -36,6 +36,7 @@ public final class SeasonFoliageColorProvider {
     private static final int[] BLOODWOOD    = { 0x6A7828, 0x475625, 0xA01010, 0x6A5A50 };
     private static final int[] BLUE_MAHOE   = { 0x60B060, 0x2F5D3F, 0x48944C, 0x587068 };
     private static final int[] CEDAR        = { 0x487830, 0x244935, 0x2C6030, 0x485850 };
+    private static final int[] YEW        = { 0x3A6030, 0x1F3D1C, 0x2A4A22, 0x2E4634 };
     private static final int[] CHESTNUT     = { 0x709030, 0x426628, 0xC0600C, 0x6A6050 };
     private static final int[] CINNAMON     = { 0x7A9830, 0x5E6E2C, 0xBC6C14, 0x6E6450 };
     private static final int[] CLOVE        = { 0x508030, 0x2D532E, 0xA45C10, 0x5E5848 };
@@ -116,6 +117,7 @@ public final class SeasonFoliageColorProvider {
         event.register(treeColor(BLOODWOOD),    ModBlocks.BLOODWOOD_LEAVES.get());
         event.register(treeColor(BLUE_MAHOE),   ModBlocks.BLUE_MAHOE_LEAVES.get());
         event.register(treeColor(CEDAR),        ModBlocks.CEDAR_LEAVES.get());
+        event.register(treeColor(YEW),        ModBlocks.YEW_LEAVES.get());
         event.register(treeColor(CHESTNUT),     ModBlocks.CHESTNUT_LEAVES.get());
         event.register(treeColor(CINNAMON),     ModBlocks.CINNAMON_LEAVES.get());
         event.register(treeColor(CLOVE),        ModBlocks.CLOVE_LEAVES.get());

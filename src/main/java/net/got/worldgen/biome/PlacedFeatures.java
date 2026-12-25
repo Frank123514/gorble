@@ -54,7 +54,9 @@ public final class PlacedFeatures {
     public static final ResourceKey<PlacedFeature> WILLOW_SPARSE      = key("willow_sparse");
 
     public static final ResourceKey<PlacedFeature> CEDAR              = key("cedar");
+    public static final ResourceKey<PlacedFeature> YEW              = key("yew");
     public static final ResourceKey<PlacedFeature> CEDAR_SPARSE       = key("cedar_sparse");
+    public static final ResourceKey<PlacedFeature> YEW_SPARSE       = key("yew_sparse");
 
     public static final ResourceKey<PlacedFeature> FIR                = key("fir");
     public static final ResourceKey<PlacedFeature> FIR_SPARSE         = key("fir_sparse");
@@ -222,7 +224,11 @@ public final class PlacedFeatures {
 
         register(ctx, CEDAR, cf.getOrThrow(ConfiguredFeatures.CEDAR),
                 treeMods(2, CountPlacement.of(net.minecraft.util.valueproviders.UniformInt.of(1, 3))));
+        register(ctx, YEW, cf.getOrThrow(ConfiguredFeatures.YEW),
+                treeMods(2, CountPlacement.of(net.minecraft.util.valueproviders.UniformInt.of(1, 3))));
         register(ctx, CEDAR_SPARSE, cf.getOrThrow(ConfiguredFeatures.CEDAR),
+                treeMods(4, CountPlacement.of(1)));
+        register(ctx, YEW_SPARSE, cf.getOrThrow(ConfiguredFeatures.YEW),
                 treeMods(4, CountPlacement.of(1)));
 
         register(ctx, FIR, cf.getOrThrow(ConfiguredFeatures.FIR),

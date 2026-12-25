@@ -33,6 +33,7 @@ public final class TreeGrowers {
     public static final TreeGrower WILLOW   = simple("willow",   ConfiguredFeatures.WILLOW);
 
     public static final TreeGrower CEDAR        = simple("cedar",        ConfiguredFeatures.CEDAR);
+    public static final TreeGrower YEW        = simple("yew",        ConfiguredFeatures.YEW);
     public static final TreeGrower FIR          = simple("fir",          ConfiguredFeatures.FIR);
     public static final TreeGrower PINE         = simple("pine",         ConfiguredFeatures.PINE);
     public static final TreeGrower REDWOOD      = simple("redwood",      ConfiguredFeatures.REDWOOD);

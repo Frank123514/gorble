@@ -210,8 +210,12 @@ public class ModBoatEntities {
 
     public static final DeferredHolder<EntityType<?>, EntityType<GotBoat>>      CEDAR_BOAT               = boat("cedar", () -> net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(
             Identifier.fromNamespaceAndPath(GotMod.MODID, "cedar_boat")));
+    public static final DeferredHolder<EntityType<?>, EntityType<GotBoat>>      YEW_BOAT               = boat("yew", () -> net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(
+            Identifier.fromNamespaceAndPath(GotMod.MODID, "yew_boat")));
     public static final DeferredHolder<EntityType<?>, EntityType<GotChestBoat>> CEDAR_CHEST_BOAT         = chestBoat("cedar", () -> net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(
             Identifier.fromNamespaceAndPath(GotMod.MODID, "cedar_chest_boat")));
+    public static final DeferredHolder<EntityType<?>, EntityType<GotChestBoat>> YEW_CHEST_BOAT         = chestBoat("yew", () -> net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(
+            Identifier.fromNamespaceAndPath(GotMod.MODID, "yew_chest_boat")));
 
     public static final DeferredHolder<EntityType<?>, EntityType<GotBoat>>      APPLE_BOAT               = boat("apple", () -> net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(
             Identifier.fromNamespaceAndPath(GotMod.MODID, "apple_boat")));

@@ -30,6 +30,7 @@ public final class WoodTypes {
     public static final WoodType EBONY            = WoodType.register(new WoodType(GotMod.MODID + ":ebony",             BlockSetType.OAK));
     public static final WoodType ELM              = WoodType.register(new WoodType(GotMod.MODID + ":elm",               BlockSetType.OAK));
     public static final WoodType CEDAR            = WoodType.register(new WoodType(GotMod.MODID + ":cedar",             BlockSetType.OAK));
+    public static final WoodType YEW            = WoodType.register(new WoodType(GotMod.MODID + ":yew",             BlockSetType.OAK));
     public static final WoodType APPLE            = WoodType.register(new WoodType(GotMod.MODID + ":apple",             BlockSetType.OAK));
     public static final WoodType GOLDENHEART      = WoodType.register(new WoodType(GotMod.MODID + ":goldenheart",       BlockSetType.OAK));
     public static final WoodType LINDEN           = WoodType.register(new WoodType(GotMod.MODID + ":linden",            BlockSetType.OAK));

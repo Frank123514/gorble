@@ -1,0 +1,17 @@
+{
+  "type": "got:smithing_bench",
+  "pattern": [
+    "  B",
+    " H ",
+    "P  "
+  ],
+  "key": {
+    "B": "got:bronze_arakh_blade",
+    "H": "got:long_hilt",
+    "P": "got:pommel"
+  },
+  "result": {
+    "id": "got:bronze_arakh",
+    "count": 1
+  }
+}

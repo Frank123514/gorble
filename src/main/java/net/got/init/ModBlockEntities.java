@@ -100,6 +100,8 @@ public class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SignBlockEntity>>
             CEDAR_SIGN = sign("cedar", ModBlocks.CEDAR_SIGN, ModBlocks.CEDAR_WALL_SIGN);
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SignBlockEntity>>
+            YEW_SIGN = sign("yew", ModBlocks.YEW_SIGN, ModBlocks.YEW_WALL_SIGN);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SignBlockEntity>>
             APPLE_SIGN = sign("apple", ModBlocks.APPLE_SIGN, ModBlocks.APPLE_WALL_SIGN);
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SignBlockEntity>>
             GOLDENHEART_SIGN = sign("goldenheart", ModBlocks.GOLDENHEART_SIGN, ModBlocks.GOLDENHEART_WALL_SIGN);

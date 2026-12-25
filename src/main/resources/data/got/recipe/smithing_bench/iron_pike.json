@@ -1,0 +1,16 @@
+{
+  "type": "got:smithing_bench",
+  "pattern": [
+    "  H",
+    " S ",
+    "S  "
+  ],
+  "key": {
+    "H": "got:iron_pike_head",
+    "S": "got:spear_shaft"
+  },
+  "result": {
+    "id": "got:iron_pike",
+    "count": 1
+  }
+}

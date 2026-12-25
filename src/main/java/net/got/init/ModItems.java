@@ -276,15 +276,25 @@ public class ModItems {
     public static final DeferredItem<Item> ELM_BUTTON         = block(ModBlocks.ELM_BUTTON);
 
     public static final DeferredItem<Item> CEDAR_LOG            = block(ModBlocks.CEDAR_LOG);
+    public static final DeferredItem<Item> YEW_LOG            = block(ModBlocks.YEW_LOG);
     public static final DeferredItem<Item> CEDAR_WOOD           = block(ModBlocks.CEDAR_WOOD);
+    public static final DeferredItem<Item> YEW_WOOD           = block(ModBlocks.YEW_WOOD);
     public static final DeferredItem<Item> CEDAR_PLANKS         = block(ModBlocks.CEDAR_PLANKS);
+    public static final DeferredItem<Item> YEW_PLANKS         = block(ModBlocks.YEW_PLANKS);
     public static final DeferredItem<Item> CEDAR_LEAVES         = block(ModBlocks.CEDAR_LEAVES);
+    public static final DeferredItem<Item> YEW_LEAVES         = block(ModBlocks.YEW_LEAVES);
     public static final DeferredItem<Item> CEDAR_STAIRS         = block(ModBlocks.CEDAR_STAIRS);
+    public static final DeferredItem<Item> YEW_STAIRS         = block(ModBlocks.YEW_STAIRS);
     public static final DeferredItem<Item> CEDAR_SLAB           = block(ModBlocks.CEDAR_SLAB);
+    public static final DeferredItem<Item> YEW_SLAB           = block(ModBlocks.YEW_SLAB);
     public static final DeferredItem<Item> CEDAR_FENCE          = block(ModBlocks.CEDAR_FENCE);
+    public static final DeferredItem<Item> YEW_FENCE          = block(ModBlocks.YEW_FENCE);
     public static final DeferredItem<Item> CEDAR_FENCE_GATE     = block(ModBlocks.CEDAR_FENCE_GATE);
+    public static final DeferredItem<Item> YEW_FENCE_GATE     = block(ModBlocks.YEW_FENCE_GATE);
     public static final DeferredItem<Item> CEDAR_PRESSURE_PLATE = block(ModBlocks.CEDAR_PRESSURE_PLATE);
+    public static final DeferredItem<Item> YEW_PRESSURE_PLATE = block(ModBlocks.YEW_PRESSURE_PLATE);
     public static final DeferredItem<Item> CEDAR_BUTTON         = block(ModBlocks.CEDAR_BUTTON);
+    public static final DeferredItem<Item> YEW_BUTTON         = block(ModBlocks.YEW_BUTTON);
 
     public static final DeferredItem<Item> APPLE_LOG            = block(ModBlocks.APPLE_LOG);
     public static final DeferredItem<Item> APPLE_WOOD           = block(ModBlocks.APPLE_WOOD);
@@ -478,12 +488,20 @@ public class ModItems {
             REGISTRY.registerSimpleBlockItem("blue_mahoe_roofing_wall", ModBlocks.BLUE_MAHOE_ROOFING_WALL);
     public static final DeferredItem<BlockItem> CEDAR_ROOFING =
             REGISTRY.registerSimpleBlockItem("cedar_roofing", ModBlocks.CEDAR_ROOFING);
+    public static final DeferredItem<BlockItem> YEW_ROOFING =
+            REGISTRY.registerSimpleBlockItem("yew_roofing", ModBlocks.YEW_ROOFING);
     public static final DeferredItem<BlockItem> CEDAR_ROOFING_SLAB =
             REGISTRY.registerSimpleBlockItem("cedar_roofing_slab", ModBlocks.CEDAR_ROOFING_SLAB);
+    public static final DeferredItem<BlockItem> YEW_ROOFING_SLAB =
+            REGISTRY.registerSimpleBlockItem("yew_roofing_slab", ModBlocks.YEW_ROOFING_SLAB);
     public static final DeferredItem<BlockItem> CEDAR_ROOFING_STAIRS =
             REGISTRY.registerSimpleBlockItem("cedar_roofing_stairs", ModBlocks.CEDAR_ROOFING_STAIRS);
+    public static final DeferredItem<BlockItem> YEW_ROOFING_STAIRS =
+            REGISTRY.registerSimpleBlockItem("yew_roofing_stairs", ModBlocks.YEW_ROOFING_STAIRS);
     public static final DeferredItem<BlockItem> CEDAR_ROOFING_WALL =
             REGISTRY.registerSimpleBlockItem("cedar_roofing_wall", ModBlocks.CEDAR_ROOFING_WALL);
+    public static final DeferredItem<BlockItem> YEW_ROOFING_WALL =
+            REGISTRY.registerSimpleBlockItem("yew_roofing_wall", ModBlocks.YEW_ROOFING_WALL);
     public static final DeferredItem<BlockItem> CHESTNUT_ROOFING =
             REGISTRY.registerSimpleBlockItem("chestnut_roofing", ModBlocks.CHESTNUT_ROOFING);
     public static final DeferredItem<BlockItem> CHESTNUT_ROOFING_SLAB =
@@ -1271,6 +1289,7 @@ public class ModItems {
     public static final DeferredItem<Item> STRIPPED_EBONY_LOG = block(ModBlocks.STRIPPED_EBONY_LOG);
     public static final DeferredItem<Item> STRIPPED_ELM_LOG = block(ModBlocks.STRIPPED_ELM_LOG);
     public static final DeferredItem<Item> STRIPPED_CEDAR_LOG = block(ModBlocks.STRIPPED_CEDAR_LOG);
+    public static final DeferredItem<Item> STRIPPED_YEW_LOG = block(ModBlocks.STRIPPED_YEW_LOG);
     public static final DeferredItem<Item> STRIPPED_APPLE_LOG = block(ModBlocks.STRIPPED_APPLE_LOG);
     public static final DeferredItem<Item> STRIPPED_GOLDENHEART_LOG = block(ModBlocks.STRIPPED_GOLDENHEART_LOG);
     public static final DeferredItem<Item> STRIPPED_LINDEN_LOG = block(ModBlocks.STRIPPED_LINDEN_LOG);
@@ -1304,6 +1323,7 @@ public class ModItems {
     public static final DeferredItem<Item> STRIPPED_EBONY_WOOD            = block(ModBlocks.STRIPPED_EBONY_WOOD);
     public static final DeferredItem<Item> STRIPPED_ELM_WOOD              = block(ModBlocks.STRIPPED_ELM_WOOD);
     public static final DeferredItem<Item> STRIPPED_CEDAR_WOOD            = block(ModBlocks.STRIPPED_CEDAR_WOOD);
+    public static final DeferredItem<Item> STRIPPED_YEW_WOOD            = block(ModBlocks.STRIPPED_YEW_WOOD);
     public static final DeferredItem<Item> STRIPPED_APPLE_WOOD            = block(ModBlocks.STRIPPED_APPLE_WOOD);
     public static final DeferredItem<Item> STRIPPED_GOLDENHEART_WOOD      = block(ModBlocks.STRIPPED_GOLDENHEART_WOOD);
     public static final DeferredItem<Item> STRIPPED_LINDEN_WOOD           = block(ModBlocks.STRIPPED_LINDEN_WOOD);
@@ -1400,9 +1420,13 @@ public class ModItems {
     public static final DeferredItem<Item> STRIPPED_ELM_WOOD_SLAB   = block(ModBlocks.STRIPPED_ELM_WOOD_SLAB);
     public static final DeferredItem<Item> STRIPPED_ELM_WOOD_STAIRS = block(ModBlocks.STRIPPED_ELM_WOOD_STAIRS);
     public static final DeferredItem<Item> CEDAR_WOOD_SLAB            = block(ModBlocks.CEDAR_WOOD_SLAB);
+    public static final DeferredItem<Item> YEW_WOOD_SLAB            = block(ModBlocks.YEW_WOOD_SLAB);
     public static final DeferredItem<Item> CEDAR_WOOD_STAIRS          = block(ModBlocks.CEDAR_WOOD_STAIRS);
+    public static final DeferredItem<Item> YEW_WOOD_STAIRS          = block(ModBlocks.YEW_WOOD_STAIRS);
     public static final DeferredItem<Item> STRIPPED_CEDAR_WOOD_SLAB   = block(ModBlocks.STRIPPED_CEDAR_WOOD_SLAB);
+    public static final DeferredItem<Item> STRIPPED_YEW_WOOD_SLAB   = block(ModBlocks.STRIPPED_YEW_WOOD_SLAB);
     public static final DeferredItem<Item> STRIPPED_CEDAR_WOOD_STAIRS = block(ModBlocks.STRIPPED_CEDAR_WOOD_STAIRS);
+    public static final DeferredItem<Item> STRIPPED_YEW_WOOD_STAIRS = block(ModBlocks.STRIPPED_YEW_WOOD_STAIRS);
     public static final DeferredItem<Item> APPLE_WOOD_SLAB            = block(ModBlocks.APPLE_WOOD_SLAB);
     public static final DeferredItem<Item> APPLE_WOOD_STAIRS          = block(ModBlocks.APPLE_WOOD_STAIRS);
     public static final DeferredItem<Item> STRIPPED_APPLE_WOOD_SLAB   = block(ModBlocks.STRIPPED_APPLE_WOOD_SLAB);
@@ -1611,6 +1635,7 @@ public class ModItems {
     public static final DeferredItem<Item> EBONY_DOOR                = door(ModBlocks.EBONY_DOOR);
     public static final DeferredItem<Item> ELM_DOOR                  = door(ModBlocks.ELM_DOOR);
     public static final DeferredItem<Item> CEDAR_DOOR                = door(ModBlocks.CEDAR_DOOR);
+    public static final DeferredItem<Item> YEW_DOOR                = door(ModBlocks.YEW_DOOR);
     public static final DeferredItem<Item> APPLE_DOOR                = door(ModBlocks.APPLE_DOOR);
     public static final DeferredItem<Item> GOLDENHEART_DOOR          = door(ModBlocks.GOLDENHEART_DOOR);
     public static final DeferredItem<Item> LINDEN_DOOR               = door(ModBlocks.LINDEN_DOOR);
@@ -1644,6 +1669,7 @@ public class ModItems {
     public static final DeferredItem<Item> EBONY_TRAPDOOR            = block(ModBlocks.EBONY_TRAPDOOR);
     public static final DeferredItem<Item> ELM_TRAPDOOR              = block(ModBlocks.ELM_TRAPDOOR);
     public static final DeferredItem<Item> CEDAR_TRAPDOOR            = block(ModBlocks.CEDAR_TRAPDOOR);
+    public static final DeferredItem<Item> YEW_TRAPDOOR            = block(ModBlocks.YEW_TRAPDOOR);
     public static final DeferredItem<Item> APPLE_TRAPDOOR            = block(ModBlocks.APPLE_TRAPDOOR);
     public static final DeferredItem<Item> GOLDENHEART_TRAPDOOR      = block(ModBlocks.GOLDENHEART_TRAPDOOR);
     public static final DeferredItem<Item> LINDEN_TRAPDOOR           = block(ModBlocks.LINDEN_TRAPDOOR);
@@ -1698,7 +1724,9 @@ public class ModItems {
     public static final DeferredItem<Item> ELM_BRANCH              = block(ModBlocks.ELM_BRANCH);
     public static final DeferredItem<Item> STRIPPED_ELM_BRANCH = block(ModBlocks.STRIPPED_ELM_BRANCH);
     public static final DeferredItem<Item> CEDAR_BRANCH            = block(ModBlocks.CEDAR_BRANCH);
+    public static final DeferredItem<Item> YEW_BRANCH            = block(ModBlocks.YEW_BRANCH);
     public static final DeferredItem<Item> STRIPPED_CEDAR_BRANCH = block(ModBlocks.STRIPPED_CEDAR_BRANCH);
+    public static final DeferredItem<Item> STRIPPED_YEW_BRANCH = block(ModBlocks.STRIPPED_YEW_BRANCH);
     public static final DeferredItem<Item> APPLE_BRANCH            = block(ModBlocks.APPLE_BRANCH);
     public static final DeferredItem<Item> STRIPPED_APPLE_BRANCH = block(ModBlocks.STRIPPED_APPLE_BRANCH);
     public static final DeferredItem<Item> GOLDENHEART_BRANCH      = block(ModBlocks.GOLDENHEART_BRANCH);
@@ -1782,7 +1810,9 @@ public class ModItems {
     public static final DeferredItem<Item> ELM_SIGN         = REGISTRY.registerItem("elm_sign",         p -> new SignItem(ModBlocks.ELM_SIGN.get(), ModBlocks.ELM_WALL_SIGN.get(), p));
     public static final DeferredItem<Item> ELM_HANGING_SIGN = REGISTRY.registerItem("elm_hanging_sign", p -> new HangingSignItem(ModBlocks.ELM_HANGING_SIGN.get(), ModBlocks.ELM_WALL_HANGING_SIGN.get(), p));
     public static final DeferredItem<Item> CEDAR_SIGN         = REGISTRY.registerItem("cedar_sign",         p -> new SignItem(ModBlocks.CEDAR_SIGN.get(), ModBlocks.CEDAR_WALL_SIGN.get(), p));
+    public static final DeferredItem<Item> YEW_SIGN         = REGISTRY.registerItem("yew_sign",         p -> new SignItem(ModBlocks.YEW_SIGN.get(), ModBlocks.YEW_WALL_SIGN.get(), p));
     public static final DeferredItem<Item> CEDAR_HANGING_SIGN = REGISTRY.registerItem("cedar_hanging_sign", p -> new HangingSignItem(ModBlocks.CEDAR_HANGING_SIGN.get(), ModBlocks.CEDAR_WALL_HANGING_SIGN.get(), p));
+    public static final DeferredItem<Item> YEW_HANGING_SIGN = REGISTRY.registerItem("yew_hanging_sign", p -> new HangingSignItem(ModBlocks.YEW_HANGING_SIGN.get(), ModBlocks.YEW_WALL_HANGING_SIGN.get(), p));
     public static final DeferredItem<Item> APPLE_SIGN         = REGISTRY.registerItem("apple_sign",         p -> new SignItem(ModBlocks.APPLE_SIGN.get(), ModBlocks.APPLE_WALL_SIGN.get(), p));
     public static final DeferredItem<Item> APPLE_HANGING_SIGN = REGISTRY.registerItem("apple_hanging_sign", p -> new HangingSignItem(ModBlocks.APPLE_HANGING_SIGN.get(), ModBlocks.APPLE_WALL_HANGING_SIGN.get(), p));
     public static final DeferredItem<Item> GOLDENHEART_SIGN         = REGISTRY.registerItem("goldenheart_sign",         p -> new SignItem(ModBlocks.GOLDENHEART_SIGN.get(), ModBlocks.GOLDENHEART_WALL_SIGN.get(), p));
@@ -1847,7 +1877,9 @@ public class ModItems {
     public static final DeferredItem<Item> ELM_BOAT       = REGISTRY.registerItem("elm_boat",       p -> new GotBoatItem(ModBoatEntities.ELM_BOAT.get(), p));
     public static final DeferredItem<Item> ELM_CHEST_BOAT = REGISTRY.registerItem("elm_chest_boat", p -> new GotBoatItem(ModBoatEntities.ELM_CHEST_BOAT.get(), p));
     public static final DeferredItem<Item> CEDAR_BOAT       = REGISTRY.registerItem("cedar_boat",       p -> new GotBoatItem(ModBoatEntities.CEDAR_BOAT.get(), p));
+    public static final DeferredItem<Item> YEW_BOAT       = REGISTRY.registerItem("yew_boat",       p -> new GotBoatItem(ModBoatEntities.YEW_BOAT.get(), p));
     public static final DeferredItem<Item> CEDAR_CHEST_BOAT = REGISTRY.registerItem("cedar_chest_boat", p -> new GotBoatItem(ModBoatEntities.CEDAR_CHEST_BOAT.get(), p));
+    public static final DeferredItem<Item> YEW_CHEST_BOAT = REGISTRY.registerItem("yew_chest_boat", p -> new GotBoatItem(ModBoatEntities.YEW_CHEST_BOAT.get(), p));
     public static final DeferredItem<Item> APPLE_BOAT       = REGISTRY.registerItem("apple_boat",       p -> new GotBoatItem(ModBoatEntities.APPLE_BOAT.get(), p));
     public static final DeferredItem<Item> APPLE_CHEST_BOAT = REGISTRY.registerItem("apple_chest_boat", p -> new GotBoatItem(ModBoatEntities.APPLE_CHEST_BOAT.get(), p));
     public static final DeferredItem<Item> GOLDENHEART_BOAT       = REGISTRY.registerItem("goldenheart_boat",       p -> new GotBoatItem(ModBoatEntities.GOLDENHEART_BOAT.get(), p));
@@ -1891,6 +1923,7 @@ public class ModItems {
     public static final DeferredItem<Item> EBONY_SAPLING = block(ModBlocks.EBONY_SAPLING);
     public static final DeferredItem<Item> ELM_SAPLING = block(ModBlocks.ELM_SAPLING);
     public static final DeferredItem<Item> CEDAR_SAPLING = block(ModBlocks.CEDAR_SAPLING);
+    public static final DeferredItem<Item> YEW_SAPLING = block(ModBlocks.YEW_SAPLING);
     public static final DeferredItem<Item> APPLE_SAPLING = block(ModBlocks.APPLE_SAPLING);
     public static final DeferredItem<Item> GOLDENHEART_SAPLING = block(ModBlocks.GOLDENHEART_SAPLING);
     public static final DeferredItem<Item> LINDEN_SAPLING = block(ModBlocks.LINDEN_SAPLING);
@@ -2403,6 +2436,57 @@ public class ModItems {
     public static final DeferredItem<Item> STEEL_SPEAR  = REGISTRY.registerItem("steel_spear",  p -> new Item(p.sword(ModTiers.STEEL,    3.0f, -2.6f)));
     public static final DeferredItem<Item> WEIRWOOD_SPEAR    = REGISTRY.registerItem("weirwood_spear",    p -> new Item(p.sword(ToolMaterial.IRON,  3.0f, -2.4f)));
     public static final DeferredItem<Item> DRAGONGLASS_SPEAR = REGISTRY.registerItem("dragonglass_spear", p -> new Item(p.sword(ToolMaterial.STONE, 5.0f, -2.6f)));
+
+    public static final DeferredItem<Item> STONE_DAGGER = REGISTRY.registerItem("stone_dagger", p -> new Item(p.sword(ToolMaterial.STONE, 1.0f, -1.6f)));
+    public static final DeferredItem<Item> IRON_DAGGER = REGISTRY.registerItem("iron_dagger", p -> new Item(p.sword(ToolMaterial.IRON, 1.0f, -1.6f)));
+    public static final DeferredItem<Item> BRONZE_DAGGER = REGISTRY.registerItem("bronze_dagger", p -> new Item(p.sword(ModTiers.BRONZE, 1.0f, -1.6f)));
+    public static final DeferredItem<Item> STEEL_DAGGER = REGISTRY.registerItem("steel_dagger", p -> new Item(p.sword(ModTiers.STEEL, 1.0f, -1.6f)));
+    public static final DeferredItem<Item> IRON_SCIMITAR = REGISTRY.registerItem("iron_scimitar", p -> new Item(p.sword(ToolMaterial.IRON, 3.0f, -2.3f)));
+    public static final DeferredItem<Item> BRONZE_SCIMITAR = REGISTRY.registerItem("bronze_scimitar", p -> new Item(p.sword(ModTiers.BRONZE, 3.0f, -2.3f)));
+    public static final DeferredItem<Item> STEEL_SCIMITAR = REGISTRY.registerItem("steel_scimitar", p -> new Item(p.sword(ModTiers.STEEL, 3.0f, -2.3f)));
+    public static final DeferredItem<Item> IRON_ARAKH = REGISTRY.registerItem("iron_arakh", p -> new Item(p.sword(ToolMaterial.IRON, 3.5f, -2.5f)));
+    public static final DeferredItem<Item> BRONZE_ARAKH = REGISTRY.registerItem("bronze_arakh", p -> new Item(p.sword(ModTiers.BRONZE, 3.5f, -2.5f)));
+    public static final DeferredItem<Item> STEEL_ARAKH = REGISTRY.registerItem("steel_arakh", p -> new Item(p.sword(ModTiers.STEEL, 3.5f, -2.5f)));
+    public static final DeferredItem<AxeItem> STONE_HAND_AXE = REGISTRY.registerItem("stone_hand_axe", p -> new AxeItem(ToolMaterial.STONE, 4.0f, -2.6f, p));
+    public static final DeferredItem<AxeItem> IRON_HAND_AXE = REGISTRY.registerItem("iron_hand_axe", p -> new AxeItem(ToolMaterial.IRON, 4.0f, -2.6f, p));
+    public static final DeferredItem<AxeItem> BRONZE_HAND_AXE = REGISTRY.registerItem("bronze_hand_axe", p -> new AxeItem(ModTiers.BRONZE, 4.0f, -2.6f, p));
+    public static final DeferredItem<AxeItem> STEEL_HAND_AXE = REGISTRY.registerItem("steel_hand_axe", p -> new AxeItem(ModTiers.STEEL, 4.0f, -2.6f, p));
+    public static final DeferredItem<AxeItem> IRON_BATTLE_AXE = REGISTRY.registerItem("iron_battle_axe", p -> new AxeItem(ToolMaterial.IRON, 6.0f, -3.0f, p));
+    public static final DeferredItem<AxeItem> BRONZE_BATTLE_AXE = REGISTRY.registerItem("bronze_battle_axe", p -> new AxeItem(ModTiers.BRONZE, 6.0f, -3.0f, p));
+    public static final DeferredItem<AxeItem> STEEL_BATTLE_AXE = REGISTRY.registerItem("steel_battle_axe", p -> new AxeItem(ModTiers.STEEL, 6.0f, -3.0f, p));
+    public static final DeferredItem<AxeItem> IRON_LONGAXE = REGISTRY.registerItem("iron_longaxe", p -> new AxeItem(ToolMaterial.IRON, 6.5f, -3.1f, p));
+    public static final DeferredItem<AxeItem> BRONZE_LONGAXE = REGISTRY.registerItem("bronze_longaxe", p -> new AxeItem(ModTiers.BRONZE, 6.5f, -3.1f, p));
+    public static final DeferredItem<AxeItem> STEEL_LONGAXE = REGISTRY.registerItem("steel_longaxe", p -> new AxeItem(ModTiers.STEEL, 6.5f, -3.1f, p));
+    public static final DeferredItem<AxeItem> IRON_POLEAXE = REGISTRY.registerItem("iron_poleaxe", p -> new AxeItem(ToolMaterial.IRON, 6.0f, -3.0f, p));
+    public static final DeferredItem<AxeItem> BRONZE_POLEAXE = REGISTRY.registerItem("bronze_poleaxe", p -> new AxeItem(ModTiers.BRONZE, 6.0f, -3.0f, p));
+    public static final DeferredItem<AxeItem> STEEL_POLEAXE = REGISTRY.registerItem("steel_poleaxe", p -> new AxeItem(ModTiers.STEEL, 6.0f, -3.0f, p));
+    public static final DeferredItem<AxeItem> IRON_HALBERD = REGISTRY.registerItem("iron_halberd", p -> new AxeItem(ToolMaterial.IRON, 7.0f, -3.2f, p));
+    public static final DeferredItem<AxeItem> BRONZE_HALBERD = REGISTRY.registerItem("bronze_halberd", p -> new AxeItem(ModTiers.BRONZE, 7.0f, -3.2f, p));
+    public static final DeferredItem<AxeItem> STEEL_HALBERD = REGISTRY.registerItem("steel_halberd", p -> new AxeItem(ModTiers.STEEL, 7.0f, -3.2f, p));
+    public static final DeferredItem<Item> IRON_PIKE = REGISTRY.registerItem("iron_pike", p -> new Item(p.sword(ToolMaterial.IRON, 3.5f, -3.0f)));
+    public static final DeferredItem<Item> BRONZE_PIKE = REGISTRY.registerItem("bronze_pike", p -> new Item(p.sword(ModTiers.BRONZE, 3.5f, -3.0f)));
+    public static final DeferredItem<Item> STEEL_PIKE = REGISTRY.registerItem("steel_pike", p -> new Item(p.sword(ModTiers.STEEL, 3.5f, -3.0f)));
+    public static final DeferredItem<Item> IRON_DAGGER_BLADE = simple("iron_dagger_blade");
+    public static final DeferredItem<Item> IRON_SCIMITAR_BLADE = simple("iron_scimitar_blade");
+    public static final DeferredItem<Item> IRON_ARAKH_BLADE = simple("iron_arakh_blade");
+    public static final DeferredItem<Item> IRON_BATTLE_AXE_HEAD = simple("iron_battle_axe_head");
+    public static final DeferredItem<Item> IRON_POLEAXE_HEAD = simple("iron_poleaxe_head");
+    public static final DeferredItem<Item> IRON_HALBERD_HEAD = simple("iron_halberd_head");
+    public static final DeferredItem<Item> IRON_PIKE_HEAD = simple("iron_pike_head");
+    public static final DeferredItem<Item> BRONZE_DAGGER_BLADE = simple("bronze_dagger_blade");
+    public static final DeferredItem<Item> BRONZE_SCIMITAR_BLADE = simple("bronze_scimitar_blade");
+    public static final DeferredItem<Item> BRONZE_ARAKH_BLADE = simple("bronze_arakh_blade");
+    public static final DeferredItem<Item> BRONZE_BATTLE_AXE_HEAD = simple("bronze_battle_axe_head");
+    public static final DeferredItem<Item> BRONZE_POLEAXE_HEAD = simple("bronze_poleaxe_head");
+    public static final DeferredItem<Item> BRONZE_HALBERD_HEAD = simple("bronze_halberd_head");
+    public static final DeferredItem<Item> BRONZE_PIKE_HEAD = simple("bronze_pike_head");
+    public static final DeferredItem<Item> STEEL_DAGGER_BLADE = simple("steel_dagger_blade");
+    public static final DeferredItem<Item> STEEL_SCIMITAR_BLADE = simple("steel_scimitar_blade");
+    public static final DeferredItem<Item> STEEL_ARAKH_BLADE = simple("steel_arakh_blade");
+    public static final DeferredItem<Item> STEEL_BATTLE_AXE_HEAD = simple("steel_battle_axe_head");
+    public static final DeferredItem<Item> STEEL_POLEAXE_HEAD = simple("steel_poleaxe_head");
+    public static final DeferredItem<Item> STEEL_HALBERD_HEAD = simple("steel_halberd_head");
+    public static final DeferredItem<Item> STEEL_PIKE_HEAD = simple("steel_pike_head");
 
     public static final DeferredItem<SpawnEggItem> NORTHMAN_SPAWN_EGG = REGISTRY.registerItem(
             "northman_spawn_egg", p -> new SpawnEggItem(p.spawnEgg(ModEntities.NORTHMAN.get())));
@@ -3328,8 +3412,11 @@ public class ModItems {
     public static final DeferredItem<Item> BLUE_WOOL_VERTICAL_SLAB = block(ModBlocks.BLUE_WOOL_VERTICAL_SLAB);
     public static final DeferredItem<Item> BROWN_WOOL_VERTICAL_SLAB = block(ModBlocks.BROWN_WOOL_VERTICAL_SLAB);
     public static final DeferredItem<Item> CEDAR_ROOFING_VERTICAL_SLAB = block(ModBlocks.CEDAR_ROOFING_VERTICAL_SLAB);
+    public static final DeferredItem<Item> YEW_ROOFING_VERTICAL_SLAB = block(ModBlocks.YEW_ROOFING_VERTICAL_SLAB);
     public static final DeferredItem<Item> CEDAR_VERTICAL_SLAB = block(ModBlocks.CEDAR_VERTICAL_SLAB);
+    public static final DeferredItem<Item> YEW_VERTICAL_SLAB = block(ModBlocks.YEW_VERTICAL_SLAB);
     public static final DeferredItem<Item> CEDAR_WOOD_VERTICAL_SLAB = block(ModBlocks.CEDAR_WOOD_VERTICAL_SLAB);
+    public static final DeferredItem<Item> YEW_WOOD_VERTICAL_SLAB = block(ModBlocks.YEW_WOOD_VERTICAL_SLAB);
     public static final DeferredItem<Item> CHERRY_ROOFING_VERTICAL_SLAB = block(ModBlocks.CHERRY_ROOFING_VERTICAL_SLAB);
     public static final DeferredItem<Item> CHERRY_WOOD_VERTICAL_SLAB = block(ModBlocks.CHERRY_WOOD_VERTICAL_SLAB);
     public static final DeferredItem<Item> CHESTNUT_ROOFING_VERTICAL_SLAB = block(ModBlocks.CHESTNUT_ROOFING_VERTICAL_SLAB);
@@ -3560,6 +3647,7 @@ public class ModItems {
     public static final DeferredItem<Item> STRIPPED_BLOODWOOD_WOOD_VERTICAL_SLAB = block(ModBlocks.STRIPPED_BLOODWOOD_WOOD_VERTICAL_SLAB);
     public static final DeferredItem<Item> STRIPPED_BLUE_MAHOE_WOOD_VERTICAL_SLAB = block(ModBlocks.STRIPPED_BLUE_MAHOE_WOOD_VERTICAL_SLAB);
     public static final DeferredItem<Item> STRIPPED_CEDAR_WOOD_VERTICAL_SLAB = block(ModBlocks.STRIPPED_CEDAR_WOOD_VERTICAL_SLAB);
+    public static final DeferredItem<Item> STRIPPED_YEW_WOOD_VERTICAL_SLAB = block(ModBlocks.STRIPPED_YEW_WOOD_VERTICAL_SLAB);
     public static final DeferredItem<Item> STRIPPED_CHERRY_WOOD_VERTICAL_SLAB = block(ModBlocks.STRIPPED_CHERRY_WOOD_VERTICAL_SLAB);
     public static final DeferredItem<Item> STRIPPED_CHESTNUT_WOOD_VERTICAL_SLAB = block(ModBlocks.STRIPPED_CHESTNUT_WOOD_VERTICAL_SLAB);
     public static final DeferredItem<Item> STRIPPED_CINNAMON_WOOD_VERTICAL_SLAB = block(ModBlocks.STRIPPED_CINNAMON_WOOD_VERTICAL_SLAB);

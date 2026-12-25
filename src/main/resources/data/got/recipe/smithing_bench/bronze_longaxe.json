@@ -1,0 +1,15 @@
+{
+  "type": "got:smithing_bench",
+  "pattern": [
+    " H",
+    "S "
+  ],
+  "key": {
+    "H": "got:bronze_long_axe_head",
+    "S": "got:spear_shaft"
+  },
+  "result": {
+    "id": "got:bronze_longaxe",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "got:block/yew_log_top",
+    "up": "got:block/yew_log_top",
+    "north": "got:block/yew_log_side",
+    "east": "got:block/yew_log_side",
+    "south": "got:block/yew_log_side",
+    "west": "got:block/yew_log_side",
+    "particle": "got:block/yew_log_top"
+  },
+  "render_type": "solid"
+}

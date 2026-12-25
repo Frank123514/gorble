@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "got:stone_hand_axe",
+    "got:iron_hand_axe",
+    "got:bronze_hand_axe",
+    "got:steel_hand_axe",
+    "got:iron_battle_axe",
+    "got:bronze_battle_axe",
+    "got:steel_battle_axe",
+    "got:iron_longaxe",
+    "got:bronze_longaxe",
+    "got:steel_longaxe",
+    "got:iron_poleaxe",
+    "got:bronze_poleaxe",
+    "got:steel_poleaxe",
+    "got:iron_halberd",
+    "got:bronze_halberd",
+    "got:steel_halberd"
+  ]
+}

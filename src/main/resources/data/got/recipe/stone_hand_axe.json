@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "H": "#minecraft:stone_tool_materials",
+    "S": "got:shaft"
+  },
+  "pattern": [
+    "HH",
+    " S"
+  ],
+  "result": {
+    "id": "got:stone_hand_axe",
+    "count": 1
+  }
+}
