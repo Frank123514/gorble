@@ -1,33 +1,19 @@
 {
   "variants": {
-    "facing=north,part=left": {
-      "model": "got:block/smithing_bench_left"
+    "facing=north": {
+      "model": "got:block/smithing_bench",
+      "y": 0
     },
-    "facing=north,part=right": {
-      "model": "got:block/smithing_bench_right"
-    },
-    "facing=east,part=left": {
-      "model": "got:block/smithing_bench_left",
+    "facing=east": {
+      "model": "got:block/smithing_bench",
       "y": 90
     },
-    "facing=east,part=right": {
-      "model": "got:block/smithing_bench_right",
-      "y": 90
-    },
-    "facing=south,part=left": {
-      "model": "got:block/smithing_bench_left",
+    "facing=south": {
+      "model": "got:block/smithing_bench",
       "y": 180
     },
-    "facing=south,part=right": {
-      "model": "got:block/smithing_bench_right",
-      "y": 180
-    },
-    "facing=west,part=left": {
-      "model": "got:block/smithing_bench_left",
-      "y": 270
-    },
-    "facing=west,part=right": {
-      "model": "got:block/smithing_bench_right",
+    "facing=west": {
+      "model": "got:block/smithing_bench",
       "y": 270
     }
   }

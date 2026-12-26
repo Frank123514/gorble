@@ -581,9 +581,8 @@ public final class GotChunkGenerator extends ChunkGenerator {
             float bed = share > 0.001f ? bicubicBspline(bedH, fx, fz) / share : 50f;
             float bedVar = share > 0.001f ? bicubicBspline(bedV, fx, fz) / share : 1f;
             bed += (float) computeTerrainNoise(ox, oz) * bedVar;
-            // shallow shelf first, full depth well out from the bank
-        float off = water - WATER_THRESHOLD;
-        float depth = 0.6f * smooth(off / 0.20f) + 0.4f * smooth(off / 0.50f);
+            // ease down from the foot of the bank and level off gently at the bed
+            float depth = smooth((water - WATER_THRESHOLD) / 0.40f);
             return Math.min(SEA_LEVEL - 0.1f, Mth.lerp(depth, SEA_LEVEL - 0.6f, bed));
         }
 
@@ -616,9 +615,6 @@ public final class GotChunkGenerator extends ChunkGenerator {
         float rise = shore * Mth.lerp(rocky, far, 1f);   // sea cliffs stay sheer
         float y = Mth.lerp(rise, footY, ground);
 
-        // uneven hummocks so the ground beside the water isn't a smooth lip
-        y += (float) Math.abs(computeCoastNoise(ox, oz)) * 4f * (1f - rise) * (1f - rocky)
-                * smooth(inland / 0.06f);
 
         // Near water, land never dips under sea level (away from it, ponds and swamp pools still form).
         if (inland < 0.25f) y = Math.max(y, SEA_LEVEL + 0.05f);

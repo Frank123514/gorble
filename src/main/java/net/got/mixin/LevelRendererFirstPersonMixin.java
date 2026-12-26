@@ -61,12 +61,25 @@ public abstract class LevelRendererFirstPersonMixin {
         // Mark this render state ONLY for the first-person world pass (inventory paper-doll stays intact!).
         avatar.setRenderData(FirstPersonBodyState.KEY, Boolean.TRUE);
 
-        // Pull body slightly backward along the horizontal body yaw so the camera sits cleanly in front of the chest.
-        float yawRad = Mth.lerp(partialTick, player.yBodyRotO, player.yBodyRot) * Mth.DEG_TO_RAD;
-        double backX = Mth.sin(yawRad) * FirstPersonBodyState.BODY_OFFSET_BACK;
-        double backZ = -Mth.cos(yawRad) * FirstPersonBodyState.BODY_OFFSET_BACK;
-        avatar.x += backX;
-        avatar.z += backZ;
+        // Face the body where the camera faces (it normally lags behind while you move or turn),
+        // then push it back so only the front of the chest and shoulders is in view.
+        float yaw = player.getViewYRot(partialTick);
+        avatar.bodyRot = yaw;
+        avatar.yRot = 0.0F;
+        double back = FirstPersonBodyState.BODY_OFFSET_BACK
+                + (avatar.isCrouching ? FirstPersonBodyState.CROUCH_EXTRA_BACK : 0.0D);
+        avatar.x += Mth.sin(yaw * Mth.DEG_TO_RAD) * back;
+        avatar.z -= Mth.cos(yaw * Mth.DEG_TO_RAD) * back;
+
+        // Things on the back or shoulders
+        avatar.showCape = false;
+        avatar.arrowCount = 0;
+        avatar.stingerCount = 0;
+        avatar.parrotOnLeftShoulder = null;
+        avatar.parrotOnRightShoulder = null;
+        if (avatar.chestEquipment.has(net.minecraft.core.component.DataComponents.GLIDER)) {
+            avatar.chestEquipment = ItemStack.EMPTY;
+        }
 
         // Hide all head/helmet/skull/pumpkin layers for the first-person camera without touching 3rd person.
         avatar.headEquipment = ItemStack.EMPTY;

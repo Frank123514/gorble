@@ -33,7 +33,7 @@ public class CoifLayer<S extends HumanoidRenderState, M extends HumanoidModel<S>
     public void submit(PoseStack poseStack, SubmitNodeCollector collector, int light, S state,
                        float yRot, float xRot) {
         ItemStack worn = state.getRenderData(WORN_KEY);
-        if (worn == null || worn.isEmpty() || state.isInvisible) return;
+        if (worn == null || worn.isEmpty() || state.isInvisible\n                || net.got.client.animation.FirstPersonBodyState.isFirstPersonBody(state)) return;
 
         // 7th argument is the entity OUTLINE colour (not a tint); non-zero draws a solid silhouette. 0 = none.
         collector.order(1).submitModel(model, state, poseStack, model.renderType(textureOf(worn)),

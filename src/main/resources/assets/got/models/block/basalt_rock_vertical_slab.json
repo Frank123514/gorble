@@ -2,7 +2,7 @@
   "parent": "got:block/template_vertical_slab",
   "textures": {
     "particle": "minecraft:block/basalt_side",
-    "top": "got:block/basalt_cobblestone",
+    "top": "minecraft:block/basalt_top",
     "bottom": "minecraft:block/basalt_side",
     "side": "minecraft:block/basalt_side"
   }

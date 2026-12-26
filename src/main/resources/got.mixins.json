@@ -27,7 +27,8 @@
     "ItemInHandRendererMixin",
     "LevelRendererFirstPersonMixin",
     "PlayerModelMixin",
-    "WeatherEffectRendererMixin"
+    "WeatherEffectRendererMixin",
+    "HumanoidModelFirstPersonMixin"
   ],
   "injectors": {
     "defaultRequire": 1

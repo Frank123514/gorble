@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/wall_inventory",
   "textures": {
-    "wall": "got:block/basalt_cobblestone"
+    "wall": "minecraft:block/basalt_top"
   }
 }

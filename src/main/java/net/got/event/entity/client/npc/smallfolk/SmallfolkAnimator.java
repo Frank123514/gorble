@@ -109,6 +109,7 @@ public final class SmallfolkAnimator {
             model.leftArm.yRot = lY;
             model.leftArm.zRot = lZ;
         }
+        net.got.client.animation.FirstPersonBodyState.adjust(model, state);
         return true;
     }
 

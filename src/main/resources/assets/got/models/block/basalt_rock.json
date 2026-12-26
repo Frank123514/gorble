@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/cube_bottom_top",
   "textures": {
-    "top": "got:block/basalt_cobblestone",
+    "top": "minecraft:block/basalt_top",
     "side": "minecraft:block/basalt_side",
     "bottom": "minecraft:block/basalt_side"
   }

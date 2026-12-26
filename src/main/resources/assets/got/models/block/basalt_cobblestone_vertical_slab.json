@@ -1,9 +1,9 @@
 {
   "parent": "got:block/template_vertical_slab",
   "textures": {
-    "particle": "got:block/basalt_cobblestone",
-    "top": "got:block/basalt_cobblestone",
-    "bottom": "got:block/basalt_cobblestone",
-    "side": "got:block/basalt_cobblestone"
+    "particle": "minecraft:block/basalt_top",
+    "top": "minecraft:block/basalt_top",
+    "bottom": "minecraft:block/basalt_top",
+    "side": "minecraft:block/basalt_top"
   }
 }

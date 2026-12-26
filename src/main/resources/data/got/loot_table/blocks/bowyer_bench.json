@@ -11,16 +11,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "got:bowyer_bench",
-          "conditions": [
-            {
-              "condition": "minecraft:block_state_property",
-              "block": "got:bowyer_bench",
-              "properties": {
-                "part": "left"
-              }
-            }
-          ]
+          "name": "got:bowyer_bench"
         }
       ]
     }
