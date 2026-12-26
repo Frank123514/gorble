@@ -11,6 +11,11 @@
     "got:raw_lead_block",
     "got:raw_tin_block",
     "got:raw_zinc_block",
-    "got:zinc_ore"
+    "got:zinc_ore",
+    "got:silver_block",
+    "got:tin_block",
+    "got:bronze_block",
+    "got:lead_block",
+    "got:zinc_block"
   ]
 }

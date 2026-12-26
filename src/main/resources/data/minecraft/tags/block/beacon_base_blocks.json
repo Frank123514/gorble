@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "got:silver_block",
+    "got:tin_block",
+    "got:bronze_block",
+    "got:steel_block",
+    "got:valyrian_steel_block",
+    "got:cobalt_block",
+    "got:lead_block",
+    "got:platinum_block",
+    "got:zinc_block"
+  ]
+}

@@ -55,6 +55,9 @@
     "got:tigers_eye_ore",
     "got:topaz_block",
     "got:tourmaline_block",
-    "got:tourmaline_ore"
+    "got:tourmaline_ore",
+    "got:steel_block",
+    "got:cobalt_block",
+    "got:platinum_block"
   ]
 }

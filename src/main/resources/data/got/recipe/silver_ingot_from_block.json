@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "got:silver_block"
+  ],
+  "result": {
+    "id": "got:silver_ingot",
+    "count": 9
+  }
+}

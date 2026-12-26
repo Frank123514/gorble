@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "got:platinum_ingot"
+  },
+  "result": {
+    "id": "got:platinum_block",
+    "count": 1
+  }
+}

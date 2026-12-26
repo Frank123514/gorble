@@ -1947,6 +1947,17 @@ public class ModBlocks {
     public static final DeferredBlock<Block> RAW_SILVER_BLOCK        = rawBlock("raw_silver_block");
     public static final DeferredBlock<Block> RAW_TIN_BLOCK           = rawBlock("raw_tin_block");
 
+    // Metal storage blocks
+    public static final DeferredBlock<Block> SILVER_BLOCK              = metalBlock("silver_block");
+    public static final DeferredBlock<Block> TIN_BLOCK                 = metalBlock("tin_block");
+    public static final DeferredBlock<Block> BRONZE_BLOCK              = metalBlock("bronze_block");
+    public static final DeferredBlock<Block> STEEL_BLOCK               = metalBlock("steel_block");
+    public static final DeferredBlock<Block> VALYRIAN_STEEL_BLOCK      = metalBlock("valyrian_steel_block");
+    public static final DeferredBlock<Block> COBALT_BLOCK              = metalBlock("cobalt_block");
+    public static final DeferredBlock<Block> LEAD_BLOCK                = metalBlock("lead_block");
+    public static final DeferredBlock<Block> PLATINUM_BLOCK            = metalBlock("platinum_block");
+    public static final DeferredBlock<Block> ZINC_BLOCK                = metalBlock("zinc_block");
+
     public static final DeferredBlock<Block> PATH_BLOCK              = registerPath("path_block");
     public static final DeferredBlock<Block> COBBLED_PATH_BLOCK      = registerCobbledPath("cobbled_path_block");
 
@@ -1981,6 +1992,11 @@ public class ModBlocks {
     private static DeferredBlock<Block> oreDiamondDeep(String name) {
         return REGISTRY.registerSimpleBlock(name,
                 BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE_DIAMOND_ORE));
+    }
+
+    private static DeferredBlock<Block> metalBlock(String name) {
+        return REGISTRY.registerSimpleBlock(name,
+                BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK));
     }
 
     private static DeferredBlock<Block> rawBlock(String name) {

@@ -30,25 +30,7 @@
     {
       "element": {
         "element_type": "minecraft:legacy_single_pool_element",
-        "location": "got:north_village/houses/north_small_house_5",
-        "processors": "got:mossify_10_percent",
-        "projection": "rigid"
-      },
-      "weight": 1
-    },
-    {
-      "element": {
-        "element_type": "minecraft:legacy_single_pool_element",
         "location": "got:north_village/houses/north_small_house_6",
-        "processors": "got:mossify_10_percent",
-        "projection": "rigid"
-      },
-      "weight": 1
-    },
-    {
-      "element": {
-        "element_type": "minecraft:legacy_single_pool_element",
-        "location": "got:north_village/houses/north_small_house_8",
         "processors": "got:mossify_10_percent",
         "projection": "rigid"
       },
@@ -121,6 +103,24 @@
       "element": {
         "element_type": "minecraft:legacy_single_pool_element",
         "location": "got:north_village/houses/north_small_storage_1",
+        "processors": "got:mossify_10_percent",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "got:north_village/houses/north_farmhouse_1_1",
+        "processors": "got:mossify_10_percent",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "got:north_village/houses/north_carpenter_1",
         "processors": "got:mossify_10_percent",
         "projection": "rigid"
       },

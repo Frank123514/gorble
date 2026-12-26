@@ -62,7 +62,8 @@ public class CloakLayer<S extends HumanoidRenderState, M extends HumanoidModel<S
     public void submit(PoseStack poseStack, SubmitNodeCollector collector, int light, S state,
                        float yRot, float xRot) {
         ItemStack worn = state.getRenderData(WORN_KEY);
-        if (worn == null || worn.isEmpty() || state.isInvisible\n                || net.got.client.animation.FirstPersonBodyState.isFirstPersonBody(state)) return;
+        if (worn == null || worn.isEmpty() || state.isInvisible
+                || net.got.client.animation.FirstPersonBodyState.isFirstPersonBody(state)) return;
         if (!(worn.getItem() instanceof CloakItem cloak)) return;
         Entry entry = entries.get(cloak.getKind());
         if (entry == null) return;

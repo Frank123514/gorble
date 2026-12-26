@@ -1,4 +1,13 @@
 {
+  "block.got.silver_block": "Block of Silver",
+  "block.got.tin_block": "Block of Tin",
+  "block.got.bronze_block": "Block of Bronze",
+  "block.got.steel_block": "Block of Steel",
+  "block.got.valyrian_steel_block": "Block of Valyrian Steel",
+  "block.got.cobalt_block": "Block of Cobalt",
+  "block.got.lead_block": "Block of Lead",
+  "block.got.platinum_block": "Block of Platinum",
+  "block.got.zinc_block": "Block of Zinc",
   "item.got.hot_coals": "Hot Coals",
   "item.got.weirwood_twig": "Weirwood Twig",
   "item.got.stripped_weirwood_twig": "Stripped Weirwood Twig",

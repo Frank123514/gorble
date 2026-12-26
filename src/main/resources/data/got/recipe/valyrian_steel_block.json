@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "got:valyrian_steel_ingot"
+  },
+  "result": {
+    "id": "got:valyrian_steel_block",
+    "count": 1
+  }
+}

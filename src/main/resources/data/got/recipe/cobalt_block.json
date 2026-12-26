@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "got:cobalt_ingot"
+  },
+  "result": {
+    "id": "got:cobalt_block",
+    "count": 1
+  }
+}

@@ -552,6 +552,15 @@
     "got:willow_roofing_wall",
     "got:wormtree_roofing_wall",
     "got:zinc_ore",
-    "got:hot_coals"
+    "got:hot_coals",
+    "got:silver_block",
+    "got:tin_block",
+    "got:bronze_block",
+    "got:steel_block",
+    "got:valyrian_steel_block",
+    "got:cobalt_block",
+    "got:lead_block",
+    "got:platinum_block",
+    "got:zinc_block"
   ]
 }

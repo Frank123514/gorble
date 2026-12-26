@@ -1161,6 +1161,15 @@ public class ModItems {
 
     public static final DeferredItem<Item> RAW_SILVER_BLOCK   = block(ModBlocks.RAW_SILVER_BLOCK);
     public static final DeferredItem<Item> RAW_TIN_BLOCK      = block(ModBlocks.RAW_TIN_BLOCK);
+    public static final DeferredItem<Item> SILVER_BLOCK        = block(ModBlocks.SILVER_BLOCK);
+    public static final DeferredItem<Item> TIN_BLOCK           = block(ModBlocks.TIN_BLOCK);
+    public static final DeferredItem<Item> BRONZE_BLOCK        = block(ModBlocks.BRONZE_BLOCK);
+    public static final DeferredItem<Item> STEEL_BLOCK         = block(ModBlocks.STEEL_BLOCK);
+    public static final DeferredItem<Item> VALYRIAN_STEEL_BLOCK= block(ModBlocks.VALYRIAN_STEEL_BLOCK);
+    public static final DeferredItem<Item> COBALT_BLOCK        = block(ModBlocks.COBALT_BLOCK);
+    public static final DeferredItem<Item> LEAD_BLOCK          = block(ModBlocks.LEAD_BLOCK);
+    public static final DeferredItem<Item> PLATINUM_BLOCK      = block(ModBlocks.PLATINUM_BLOCK);
+    public static final DeferredItem<Item> ZINC_BLOCK          = block(ModBlocks.ZINC_BLOCK);
     public static final DeferredItem<Item> PATH_BLOCK         = block(ModBlocks.PATH_BLOCK);
     public static final DeferredItem<Item> COBBLED_PATH_BLOCK = block(ModBlocks.COBBLED_PATH_BLOCK);
 

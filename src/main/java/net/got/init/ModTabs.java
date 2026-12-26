@@ -3375,6 +3375,17 @@ public class ModTabs {
                         output.accept(ModItems.RAW_PLATINUM_BLOCK.get());
                         output.accept(ModItems.RAW_ZINC_BLOCK.get());
 
+                        // metal blocks
+                        output.accept(ModItems.SILVER_BLOCK.get());
+                        output.accept(ModItems.TIN_BLOCK.get());
+                        output.accept(ModItems.BRONZE_BLOCK.get());
+                        output.accept(ModItems.STEEL_BLOCK.get());
+                        output.accept(ModItems.VALYRIAN_STEEL_BLOCK.get());
+                        output.accept(ModItems.COBALT_BLOCK.get());
+                        output.accept(ModItems.LEAD_BLOCK.get());
+                        output.accept(ModItems.PLATINUM_BLOCK.get());
+                        output.accept(ModItems.ZINC_BLOCK.get());
+
                         // wool slabs & stairs
                         safeAccept(output, ModBlocks.WHITE_WOOL_SLAB.get());
                         safeAccept(output, ModBlocks.WHITE_WOOL_STAIRS.get());
