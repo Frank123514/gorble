@@ -3,7 +3,7 @@
     {
       "element": {
         "element_type": "minecraft:legacy_single_pool_element",
-        "location": "got:hamlet/centre_field_1",
+        "location": "got:hamlet/thatch/centre_field_1",
         "processors": "got:street_north",
         "projection": "rigid"
       },
@@ -12,7 +12,7 @@
     {
       "element": {
         "element_type": "minecraft:legacy_single_pool_element",
-        "location": "got:hamlet/centre_field_2",
+        "location": "got:hamlet/thatch/centre_field_2",
         "processors": "got:street_north",
         "projection": "rigid"
       },
@@ -21,7 +21,7 @@
     {
       "element": {
         "element_type": "minecraft:legacy_single_pool_element",
-        "location": "got:hamlet/centre_field_3",
+        "location": "got:hamlet/thatch/centre_field_3",
         "processors": "got:street_north",
         "projection": "rigid"
       },
@@ -30,7 +30,7 @@
     {
       "element": {
         "element_type": "minecraft:legacy_single_pool_element",
-        "location": "got:hamlet/centre_field_4",
+        "location": "got:hamlet/thatch/centre_field_4",
         "processors": "got:street_north",
         "projection": "rigid"
       },
