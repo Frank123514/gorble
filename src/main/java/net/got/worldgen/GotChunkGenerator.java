@@ -243,7 +243,8 @@ public final class GotChunkGenerator extends ChunkGenerator {
 
     /** Earlier in this list wins when two structures would be close together. */
     private static final List<String> STRUCTURE_PRIORITY =
-            List.of("wolfswood_village", "villages", "north_farmstead", "windmill", "watchtower");
+            List.of("wolfswood_village", "villages", "north_farmstead", "windmill", "watchtower",
+                    "north_hamlet", "barrowlands_hamlet", "rills_hamlet");
     private static final int STRUCTURE_GAP_CHUNKS = 8;
 
     private boolean crowdedByNeighbour(Structure structure, ChunkGeneratorStructureState state, ChunkPos pos) {

@@ -16,8 +16,13 @@
   },
   "#639E63": {
     "biome": "got:barrowlands",
-    "base_height": 75,
-    "height_variation": 18
+    "base_height": 70,
+    "height_variation": 10
+  },
+  "#588C5A": {
+    "biome": "got:rills",
+    "base_height": 68,
+    "height_variation": 7
   },
   "#91AFAB": { "biome": "got:flint_cliffs", "base_height": 86, "height_variation": 5,
     "sea_cliffs": { "beach": "minecraft:sand", "rock": ["minecraft:stone", "minecraft:stone", "got:flint_rock", "minecraft:stone", "minecraft:andesite", "got:flint_rock"] } },

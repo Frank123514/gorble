@@ -3,6 +3,7 @@ package net.got.worldgen.biome.placers;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.got.worldgen.SimplexNoise;
+import net.got.worldgen.StructureProtection;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
@@ -143,6 +144,7 @@ public class BoulderFeature extends Feature<BoulderFeature.Config> {
 
                     BlockState state = level.getBlockState(pos);
 
+                    if (StructureProtection.isInGotStructure(level, pos)) return true;
                     if (!state.getFluidState().isEmpty()) return true;
                     if (state.is(BlockTags.LOGS) || state.is(BlockTags.LEAVES)) return true;
 
