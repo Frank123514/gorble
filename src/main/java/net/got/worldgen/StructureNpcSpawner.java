@@ -18,6 +18,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -26,18 +27,31 @@ import java.util.List;
  */
 public final class StructureNpcSpawner {
 
-    private record RoleEntry(@Nullable NpcOccupation occupation, boolean beggar, boolean terrainMatching, float chance) {
+    private record RoleEntry(@Nullable NpcOccupation occupation, boolean beggar, boolean terrainMatching, float chance,
+                             @Nullable Boolean male, boolean child) {
         static RoleEntry indoor(NpcOccupation occupation) {
-            return new RoleEntry(occupation, false, false, 1.0F);
+            return new RoleEntry(occupation, false, false, 1.0F, null, false);
         }
 
         static RoleEntry field(NpcOccupation occupation) {
-            return new RoleEntry(occupation, false, true, 1.0F);
+            return new RoleEntry(occupation, false, true, 1.0F, null, false);
         }
 
         static RoleEntry beggar(float chance) {
-            return new RoleEntry(null, true, true, chance);
+            return new RoleEntry(null, true, true, chance, null, false);
         }
+    }
+
+    /** The farmstead household: father, mother and 1-3 children. */
+    private static List<RoleEntry> family(RandomSource random) {
+        List<RoleEntry> family = new ArrayList<>();
+        family.add(new RoleEntry(NpcOccupation.FARMER, false, false, 1.0F, true, false));
+        family.add(new RoleEntry(NpcOccupation.FARMHAND, false, false, 1.0F, false, false));
+        int children = 1 + random.nextInt(3);
+        for (int i = 0; i < children; i++) {
+            family.add(new RoleEntry(NpcOccupation.NONE, false, false, 1.0F, random.nextBoolean(), true));
+        }
+        return family;
     }
 
     private record Rule(String keyword, List<RoleEntry> roles) {}
@@ -52,7 +66,6 @@ public final class StructureNpcSpawner {
             new Rule("butcher",        List.of(RoleEntry.indoor(NpcOccupation.BUTCHER))),
             new Rule("smithy",         List.of(RoleEntry.indoor(NpcOccupation.SMITH))),
             new Rule("blacksmith",     List.of(RoleEntry.indoor(NpcOccupation.SMITH))),
-            new Rule("farmstead_barn", List.of(RoleEntry.indoor(NpcOccupation.FARMER), RoleEntry.indoor(NpcOccupation.FARMHAND), RoleEntry.indoor(NpcOccupation.FARMHAND))),
             new Rule("barn_farm",      List.of(RoleEntry.indoor(NpcOccupation.FARMER), RoleEntry.indoor(NpcOccupation.FARMHAND), RoleEntry.indoor(NpcOccupation.FARMHAND))),
             new Rule("farmhouse",      List.of(RoleEntry.indoor(NpcOccupation.CROFTER))),
             new Rule("fields/",        List.of(RoleEntry.field(NpcOccupation.FARMHAND))),
@@ -71,7 +84,13 @@ public final class StructureNpcSpawner {
             BoundingBox chunkBox,
             RandomSource random
     ) {
-        List<RoleEntry> roles = matchRoles(templateId.getPath());
+        String path = templateId.getPath();
+        // The farmstead is home to one family, so its fields get no extra farmhands.
+        if (path.startsWith("north_farmstead/fields/")) return;
+        // Seeded by position: place() runs once per chunk and every run must agree on the number of children.
+        List<RoleEntry> roles = path.contains("farmstead_barn")
+                ? family(RandomSource.create(level.getSeed() ^ offset.asLong()))
+                : matchRoles(path);
         if (roles.isEmpty()) return;
 
         StructureTemplate template = templateManager.get(templateId).orElse(null);
@@ -115,6 +134,8 @@ public final class StructureNpcSpawner {
 
             SmallfolkEntity.RoleSpawnData roleData = entry.beggar()
                     ? SmallfolkEntity.RoleSpawnData.beggar()
+                    : entry.male() != null
+                    ? SmallfolkEntity.RoleSpawnData.familyMember(entry.occupation(), entry.male(), entry.child())
                     : SmallfolkEntity.RoleSpawnData.occupation(entry.occupation());
             npc.finalizeSpawn(level, level.getCurrentDifficultyAt(spawnPos), EntitySpawnReason.STRUCTURE, roleData);
             // home = the middle of the piece it spawned in: it stays around it and goes back there to sleep

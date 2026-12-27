@@ -8,6 +8,7 @@ import net.minecraft.resources.Identifier;
 public class SmallfolkRenderState extends HumanoidRenderState {
 
     public boolean isFemale;
+    public boolean isChildNpc;
     public int variant;
     public int variantsPerGender;
     public Identifier texture;

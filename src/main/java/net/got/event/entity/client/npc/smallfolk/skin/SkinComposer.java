@@ -137,7 +137,37 @@ public final class SkinComposer {
         if (child) stage = 0;
         c.stage = stage;
         c.seed = seed;
-        return render(female, c);
+        int[] skin = render(female, c);
+        // boys are drawn with 4px arms but shown with slim ones (female skins are already slim)
+        if (child && !female) slimArms(skin);
+        return skin;
+    }
+
+    /** Refits the four 4px-wide arm blocks (both arms and sleeves) to the 3px slim layout. */
+    private static void slimArms(int[] skin) {
+        int[] src = skin.clone();
+        for (int[] o : new int[][]{{40, 16}, {40, 32}, {32, 48}, {48, 48}}) {
+            int u = o[0], v = o[1];
+            for (int y = v; y < v + 16; y++) Arrays.fill(skin, y * W + u, y * W + u + 16, 0);
+            for (int y = 0; y < 4; y++) {                       // top and bottom faces
+                copyFace(src, skin, v + y, u + 4, u + 4, true);
+                copyFace(src, skin, v + y, u + 8, u + 7, true);
+            }
+            for (int y = 4; y < 16; y++) {                      // outer, front, inner and back faces
+                copyFace(src, skin, v + y, u, u, false);
+                copyFace(src, skin, v + y, u + 4, u + 4, true);
+                copyFace(src, skin, v + y, u + 8, u + 7, false);
+                copyFace(src, skin, v + y, u + 12, u + 11, true);
+            }
+        }
+    }
+
+    /** Copies one 4px row of a face; a face running across the arm's width is narrowed by dropping its third column. */
+    private static void copyFace(int[] src, int[] dst, int y, int from, int to, boolean narrow) {
+        for (int i = 0, j = 0; i < 4; i++) {
+            if (narrow && i == 2) continue;
+            dst[y * W + to + j++] = src[y * W + from + i];
+        }
     }
 
     // ---- ageing --------------------------------------------------------------------------------------------------------

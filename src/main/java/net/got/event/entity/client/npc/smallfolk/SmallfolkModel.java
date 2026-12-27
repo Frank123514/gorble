@@ -233,12 +233,20 @@ public class SmallfolkModel extends HumanoidModel<SmallfolkRenderState>
         this.allParts().forEach(ModelPart::resetPose);
         SmallfolkAnimator.apply(this, state);
 
-        hairExtension.visible = state.isFemale;
+        // Children of either gender share one body: the male one, with the slim arms.
+        boolean womanBody = state.isFemale && !state.isChildNpc;
+        hairExtension.visible = state.isFemale;                 // girls keep their long hair
+        breasts.visible       = womanBody;
+        jacket.visible        = !womanBody;
+        jacketFemale.visible  = womanBody;
 
-        if (state.isFemale) {
-            breasts.visible        = true;
-            jacket.visible         = false;
-            jacketFemale.visible   = true;
+        // Children have bigger heads for their size. The head pivots at the neck, so it grows upward and outward.
+        float headScale = state.isChildNpc ? 1.2F : 1.0F;
+        head.xScale = headScale;
+        head.yScale = headScale;
+        head.zScale = headScale;
+
+        if (state.isFemale || state.isChildNpc) {
             rightArmFemale.visible = true;
             leftArmFemale.visible  = true;
 
@@ -259,9 +267,6 @@ public class SmallfolkModel extends HumanoidModel<SmallfolkRenderState>
                 leftSleeveFemale.loadPose(leftArm.getChild("left_sleeve").storePose());
             }
         } else {
-            breasts.visible        = false;
-            jacket.visible         = true;
-            jacketFemale.visible   = false;
             rightArmFemale.visible = false;
             leftArmFemale.visible  = false;
 

@@ -67,6 +67,7 @@ public final class SmallfolkRenderer<T extends SmallfolkEntity>
 
         boolean female = entity.getGender() == NpcGender.FEMALE;
         state.isFemale = female;
+        state.isChildNpc = entity.isChild();
         state.variant  = entity.getVariant();
         state.variantsPerGender = entity.getVariantsPerGender();
 

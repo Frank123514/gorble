@@ -66,6 +66,9 @@ import net.minecraft.world.item.ItemStack;
 
 public abstract class SmallfolkEntity extends PathfinderMob {
 
+    /** Under this age an NPC is a child (matches the child skins in SkinComposer). */
+    private static final int CHILD_AGE = 16;
+
     protected static final EntityDataAccessor<Byte>    DATA_GENDER   =
             SynchedEntityData.defineId(SmallfolkEntity.class, EntityDataSerializers.BYTE);
     protected static final EntityDataAccessor<Integer> DATA_VARIANT  =
@@ -128,6 +131,9 @@ public abstract class SmallfolkEntity extends PathfinderMob {
     private static final int NO_BIRTH_YEAR = Integer.MIN_VALUE;
     /** Calendar year (AC) this NPC was born in; rolled on the first server tick for NPCs that have none (new or old saves). */
     private int birthYear = NO_BIRTH_YEAR;
+
+    /** Age chosen at spawn, used until the birth year is set on the first tick; 0 = roll an adult age. */
+    private int pendingAge;
 
     /** True when the rank came from saved data / a spawn egg's entity_data, so spawning must not re-roll it. */
     private boolean rankFromData;
@@ -235,6 +241,21 @@ public abstract class SmallfolkEntity extends PathfinderMob {
         }
     }
 
+    public boolean isChild() { return getNpcAge() < CHILD_AGE; }
+
+    private static int rollChildAge(RandomSource rand) { return 4 + rand.nextInt(9); }
+
+    /** Children are smaller and grow with age; adults are full size. */
+    private void applyAgeScale() {
+        setBase(Attributes.SCALE, isChild() ? 0.45 + getNpcAge() * 0.025 : 1.0);
+    }
+
+    private void setSpawnAge(int years) {
+        pendingAge = years;
+        entityData.set(DATA_AGE, years);
+        applyAgeScale();
+    }
+
     /** Adults of every age: mostly 16-59, a good number of old folk. Beggars skew older. */
     protected int rollAge() {
         float f = random.nextFloat();
@@ -248,9 +269,10 @@ public abstract class SmallfolkEntity extends PathfinderMob {
 
     private void updateAge(ServerLevel sl) {
         int year = net.got.calendar.Calendar.get(sl).getYear();
-        if (birthYear == NO_BIRTH_YEAR) birthYear = year - rollAge();
+        if (birthYear == NO_BIRTH_YEAR) birthYear = year - (pendingAge > 0 ? pendingAge : rollAge());
         int age = Math.max(0, year - birthYear);
         if (age != getNpcAge()) entityData.set(DATA_AGE, age);
+        applyAgeScale();
     }
 
     // ── Home / night ──────────────────────────────────────────────────────────
@@ -637,18 +659,27 @@ public abstract class SmallfolkEntity extends PathfinderMob {
     public static final class RoleSpawnData implements SpawnGroupData {
         public final NpcOccupation occupation;
         public final boolean beggar;
+        /** Fixed gender, or null to roll it. */
+        public final @Nullable Boolean male;
+        public final boolean child;
 
-        private RoleSpawnData(NpcOccupation occupation, boolean beggar) {
+        private RoleSpawnData(NpcOccupation occupation, boolean beggar, @Nullable Boolean male, boolean child) {
             this.occupation = occupation;
             this.beggar = beggar;
+            this.male = male;
+            this.child = child;
         }
 
         public static RoleSpawnData occupation(NpcOccupation occupation) {
-            return new RoleSpawnData(occupation, false);
+            return new RoleSpawnData(occupation, false, null, false);
         }
 
         public static RoleSpawnData beggar() {
-            return new RoleSpawnData(NpcOccupation.NONE, true);
+            return new RoleSpawnData(NpcOccupation.NONE, true, null, false);
+        }
+
+        public static RoleSpawnData familyMember(NpcOccupation occupation, boolean male, boolean child) {
+            return new RoleSpawnData(occupation, false, male, child);
         }
     }
 
@@ -699,14 +730,52 @@ public abstract class SmallfolkEntity extends PathfinderMob {
 
         if (groupData instanceof RoleSpawnData role) {
             setRank(NpcRank.PEASANT);
-            boolean male = role.beggar
-                    || role.occupation.maleOnly
-                    || getGenderProvider().isMale(random);
+            boolean male = role.male != null ? role.male
+                    : role.beggar || role.occupation.maleOnly || getGenderProvider().isMale(random);
             NpcOccupation occ = role.beggar ? NpcOccupation.NONE : role.occupation;
             applyIdentity(random, male, role.beggar, occ);
             setHealth(getMaxHealth());
-            equipForRank(NpcRank.PEASANT);
+            if (role.child) {
+                makeChild();
+            } else {
+                // a parent is old enough to have the children beside them
+                if (role.male != null) setSpawnAge(25 + random.nextInt(21));
+                equipForRank(NpcRank.PEASANT);
+            }
             setPersistenceRequired();
+            return result;
+        }
+
+        // Spawn eggs: half children, half adults, each split evenly between male and female.
+        if (eggSpawnsChildren() && !rankFromData && (reason == EntitySpawnReason.SPAWN_ITEM_USE || reason == EntitySpawnReason.DISPENSER)) {
+            boolean child = random.nextBoolean();
+            boolean male = getGenderProvider().isMale(random);
+            if (child || !male) {
+                setRank(NpcRank.PEASANT);
+                applyIdentity(random, male, false, child ? NpcOccupation.NONE : rollOccupation(random, male));
+                setHealth(getMaxHealth());
+                if (child) makeChild();
+                else equipForRank(NpcRank.PEASANT);
+                if (getOccupation() == NpcOccupation.SHEPHERD
+                        && level.getBrightness(LightLayer.SKY, blockPosition()) >= 8) {
+                    spawnShepherdFlock(level, reason);
+                }
+                return result;
+            }
+            // adult men keep the usual mix of smallfolk, fighters and beggars
+            setRank(rollRank(random));
+            boolean beggar = hasBeggarSkin() && isCivilian() && random.nextFloat() < BEGGAR_CHANCE;
+            applyIdentity(random, true, beggar,
+                    shouldHaveOccupation() && !beggar ? rollOccupation(random, true) : NpcOccupation.NONE);
+            setHealth(getMaxHealth());
+            equipForRank(getRank());
+            if (level instanceof ServerLevel serverLevel && random.nextFloat() < getRank().horseChance) {
+                trySpawnMounted(serverLevel);
+            }
+            if (getOccupation() == NpcOccupation.SHEPHERD
+                    && level.getBrightness(LightLayer.SKY, blockPosition()) >= 8) {
+                spawnShepherdFlock(level, reason);
+            }
             return result;
         }
 
@@ -731,6 +800,15 @@ public abstract class SmallfolkEntity extends PathfinderMob {
         }
         return result;
     }
+
+    /** No job, weapons or armour: just a small person in boots. */
+    private void makeChild() {
+        setSpawnAge(rollChildAge(random));
+        setBoots(new ItemStack(bootsItem()));
+    }
+
+    /** Whether this type's spawn egg gives half children. */
+    protected boolean eggSpawnsChildren() { return false; }
 
     private void spawnShepherdFlock(ServerLevelAccessor level, EntitySpawnReason reason) {
         int sheepCount = 2 + random.nextInt(2);
@@ -1027,6 +1105,7 @@ public abstract class SmallfolkEntity extends PathfinderMob {
         output.putString(NpcOccupation.NBT_KEY, occupation.id);
         output.putString(NpcRank.NBT_KEY, getRank().id);
         if (birthYear != NO_BIRTH_YEAR) output.putInt("BirthYear", birthYear);
+        else if (pendingAge > 0) output.putInt("PendingAge", pendingAge);
         output.putInt("HasHome", home != null ? 1 : 0);
         if (home != null) {
             output.putInt("HomeX", home.getX());
@@ -1044,6 +1123,8 @@ public abstract class SmallfolkEntity extends PathfinderMob {
         setNpcName(input.getStringOr("NpcName", ""));
         personality = NpcPersonality.fromString(input.getStringOr("Personality", ""));
         birthYear = input.getIntOr("BirthYear", NO_BIRTH_YEAR);
+        int savedAge = input.getIntOr("PendingAge", 0);
+        if (savedAge > 0) setSpawnAge(savedAge);
         String savedRank = input.getStringOr(NpcRank.NBT_KEY, "");
         if (NpcRank.isValid(savedRank)) {
             rankFromData = true;

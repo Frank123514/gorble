@@ -30,6 +30,9 @@ public class NorthmanEntity extends SmallfolkEntity {
     }
 
     @Override
+    protected boolean eggSpawnsChildren() { return true; }
+
+    @Override
     public boolean usesGeneratedSkin() { return true; }
 
     @Override
