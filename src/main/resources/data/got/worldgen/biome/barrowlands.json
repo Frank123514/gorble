@@ -1,8 +1,8 @@
 {
-  "carvers": [],
-  "downfall": 0.6,
+  "has_precipitation": true,
+  "downfall": 0.4,
   "effects": {
-    "grass_color": 6067036,
+    "grass_color": 7979641,
     "water_color": 937679
   },
   "features": [
@@ -24,13 +24,11 @@
       "minecraft:ore_andesite_upper",
       "minecraft:ore_andesite_lower",
       "minecraft:ore_tuff",
-      "got:disk_sand",
-      "got:disk_clay",
-      "minecraft:disk_gravel",
       "got:ore_grey_granite_rock",
       "got:ore_limestone_rock",
       "got:ore_flint_rock",
-      "got:ore_slate_rock"
+      "got:ore_slate_rock",
+      "got:muddy_splatter"
     ],
     [],
     [],
@@ -38,17 +36,12 @@
       "minecraft:glow_lichen",
       "got:patch_tall_grass",
       "got:patch_grass",
-      "got:ash_sparse",
-      "got:beech_sparse",
-      "got:chestnut_sparse",
       "got:fir_sparse",
-      "got:hawthorn_sparse",
       "got:oak_sparse",
       "got:pine_sparse",
       "got:blackberry_bush",
       "got:boulder",
       "got:forget_me_not",
-      "got:frostfires",
       "got:grey_granite_boulder",
       "got:limestone_boulder",
       "got:liverwort",
@@ -60,23 +53,31 @@
       "got:slate_boulder",
       "got:thistle",
       "got:heather",
-      "got:wild_cabbage",
-      "got:wild_carrot",
-      "got:wild_cotton",
-      "got:wild_garlic",
-      "got:wild_onion",
-      "got:winter_rose_bush"
+      "got:short_reeds_patch",
+      "got:reeds_patch",
+      "got:fallen_spruce_tree",
+      "got:aspen_sparse",
+      "got:moonbloom",
+      "got:coldsnaps",
+      "got:willow",
+      "got:nettle"
     ],
     [
       "minecraft:freeze_top_layer"
     ]
   ],
-  "has_precipitation": true,
+  "carvers": [],
   "spawn_costs": {},
   "spawners": {
     "ambient": [],
     "axolotls": [],
     "creature": [
+      {
+        "type": "got:northman",
+        "weight": 19,
+        "minCount": 2,
+        "maxCount": 4
+      },
       {
         "type": "minecraft:rabbit",
         "maxCount": 3,
@@ -90,13 +91,25 @@
         "weight": 12
       },
       {
+        "type": "minecraft:pig",
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 10
+      },
+      {
+        "type": "minecraft:chicken",
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 10
+      },
+      {
         "type": "minecraft:cow",
         "maxCount": 4,
         "minCount": 4,
         "weight": 8
       },
       {
-        "type": "got:got_horse",
+        "type": "minecraft:horse",
         "maxCount": 6,
         "minCount": 2,
         "weight": 5
@@ -106,12 +119,6 @@
         "maxCount": 3,
         "minCount": 1,
         "weight": 1
-      },
-      {
-        "type": "got:northman",
-        "weight": 20,
-        "minCount": 2,
-        "maxCount": 5
       }
     ],
     "misc": [],
@@ -120,9 +127,9 @@
     "water_ambient": [],
     "water_creature": []
   },
-  "temperature": 0.2,
+  "temperature": 0.25,
   "attributes": {
-    "minecraft:visual/sky_color": "#7ba4ff",
+    "minecraft:visual/sky_color": "#78a7ff",
     "minecraft:visual/fog_color": "#c0d8ff",
     "minecraft:visual/water_fog_color": "#050533",
     "minecraft:audio/ambient_sounds": {
@@ -131,13 +138,6 @@
         "offset": 2.0,
         "sound": "minecraft:ambient.cave",
         "tick_delay": 6000
-      }
-    },
-    "minecraft:audio/background_music": {
-      "default": {
-        "max_delay": 24000,
-        "min_delay": 12000,
-        "sound": "minecraft:music.overworld.meadow"
       }
     }
   }

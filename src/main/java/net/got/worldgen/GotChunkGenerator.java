@@ -626,6 +626,7 @@ public final class GotChunkGenerator extends ChunkGenerator {
     // Rigid, beard_box pieces get a hard flatten to their floor level directly under their footprint,
     // fading back out to natural terrain over a margin around the edges.
     private static final float STRUCTURE_ADAPT_MARGIN = 10f;
+    private static final float STRUCTURE_THIN_MARGIN = 4f;
     // 0 = the ground is leveled to the piece's bottom layer (y0), so the foundation layer sits IN the
     // ground, flush with the surface. (Was 1, which leveled the ground one block below y0 and left
     // the foundation standing on top of a dug-out shelf.)
@@ -641,7 +642,11 @@ public final class GotChunkGenerator extends ChunkGenerator {
         outer:
         for (StructureStart start : starts) {
             Structure structure = start.getStructure();
-            if (structure.terrainAdaptation() != TerrainAdjustment.BEARD_BOX) continue;
+            TerrainAdjustment adjustment = structure.terrainAdaptation();
+            if (adjustment != TerrainAdjustment.BEARD_BOX && adjustment != TerrainAdjustment.BEARD_THIN) continue;
+            // beard_thin: level under the building, but only blend a few blocks out from its walls.
+            float margin = adjustment == TerrainAdjustment.BEARD_THIN
+                    ? STRUCTURE_THIN_MARGIN : STRUCTURE_ADAPT_MARGIN;
 
             for (StructurePiece piece : start.getPieces()) {
                 if (!(piece instanceof PoolElementStructurePiece pep)) continue;
@@ -655,8 +660,8 @@ public final class GotChunkGenerator extends ChunkGenerator {
                 int minZ = box.minZ(), maxZ = box.maxZ();
 
                 // quick reject: outside the margin-expanded box entirely
-                if (wx < minX - STRUCTURE_ADAPT_MARGIN - 1 || wx > maxX + STRUCTURE_ADAPT_MARGIN + 1
-                        || wz < minZ - STRUCTURE_ADAPT_MARGIN - 1 || wz > maxZ + STRUCTURE_ADAPT_MARGIN + 1) {
+                if (wx < minX - margin - 1 || wx > maxX + margin + 1
+                        || wz < minZ - margin - 1 || wz > maxZ + margin + 1) {
                     continue;
                 }
 
@@ -671,7 +676,7 @@ public final class GotChunkGenerator extends ChunkGenerator {
                     double dz = Math.max(0, Math.max(minZ - wz, wz - maxZ));
                     float distanceToEdge = (float) Math.sqrt(dx * dx + dz * dz);
 
-                    float influence = 1.0f - Math.min(1.0f, distanceToEdge / STRUCTURE_ADAPT_MARGIN);
+                    float influence = 1.0f - Math.min(1.0f, distanceToEdge / margin);
                     if (influence > bestInfluence) {
                         bestInfluence = influence;
                         newHeight = Mth.lerp(influence, naturalY, floorY);

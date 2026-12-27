@@ -5,7 +5,7 @@
         "element_type": "minecraft:legacy_single_pool_element",
         "location": "got:hamlet/field_lane_1",
         "processors": "got:street_north",
-        "projection": "rigid"
+        "projection": "terrain_matching"
       },
       "weight": 1
     },
@@ -14,7 +14,7 @@
         "element_type": "minecraft:legacy_single_pool_element",
         "location": "got:hamlet/field_lane_2",
         "processors": "got:street_north",
-        "projection": "rigid"
+        "projection": "terrain_matching"
       },
       "weight": 1
     },
@@ -23,7 +23,7 @@
         "element_type": "minecraft:legacy_single_pool_element",
         "location": "got:hamlet/field_lane_3",
         "processors": "got:street_north",
-        "projection": "rigid"
+        "projection": "terrain_matching"
       },
       "weight": 1
     },
@@ -32,7 +32,7 @@
         "element_type": "minecraft:legacy_single_pool_element",
         "location": "got:hamlet/field_lane_4",
         "processors": "got:street_north",
-        "projection": "rigid"
+        "projection": "terrain_matching"
       },
       "weight": 1
     }
