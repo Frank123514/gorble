@@ -57,6 +57,11 @@ public final class TreePlacers {
             FOLIAGE_PLACER_TYPES.register("got_aspen_foliage_placer",
                     () -> new FoliagePlacerType<>(AspenFoliagePlacer.CODEC));
 
+    public static final DeferredHolder<FoliagePlacerType<?>, FoliagePlacerType<HemlockFoliagePlacer>>
+            GOT_HEMLOCK_FOLIAGE_PLACER =
+            FOLIAGE_PLACER_TYPES.register("got_hemlock_foliage_placer",
+                    () -> new FoliagePlacerType<>(HemlockFoliagePlacer.CODEC));
+
     public static final DeferredRegister<TreeDecoratorType<?>> TREE_DECORATOR_TYPES =
             DeferredRegister.create(Registries.TREE_DECORATOR_TYPE, GotMod.MODID);
 

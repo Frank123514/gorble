@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "got:winterfell_town",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "got:waypoint",
+    "waypoint": "Winterfell",
+    "offset_x": 32,
+    "offset_z": -32
+  }
+}

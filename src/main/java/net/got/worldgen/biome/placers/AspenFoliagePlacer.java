@@ -42,24 +42,20 @@ public class AspenFoliagePlacer extends FoliagePlacer {
             int foliageRadius,
             int offset) {
 
-        double maxR = foliageRadius;
-        BlockPos base = attachment.pos().above(offset).below(5);
+        // Tall, rounded column. The crown ends two blocks above the top log.
+        BlockPos bottom = attachment.pos().above(offset + 3 - foliageHeight);
+        // Where the pinched layers fall, so the lumps differ between trees.
+        int phase = random.nextInt(5);
 
         for (int y = 0; y < foliageHeight; y++) {
-            double t = (double) y / (foliageHeight - 1);
+            // -1 at the bottom of the crown, +1 at the top
+            double u = 2.0 * (y + 0.5) / foliageHeight - 1.0;
+            double r = foliageRadius * Math.sqrt(1.0 - Math.abs(u * u * u));
 
-            double sliceR;
-            double coneJoin = 0.6;
-            if (t <= coneJoin) {
-                double u = (t / coneJoin) - 1.0;
-                sliceR = maxR * Math.sqrt(1.0 - u * u);
-            } else {
-                sliceR = maxR * (1.0 - t) / (1.0 - coneJoin);
-            }
+            // Pinch every fifth layer to break the crown into leaf clumps
+            if ((y + phase) % 5 == 0) r -= 0.8;
 
-            boolean applyDropout = t <= coneJoin;
-            placeDisc(level, setter, random, config, base.offset(0, y, 0),
-                    Math.max(0.3, sliceR), applyDropout);
+            placeDisc(level, setter, random, config, bottom.above(y), Math.max(1.0, r));
         }
     }
 
@@ -69,34 +65,25 @@ public class AspenFoliagePlacer extends FoliagePlacer {
             RandomSource random,
             TreeConfiguration config,
             BlockPos centre,
-            double r,
-            boolean dropout) {
+            double r) {
 
         int ri = (int) Math.ceil(r);
         for (int dx = -ri; dx <= ri; dx++) {
             for (int dz = -ri; dz <= ri; dz++) {
                 double dist = Math.sqrt(dx * dx + dz * dz);
-                if (dist > r + 0.5) continue;
-
-                if (dropout) {
-                    
-                    double edgeFactor = dist / r;
-                    
-                    if (edgeFactor > 0.6) {
-                        
-                        double dropChance = ((edgeFactor - 0.6) / 0.4) * 0.6;
-                        if (random.nextDouble() < dropChance) continue;
-                    }
-                }
+                if (dist > r + 0.35) continue;
+                // Ragged outer edge; the core around the trunk stays solid
+                if (dist > 1.5 && dist > r - 0.6 && random.nextFloat() < 0.25F) continue;
 
                 tryPlaceLeaf(level, setter, random, config, centre.offset(dx, 0, dz));
             }
         }
     }
 
+    /** {@code tiers} is the tallest crown allowed; shorter trunks get shorter crowns. */
     @Override
     public int foliageHeight(RandomSource random, int height, TreeConfiguration config) {
-        return tiers;
+        return Math.min(tiers, height - 2 - random.nextInt(2));
     }
 
     @Override

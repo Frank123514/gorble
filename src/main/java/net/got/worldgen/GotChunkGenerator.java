@@ -221,7 +221,12 @@ public final class GotChunkGenerator extends ChunkGenerator {
                 continue;
             }
 
-            if (isNearWater(start.getBoundingBox())) {
+            // Fixed waypoint towns are hand-placed, so the river beside them must not cancel them
+            var key = registryAccess.lookupOrThrow(net.minecraft.core.registries.Registries.STRUCTURE)
+                    .getKey(entry.getKey());
+            boolean fixedTown = key != null && key.getPath().equals("winterfell_town");
+
+            if (!fixedTown && isNearWater(start.getBoundingBox())) {
                 LOGGER.info("[GoT] Cancelled structure {} at {} — too close to water",
                         entry.getKey(), start.getBoundingBox());
                 chunk.setStartForStructure(entry.getKey(), StructureStart.INVALID_START);
@@ -231,7 +236,7 @@ public final class GotChunkGenerator extends ChunkGenerator {
 
     /** Earlier in this list wins when two structures would be close together. */
     private static final List<String> STRUCTURE_PRIORITY =
-            List.of("wolfswood_village", "villages", "north_farmstead", "windmill", "watchtower",
+            List.of("winterfell_town", "wolfswood_village", "villages", "north_farmstead", "windmill", "watchtower",
                     "north_hamlet", "barrowlands_hamlet", "rills_hamlet");
     private static final int STRUCTURE_GAP_CHUNKS = 8;
 

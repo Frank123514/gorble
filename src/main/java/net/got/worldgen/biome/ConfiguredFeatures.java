@@ -206,20 +206,20 @@ public final class ConfiguredFeatures {
 
         register(ctx, ASPEN, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(ModBlocks.ASPEN_LOG.get()),
-                new StraightTrunkPlacer(7, 2, 2),
+                new StraightTrunkPlacer(16, 2, 2),
                 BlockStateProvider.simple(ModBlocks.ASPEN_LEAVES.get().defaultBlockState()
                         .setValue(LeavesBlock.PERSISTENT, true)),
-                new AspenFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 4),
-                new TwoLayersFeatureSize(1, 1, 1))
+                new AspenFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0), 16),
+                new TwoLayersFeatureSize(1, 0, 2))
                 .build());
 
         register(ctx, BIRCH, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(Blocks.BIRCH_LOG),
-                new StraightTrunkPlacer(7, 2, 2),
+                new StraightTrunkPlacer(16, 2, 2),
                 BlockStateProvider.simple(Blocks.BIRCH_LEAVES.defaultBlockState()
                         .setValue(LeavesBlock.PERSISTENT, true)),
-                new AspenFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 4),
-                new TwoLayersFeatureSize(1, 1, 1))
+                new AspenFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0), 16),
+                new TwoLayersFeatureSize(1, 0, 2))
                 .build());
 
         register(ctx, BEECH, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(

@@ -66,6 +66,7 @@ public final class GotMod {
         ModSounds.register(modBus);
         WorldgenRegistries.register(modBus);
         TreePlacers.register(modBus);
+        net.got.worldgen.WaypointPlacement.register(modBus);
         ModParticles.register(modBus);
         ModDataComponents.register(modBus);
         net.got.gambeson.GambesonAttachments.register(modBus);
