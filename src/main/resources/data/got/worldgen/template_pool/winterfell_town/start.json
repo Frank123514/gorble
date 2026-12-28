@@ -4,7 +4,7 @@
       "element": {
         "element_type": "minecraft:legacy_single_pool_element",
         "location": "got:winterfell_town/town_square",
-        "processors": "got:mossify_10_percent",
+        "processors": "minecraft:empty",
         "projection": "rigid"
       },
       "weight": 1
