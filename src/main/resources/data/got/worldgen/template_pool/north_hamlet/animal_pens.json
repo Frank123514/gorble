@@ -1,0 +1,14 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "got:north_hamlet/houses/north_cattle_pen_1",
+        "processors": "got:mossify_10_percent",
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ]
+}

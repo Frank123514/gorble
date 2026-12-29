@@ -49,7 +49,8 @@
         "got:isle_of_faces",
         "got:gods_eye_lake",
         "got:subbiome/beech_maple_forest",
-        "got:subbiome/wheat_field"
+        "got:subbiome/wheat_field",
+        "got:subbiome/aspen_forest"
       ]
     },
     "settings": "got:overworld"

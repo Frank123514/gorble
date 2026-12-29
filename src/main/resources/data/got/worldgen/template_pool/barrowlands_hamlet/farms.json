@@ -1,0 +1,32 @@
+{
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "got:barrowlands_hamlet/houses/barrowlands_farm_oat_1",
+        "processors": "got:mossify_10_percent",
+        "projection": "terrain_matching"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "got:barrowlands_hamlet/houses/barrowlands_farm_barley_1",
+        "processors": "got:mossify_10_percent",
+        "projection": "terrain_matching"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:legacy_single_pool_element",
+        "location": "got:barrowlands_hamlet/houses/barrowlands_farm_rye_1",
+        "processors": "got:mossify_10_percent",
+        "projection": "terrain_matching"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft:empty"
+}

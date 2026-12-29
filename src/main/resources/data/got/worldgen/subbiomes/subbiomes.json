@@ -1,7 +1,7 @@
 {
   "got:north": [
     {
-      "subbiome": "got:subbiome/beech_maple_forest",
+      "subbiome": "got:subbiome/aspen_forest",
       "noise_scale": 400,
       "threshold": 0.85,
       "priority": 0

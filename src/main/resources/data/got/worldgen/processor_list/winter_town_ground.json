@@ -21,22 +21,6 @@
         },
         {
           "input_predicate": {
-            "block": "minecraft:dirt_path",
-            "predicate_type": "minecraft:random_block_match",
-            "probability": 0.1
-          },
-          "location_predicate": {
-            "predicate_type": "minecraft:always_true"
-          },
-          "output_state": {
-            "Name": "minecraft:grass_block",
-            "Properties": {
-              "snowy": "false"
-            }
-          }
-        },
-        {
-          "input_predicate": {
             "block": "minecraft:grass_block",
             "predicate_type": "minecraft:block_match"
           },

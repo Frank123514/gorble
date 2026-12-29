@@ -2,8 +2,9 @@
   "carvers": [],
   "downfall": 0.7,
   "effects": {
-    "grass_color": 6067036,
-    "water_color": 4159204
+    "grass_color": 12101700,
+    "water_color": 4159204,
+    "foliage_color": 14061098
   },
   "features": [
     [],
@@ -43,8 +44,7 @@
   "spawners": {
     "ambient": [],
     "axolotls": [],
-    "creature": [
-    ],
+    "creature": [],
     "misc": [],
     "monster": [],
     "underground_water_creature": [],

@@ -42,20 +42,34 @@ public class AspenFoliagePlacer extends FoliagePlacer {
             int foliageRadius,
             int offset) {
 
-        // Tall, rounded column. The crown ends two blocks above the top log.
+        // Narrow, ragged, pointed crowns. Every tree rolls its own style, width and bulges.
         BlockPos bottom = attachment.pos().above(offset + 3 - foliageHeight);
-        // Where the pinched layers fall, so the lumps differ between trees.
-        int phase = random.nextInt(5);
+        int style = random.nextInt(3);   // 0 slim column, 1 full oval, 2 stacked clumps
+        double widest = foliageRadius + (style == 1 ? 0.4 : style == 0 ? -0.5 : 0.0);
+        double phase = random.nextDouble() * Math.PI * 2.0;
+        double waves = style == 2 ? 2.0 + random.nextInt(2) : 1.5;
+        double depth = style == 2 ? 0.28 : 0.10;
 
         for (int y = 0; y < foliageHeight; y++) {
-            // -1 at the bottom of the crown, +1 at the top
-            double u = 2.0 * (y + 0.5) / foliageHeight - 1.0;
-            double r = foliageRadius * Math.sqrt(1.0 - Math.abs(u * u * u));
+            double t = (y + 0.5) / foliageHeight;
+            // rounded underneath, tapering to a point on top
+            double outline = t < 0.3 ? 0.6 + 0.4 * (t / 0.3)
+                    : t < 0.65 ? 1.0
+                    : 1.0 - 0.9 * ((t - 0.65) / 0.35);
+            double ripple = 1.0 - depth + depth * Math.sin(phase + t * waves * Math.PI * 2.0);
+            placeDisc(level, setter, random, config, bottom.above(y), Math.max(0.6, widest * outline * ripple));
+        }
 
-            // Pinch every fifth layer to break the crown into leaf clumps
-            if ((y + phase) % 5 == 0) r -= 0.8;
-
-            placeDisc(level, setter, random, config, bottom.above(y), Math.max(1.0, r));
+        // A few leaf bunches sticking out, so no two outlines match
+        int bunches = 3 + random.nextInt(4);
+        for (int i = 0; i < bunches; i++) {
+            int y = 1 + random.nextInt(Math.max(1, foliageHeight - 4));
+            double angle = random.nextDouble() * Math.PI * 2.0;
+            double out = widest - 0.8;
+            BlockPos centre = bottom.offset(
+                    (int) Math.round(Math.cos(angle) * out), y, (int) Math.round(Math.sin(angle) * out));
+            placeDisc(level, setter, random, config, centre, 1.4);
+            placeDisc(level, setter, random, config, centre.above(), 1.0);
         }
     }
 
@@ -80,10 +94,10 @@ public class AspenFoliagePlacer extends FoliagePlacer {
         }
     }
 
-    /** {@code tiers} is the tallest crown allowed; shorter trunks get shorter crowns. */
+    /** {@code tiers} is the tallest crown allowed. The bare trunk below varies from tree to tree. */
     @Override
     public int foliageHeight(RandomSource random, int height, TreeConfiguration config) {
-        return Math.min(tiers, height - 2 - random.nextInt(2));
+        return Math.max(6, Math.min(tiers, height - 1 - random.nextInt(3)));
     }
 
     @Override

@@ -4,7 +4,7 @@
   "step": "surface_structures",
   "spawn_overrides": {},
   "terrain_adaptation": "beard_thin",
-  "start_pool": "got:winterfell_town/start",
+  "start_pool": "got:winterfell_town/town_centers",
   "start_jigsaw_name": "got:town_centre",
   "size": 1,
   "start_height": {

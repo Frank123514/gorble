@@ -4,7 +4,7 @@
   "step": "surface_structures",
   "spawn_overrides": {},
   "terrain_adaptation": "beard_thin",
-  "start_pool": "got:hamlet/rills_hamlet_start",
+  "start_pool": "got:rills_hamlet/town_centers",
   "size": 3,
   "start_height": {
     "absolute": 0

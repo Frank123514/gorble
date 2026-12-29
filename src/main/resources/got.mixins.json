@@ -4,6 +4,7 @@
   "package": "net.got.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "JigsawRotationMixin",
     "BiomeMixin",
     "BlocksFletchingMixin",
     "InventoryMenuBrigandineMixin",

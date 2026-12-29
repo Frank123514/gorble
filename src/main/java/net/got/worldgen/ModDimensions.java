@@ -75,7 +75,7 @@ public final class ModDimensions {
             biome("riverlands"), biome("vale"), biome("mountains_of_the_moon"), biome("westerlands"),
             biome("western_hills"), biome("reach"), biome("stormlands"), biome("lower_reach"),
             biome("dorne"), biome("dorne_desert"), biome("dry_bone_mountains"), biome("central_bone_mountains"),
-            biome("white_bone_mountains"), biome("subbiome/beech_maple_forest"), biome("subbiome/wheat_field")
+            biome("white_bone_mountains"), biome("subbiome/beech_maple_forest"), biome("subbiome/wheat_field"), biome("subbiome/aspen_forest")
     );
 
     private static ResourceKey<Biome> biome(String path) {

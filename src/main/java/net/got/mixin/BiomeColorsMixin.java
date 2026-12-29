@@ -1,5 +1,6 @@
 package net.got.mixin;
 
+import net.got.client.color.NorthColors;
 import net.got.client.color.SeasonFoliageColorProvider;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.core.BlockPos;
@@ -17,7 +18,7 @@ public abstract class BiomeColorsMixin {
                                              CallbackInfoReturnable<Integer> cir) {
         int biomeColor = cir.getReturnValue();
 
-        float blend = SeasonFoliageColorProvider.getSeasonBlend();
+        float blend = NorthColors.isNorth(pos) ? 0f : SeasonFoliageColorProvider.getSeasonBlend();
         int color = blend == 0f
                 ? biomeColor
                 : SeasonFoliageColorProvider.blendColors(
@@ -31,7 +32,7 @@ public abstract class BiomeColorsMixin {
     private static void gotSeason_foliageColor(BlockAndTintGetter level, BlockPos pos,
                                                CallbackInfoReturnable<Integer> cir) {
         float blend = SeasonFoliageColorProvider.getSeasonBlend();
-        if (blend == 0f) return;
+        if (blend == 0f || NorthColors.isNorth(pos)) return;
         int biomeColor  = cir.getReturnValue();
         int seasonColor = SeasonFoliageColorProvider.getFoliageSeasonColor();
         cir.setReturnValue(SeasonFoliageColorProvider.blendColors(biomeColor, seasonColor, blend));

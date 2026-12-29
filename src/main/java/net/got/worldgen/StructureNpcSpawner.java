@@ -87,6 +87,7 @@ public final class StructureNpcSpawner {
         String path = templateId.getPath();
         // The farmstead is home to one family, so its fields get no extra farmhands.
         if (path.startsWith("north_farmstead/fields/")) return;
+        if (path.contains("_hamlet/streets/")) return;   // hamlet streets stay empty, as before
         // Seeded by position: place() runs once per chunk and every run must agree on the number of children.
         List<RoleEntry> roles = path.contains("farmstead_barn")
                 ? family(RandomSource.create(level.getSeed() ^ offset.asLong()))

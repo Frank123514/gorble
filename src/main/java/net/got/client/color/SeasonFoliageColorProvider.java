@@ -4,6 +4,8 @@ import net.got.climate.SeasonManager;
 import net.got.init.ModBlocks;
 import net.minecraft.client.color.block.BlockColor;
 import net.minecraft.client.color.block.BlockColors;
+import net.minecraft.client.renderer.BiomeColors;
+import net.minecraft.world.level.FoliageColor;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -29,7 +31,7 @@ public final class SeasonFoliageColorProvider {
     private static final int[] BLACK_OAK    = { 0x5E9E2C, 0x2F6A1C, 0x8C3A12, 0x5A4A3C };
     private static final int[] APPLE        = { 0x7AB828, 0x606E2A, 0xB06010, 0x706050 };
     private static final int[] ASH          = { 0x60A028, 0x315023, 0xA09010, 0x6A6050 };
-    private static final int[] ASPEN        = { 0x94D931, 0x63BF3B, 0xD0BC10, 0x787060 };
+    private static final int[] ASPEN        = { 0x94D931, 0x63BF3B, 0xBC6E2C, 0x787060 };
     private static final int[] BEECH        = { 0x90C030, 0x4D991C, 0xC88810, 0x807060 };
     private static final int[] BLACK_COTTON = { 0x60A030, 0x385635, 0xB88810, 0x6A6858 };
     private static final int[] BLACKBARK    = { 0x486020, 0x1E2C0F, 0x844010, 0x5A5248 };
@@ -110,7 +112,9 @@ public final class SeasonFoliageColorProvider {
         event.register(treeColor(BLACK_OAK),        ModBlocks.BLACK_OAK_LEAVES.get());
         event.register(treeColor(APPLE),        ModBlocks.APPLE_LEAVES.get());
         event.register(treeColor(ASH),          ModBlocks.ASH_LEAVES.get());
-        event.register(treeColor(ASPEN),        ModBlocks.ASPEN_LEAVES.get());
+        // In the North aspen stays golden all year
+        event.register((state, level, pos, tintIndex) ->
+                pos != null && NorthColors.isNorth(pos) ? ASPEN[2] : pick(ASPEN), ModBlocks.ASPEN_LEAVES.get());
         event.register(treeColor(BEECH),        ModBlocks.BEECH_LEAVES.get());
         event.register(treeColor(BLACK_COTTON), ModBlocks.BLACK_COTTONWOOD_LEAVES.get());
         event.register(treeColor(BLACKBARK),    ModBlocks.BLACKBARK_LEAVES.get());
@@ -132,7 +136,15 @@ public final class SeasonFoliageColorProvider {
         event.register(treeColor(MAHOGANY),     ModBlocks.MAHOGANY_LEAVES.get());
         event.register(treeColor(MAPLE),        ModBlocks.MAPLE_LEAVES.get());
         event.register(treeColor(MYRRH),        ModBlocks.MYRRH_LEAVES.get());
-        event.register(treeColor(OAK),          Blocks.OAK_LEAVES);
+        // In the North oak takes the biome's foliage colour and birch is yellow
+        event.register((state, level, pos, tintIndex) ->
+                level != null && pos != null && NorthColors.isNorth(pos)
+                        ? BiomeColors.getAverageFoliageColor(level, pos)
+                        : pick(OAK), Blocks.OAK_LEAVES);
+        event.register((state, level, pos, tintIndex) ->
+                level != null && pos != null && NorthColors.isNorth(pos)
+                        ? 0xE8C250
+                        : FoliageColor.FOLIAGE_BIRCH, Blocks.BIRCH_LEAVES);
         event.register(treeColor(PINE),         ModBlocks.PINE_LEAVES.get());
         event.register(treeColor(REDWOOD),      ModBlocks.REDWOOD_LEAVES.get());
         event.register(treeColor(SENTINAL),     ModBlocks.SENTINAL_LEAVES.get());

@@ -8,7 +8,7 @@
   "downfall": 0.5,
   "effects": {
     "fog_color": 0,
-    "grass_color": 6067036,
+    "grass_color": 12101700,
     "mood_sound": {
       "block_search_extent": 8,
       "offset": 2.0,
@@ -17,7 +17,8 @@
     },
     "sky_color": 7964853,
     "water_color": 4159204,
-    "water_fog_color": 329011
+    "water_fog_color": 329011,
+    "foliage_color": 14061098
   },
   "features": [
     [],
@@ -53,8 +54,7 @@
   "spawners": {
     "ambient": [],
     "axolotls": [],
-    "creature": [
-    ],
+    "creature": [],
     "misc": [],
     "monster": [],
     "underground_water_creature": [],

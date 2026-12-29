@@ -4,7 +4,7 @@
   "step": "surface_structures",
   "spawn_overrides": {},
   "terrain_adaptation": "beard_thin",
-  "start_pool": "got:hamlet/barrowlands_hamlet_start",
+  "start_pool": "got:barrowlands_hamlet/town_centers",
   "size": 3,
   "start_height": {
     "absolute": -8
