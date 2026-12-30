@@ -79,7 +79,7 @@ public final class Network {
 
                     String npcName = npc.getNpcName().isEmpty()
                             ? npc.getType().getDescription().getString()
-                            : npc.getNpcName();
+                            : npc.getTitledName();
 
                     net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player,
                             new OpenTradeScreenPayload(payload.entityId(),

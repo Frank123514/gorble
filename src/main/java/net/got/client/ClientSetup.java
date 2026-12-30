@@ -462,6 +462,9 @@ public final class ClientSetup {
 
         event.registerBlockEntityRenderer(ModBlockEntities.BELLOWS.get(), BellowsBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.SMITHING_ANVIL.get(), SmithingAnvilBlockEntityRenderer::new);
+        // Replaces vanilla's renderer for every hanging sign so trade emblems can be drawn.
+        event.registerBlockEntityRenderer(net.minecraft.world.level.block.entity.BlockEntityType.HANGING_SIGN,
+                net.got.client.renderer.TradeHangingSignRenderer::new);
 
         event.registerBlockEntityRenderer(ModBlockEntities.WEIRWOOD_SIGN.get(),           SignRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.ASPEN_SIGN.get(),              SignRenderer::new);

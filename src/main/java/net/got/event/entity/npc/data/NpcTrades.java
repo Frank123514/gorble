@@ -16,6 +16,7 @@ public final class NpcTrades {
         if (!occ.canTrade()) return Collections.emptyList();
         return switch (occ) {
             case SMITH   -> SMITH_BUY;
+            case MASTER_ARMORER -> ARMORER_BUY;
             case BOWYER  -> BOWYER_BUY;
             case CARPENTER -> CARPENTER_BUY;
             case FLETCHER -> FLETCHER_BUY;
@@ -30,6 +31,7 @@ public final class NpcTrades {
         if (!occ.canTrade()) return Collections.emptyList();
         return switch (occ) {
             case SMITH   -> SMITH_SELL;
+            case MASTER_ARMORER -> ARMORER_SELL;
             case BOWYER  -> BOWYER_SELL;
             case CARPENTER -> CARPENTER_SELL;
             case FLETCHER -> FLETCHER_SELL;
@@ -42,13 +44,24 @@ public final class NpcTrades {
 
     private static final List<BuyOffer> SMITH_BUY = List.of(
         new BuyOffer(Coin.GROAT,  4, Items.IRON_INGOT,      2),
-        new BuyOffer(Coin.STAG,   1, Items.IRON_SWORD,      1),
-        new BuyOffer(Coin.STAG,   2, Items.IRON_CHESTPLATE, 1),
-        new BuyOffer(Coin.MOON,   1, Items.DIAMOND_SWORD,   1)
+        new BuyOffer(Coin.STAR,   3, Items.IRON_PICKAXE,    1),
+        new BuyOffer(Coin.STAR,   2, Items.IRON_SHOVEL,     1),
+        new BuyOffer(Coin.GROAT,  3, Items.SHEARS,          1)
     );
     private static final List<SellOffer> SMITH_SELL = List.of(
         new SellOffer(Items.IRON_INGOT,  3, Coin.GROAT,  2),
         new SellOffer(Items.GOLD_INGOT,  2, Coin.STAR,   3),
+        new SellOffer(Items.COAL,       16, Coin.GROAT,  1)
+    );
+
+    private static final List<BuyOffer> ARMORER_BUY = List.of(
+        new BuyOffer(Coin.STAG,   1, Items.IRON_SWORD,      1),
+        new BuyOffer(Coin.STAG,   2, Items.IRON_CHESTPLATE, 1),
+        new BuyOffer(Coin.STAG,   1, net.got.init.ModItems.STEEL_ARMOR_PLATE.get(), 1),
+        new BuyOffer(Coin.MOON,   1, Items.DIAMOND_SWORD,   1)
+    );
+    private static final List<SellOffer> ARMORER_SELL = List.of(
+        new SellOffer(Items.IRON_INGOT,  3, Coin.GROAT,  2),
         new SellOffer(Items.COAL,       16, Coin.GROAT,  1)
     );
 

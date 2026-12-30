@@ -371,7 +371,7 @@ public final class BarterManager {
     private static String displayNpcName(SmallfolkEntity npc) {
         return npc.getNpcName().isEmpty()
                 ? npc.getType().getDescription().getString()
-                : npc.getNpcName();
+                : npc.getTitledName();
     }
 
     private static PersonalityProfile profileFor(NpcPersonality p, RandomSource rand) {

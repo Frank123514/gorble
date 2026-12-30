@@ -62,6 +62,12 @@ public final class NpcDialogue {
             "Good morrow, stranger. Be gentle on an old soul."
     );
 
+    private static final List<String> TRADER_ARMORER_GREETINGS = List.of(
+            "Blades and plate are my craft. What do you need?",
+            "Good steel takes patience. Have a look.",
+            "If it must turn a sword, you've come to the right anvil."
+    );
+
     private static final List<String> SHEPHERD_GREETINGS = List.of(
             "Good day to you! Mind the flock as you pass.",
             "Well met out on the pasture. Fair weather to you.",
@@ -124,6 +130,7 @@ public final class NpcDialogue {
         }
         return switch (occupation) {
             case SMITH -> pick(TRADER_SMITH_GREETINGS, rand);
+            case MASTER_ARMORER -> pick(TRADER_ARMORER_GREETINGS, rand);
             case BOWYER -> pick(TRADER_BOWYER_GREETINGS, rand);
             case CARPENTER -> pick(TRADER_CARPENTER_GREETINGS, rand);
             case FLETCHER -> pick(TRADER_FLETCHER_GREETINGS, rand);

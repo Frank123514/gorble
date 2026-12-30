@@ -3260,6 +3260,14 @@ public class ModTabs {
                         output.accept(ModItems.TULLY_BANNER_PATTERN.get());
                         output.accept(ModItems.ARRYN_BANNER_PATTERN.get());
                         output.accept(ModItems.BOLTON_BANNER_PATTERN.get());
+                        output.accept(ModItems.BAKER_SIGN_PATTERN.get());
+                        output.accept(ModItems.SMITH_SIGN_PATTERN.get());
+                        output.accept(ModItems.MASON_SIGN_PATTERN.get());
+                        output.accept(ModItems.ALEHOUSE_SIGN_PATTERN.get());
+                        output.accept(ModItems.BUTCHER_SIGN_PATTERN.get());
+                        output.accept(ModItems.CARPENTER_SIGN_PATTERN.get());
+                        output.accept(ModItems.FLETCHER_SIGN_PATTERN.get());
+                        output.accept(ModItems.BOWYER_SIGN_PATTERN.get());
 
                         // plant ingredients (not edible)
                         output.accept(ModItems.PEPPER_PLANT.get());

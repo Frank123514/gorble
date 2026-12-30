@@ -76,6 +76,7 @@ public final class GotMod {
         net.got.coif.CoifAttachments.register(modBus);
         net.got.plate.PlateAttachments.register(modBus);
         net.got.event.entity.npc.ShepherdAttachments.register(modBus);
+        net.got.sign.TradeSignAttachments.register(modBus);
 
         ModEntities.REGISTRY.register(modBus);
 

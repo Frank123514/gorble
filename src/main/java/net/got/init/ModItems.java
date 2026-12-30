@@ -2569,6 +2569,31 @@ public class ModItems {
                     p -> new Item(p.rarity(net.minecraft.world.item.Rarity.EPIC)
                             .component(DataComponents.PROVIDES_BANNER_PATTERNS, ModBannerPatterns.BOLTON_PATTERN_TAG)));
 
+    public static final DeferredItem<Item> BAKER_SIGN_PATTERN =
+            REGISTRY.registerItem("baker_sign_pattern",
+                    p -> new net.got.sign.TradeSignPatternItem(net.got.sign.TradeSign.BAKER, p.stacksTo(1)));
+    public static final DeferredItem<Item> SMITH_SIGN_PATTERN =
+            REGISTRY.registerItem("smith_sign_pattern",
+                    p -> new net.got.sign.TradeSignPatternItem(net.got.sign.TradeSign.SMITH, p.stacksTo(1)));
+    public static final DeferredItem<Item> MASON_SIGN_PATTERN =
+            REGISTRY.registerItem("mason_sign_pattern",
+                    p -> new net.got.sign.TradeSignPatternItem(net.got.sign.TradeSign.MASON, p.stacksTo(1)));
+    public static final DeferredItem<Item> ALEHOUSE_SIGN_PATTERN =
+            REGISTRY.registerItem("alehouse_sign_pattern",
+                    p -> new net.got.sign.TradeSignPatternItem(net.got.sign.TradeSign.ALEHOUSE, p.stacksTo(1)));
+    public static final DeferredItem<Item> BUTCHER_SIGN_PATTERN =
+            REGISTRY.registerItem("butcher_sign_pattern",
+                    p -> new net.got.sign.TradeSignPatternItem(net.got.sign.TradeSign.BUTCHER, p.stacksTo(1)));
+    public static final DeferredItem<Item> CARPENTER_SIGN_PATTERN =
+            REGISTRY.registerItem("carpenter_sign_pattern",
+                    p -> new net.got.sign.TradeSignPatternItem(net.got.sign.TradeSign.CARPENTER, p.stacksTo(1)));
+    public static final DeferredItem<Item> FLETCHER_SIGN_PATTERN =
+            REGISTRY.registerItem("fletcher_sign_pattern",
+                    p -> new net.got.sign.TradeSignPatternItem(net.got.sign.TradeSign.FLETCHER, p.stacksTo(1)));
+    public static final DeferredItem<Item> BOWYER_SIGN_PATTERN =
+            REGISTRY.registerItem("bowyer_sign_pattern",
+                    p -> new net.got.sign.TradeSignPatternItem(net.got.sign.TradeSign.BOWYER, p.stacksTo(1)));
+
     public static final DeferredItem<Item> OVEN = block(ModBlocks.OVEN);
     public static final DeferredItem<Item> FORGE = block(ModBlocks.FORGE);
     public static final DeferredItem<Item> SMITHING_ANVIL = block(ModBlocks.SMITHING_ANVIL);

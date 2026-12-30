@@ -368,10 +368,17 @@ public abstract class SmallfolkEntity extends PathfinderMob {
 
     @Override
     public @Nullable Component getCustomName() {
-        // Name tag shows the personal name only; rank and occupation are not part of it.
+        // Name tag shows occupation and personal name ("Smith Torrhen"); military rank is not part of it.
+        String titled = getTitledName();
+        return titled.isEmpty() ? null : Component.literal(titled);
+    }
+
+    /** The personal name with the occupation in front, or just the name for the unemployed. */
+    public String getTitledName() {
         String personal = getNpcName();
-        if (personal == null || personal.isEmpty()) return null;
-        return Component.literal(personal);
+        if (personal == null || personal.isEmpty()) return "";
+        NpcOccupation job = getOccupation();
+        return job.isEmployed() ? job.label + " " + personal : personal;
     }
 
     public @Nullable String getMilitaryTitle() { return isCivilian() ? null : getRank().title; }
@@ -501,7 +508,7 @@ public abstract class SmallfolkEntity extends PathfinderMob {
         ItemStack chest = getItemBySlot(EquipmentSlot.CHEST);
         ItemStack hand  = getItemBySlot(EquipmentSlot.MAINHAND);
 
-        if (occupation == NpcOccupation.SMITH) {
+        if (occupation.worksForge()) {
             if (chest.isEmpty()) setChestplate(new ItemStack(net.got.init.ModItems.SMITHING_APRON.get()));
             if (hand.isEmpty())  setMainhandItem(new ItemStack(net.got.init.ModItems.SMITHING_HAMMER.get()));
         } else {
@@ -700,7 +707,10 @@ public abstract class SmallfolkEntity extends PathfinderMob {
     /** Job for a new civilian. Regions may override. */
     protected NpcOccupation rollOccupation(RandomSource rand, boolean male) {
         NpcOccupation[] pool = male ? NpcOccupation.HIREABLE : NpcOccupation.HIREABLE_FEMALE;
-        return pool[rand.nextInt(pool.length)];
+        NpcOccupation occ = pool[rand.nextInt(pool.length)];
+        // Masters are rare: most would-be armorers are ordinary smiths.
+        if (occ == NpcOccupation.MASTER_ARMORER && rand.nextFloat() < 0.75F) return NpcOccupation.SMITH;
+        return occ;
     }
 
     private void applyIdentity(RandomSource rand, boolean male, boolean beggar, NpcOccupation occ) {
@@ -1155,6 +1165,7 @@ public abstract class SmallfolkEntity extends PathfinderMob {
             goalSelector.addGoal(2, new SleepInBedGoal(this));
             goalSelector.addGoal(3, new LeaveUpperFloorGoal(this));
             goalSelector.addGoal(4, new OpenDoorGoal(this, true));
+            goalSelector.addGoal(4, new net.got.event.entity.npc.goal.ForgeWorkGoal(this));
             goalSelector.addGoal(5, new HomeStrollGoal(this, 1.0));
             goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 8.0f, 0.02f));
             goalSelector.addGoal(6, new LookAtPlayerGoal(this, SmallfolkEntity.class, 5.0f, 0.02f));
@@ -1185,7 +1196,7 @@ public abstract class SmallfolkEntity extends PathfinderMob {
             startTalkingTo(player);
             extendTalkTimer(600);
             String npcName = getNpcName().isEmpty()
-                    ? getType().getDescription().getString() : getNpcName();
+                    ? getType().getDescription().getString() : getTitledName();
             String milTitle = isCivilian() ? "" : (getMilitaryTitle() != null ? getMilitaryTitle() : "");
             String occId = isBeggar() ? "beggar" : getOccupation().id;
             PacketDistributor.sendToPlayer(sp,

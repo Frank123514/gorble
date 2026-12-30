@@ -83,8 +83,10 @@ public class NpcHireScreen extends Screen {
                         && my >= by && my < by + BTN_H;
                 g.fill(bx, by, bx + BTN_W, by + BTN_H,
                         hov ? COL_BTN_HOV : COL_BTN);
-                g.drawString(font, occ.label,
-                        bx + (BTN_W - font.width(occ.label)) / 2,
+                // "Master Armorer" is too wide for a button.
+                String label = occ == NpcOccupation.MASTER_ARMORER ? "Armorer" : occ.label;
+                g.drawString(font, label,
+                        bx + (BTN_W - font.width(label)) / 2,
                         by + (BTN_H - 8) / 2,
                         COL_TEXT, true);
             }
