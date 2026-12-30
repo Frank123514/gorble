@@ -2595,6 +2595,17 @@ public class ModItems {
                     p -> new net.got.sign.TradeSignPatternItem(net.got.sign.TradeSign.BOWYER, p.stacksTo(1)));
 
     public static final DeferredItem<Item> OVEN = block(ModBlocks.OVEN);
+    public static final DeferredItem<Item> LOAM = block(ModBlocks.LOAM);
+    public static final DeferredItem<Item> LOAM_GRASS_BLOCK = block(ModBlocks.LOAM_GRASS_BLOCK);
+    public static final DeferredItem<Item> LOAM_FARMLAND = block(ModBlocks.LOAM_FARMLAND);
+    public static final DeferredItem<Item> LOAM_PATH = block(ModBlocks.LOAM_PATH);
+    public static final DeferredItem<Item> LOAM_SLAB = block(ModBlocks.LOAM_SLAB);
+    public static final DeferredItem<Item> LOAM_STAIRS = block(ModBlocks.LOAM_STAIRS);
+    public static final DeferredItem<Item> LOAM_GRASS_BLOCK_SLAB = block(ModBlocks.LOAM_GRASS_BLOCK_SLAB);
+    public static final DeferredItem<Item> LOAM_GRASS_BLOCK_STAIRS = block(ModBlocks.LOAM_GRASS_BLOCK_STAIRS);
+    public static final DeferredItem<Item> LOAM_PATH_SLAB = block(ModBlocks.LOAM_PATH_SLAB);
+    public static final DeferredItem<Item> LOAM_PATH_STAIRS = block(ModBlocks.LOAM_PATH_STAIRS);
+    public static final DeferredItem<Item> SETTLEMENT_CHARTER = block(ModBlocks.SETTLEMENT_CHARTER);
     public static final DeferredItem<Item> FORGE = block(ModBlocks.FORGE);
     public static final DeferredItem<Item> SMITHING_ANVIL = block(ModBlocks.SMITHING_ANVIL);
     public static final DeferredItem<Item> CARPENTRY_BENCH = block(ModBlocks.CARPENTRY_BENCH);

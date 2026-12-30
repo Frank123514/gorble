@@ -30,7 +30,7 @@
     {
       "element": {
         "element_type": "minecraft:legacy_single_pool_element",
-        "location": "got:barrowlands_hamlet/houses/barrowlands_farmhouse_1",
+        "location": "got:barrowlands_hamlet/houses/barrowlands_crofter_house_1",
         "processors": "got:mossify_10_percent",
         "projection": "rigid"
       },

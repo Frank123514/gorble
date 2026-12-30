@@ -7,6 +7,7 @@ public enum NpcOccupation implements StringRepresentable {
     NONE      ("none",       "None",      false),
     SMITH     ("smith",      "Smith",     true),
     MASTER_ARMORER("master_armorer", "Master Armorer", true),
+    APPRENTICE("apprentice", "Apprentice", true),
     BOWYER    ("bowyer",     "Bowyer",    true),
     FLETCHER  ("fletcher",   "Fletcher",  true),
     CARPENTER ("carpenter",  "Carpenter", true),
@@ -54,7 +55,7 @@ public enum NpcOccupation implements StringRepresentable {
 
     /** Smiths and master armorers: they wear the apron and work at forges. */
     public boolean worksForge() {
-        return this == SMITH || this == MASTER_ARMORER;
+        return this == SMITH || this == MASTER_ARMORER || this == APPRENTICE;
     }
 
     /** Only a master armorer hammers weapons and armour out on the smithing anvil. */
@@ -67,11 +68,11 @@ public enum NpcOccupation implements StringRepresentable {
         return this == SMITH || this == BAKER || this == BARKEEP || this == BREWER
                 || this == BUTCHER || this == FLORIST || this == FARMER
                 || this == BOWYER || this == FLETCHER || this == CARPENTER
-                || this == MASTER_ARMORER;
+                || this == MASTER_ARMORER || this == APPRENTICE || this == MASON;
     }
 
     public static final NpcOccupation[] HIREABLE = {
-        SMITH, MASTER_ARMORER, BOWYER, FLETCHER, CARPENTER, FARMER, FARMHAND, BARKEEP, MINER,
+        SMITH, BOWYER, FLETCHER, CARPENTER, FARMER, FARMHAND, BARKEEP, MINER,
         FORESTER, MASON, BREWER, FLORIST, BUTCHER, BAKER, FISHERMAN, CROFTER, SHEPHERD
     };
 

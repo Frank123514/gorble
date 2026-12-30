@@ -1,0 +1,11 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "got:block/loam_grass_block",
+    "tints": [
+      {
+        "type": "minecraft:grass"
+      }
+    ]
+  }
+}

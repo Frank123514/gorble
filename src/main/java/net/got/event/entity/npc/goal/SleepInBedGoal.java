@@ -290,6 +290,12 @@ public final class SleepInBedGoal extends Goal {
         BlockPos home = npc.getHome();
         if (home == null) return null;
 
+        long assigned = npc.getPersistentData().getLongOr("got_bed", Long.MIN_VALUE);
+        if (assigned != Long.MIN_VALUE) {
+            BlockPos mine = pickBestBedInRadius(level, BlockPos.of(assigned), 0);
+            if (mine != null) return mine;
+        }
+
         BlockPos own = pickBestBedInRadius(level, home, OWN_BUILDING_RADIUS);
         if (own != null) return own;
 

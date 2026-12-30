@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "got:block/loam_slab"
+    },
+    "type=double": {
+      "model": "got:block/loam"
+    },
+    "type=top": {
+      "model": "got:block/loam_slab_top"
+    }
+  }
+}

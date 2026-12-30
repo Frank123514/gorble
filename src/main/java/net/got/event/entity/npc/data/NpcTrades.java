@@ -16,7 +16,7 @@ public final class NpcTrades {
         if (!occ.canTrade()) return Collections.emptyList();
         return switch (occ) {
             case SMITH   -> SMITH_BUY;
-            case MASTER_ARMORER -> ARMORER_BUY;
+            case MASTER_ARMORER -> java.util.stream.Stream.concat(SMITH_BUY.stream(), ARMORER_BUY.stream()).toList();
             case BOWYER  -> BOWYER_BUY;
             case CARPENTER -> CARPENTER_BUY;
             case FLETCHER -> FLETCHER_BUY;
@@ -31,7 +31,7 @@ public final class NpcTrades {
         if (!occ.canTrade()) return Collections.emptyList();
         return switch (occ) {
             case SMITH   -> SMITH_SELL;
-            case MASTER_ARMORER -> ARMORER_SELL;
+            case MASTER_ARMORER -> java.util.stream.Stream.concat(SMITH_SELL.stream(), ARMORER_SELL.stream()).toList();
             case BOWYER  -> BOWYER_SELL;
             case CARPENTER -> CARPENTER_SELL;
             case FLETCHER -> FLETCHER_SELL;

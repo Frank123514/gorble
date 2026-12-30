@@ -25,6 +25,16 @@ public final class Network {
     public static void register(RegisterPayloadHandlersEvent event) {
         var r = event.registrar("got");
 
+        r.playToClient(SettlementInfoPayload.TYPE, SettlementInfoPayload.STREAM_CODEC,
+                (payload, ctx) -> ctx.enqueueWork(() -> {
+                    if (FMLEnvironment.getDist() == Dist.CLIENT) {
+                        net.got.client.gui.SettlementScreen.open(payload);
+                    }
+                }));
+        r.playToServer(SettlementRefreshPayload.TYPE, SettlementRefreshPayload.STREAM_CODEC,
+                (payload, ctx) -> ctx.enqueueWork(() -> net.got.settlement.Settlement.refresh(
+                        (ServerPlayer) ctx.player(), payload.pos())));
+
         r.playToServer(MapTeleportPayload.TYPE, MapTeleportPayload.STREAM_CODEC,
                 (payload, ctx) -> ctx.enqueueWork(() -> {
                     ServerPlayer player = (ServerPlayer) ctx.player();

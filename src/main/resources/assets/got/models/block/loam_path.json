@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/dirt_path",
+  "textures": {
+    "particle": "got:block/loam",
+    "bottom": "got:block/loam",
+    "top": "got:block/loam_path_top",
+    "side": "got:block/loam_path_side"
+  }
+}

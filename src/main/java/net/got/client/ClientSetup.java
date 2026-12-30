@@ -179,6 +179,9 @@ public final class ClientSetup {
             net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModBlocks.STRAW_BED.get(), ChunkSectionLayer.CUTOUT);
             net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModBlocks.GRASS_BLOCK_SLAB.get(),   ChunkSectionLayer.CUTOUT );
             net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModBlocks.GRASS_BLOCK_STAIRS.get(), ChunkSectionLayer.CUTOUT );
+            net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModBlocks.LOAM_GRASS_BLOCK.get(), ChunkSectionLayer.CUTOUT);
+            net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModBlocks.LOAM_GRASS_BLOCK_SLAB.get(), ChunkSectionLayer.CUTOUT);
+            net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModBlocks.LOAM_GRASS_BLOCK_STAIRS.get(), ChunkSectionLayer.CUTOUT);
             net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModBlocks.DIRT_PATH_SLAB.get(),     ChunkSectionLayer.CUTOUT);
 
             net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModBlocks.WEIRWOOD_DOOR.get(),           ChunkSectionLayer.CUTOUT);
@@ -541,7 +544,10 @@ public final class ClientSetup {
                         ? net.minecraft.client.renderer.BiomeColors.getAverageGrassColor(level, pos)
                         : 0x91BD59,
                 ModBlocks.GRASS_BLOCK_SLAB.get(),
-                ModBlocks.GRASS_BLOCK_STAIRS.get()
+                ModBlocks.GRASS_BLOCK_STAIRS.get(),
+                ModBlocks.LOAM_GRASS_BLOCK.get(),
+                ModBlocks.LOAM_GRASS_BLOCK_SLAB.get(),
+                ModBlocks.LOAM_GRASS_BLOCK_STAIRS.get()
         );
     }
 

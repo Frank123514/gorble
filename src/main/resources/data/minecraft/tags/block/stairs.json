@@ -342,6 +342,9 @@
     "got:white_cherry_roofing_stairs",
     "got:white_cherry_stairs",
     "got:willow_roofing_stairs",
-    "got:wormtree_roofing_stairs"
+    "got:wormtree_roofing_stairs",
+    "got:loam_stairs",
+    "got:loam_grass_block_stairs",
+    "got:loam_path_stairs"
   ]
 }

@@ -4,6 +4,7 @@
   "package": "net.got.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "LoomMenuTradeSignMixin",
     "JigsawRotationMixin",
     "BiomeMixin",
     "BlocksFletchingMixin",
@@ -20,6 +21,7 @@
     "SlotPositionAccessor"
   ],
   "client": [
+    "LoomScreenTradeSignMixin",
     "ArmorPanelClickMixin",
     "BiomeColorsMixin",
     "CloudRendererMixin",

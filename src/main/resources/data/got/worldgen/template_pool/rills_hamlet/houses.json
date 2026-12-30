@@ -30,7 +30,7 @@
     {
       "element": {
         "element_type": "minecraft:legacy_single_pool_element",
-        "location": "got:rills_hamlet/houses/rills_farmhouse_1",
+        "location": "got:rills_hamlet/houses/rills_crofter_house_1",
         "processors": "got:mossify_10_percent",
         "projection": "rigid"
       },
@@ -66,7 +66,7 @@
     {
       "element": {
         "element_type": "minecraft:legacy_single_pool_element",
-        "location": "got:rills_hamlet/houses/rills_farmhouse_2",
+        "location": "got:rills_hamlet/houses/rills_crofter_house_2",
         "processors": "got:mossify_10_percent",
         "projection": "rigid"
       },

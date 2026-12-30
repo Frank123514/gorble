@@ -19,6 +19,16 @@
     "got:sod",
     "got:sod_slab",
     "got:sod_stairs",
-    "got:sod_vertical_slab"
+    "got:sod_vertical_slab",
+    "got:loam",
+    "got:loam_grass_block",
+    "got:loam_farmland",
+    "got:loam_path",
+    "got:loam_slab",
+    "got:loam_grass_block_slab",
+    "got:loam_path_slab",
+    "got:loam_stairs",
+    "got:loam_grass_block_stairs",
+    "got:loam_path_stairs"
   ]
 }

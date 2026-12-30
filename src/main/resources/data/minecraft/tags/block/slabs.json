@@ -342,6 +342,9 @@
     "got:white_cherry_roofing_slab",
     "got:white_cherry_slab",
     "got:willow_roofing_slab",
-    "got:wormtree_roofing_slab"
+    "got:wormtree_roofing_slab",
+    "got:loam_slab",
+    "got:loam_grass_block_slab",
+    "got:loam_path_slab"
   ]
 }

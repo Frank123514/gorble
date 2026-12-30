@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "got:item/loam_grass_block_slab",
+    "tints": [
+      { "type": "minecraft:grass" }
+    ]
+  }
+}

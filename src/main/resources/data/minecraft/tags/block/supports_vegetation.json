@@ -2,6 +2,9 @@
   "replace": false,
   "values": [
     "got:quagmire",
-    "got:sod"
+    "got:sod",
+    "got:loam",
+    "got:loam_grass_block",
+    "got:loam_farmland"
   ]
 }

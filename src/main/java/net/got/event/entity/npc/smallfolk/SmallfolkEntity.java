@@ -211,7 +211,19 @@ public abstract class SmallfolkEntity extends PathfinderMob {
                         if (state.getBlock() instanceof LanternBlock && !state.getValue(LanternBlock.HANGING)) {
                             return PathType.BLOCKED;
                         }
-                        return super.getPathType(context, x, y, z);
+                        PathType type = super.getPathType(context, x, y, z);
+                        // Vanilla treats any block that isn't a full cube as walk-through unless the block
+                        // says otherwise, so solid furniture and decor must be marked as obstacles here.
+                        if ((type == PathType.OPEN || type == PathType.WALKABLE)
+                                && !(state.getBlock() instanceof net.minecraft.world.level.block.DoorBlock)) {
+                            var shape = state.getCollisionShape(context.level(), p);
+                            if (!shape.isEmpty()
+                                    && shape.min(net.minecraft.core.Direction.Axis.Y) < 0.5
+                                    && shape.max(net.minecraft.core.Direction.Axis.Y) > 0.5625) {
+                                return PathType.BLOCKED;
+                            }
+                        }
+                        return type;
                     }
                 };
                 this.nodeEvaluator.setCanPassDoors(true);
@@ -311,7 +323,8 @@ public abstract class SmallfolkEntity extends PathfinderMob {
     public static <T extends SmallfolkEntity> boolean checkSpawnRules(
             EntityType<T> type, ServerLevelAccessor level,
             EntitySpawnReason reason, BlockPos pos, RandomSource random) {
-        return Mob.checkMobSpawnRules(type, level, reason, pos, random);
+        // People never appear on their own in the wild; only hamlets are populated (and settlements).
+        return false;
     }
 
     public static boolean defaultSpawnRules(
@@ -707,10 +720,7 @@ public abstract class SmallfolkEntity extends PathfinderMob {
     /** Job for a new civilian. Regions may override. */
     protected NpcOccupation rollOccupation(RandomSource rand, boolean male) {
         NpcOccupation[] pool = male ? NpcOccupation.HIREABLE : NpcOccupation.HIREABLE_FEMALE;
-        NpcOccupation occ = pool[rand.nextInt(pool.length)];
-        // Masters are rare: most would-be armorers are ordinary smiths.
-        if (occ == NpcOccupation.MASTER_ARMORER && rand.nextFloat() < 0.75F) return NpcOccupation.SMITH;
-        return occ;
+        return pool[rand.nextInt(pool.length)];
     }
 
     private void applyIdentity(RandomSource rand, boolean male, boolean beggar, NpcOccupation occ) {
@@ -1166,6 +1176,7 @@ public abstract class SmallfolkEntity extends PathfinderMob {
             goalSelector.addGoal(3, new LeaveUpperFloorGoal(this));
             goalSelector.addGoal(4, new OpenDoorGoal(this, true));
             goalSelector.addGoal(4, new net.got.event.entity.npc.goal.ForgeWorkGoal(this));
+            goalSelector.addGoal(4, new net.got.event.entity.npc.goal.FarmGoal(this));
             goalSelector.addGoal(5, new HomeStrollGoal(this, 1.0));
             goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 8.0f, 0.02f));
             goalSelector.addGoal(6, new LookAtPlayerGoal(this, SmallfolkEntity.class, 5.0f, 0.02f));

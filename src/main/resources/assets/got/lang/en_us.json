@@ -1,4 +1,16 @@
 {
+  "block.got.loam": "Loam",
+  "block.got.loam_grass_block": "Loam Grass Block",
+  "block.got.loam_farmland": "Loam Farmland",
+  "block.got.loam_path": "Loam Path",
+  "block.got.loam_slab": "Loam Slab",
+  "block.got.loam_stairs": "Loam Stairs",
+  "block.got.loam_grass_block_slab": "Loam Grass Slab",
+  "block.got.loam_grass_block_stairs": "Loam Grass Stairs",
+  "block.got.loam_path_slab": "Loam Path Slab",
+  "block.got.loam_path_stairs": "Loam Path Stairs",
+
+  "block.got.settlement_charter": "Settlement Charter",
   "block.got.silver_block": "Block of Silver",
   "block.got.tin_block": "Block of Tin",
   "block.got.bronze_block": "Block of Bronze",

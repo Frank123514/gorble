@@ -2155,6 +2155,30 @@ public class ModBlocks {
     public static final DeferredBlock<Block> OVEN = REGISTRY.registerBlock("oven",
             OvenBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.FURNACE));
 
+    public static final DeferredBlock<Block> LOAM = REGISTRY.registerBlock("loam",
+            Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT));
+    public static final DeferredBlock<Block> LOAM_GRASS_BLOCK = REGISTRY.registerBlock("loam_grass_block",
+            net.got.block.LoamGrassBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.GRASS_BLOCK));
+    public static final DeferredBlock<Block> LOAM_FARMLAND = REGISTRY.registerBlock("loam_farmland",
+            net.got.block.LoamFarmlandBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.FARMLAND));
+    public static final DeferredBlock<Block> LOAM_PATH = REGISTRY.registerBlock("loam_path",
+            net.got.block.LoamPathBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT_PATH));
+    public static final DeferredBlock<Block> LOAM_SLAB = REGISTRY.registerBlock("loam_slab",
+            SlabBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT));
+    public static final DeferredBlock<Block> LOAM_STAIRS = REGISTRY.registerBlock("loam_stairs",
+            p -> new StairBlock(ModBlocks.LOAM.get().defaultBlockState(), p), BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT));
+    public static final DeferredBlock<Block> LOAM_PATH_SLAB = REGISTRY.registerBlock("loam_path_slab",
+            DirtPathSlabBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT_PATH));
+    public static final DeferredBlock<Block> LOAM_PATH_STAIRS = REGISTRY.registerBlock("loam_path_stairs",
+            p -> new DirtPathStairsBlock(ModBlocks.LOAM_PATH.get().defaultBlockState(), p), BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT_PATH));
+    public static final DeferredBlock<Block> LOAM_GRASS_BLOCK_SLAB = REGISTRY.registerBlock("loam_grass_block_slab",
+            p -> new GrassBlockSlabBlock(p, ModBlocks.LOAM_PATH_SLAB), BlockBehaviour.Properties.ofFullCopy(Blocks.GRASS_BLOCK));
+    public static final DeferredBlock<Block> LOAM_GRASS_BLOCK_STAIRS = REGISTRY.registerBlock("loam_grass_block_stairs",
+            p -> new GrassBlockStairsBlock(p, ModBlocks.LOAM_PATH_STAIRS), BlockBehaviour.Properties.ofFullCopy(Blocks.GRASS_BLOCK));
+
+    public static final DeferredBlock<Block> SETTLEMENT_CHARTER = REGISTRY.registerBlock("settlement_charter",
+            net.got.settlement.SettlementCharterBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.CARTOGRAPHY_TABLE));
+
     public static final DeferredBlock<Block> FORGE = REGISTRY.registerBlock("forge",
             ForgeBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.FURNACE));
 

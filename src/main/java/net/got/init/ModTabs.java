@@ -430,6 +430,16 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.GRASS_BLOCK_SLAB.get());
                         safeAccept(output, ModBlocks.GRASS_BLOCK_VERTICAL_SLAB.get());
                         safeAccept(output, ModBlocks.GRASS_BLOCK_STAIRS.get());
+                        safeAccept(output, ModBlocks.LOAM.get());
+                        safeAccept(output, ModBlocks.LOAM_GRASS_BLOCK.get());
+                        safeAccept(output, ModBlocks.LOAM_FARMLAND.get());
+                        safeAccept(output, ModBlocks.LOAM_PATH.get());
+                        safeAccept(output, ModBlocks.LOAM_SLAB.get());
+                        safeAccept(output, ModBlocks.LOAM_STAIRS.get());
+                        safeAccept(output, ModBlocks.LOAM_GRASS_BLOCK_SLAB.get());
+                        safeAccept(output, ModBlocks.LOAM_GRASS_BLOCK_STAIRS.get());
+                        safeAccept(output, ModBlocks.LOAM_PATH_SLAB.get());
+                        safeAccept(output, ModBlocks.LOAM_PATH_STAIRS.get());
                         safeAccept(output, ModBlocks.SOD.get());
                         safeAccept(output, ModBlocks.SOD_SLAB.get());
                         safeAccept(output, ModBlocks.SOD_VERTICAL_SLAB.get());
@@ -3351,6 +3361,7 @@ public class ModTabs {
                         safeAccept(output, ModBlocks.CARPENTRY_BENCH.get());
                         safeAccept(output, ModBlocks.SMITHING_BENCH.get());
                         safeAccept(output, ModBlocks.BOWYER_BENCH.get());
+                        safeAccept(output, ModBlocks.SETTLEMENT_CHARTER.get());
                         output.accept(ModItems.BRONZE_ARROW.get());
                         output.accept(ModItems.STEEL_ARROW.get());
                         output.accept(ModItems.WEIRWOOD_ARROW.get());

@@ -64,10 +64,15 @@ public final class StructureNpcSpawner {
             new Rule("carpenter",      List.of(RoleEntry.indoor(NpcOccupation.CARPENTER))),
             new Rule("fletcher",       List.of(RoleEntry.indoor(NpcOccupation.FLETCHER))),
             new Rule("butcher",        List.of(RoleEntry.indoor(NpcOccupation.BUTCHER))),
-            new Rule("smithy",         List.of(RoleEntry.indoor(NpcOccupation.SMITH), RoleEntry.indoor(NpcOccupation.MASTER_ARMORER))),
-            new Rule("blacksmith",     List.of(RoleEntry.indoor(NpcOccupation.SMITH), RoleEntry.indoor(NpcOccupation.MASTER_ARMORER))),
+            new Rule("smithy",         List.of(RoleEntry.indoor(NpcOccupation.SMITH))),
+            new Rule("blacksmith",     List.of(RoleEntry.indoor(NpcOccupation.SMITH))),
             new Rule("barn_farm",      List.of(RoleEntry.indoor(NpcOccupation.FARMER), RoleEntry.indoor(NpcOccupation.FARMHAND), RoleEntry.indoor(NpcOccupation.FARMHAND))),
             new Rule("farmhouse",      List.of(RoleEntry.indoor(NpcOccupation.CROFTER))),
+            new Rule("crofter_house",  List.of(RoleEntry.indoor(NpcOccupation.CROFTER))),
+            // The other hamlet houses hold jobless folk, free to take up a settlement's workshops.
+            new Rule("hamlet/houses/north_small_house",       List.of(RoleEntry.indoor(NpcOccupation.NONE))),
+            new Rule("hamlet/houses/barrowlands_small_house", List.of(RoleEntry.indoor(NpcOccupation.NONE))),
+            new Rule("hamlet/houses/rills_small_house",       List.of(RoleEntry.indoor(NpcOccupation.NONE))),
             new Rule("fields/",        List.of(RoleEntry.field(NpcOccupation.FARMHAND))),
             new Rule("well_ring",      List.of(RoleEntry.beggar(1.0F), RoleEntry.beggar(1.0F))),
             new Rule("streets/",       List.of(RoleEntry.beggar(0.35F)))
@@ -85,6 +90,7 @@ public final class StructureNpcSpawner {
             RandomSource random
     ) {
         String path = templateId.getPath();
+        if (!path.contains("_hamlet/")) return;   // only hamlets are populated
         // The farmstead is home to one family, so its fields get no extra farmhands.
         if (path.startsWith("north_farmstead/fields/")) return;
         if (path.contains("_hamlet/streets/")) return;   // hamlet streets stay empty, as before
